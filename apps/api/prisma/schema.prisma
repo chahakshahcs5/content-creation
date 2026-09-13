@@ -1,0 +1,89 @@
+// Prisma Schema for Instagram Publishing Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Enums
+// ============================================
+
+enum PostType {
+  IMAGE
+  CAROUSEL
+}
+
+enum PostStatus {
+  DRAFT
+  PROCESSING
+  PROCESSED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// ============================================
+// Models
+// ============================================
+
+model Post {
+  id              String      @id @default(uuid())
+  type            PostType
+  status          PostStatus  @default(DRAFT)
+  caption         String
+  hashtags        String[]
+  altText         String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  publishedAt     DateTime?
+  instagramPostId String?
+  instagramUrl    String?
+
+  media           Media[]
+  processingJobs  ProcessingJob[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("posts")
+}
+
+model Media {
+  id            String  @id @default(uuid())
+  postId        String
+  post          Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  originalPath  String
+  processedPath String?
+  order         Int
+  mimeType      String
+  width         Int?
+  height        Int?
+
+  @@index([postId])
+  @@map("media")
+}
+
+model ProcessingJob {
+  id          String    @id @default(uuid())
+  postId      String
+  post        Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  status      JobStatus @default(PENDING)
+  startedAt   DateTime?
+  completedAt DateTime?
+  error       String?
+
+  @@index([postId])
+  @@index([status])
+  @@map("processing_jobs")
+}
