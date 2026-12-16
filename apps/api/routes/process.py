@@ -21,6 +21,7 @@ class PostRequest(BaseModel):
     mimeType: Optional[str] = None
     caption: Optional[str] = None
     hashtags: Optional[List[str]] = None
+    targetStatus: Optional[str] = None
 
 def format_caption(caption: str, hashtags: Optional[List[str]]) -> str:
     """Combine post caption and hashtags formatted with #."""
@@ -32,7 +33,8 @@ def format_caption(caption: str, hashtags: Optional[List[str]]) -> str:
 def execute_process_pipeline(
     post_id: Optional[str] = None,
     file_path: Optional[str] = None,
-    mime_type_override: Optional[str] = None
+    mime_type_override: Optional[str] = None,
+    target_status: str = "PROCESSED",
 ) -> Dict[str, Any]:
     """
     Execute media processing pipeline.
@@ -167,7 +169,7 @@ def execute_process_pipeline(
                 })
 
             if post_id:
-                supabase_service.update_post_status(post_id, "PROCESSED", type="CAROUSEL")
+                supabase_service.update_post_status(post_id, target_status, type="CAROUSEL")
 
         else:
             raise ValueError(f"Unsupported media format for: {target_path}")
@@ -175,13 +177,13 @@ def execute_process_pipeline(
         post_type = "CAROUSEL" if len(processed_slides) > 1 else "IMAGE"
 
         if post_id:
-            supabase_service.update_post_status(post_id, "PROCESSED", type=post_type)
+            supabase_service.update_post_status(post_id, target_status, type=post_type)
 
         return {
             "success": True,
             "post_id": post_id,
             "file_path": target_path,
-            "status": "PROCESSED",
+            "status": target_status,
             "type": post_type,
             "slide_count": len(processed_slides),
             "slides": [{"url": s["url"], "path": s["path"]} for s in processed_slides],
@@ -222,13 +224,15 @@ def execute_publish_pipeline(
             media_items = post.get("media", [])
             unprocessed = [m for m in media_items if not m.get("processed_path")]
             if unprocessed:
-                raise ValueError("Post has media that has not been processed yet")
-
-            slide_bytes = []
-            for m in media_items:
-                path = m["processed_path"]
-                raw = supabase_service.download_file(path)
-                slide_bytes.append(raw)
+                logger.info(f"Auto-processing unprocessed draft media for post {post_id} before publishing")
+                proc_res = execute_process_pipeline(post_id=post_id)
+                slide_bytes = proc_res.pop("_slide_bytes", None)
+            else:
+                slide_bytes = []
+                for m in media_items:
+                    path = m["processed_path"]
+                    raw = supabase_service.download_file(path)
+                    slide_bytes.append(raw)
 
         caption_text = format_caption(
             caption_override if caption_override is not None else (post.get("caption") or "" if post else ""),
@@ -271,7 +275,13 @@ def process_post(req: PostRequest):
     Accepts either { "postId": "..." } or { "filePath": "originals/..." }
     """
     path = req.filePath or req.storagePath
-    res = execute_process_pipeline(post_id=req.postId, file_path=path, mime_type_override=req.mimeType)
+    status_after = req.targetStatus if req.targetStatus in ("DRAFT", "PROCESSED") else "PROCESSED"
+    res = execute_process_pipeline(
+        post_id=req.postId,
+        file_path=path,
+        mime_type_override=req.mimeType,
+        target_status=status_after,
+    )
     res.pop("_slide_bytes", None)
     return res
 
