@@ -3,6 +3,7 @@ import { getServiceSupabase } from '../../../lib/supabase';
 import { getPythonApiUrl } from '@/lib/python-url';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
 
 export async function GET() {
   let supabaseConnected = false;

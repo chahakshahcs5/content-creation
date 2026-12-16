@@ -3,6 +3,7 @@ import { getServiceSupabase, BUCKET_NAME, getStoragePublicUrl } from '../../../l
 import { getPythonApiUrl } from '@/lib/python-url';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
 export const maxDuration = 120; // 2 minutes for processing and publishing
 
 export async function GET(req: NextRequest) {

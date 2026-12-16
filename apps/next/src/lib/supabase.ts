@@ -13,7 +13,11 @@ export const BUCKET_NAME = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || 'c
  * Public Supabase client for client-side queries and uploads.
  * Uses SUPABASE_PUBLISHABLE_KEY. Safe fallback during build-time prerendering.
  */
-export const supabase = createClient(supabaseUrl, supabasePublishableKey);
+export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+  global: {
+    fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+  },
+});
 
 /**
  * Server-side Supabase client with SUPABASE_SECRET_KEY for bypassing RLS and admin operations.
@@ -32,6 +36,9 @@ export function getServiceSupabase() {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
+    },
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
     },
   });
 }

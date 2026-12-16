@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getServiceSupabase, getStoragePublicUrl } from '../../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
 export const maxDuration = 120; // 2 minutes
 
 export async function GET() {
