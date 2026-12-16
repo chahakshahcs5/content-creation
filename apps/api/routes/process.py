@@ -225,7 +225,7 @@ def execute_publish_pipeline(
             unprocessed = [m for m in media_items if not m.get("processed_path")]
             if unprocessed:
                 logger.info(f"Auto-processing unprocessed draft media for post {post_id} before publishing")
-                proc_res = execute_process_pipeline(post_id=post_id)
+                proc_res = execute_process_pipeline(post_id=post_id, target_status="PUBLISHING")
                 slide_bytes = proc_res.pop("_slide_bytes", None)
             else:
                 slide_bytes = []
