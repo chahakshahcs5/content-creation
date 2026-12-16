@@ -3,13 +3,28 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Instagram, LayoutDashboard, PlusCircle, History, Settings, ExternalLink, Activity } from 'lucide-react';
+import { Instagram, LayoutDashboard, PlusCircle, History, Settings, Sun, Moon } from 'lucide-react';
 import { fetchStatus } from '../lib/api-client';
 import { SystemStatus } from '../types';
 
 export const Navigation: React.FC = () => {
   const pathname = usePathname();
   const [status, setStatus] = useState<SystemStatus | null>(null);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('content-studio-theme');
+    const useDark = saved === 'dark';
+    document.documentElement.classList.toggle('dark', useDark);
+    setIsDark(useDark);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    document.documentElement.classList.toggle('dark', nextDark);
+    window.localStorage.setItem('content-studio-theme', nextDark ? 'dark' : 'light');
+    setIsDark(nextDark);
+  };
 
   useEffect(() => {
     fetchStatus()
@@ -19,35 +34,33 @@ export const Navigation: React.FC = () => {
 
   const navLinks = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/create', label: 'Create Post', icon: PlusCircle },
-    { href: '/posts', label: 'History', icon: History },
+    { href: '/create', label: 'Create', icon: PlusCircle },
+    { href: '/posts', label: 'Drafts & Posts', icon: History },
     { href: '/settings', label: 'Settings', icon: Settings },
   ];
 
   return (
-    <header className="sticky top-0 z-50 glass-panel border-b border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 glass-panel border-b border-stone-200/90 dark:border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-[2px] transition-transform duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center">
-                <Instagram className="w-5 h-5 text-pink-400 group-hover:text-pink-300 transition-colors" />
-              </div>
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 via-rose-500 to-indigo-600 p-[2px] shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <div className="w-full h-full bg-white dark:bg-zinc-950 rounded-[10px] flex items-center justify-center">
+              <Instagram className="w-5 h-5 text-rose-600 dark:text-pink-400" />
             </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-                Content Creator
-              </span>
-              <div className="text-[10px] uppercase font-semibold tracking-wider text-pink-500">
-                Instagram Publisher
-              </div>
+          </div>
+          <div>
+            <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+              Content Studio
+            </span>
+            <div className="text-[10px] uppercase font-bold tracking-wider text-orange-600 dark:text-pink-400">
+              4:5 Editorial Publisher
             </div>
-          </Link>
-        </div>
+          </div>
+        </Link>
 
-        {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-zinc-900/60 p-1.5 rounded-xl border border-white/5">
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-1 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -55,39 +68,79 @@ export const Navigation: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
                   isActive
-                    ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-white border border-pink-500/30 shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/5'
+                    ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm border border-stone-200/80 dark:border-white/10'
+                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/5'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-pink-400' : 'text-zinc-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-rose-600 dark:text-pink-400' : 'text-slate-400 dark:text-zinc-500'}`} />
                 <span>{link.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Status & Actions */}
-        <div className="flex items-center gap-3">
+        {/* Right Status, Theme Switcher & CTA */}
+        <div className="flex items-center gap-2.5">
           {status && (
-            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium border bg-zinc-900/80 border-white/10">
-              <span className={`w-2 h-2 rounded-full ${status.supabaseConnected ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'}`} />
-              <span className="text-zinc-400">
-                {status.instagramConnected ? `@${status.instagramUsername || 'IG'}` : 'Supabase Active'}
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white dark:bg-zinc-900/80 border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 shadow-sm">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  status.instagramConnected
+                    ? 'bg-emerald-500'
+                    : status.supabaseConnected
+                    ? 'bg-amber-500'
+                    : 'bg-rose-500'
+                }`}
+              />
+              <span>
+                {status.instagramConnected ? `@${status.instagramUsername || 'IG Connected'}` : 'Supabase Active'}
               </span>
             </div>
           )}
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="p-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white hover:bg-stone-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+          </button>
+
           <Link
             href="/create"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-md shadow-pink-500/20 hover:shadow-pink-500/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-gradient-to-r dark:from-pink-500 dark:to-purple-600 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>New Post</span>
+            <span className="hidden sm:inline">New Post</span>
           </Link>
         </div>
       </div>
+
+      {/* Compact Mobile Navigation */}
+      <nav className="md:hidden border-t border-stone-200/70 dark:border-white/5 px-3 py-2 flex items-center justify-around gap-1 bg-white/80 dark:bg-zinc-950/60">
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = pathname === link.href;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                isActive
+                  ? 'bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300'
+                  : 'text-slate-600 dark:text-zinc-400'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{link.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 };

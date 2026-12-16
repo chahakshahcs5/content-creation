@@ -31,14 +31,16 @@ export async function GET() {
       processing: allPosts.filter((p: any) => p.status === 'PROCESSING' || p.status === 'PUBLISHING').length,
     };
 
-    // Format recent activity (up to 10 most recent posts)
+    // Format recent activity (up to 10 most recent posts) with sorted media
     const recentActivity = allPosts.slice(0, 10).map((p: any) => ({
       ...p,
-      media: (p.media || []).map((m: any) => ({
-        ...m,
-        original_url: m.original_url || getStoragePublicUrl(m.original_path),
-        processed_url: m.processed_url || (m.processed_path ? getStoragePublicUrl(m.processed_path) : null),
-      })),
+      media: (p.media || [])
+        .map((m: any) => ({
+          ...m,
+          original_url: m.original_url || getStoragePublicUrl(m.original_path),
+          processed_url: m.processed_url || (m.processed_path ? getStoragePublicUrl(m.processed_path) : null),
+        }))
+        .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)),
     }));
 
     return NextResponse.json(

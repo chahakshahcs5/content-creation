@@ -3,8 +3,9 @@ import './globals.css';
 import { Navigation } from '../components/Navigation';
 
 export const metadata: Metadata = {
-  title: 'Content Creator — Instagram Publishing Platform',
-  description: 'AI-assisted Instagram content publishing platform. Automated watermark removal, PPTX & PDF slide conversion, and instant Instagram publishing via Supabase.',
+  title: 'Content Studio — Instagram Publishing Platform',
+  description:
+    'Automated watermark removal, PPTX & PDF slide extraction, draft staging, and Instagram publishing via Supabase and Vercel.',
 };
 
 export default function RootLayout({
@@ -13,16 +14,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#090a0f] text-zinc-100 antialiased selection:bg-pink-500 selection:text-white flex flex-col min-h-screen">
+    <html lang="en" suppressHydrationWarning>
+      <body className="bg-[#f7f6f2] dark:bg-[#090a0f] text-slate-900 dark:text-zinc-100 antialiased selection:bg-rose-600 selection:text-white flex flex-col min-h-screen transition-colors">
         <Navigation />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {children}
         </main>
-        <footer className="border-t border-white/5 py-6 text-center text-xs text-zinc-500">
+        <footer className="border-t border-stone-200/80 dark:border-white/5 bg-white/50 dark:bg-transparent py-5 text-center text-xs text-slate-500 dark:text-zinc-500">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>Content Creator Platform • Powered by Supabase & Next.js</span>
-            <span className="text-zinc-600">Designed for Seamless Vercel Deployment</span>
+            <span>Content Studio • Instagram Carousel & Infographic Publisher</span>
+            <span className="text-slate-400 dark:text-zinc-600">Powered by Next.js, FastAPI & Supabase</span>
           </div>
         </footer>
       </body>

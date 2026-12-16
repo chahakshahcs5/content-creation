@@ -37,14 +37,16 @@ export async function GET(req: NextRequest) {
     const { data: posts, count, error } = await query;
     if (error) throw error;
 
-    // Attach public URLs to media if missing
+    // Attach public URLs to media if missing and sort strictly by slide order
     const enriched = (posts || []).map((p: any) => ({
       ...p,
-      media: (p.media || []).map((m: any) => ({
-        ...m,
-        original_url: m.original_url || getStoragePublicUrl(m.original_path),
-        processed_url: m.processed_url || (m.processed_path ? getStoragePublicUrl(m.processed_path) : null),
-      })),
+      media: (p.media || [])
+        .map((m: any) => ({
+          ...m,
+          original_url: m.original_url || getStoragePublicUrl(m.original_path),
+          processed_url: m.processed_url || (m.processed_path ? getStoragePublicUrl(m.processed_path) : null),
+        }))
+        .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)),
     }));
 
     return NextResponse.json({

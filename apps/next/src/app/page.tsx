@@ -1,188 +1,309 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { StatsCard } from '../components/StatsCard';
-import { PostCard } from '../components/PostCard';
-import { PostDetailModal } from '../components/PostDetailModal';
-import { fetchDashboard, publishPost, deletePost } from '../lib/api-client';
-import { DashboardStats, Post } from '../types';
 import {
-  FileText,
+  AlertTriangle,
   CheckCircle2,
-  AlertCircle,
   Clock,
-  Send,
-  PlusCircle,
-  ArrowRight,
-  Sparkles,
+  FileText,
   Layers,
-  Instagram,
+  PlusCircle,
+  RefreshCw,
+  Sparkles,
+  ArrowRight,
+  X,
 } from 'lucide-react';
+import {
+  deletePost,
+  fetchDashboard,
+  processPost,
+  publishPost,
+} from '@/lib/api-client';
+import type { DashboardStats, Post } from '@/types';
+import { StatsCard } from '@/components/StatsCard';
+import { PostCard } from '@/components/PostCard';
+import { PostDetailModal } from '@/components/PostDetailModal';
+
+const DEFAULT_STATS: DashboardStats['stats'] = {
+  total: 0,
+  published: 0,
+  processing: 0,
+  drafts: 0,
+  failed: 0,
+};
 
 export default function DashboardPage() {
-  const [data, setData] = useState<DashboardStats | null>(null);
+  const [stats, setStats] = useState<DashboardStats['stats']>(DEFAULT_STATS);
+  const [recentPosts, setRecentPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
-  const loadData = () => {
-    setLoading(true);
-    fetchDashboard()
-      .then(setData)
-      .catch((err) => console.error('Dashboard load error:', err))
-      .finally(() => setLoading(false));
-  };
+  const loadData = useCallback(async (isManual = false) => {
+    try {
+      if (isManual) setRefreshing(true);
+      setError(null);
+      const data = await fetchDashboard();
+      const postsList = data.recentActivity ?? [];
+      setStats(data.stats ?? DEFAULT_STATS);
+      setRecentPosts(postsList);
+      setSelectedPost((prev) =>
+        prev
+          ? postsList.find((p: Post) => p.id === prev.id) ?? prev
+          : null
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load dashboard data');
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, []);
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [loadData]);
 
   const handlePublish = async (id: string) => {
+    if (!confirm('Publish this post to Instagram now?')) return;
     try {
+      setBusyId(id);
+      setError(null);
       await publishPost(id);
-      loadData();
-    } catch (err: any) {
-      alert(`Publish failed: ${err.message}`);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to publish post');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleRetry = async (id: string) => {
+    try {
+      setBusyId(id);
+      setError(null);
+      await processPost(id);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to reprocess post');
+    } finally {
+      setBusyId(null);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this post?')) return;
+    if (!confirm('Delete this post permanently? This cannot be undone.')) return;
     try {
+      setBusyId(id);
+      setError(null);
       await deletePost(id);
-      loadData();
-    } catch (err: any) {
-      alert(`Delete failed: ${err.message}`);
+      if (selectedPost?.id === id) setSelectedPost(null);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete post');
+    } finally {
+      setBusyId(null);
     }
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
-      {/* Hero Welcome Banner */}
-      <div className="relative rounded-3xl p-8 overflow-hidden glass-panel border border-white/10 shadow-2xl">
-        <div className="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-transparent blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Automated Watermark Removal & Slide Publishing</span>
+    <div className="space-y-8">
+      {/* Editorial Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-white dark:bg-white/[0.03] dark:border-white/10 p-6 sm:p-8 shadow-sm">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br from-rose-100/70 via-amber-100/50 to-orange-100/40 dark:from-pink-500/10 dark:via-purple-500/10 dark:to-transparent blur-2xl" />
+
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 dark:border-pink-500/20 dark:bg-pink-500/10 px-3 py-1 text-xs font-semibold text-rose-700 dark:text-pink-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              Editorial Instagram Studio
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              Create, Process & Publish to Instagram
+
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Plan, review, and publish 4:5 carousel stories cleanly.
             </h1>
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              Upload images or PPTX/PDF slide decks. Watermarks are cleanly erased, slides are
-              extracted, and your post is published directly to your Instagram profile in one request.
+
+            <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Manage drafted PPTX decks and single infographics ready for publishing, inspect rendered 1080×1350 slides before going live, and track every post in one workspace.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/create"
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-xl shadow-pink-500/25 hover:shadow-pink-500/40 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-rose-500/20 hover:from-rose-700 hover:to-orange-600 transition-all"
             >
-              <PlusCircle className="w-5 h-5" />
-              <span>Create New Post</span>
+              <PlusCircle className="h-4 w-4" />
+              Create New Post
             </Link>
+
+            {(stats.drafts ?? 0) > 0 && (
+              <Link
+                href="/posts?status=DRAFT"
+                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-stone-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors"
+              >
+                <FileText className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                Review Drafts ({stats.drafts})
+              </Link>
+            )}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Inline Error Banner */}
+      {error && (
+        <div className="flex items-start justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
+          <div className="flex items-center gap-2.5">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+            <span>{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="rounded-lg p-1 text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20"
+            aria-label="Dismiss error"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <StatsCard
           title="Total Posts"
-          value={loading ? '...' : data?.stats.total ?? 0}
+          value={loading ? '—' : stats.total}
+          icon={Layers}
+          color="blue"
+          subtitle="All decks & images"
+          href="/posts"
+        />
+        <StatsCard
+          title="Drafts Ready"
+          value={loading ? '—' : stats.drafts}
           icon={FileText}
-          color="pink"
+          color="amber"
+          subtitle="Processed & queued"
+          href="/posts?status=DRAFT"
         />
         <StatsCard
           title="Published"
-          value={loading ? '...' : data?.stats.published ?? 0}
+          value={loading ? '—' : stats.published}
           icon={CheckCircle2}
           color="emerald"
+          subtitle="Live on Instagram"
+          href="/posts?status=PUBLISHED"
         />
         <StatsCard
           title="In Progress"
-          value={loading ? '...' : data?.stats.processing ?? 0}
-          icon={Send}
-          color="purple"
-        />
-        <StatsCard
-          title="Drafts"
-          value={loading ? '...' : data?.stats.drafts ?? 0}
+          value={loading ? '—' : stats.processing}
           icon={Clock}
-          color="blue"
+          color="purple"
+          subtitle="Converting or uploading"
+          href="/posts?status=PROCESSING"
         />
         <StatsCard
           title="Failed"
-          value={loading ? '...' : data?.stats.failed ?? 0}
-          icon={AlertCircle}
-          color="amber"
+          value={loading ? '—' : stats.failed}
+          icon={AlertTriangle}
+          color="pink"
+          subtitle="Needs attention"
+          href="/posts?status=FAILED"
         />
-      </div>
+      </section>
 
-      {/* Recent Posts Section */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
+      {/* Recent Posts Grid */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-white tracking-tight">Recent Activity</h2>
-            <p className="text-xs text-zinc-400">Your latest uploads and publications</p>
+            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              Recent Drafts & Posts
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              Latest 4:5 carousel slides and visual explainers in your library
+            </p>
           </div>
-          <Link
-            href="/posts"
-            className="flex items-center gap-1.5 text-xs font-semibold text-pink-400 hover:text-pink-300 transition-colors"
-          >
-            <span>View All Posts</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => loadData(true)}
+              disabled={refreshing}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-stone-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10 transition-colors"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+
+            <Link
+              href="/posts"
+              className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-stone-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors"
+            >
+              View All
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-72 rounded-2xl glass-card animate-pulse" />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {[...Array(4)].map((_, idx) => (
+              <div
+                key={idx}
+                className="overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.02] p-3 space-y-3 animate-pulse"
+              >
+                <div className="aspect-[4/5] w-full rounded-xl bg-stone-200/80 dark:bg-white/5" />
+                <div className="h-4 w-3/4 rounded bg-stone-200/80 dark:bg-white/5" />
+                <div className="h-3 w-1/2 rounded bg-stone-200/60 dark:bg-white/5" />
+              </div>
             ))}
           </div>
-        ) : data?.recentActivity && data.recentActivity.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {data.recentActivity.map((post) => (
+        ) : recentPosts.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-stone-300 bg-white/80 dark:border-white/15 dark:bg-white/[0.02] px-6 py-14 text-center space-y-4">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-100 text-slate-500 dark:bg-white/5 dark:text-zinc-400">
+              <Layers className="h-6 w-6" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-base font-semibold text-slate-900 dark:text-white">
+                No posts yet
+              </p>
+              <p className="text-sm text-slate-500 dark:text-zinc-400">
+                Upload a PowerPoint deck or portrait image to create your first draft.
+              </p>
+            </div>
+            <Link
+              href="/create"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-zinc-200 transition-colors"
+            >
+              <PlusCircle className="h-4 w-4" />
+              Create New Post
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {recentPosts.map((post) => (
               <PostCard
                 key={post.id}
                 post={post}
                 onView={setSelectedPost}
                 onPublish={handlePublish}
+                onRetry={handleRetry}
                 onDelete={handleDelete}
+                busyId={busyId}
               />
             ))}
           </div>
-        ) : (
-          <div className="p-12 text-center rounded-3xl glass-panel border border-white/5 space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-600">
-              <Layers className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-zinc-300">No Posts Yet</h3>
-              <p className="text-xs text-zinc-500 max-w-sm mx-auto mt-1">
-                Upload your first image or PPTX presentation to start publishing to Instagram.
-              </p>
-            </div>
-            <Link
-              href="/create"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-pink-500 hover:bg-pink-600 transition-colors"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>Create Post</span>
-            </Link>
-          </div>
         )}
-      </div>
+      </section>
 
-      {/* Post Detail Modal */}
       <PostDetailModal
         post={selectedPost}
         onClose={() => setSelectedPost(null)}
         onPublish={handlePublish}
+        onRetry={handleRetry}
         onDelete={handleDelete}
       />
     </div>
