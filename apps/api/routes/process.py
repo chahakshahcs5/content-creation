@@ -19,8 +19,8 @@ class PostRequest(BaseModel):
     filePath: Optional[str] = None
     storagePath: Optional[str] = None
     mimeType: Optional[str] = None
-    caption: Optional[str] = ""
-    hashtags: Optional[List[str]] = []
+    caption: Optional[str] = None
+    hashtags: Optional[List[str]] = None
 
 def format_caption(caption: str, hashtags: Optional[List[str]]) -> str:
     """Combine post caption and hashtags formatted with #."""
