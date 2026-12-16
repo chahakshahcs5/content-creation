@@ -385,6 +385,10 @@ function PostsGalleryContent() {
         onPublish={handlePublish}
         onRetry={handleRetry}
         onDelete={handleDelete}
+        onUpdate={(updated) => {
+          setSelectedPost(updated);
+          setPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+        }}
       />
     </div>
   );

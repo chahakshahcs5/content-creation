@@ -31,8 +31,16 @@ export interface CreatePostPayload {
   mimeType?: string;
   caption?: string;
   hashtags?: string[];
+  sources?: string[];
   altText?: string | null;
   action?: 'publish' | 'process' | 'draft';
+}
+
+export interface UpdatePostPayload {
+  caption?: string;
+  hashtags?: string[];
+  sources?: string[];
+  altText?: string | null;
 }
 
 export async function createPost(
@@ -69,6 +77,19 @@ export async function processPost(id: string): Promise<any> {
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(errorData.error || 'Failed to process post');
+  }
+  return res.json();
+}
+
+export async function updatePost(id: string, payload: UpdatePostPayload): Promise<Post> {
+  const res = await fetch(`/api/posts/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to update post');
   }
   return res.json();
 }

@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS posts (
     status post_status NOT NULL DEFAULT 'DRAFT',
     caption TEXT NOT NULL DEFAULT '',
     hashtags TEXT[] DEFAULT '{}',
+    sources TEXT[] DEFAULT '{}',
     alt_text TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -39,6 +40,9 @@ CREATE TABLE IF NOT EXISTS posts (
     instagram_post_id TEXT,
     instagram_url TEXT
 );
+
+-- Safe additive migration for existing databases
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS sources TEXT[] DEFAULT '{}';
 
 CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status);
 CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC);

@@ -34,6 +34,7 @@ export async function GET() {
     // Format recent activity (up to 10 most recent posts) with sorted media
     const recentActivity = allPosts.slice(0, 10).map((p: any) => ({
       ...p,
+      sources: Array.isArray(p.sources) ? p.sources : [],
       media: (p.media || [])
         .map((m: any) => ({
           ...m,

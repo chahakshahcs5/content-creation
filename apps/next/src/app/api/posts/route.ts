@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase, BUCKET_NAME, getStoragePublicUrl } from '../../../lib/supabase';
 import { getPythonApiUrl } from '@/lib/python-url';
+import { normalizeSources } from '../../../lib/normalize-sources';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -40,6 +41,7 @@ export async function GET(req: NextRequest) {
     // Attach public URLs to media if missing and sort strictly by slide order
     const enriched = (posts || []).map((p: any) => ({
       ...p,
+      sources: Array.isArray(p.sources) ? p.sources : [],
       media: (p.media || [])
         .map((m: any) => ({
           ...m,
@@ -74,6 +76,7 @@ export async function POST(req: NextRequest) {
     let mimeType = 'image/jpeg';
     let caption = '';
     let hashtags: string[] = [];
+    let sources: string[] = [];
     let altText: string | null = null;
     let action = 'publish'; // 'publish' | 'process' | 'draft'
 
@@ -87,6 +90,7 @@ export async function POST(req: NextRequest) {
       hashtags = Array.isArray(body.hashtags)
         ? body.hashtags
         : (body.hashtags || '').split(',').map((t: string) => t.trim().replace(/^#+/, '')).filter(Boolean);
+      sources = normalizeSources(body.sources);
       altText = body.altText || null;
       action = body.action || 'publish';
 
@@ -99,6 +103,7 @@ export async function POST(req: NextRequest) {
       const file = formData.get('file') as File | null;
       caption = (formData.get('caption') as string) || '';
       const hashtagsRaw = (formData.get('hashtags') as string) || '';
+      sources = normalizeSources(formData.get('sources'));
       altText = (formData.get('altText') as string) || null;
       action = (formData.get('action') as string) || 'publish';
 
@@ -144,6 +149,7 @@ export async function POST(req: NextRequest) {
         status: initialStatus,
         caption,
         hashtags,
+        sources,
         alt_text: altText,
       })
       .select()

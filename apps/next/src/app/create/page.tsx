@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FileDropzone } from '../../components/FileDropzone';
 import { HashtagInput } from '../../components/HashtagInput';
+import { SourcesInput } from '../../components/SourcesInput';
 import { createPost } from '../../lib/api-client';
 import { supabase, BUCKET_NAME } from '../../lib/supabase';
 import {
@@ -23,6 +24,7 @@ export default function CreatePostPage() {
   const [file, setFile] = useState<File | null>(null);
   const [caption, setCaption] = useState('');
   const [hashtags, setHashtags] = useState<string[]>([]);
+  const [sources, setSources] = useState<string[]>([]);
   const [altText, setAltText] = useState('');
   const [actionType, setActionType] = useState<'publish' | 'process' | 'draft'>('process');
 
@@ -107,6 +109,7 @@ export default function CreatePostPage() {
         mimeType: file.type || 'application/octet-stream',
         caption,
         hashtags,
+        sources,
         altText: altText.trim() || null,
         action: actionType,
       });
@@ -184,6 +187,7 @@ export default function CreatePostPage() {
                 setFile(null);
                 setCaption('');
                 setHashtags([]);
+                setSources([]);
                 setAltText('');
                 setSuccessResult(null);
               }}
@@ -219,10 +223,10 @@ export default function CreatePostPage() {
           <FileDropzone file={file} onFileSelect={setFile} disabled={loading} />
         </div>
 
-        {/* Step 2: Post Caption, Hashtags & Alt Text */}
+        {/* Step 2: Post Caption, Hashtags, Sources & Alt Text */}
         <div className="glass-card p-6 rounded-3xl space-y-5">
           <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
-            2. Caption, Hashtags & Accessibility
+            2. Caption, Hashtags, Sources & Accessibility
           </label>
 
           <div className="space-y-1.5">
@@ -245,6 +249,16 @@ export default function CreatePostPage() {
               Hashtags
             </label>
             <HashtagInput hashtags={hashtags} onChange={setHashtags} disabled={loading} />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-xs text-slate-500 dark:text-zinc-400">
+              <span className="font-medium text-slate-600 dark:text-zinc-300">
+                Sources & Data References (Recommended for PPTs)
+              </span>
+              <span>Saved to DB alongside this deck</span>
+            </div>
+            <SourcesInput sources={sources} onChange={setSources} disabled={loading} />
           </div>
 
           <div className="space-y-1.5">

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Post } from '../types';
 import { PostStatusChip } from './PostStatusChip';
-import { Instagram, Layers, Calendar, ExternalLink, RefreshCw, Send, Trash2, Loader2, Eye } from 'lucide-react';
+import { Instagram, Layers, Calendar, ExternalLink, RefreshCw, Send, Trash2, Loader2, Eye, BookOpen } from 'lucide-react';
 
 interface Props {
   post: Post;
@@ -117,6 +117,15 @@ export const PostCard: React.FC<Props> = ({ post, onView, onPublish, onRetry, on
                   +{post.hashtags.length - 3}
                 </span>
               )}
+            </div>
+          )}
+
+          {post.sources && post.sources.length > 0 && (
+            <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/20">
+              <BookOpen className="w-3 h-3" />
+              <span>
+                {post.sources.length} {post.sources.length === 1 ? 'source' : 'sources'}
+              </span>
             </div>
           )}
         </div>

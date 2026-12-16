@@ -18,6 +18,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--file", required=True, help="Path to local .png, .jpg, or .pptx file")
     parser.add_argument("--caption", required=True, help="Post caption body (hashtags will be appended automatically)")
     parser.add_argument("--hashtags", required=True, help="Comma-separated hashtags (max 5 recommended, without #)")
+    parser.add_argument(
+        "--sources",
+        action="append",
+        default=[],
+        help="Data sources/references (repeat flag or separate with ; or |)",
+    )
     parser.add_argument("--alt-text", default="", help="Accessibility & search alt text")
     parser.add_argument("--action", choices=["publish", "process", "draft"], default="publish")
     parser.add_argument(
@@ -47,6 +53,13 @@ def main() -> None:
     tags = [t.strip().lstrip("#") for t in args.hashtags.split(",") if t.strip()]
     if len(tags) > 5:
         print(f"[WARN] {len(tags)} hashtags provided; <= 5 hashtags is recommended for Instagram reliability.", file=sys.stderr)
+
+    sources = []
+    for raw_src in args.sources:
+        for part in raw_src.replace("|", "\n").replace(";", "\n").splitlines():
+            clean = " ".join(part.split()).strip()
+            if clean and clean not in sources:
+                sources.append(clean)
 
     repo_root = Path(args.repo_root).resolve()
     env_next = dotenv_values(repo_root / "apps" / "next" / ".env")
@@ -83,6 +96,7 @@ def main() -> None:
         "mimeType": mime_type,
         "caption": args.caption,
         "hashtags": tags,
+        "sources": sources,
         "altText": args.alt_text or None,
         "action": args.action,
     }

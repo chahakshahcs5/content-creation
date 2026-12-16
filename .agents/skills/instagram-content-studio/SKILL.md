@@ -69,6 +69,6 @@ This automatically runs `svg_quality_checker.py` (`--quick-generate --canonical-
 * Inspect **every** rendered `.preview/*.png` visually before publishing to catch border collisions, clipping, icon colors, or crowding, then re-run Step 4 if adjusted.
 
 ### Step 6: Publish via Live Web App & Verify
-Run [scripts/publish_to_live.py](./scripts/publish_to_live.py) (with `--web-base` / `WEB_BASE_URL` and optional `--share-url` if Deployment Protection is enabled), then verify:
+Run [scripts/publish_to_live.py](./scripts/publish_to_live.py) (with `--sources "..."` citing verified primary sources, `--web-base` / `WEB_BASE_URL`, and optional `--share-url` if Deployment Protection is enabled), then verify:
 1. `GET /api/dashboard` and `GET /api/posts` report `status: "PUBLISHED"` and `1080×1350` dimensions.
 2. Live Instagram media check confirms `original_width=1080`, `original_height=1350`, exact slide count, and non-empty `caption.text`.

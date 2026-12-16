@@ -305,6 +305,10 @@ export default function DashboardPage() {
         onPublish={handlePublish}
         onRetry={handleRetry}
         onDelete={handleDelete}
+        onUpdate={(updated) => {
+          setSelectedPost(updated);
+          setRecentPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+        }}
       />
     </div>
   );

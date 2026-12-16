@@ -40,6 +40,7 @@ export interface Post {
   status: PostStatus;
   caption: string;
   hashtags: string[];
+  sources?: string[];
   alt_text: string | null;
   created_at: string;
   updated_at: string;

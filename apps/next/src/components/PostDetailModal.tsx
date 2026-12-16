@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import { Post } from '../types';
 import { PostStatusChip } from './PostStatusChip';
+import { SourcesInput } from './SourcesInput';
+import { updatePost } from '../lib/api-client';
 import {
   X,
   ChevronLeft,
@@ -10,6 +12,8 @@ import {
   Instagram,
   ExternalLink,
   Hash,
+  BookOpen,
+  Edit3,
   Send,
   RefreshCw,
   Trash2,
@@ -23,16 +27,32 @@ interface Props {
   onPublish?: (id: string) => void;
   onRetry?: (id: string) => void;
   onDelete?: (id: string) => void;
+  onUpdate?: (updated: Post) => void;
 }
 
-export const PostDetailModal: React.FC<Props> = ({ post, onClose, onPublish, onRetry, onDelete }) => {
+export const PostDetailModal: React.FC<Props> = ({
+  post,
+  onClose,
+  onPublish,
+  onRetry,
+  onDelete,
+  onUpdate,
+}) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [editingSources, setEditingSources] = useState(false);
+  const [draftSources, setDraftSources] = useState<string[]>([]);
+  const [savingSources, setSavingSources] = useState(false);
+  const [sourcesError, setSourcesError] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveSlide(0);
     setCopied(false);
-  }, [post?.id]);
+    setEditingSources(false);
+    setDraftSources(post?.sources || []);
+    setSavingSources(false);
+    setSourcesError(null);
+  }, [post?.id, post?.sources]);
 
   if (!post) return null;
 
@@ -51,6 +71,20 @@ export const PostDetailModal: React.FC<Props> = ({ post, onClose, onPublish, onR
       setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard fallback ignored cleanly
+    }
+  };
+
+  const handleSaveSources = async () => {
+    try {
+      setSavingSources(true);
+      setSourcesError(null);
+      const updated = await updatePost(post.id, { sources: draftSources });
+      onUpdate?.(updated);
+      setEditingSources(false);
+    } catch (err) {
+      setSourcesError(err instanceof Error ? err.message : 'Failed to save sources');
+    } finally {
+      setSavingSources(false);
     }
   };
 
@@ -211,6 +245,99 @@ export const PostDetailModal: React.FC<Props> = ({ post, onClose, onPublish, onR
                 </p>
               </div>
             )}
+
+            {/* Sources & References */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>
+                    Sources ({editingSources ? draftSources.length : post.sources?.length || 0})
+                  </span>
+                </label>
+                {!editingSources && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraftSources(post.sources || []);
+                      setEditingSources(true);
+                      setSourcesError(null);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-200 px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/20 transition-colors"
+                  >
+                    <Edit3 className="w-3 h-3" />
+                    <span>{post.sources && post.sources.length > 0 ? 'Edit' : 'Add Sources'}</span>
+                  </button>
+                )}
+              </div>
+
+              {editingSources ? (
+                <div className="space-y-2.5 p-3 rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10">
+                  <SourcesInput
+                    sources={draftSources}
+                    onChange={setDraftSources}
+                    disabled={savingSources}
+                    compact
+                  />
+                  {sourcesError && (
+                    <p className="text-xs text-rose-600 dark:text-rose-400">{sourcesError}</p>
+                  )}
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      disabled={savingSources}
+                      onClick={() => {
+                        setEditingSources(false);
+                        setDraftSources(post.sources || []);
+                        setSourcesError(null);
+                      }}
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-stone-200/70 dark:hover:bg-white/10 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={savingSources}
+                      onClick={handleSaveSources}
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                    >
+                      {savingSources ? 'Saving...' : 'Save Sources'}
+                    </button>
+                  </div>
+                </div>
+              ) : post.sources && post.sources.length > 0 ? (
+                <ul className="space-y-1.5 bg-stone-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-stone-200/70 dark:border-white/5">
+                  {post.sources.map((src, idx) => {
+                    const isUrl = /^https?:\/\//i.test(src.trim());
+                    return (
+                      <li
+                        key={idx}
+                        className="text-xs text-slate-700 dark:text-zinc-300 flex items-start gap-2 leading-relaxed"
+                      >
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                        {isUrl ? (
+                          <a
+                            href={src.trim()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-indigo-700 dark:text-indigo-300 underline underline-offset-2 hover:text-indigo-900 break-all inline-flex items-center gap-1"
+                          >
+                            <span>{src}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                          </a>
+                        ) : (
+                          <span>{src}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="text-xs italic text-slate-400 dark:text-zinc-500 bg-stone-50/60 dark:bg-zinc-950/40 px-3 py-2 rounded-xl border border-dashed border-stone-200 dark:border-white/10">
+                  No sources recorded yet. Click &ldquo;Add Sources&rdquo; to attach references.
+                </p>
+              )}
+            </div>
 
             {currentMedia && (
               <div className="p-3 rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200/80 dark:border-white/5 text-xs text-slate-600 dark:text-zinc-400 space-y-1">

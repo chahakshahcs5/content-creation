@@ -21,6 +21,7 @@ class PostRequest(BaseModel):
     mimeType: Optional[str] = None
     caption: Optional[str] = None
     hashtags: Optional[List[str]] = None
+    sources: Optional[List[str]] = None
     targetStatus: Optional[str] = None
 
 def format_caption(caption: str, hashtags: Optional[List[str]]) -> str:
@@ -35,6 +36,7 @@ def execute_process_pipeline(
     file_path: Optional[str] = None,
     mime_type_override: Optional[str] = None,
     target_status: str = "PROCESSED",
+    sources_override: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
     Execute media processing pipeline.
@@ -177,7 +179,10 @@ def execute_process_pipeline(
         post_type = "CAROUSEL" if len(processed_slides) > 1 else "IMAGE"
 
         if post_id:
-            supabase_service.update_post_status(post_id, target_status, type=post_type)
+            extra_fields: Dict[str, Any] = {"type": post_type}
+            if sources_override is not None:
+                extra_fields["sources"] = [s.strip() for s in sources_override if s and s.strip()]
+            supabase_service.update_post_status(post_id, target_status, **extra_fields)
 
         return {
             "success": True,
@@ -281,6 +286,7 @@ def process_post(req: PostRequest):
         file_path=path,
         mime_type_override=req.mimeType,
         target_status=status_after,
+        sources_override=req.sources,
     )
     res.pop("_slide_bytes", None)
     return res
