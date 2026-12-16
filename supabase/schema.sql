@@ -131,3 +131,46 @@ DO $$ BEGIN
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
+
+-- 7. Reusable Brand Themes Table (persist active & spare covers/backgrounds)
+CREATE TABLE IF NOT EXISTS brand_themes (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    brand_key TEXT NOT NULL UNIQUE,
+    handle TEXT NOT NULL,
+    active_cover_style TEXT NOT NULL,
+    cover_bg_path TEXT NOT NULL,
+    cover_bg_url TEXT NOT NULL,
+    spare_cover_bg_path TEXT,
+    spare_cover_bg_url TEXT,
+    slide_bg_path TEXT NOT NULL,
+    slide_bg_url TEXT NOT NULL,
+    theme_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+DROP TRIGGER IF EXISTS trigger_brand_themes_updated_at ON brand_themes;
+CREATE TRIGGER trigger_brand_themes_updated_at
+    BEFORE UPDATE ON brand_themes
+    FOR EACH ROW
+    EXECUTE FUNCTION update_updated_at_column();
+
+-- Seed example (replace placeholders at runtime; avoid committing personal handles or project URLs):
+-- INSERT INTO brand_themes (
+--     brand_key, handle, active_cover_style,
+--     cover_bg_path, cover_bg_url,
+--     spare_cover_bg_path, spare_cover_bg_url,
+--     slide_bg_path, slide_bg_url,
+--     theme_config
+-- ) VALUES (
+--     'default',
+--     '<INSTAGRAM_HANDLE>',
+--     'unified_warm_parchment_slide_bg',
+--     'config/brand-theme/default/brand_cover_bg.png',
+--     '<SUPABASE_PUBLIC_BUCKET_URL>/config/brand-theme/default/brand_cover_bg.png',
+--     'config/brand-theme/default/spare_cover_ivory_globe_bg.png',
+--     '<SUPABASE_PUBLIC_BUCKET_URL>/config/brand-theme/default/spare_cover_ivory_globe_bg.png',
+--     'config/brand-theme/default/brand_slide_bg.png',
+--     '<SUPABASE_PUBLIC_BUCKET_URL>/config/brand-theme/default/brand_slide_bg.png',
+--     '{"canvas": {"format": "portrait_4_5", "width": 1080, "height": 1350}}'::jsonb
+-- );
