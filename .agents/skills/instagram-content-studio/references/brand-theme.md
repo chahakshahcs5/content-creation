@@ -15,16 +15,23 @@
   - India green text: `#116924`; Green fills/strokes: `#137A2A`
   - Body ink: `#253041` / `#334155`
 
-## Standard Page Chrome & Safe Zones
-- **Top Header (`48, 36`)**:
-  - `simple-icons/instagram` at `x="48" y="42" width="26" height="26" fill="#0F2342"`
-  - Display handle (`<IG_HANDLE>`, loaded from `.env` `INSTAGRAM_USERNAME`) at `x="84" y="63" font-size="22" font-weight="700" fill="#0F2342"`
-  - 3-segment tricolour underline at `y="76"` (`#E8540D`, `#D5CBB8`, `#137A2A`)
-  - Top-right pill (`02 / 10` or topic badge) inside `x=780..1032, y=38..74`
+## Standard Page Chrome & Mobile-Legible Type Scale
+- **Font Floors (Mandatory on `1080 × 1350`)**:
+  - Header display handle (`x="84" y="64"`): `24px` bold `#0F2342` (`simple-icons/instagram` at `x="48" y="42" width="26" height="26"`)
+  - Eyebrow (`y="134"`): `18–19px` bold uppercase (`#B83B08`), `letter-spacing="1.8"`
+  - Slide title (`y="188"`): `40–46px` extra-bold `#0F2342` (Cover H1 hero: `64–74px`)
+  - Subtitle (`y="228"`): `22–24px` medium `#334155`
+  - Card titles / section headers: `23–26px` bold
+  - Body paragraphs & bullet items: **`20–22px` minimum** (line height `27–30px`; split dense slides instead of shrinking below `20px`)
+  - KPI / display figures: `38–88px` bold
+  - Minimum compact table/chart/pill labels: **`18–19px` hard floor** (never `< 18px`)
+  - Footer text (`x="540" y="1327"`): `18–19px` bold `#FAF5EB`, `letter-spacing="2.2"`
+- **Header & Footer Coordinates**:
+  - Display handle (`<IG_HANDLE>`, loaded from `.env` `INSTAGRAM_USERNAME`) sits beside `simple-icons/instagram` with a 3-segment tricolour underline at `y="76"` (`#E8540D`, `#D5CBB8`, `#137A2A`)
+  - Top-right pill (`02 / 10` or topic badge) inside `x=780..1032, y=38..74` (`18px` bold)
 - **Safe Content Window**: `x = 56..1024` (`width = 968`), `y = 108..1245` (`height = 1137`).
 - **Bottom Footer (`y = 1288, height = 62`)**:
   - Solid `#0F2342` bar (`y=1288..1350`) with 4px tricolour strip across `y=1288` (`360px` each: `#E8540D`, `#FAF5EB`, `#137A2A`)
-  - Centered footer text (`x="540" y="1327"`, `17px`, `#FAF5EB`, `letter-spacing="2.4"`)
 - **Watermark Cleaner Safe Zone**: Keep `x=680..1080, y=1230..1350` clear of badges, page numbers, or logos so `WatermarkRemoverEngine` leaves graphics untouched.
 
 ## Stored Assets (Supabase Storage & Local Template)

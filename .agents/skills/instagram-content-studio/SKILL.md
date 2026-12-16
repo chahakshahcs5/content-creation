@@ -20,17 +20,20 @@ Use this skill whenever creating a new single infographic (`.png`) or multi-slid
 2. **Canvas Size — `1080 × 1350` (`4:5` Instagram Portrait)**:
    * Gives +25% vertical feed height over `1080 × 1080` and matches `apps/api/services/optimizer_service.py` (`max_width=1080, max_height=1350`) and `instagrapi` without cropping or downscaling.
    * For PPTX decks uploaded to Instagram, set slide dimensions to **`10in × 12.5in`** (`9144000 × 11430000` EMU) with full-bleed rendered PNG slides (`SlideService.pptx_to_slides` extracts embedded slide images — LibreOffice is not available in Vercel Serverless).
-3. **Unified Brand Theme**:
-   * Load palette, chrome, footer coordinates, and Storage theme layout from [references/brand-theme.md](./references/brand-theme.md).
+3. **Unified Brand Theme & Mobile-First Type Scale**:
+   * Load palette, chrome, footer coordinates, mobile-legible font minimums (`>= 20px` body, `>= 23px` headings, `>= 18px` minimum labels), and Storage theme layout from [references/brand-theme.md](./references/brand-theme.md).
    * Keep the **bottom-right corner (`x=680..1080, y=1230..1350`) free of logos, page badges, or text** so `WatermarkRemoverEngine` never blurs content.
-4. **Instagram Caption & Hashtag Limits**:
+4. **Editorial Pillars & Explanation Story Arcs**:
+   * Structure every topic using one of the 5 proven storytelling blueprints (`Explainer / How It Works / What Is This`, `Event Timeline`, `Analytical / Data & Statistics`, `Insights / Why It Matters`, `Myth vs Fact`) and pick ready topics from [references/content-pillars-and-topics.md](./references/content-pillars-and-topics.md).
+5. **Instagram Caption & Hashtag Limits**:
    * Keep `caption + hashtags` concise (**~950–1,400 chars**) with **at most 5 targeted hashtags** (brand tag + 4 topic tags) plus keyword-rich `altText`.
    * Always end with a save/share/comment prompt and cite verified public sources.
    * After publishing live, read back the media metadata (`caption.text`, `original_width`, `original_height`, `carousel_media_count`) to confirm the caption saved cleanly.
 
 ## 2. Step-by-Step Creation Workflow
 
-### Step 1: Verify Facts & Resolve Handle
+### Step 1: Pick Story Blueprint, Verify Facts & Resolve Handle
+* Match the request (`analytical`, `explainer`, `timeline`, `simplified`, `how it works`, `what is this`, `facts/data`, `why it matters`) to a story blueprint in [references/content-pillars-and-topics.md](./references/content-pillars-and-topics.md) so the layout focuses on clear explanations rather than walls of text.
 * Research facts thoroughly via primary public sources (PIB, MEA, RBI, NPCI, UIDAI, UNDP, World Bank, BIS/IMF, reputable news) and frame outcomes cleanly. Never fabricate statistics or dates.
 * Resolve the display handle from `apps/api/.env` (`INSTAGRAM_USERNAME`) when authoring slides in the `ppt-master` project workspace.
 

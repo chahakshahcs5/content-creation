@@ -3,7 +3,7 @@
 This guide documents how to generate high-readability single infographics (`.png`) and multi-slide Instagram carousels (`.pptx`, up to 20 slides) using the saved design system and publish them through your live Vercel deployment.
 
 > [!TIP]
-> Antigravity also has a matching workspace skill at [SKILL.md](../.agents/skills/instagram-content-studio/SKILL.md) that automates validation, Chromium rendering, PPTX packaging, and pipeline verification. Your Instagram handle and URLs are always resolved from `.env` (`INSTAGRAM_USERNAME`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`) rather than committed in code.
+> Antigravity also has a matching workspace skill at [SKILL.md](../.agents/skills/instagram-content-studio/SKILL.md) that automates validation, Chromium rendering, PPTX packaging, and pipeline verification. For ready-to-build topic ideas (`Analytical`, `Explainer / How It Works`, `Event Timeline`, `Insights / Why It Matters`), see [TOPIC_BACKLOG.md](./TOPIC_BACKLOG.md). Your Instagram handle and URLs are always resolved from `.env` (`INSTAGRAM_USERNAME`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`) rather than committed in code.
 
 ---
 
@@ -12,6 +12,7 @@ This guide documents how to generate high-readability single infographics (`.png
 | Rule | Standard Value | Why |
 |---|---|---|
 | **Canvas Dimensions** | `1080 × 1350` (`4:5` portrait) | +25% vertical feed height vs `1080×1080`; matches `ImageOptimizer(max_width=1080, max_height=1350)` & `instagrapi` with zero cropping |
+| **Mobile-First Font Sizes** | `20–22px` body · `23–26px` headings · `>= 18px` labels | Ensures feeds remain crisp on smartphones without pinching to zoom; split dense topics across slides instead of shrinking text |
 | **PPTX Slide Size** | `10in × 12.5in` (full-bleed PNGs) | Serverless `SlideService.pptx_to_slides` extracts embedded raster slide images (no LibreOffice on Vercel) |
 | **Carousel Limit** | `2` to `20` slides | Instagram `album_upload` / `configure_sidecar` max is `20` |
 | **Watermark Safe Zone** | Keep bottom-right empty (`x=680..1080, y=1230..1350`) | Prevents `WatermarkRemoverEngine` from touching footer labels or logos |
