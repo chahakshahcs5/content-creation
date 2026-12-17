@@ -170,12 +170,12 @@ export const PostCard: React.FC<Props> = ({
         )}
 
         {/* Top Badges */}
-        <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1.5 pointer-events-none">
-          <PostStatusChip status={post.status} />
+        <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between gap-1 pointer-events-none">
+          <PostStatusChip status={post.status} size="sm" />
 
           {isCarousel && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold bg-slate-900/80 text-white backdrop-blur-md shadow-sm border border-white/15">
-              <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-300" />
+            <span className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-slate-900/80 text-white backdrop-blur-md shadow-sm border border-white/15 shrink-0">
+              <Layers className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-orange-300" />
               <span>{orderedMedia.length}</span>
               <span className="hidden sm:inline">slides</span>
             </span>
@@ -187,17 +187,17 @@ export const PostCard: React.FC<Props> = ({
 
         {/* Instagram Published Badge */}
         {post.instagram_url && (
-          <div className="absolute bottom-3 left-3">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3">
             <a
               href={post.instagram_url}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600/95 hover:bg-emerald-700 text-white shadow-md backdrop-blur-md hover:scale-105 transition-transform"
+              className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-600/95 hover:bg-emerald-700 text-white shadow-md backdrop-blur-md hover:scale-105 transition-transform"
             >
-              <Instagram className="w-3.5 h-3.5" />
+              <Instagram className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>Live on IG</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
             </a>
           </div>
         )}
@@ -259,23 +259,24 @@ export const PostCard: React.FC<Props> = ({
         </div>
 
         {/* Action Footer */}
-        <div className="pt-2 sm:pt-3 border-t border-stone-200/80 dark:border-white/5 flex items-center justify-between gap-1.5">
+        <div className="pt-2 sm:pt-3 border-t border-stone-200/80 dark:border-white/5 flex items-center justify-between gap-1">
           <button
             type="button"
             onClick={() => onView(post)}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white px-2 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-white/5 transition-colors"
+            aria-label="Preview post"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white px-2 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-white/5 transition-colors shrink-0"
           >
             <Eye className="w-3.5 h-3.5" />
-            <span>Preview</span>
+            <span className="hidden sm:inline">Preview</span>
           </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 shrink-0">
             {post.status === 'FAILED' && onRetry && (
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={() => onRetry(post.id)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 border border-amber-300 dark:border-amber-500/20 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 border border-amber-300 dark:border-amber-500/20 transition-colors disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
                 <span>Retry</span>
@@ -287,11 +288,11 @@ export const PostCard: React.FC<Props> = ({
                 type="button"
                 disabled={isBusy}
                 onClick={() => onPublish(post.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-gradient-to-r dark:from-pink-500 dark:to-purple-600 shadow-sm transition-colors disabled:opacity-60"
+                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-gradient-to-r dark:from-pink-500 dark:to-purple-600 shadow-sm transition-colors disabled:opacity-60"
                 title="Publish to Instagram"
               >
-                {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                <span>{isBusy ? 'Publishing...' : 'Publish'}</span>
+                {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                <span>{isBusy ? '...' : 'Publish'}</span>
               </button>
             )}
 
