@@ -9,9 +9,12 @@ import {
   ChevronRight,
   Filter,
   Layers,
+  LayoutGrid,
+  List,
   PlusCircle,
   RefreshCw,
   Search,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import {
@@ -119,6 +122,8 @@ function PostsGalleryContent() {
   const [error, setError] = useState<string | null>(null);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const previousSearch = useRef(initialSearch);
 
   // Debounce the search box.
@@ -296,20 +301,52 @@ function PostsGalleryContent() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Grid / List View Switcher */}
+          <div className="inline-flex items-center rounded-xl border border-stone-200 bg-white p-1 dark:border-white/10 dark:bg-white/5">
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              aria-label="Grid view"
+              title="Grid view"
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              aria-label="List view"
+              title="List view"
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                viewMode === 'list'
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">List</span>
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => loadPosts(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 hover:bg-stone-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-stone-50 disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10 transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-            Refresh
+            <span className="hidden sm:inline">Refresh</span>
           </button>
 
           <Link
             href="/create"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-rose-500/20 hover:from-rose-700 hover:to-orange-600 transition-all"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-3.5 sm:px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-500/20 hover:from-rose-700 hover:to-orange-600 transition-all"
           >
             <PlusCircle className="h-4 w-4" />
             New Post
@@ -318,32 +355,47 @@ function PostsGalleryContent() {
       </div>
 
       {/* Filter & Search Toolbar */}
-      <div className="rounded-2xl border border-stone-200/90 bg-white dark:border-white/10 dark:bg-white/[0.03] p-4 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-stone-200/90 bg-white dark:border-white/10 dark:bg-white/[0.03] p-3 sm:p-4 shadow-sm space-y-3 sm:space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Search Input */}
-          <div className="relative w-full lg:flex-1 lg:max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-zinc-500" />
-            <input
-              type="text"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search captions or alt text..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50/70 pl-10 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-rose-400 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-black/30 dark:text-white dark:placeholder:text-zinc-500"
-            />
-            {searchInput && (
-              <button
-                type="button"
-                onClick={() => setSearchInput('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-stone-200/60 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-zinc-200"
-                aria-label="Clear search"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+          <div className="flex items-center gap-2 w-full lg:flex-1 lg:max-w-md">
+            {/* Search Input */}
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-zinc-500" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search captions or alt text..."
+                className="w-full rounded-xl border border-stone-200 bg-stone-50/70 pl-10 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-rose-400 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-black/30 dark:text-white dark:placeholder:text-zinc-500"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => setSearchInput('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-stone-200/60 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+                  aria-label="Clear search"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowMobileFilters((v) => !v)}
+              className={`sm:hidden inline-flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors shrink-0 ${
+                showMobileFilters || typeFilter !== 'ALL' || fromDate !== '' || toDate !== '' || sort !== 'newest'
+                  ? 'border-rose-300 bg-rose-50 text-rose-700 dark:border-pink-500/30 dark:bg-pink-500/10 dark:text-pink-300'
+                  : 'border-stone-200 bg-stone-50 text-slate-700 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>Filters</span>
+            </button>
           </div>
 
           {/* Format + Sort + Reset */}
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+          <div className={`${showMobileFilters ? 'grid' : 'hidden'} sm:flex sm:flex-wrap grid-cols-1 items-center gap-2`}>
             <div className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-white/10 dark:bg-black/20">
               {TYPE_OPTIONS.map((option) => {
                 const active = typeFilter === option.value;
@@ -415,9 +467,9 @@ function PostsGalleryContent() {
         </div>
 
         {/* Status Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-stone-100 dark:border-white/5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-stone-100 dark:border-white/5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap w-full sm:w-auto">
+            <span className="hidden sm:inline-flex mr-1 items-center gap-1 text-xs font-medium text-slate-500 dark:text-zinc-400">
               <Filter className="h-3.5 w-3.5" />
               Status:
             </span>
@@ -428,7 +480,7 @@ function PostsGalleryContent() {
                   key={option.value}
                   type="button"
                   onClick={() => handleStatusChange(option.value)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                     active
                       ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
                       : 'border border-stone-200 bg-stone-50 text-slate-600 hover:border-stone-300 hover:bg-stone-100 hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:text-white'
@@ -470,7 +522,7 @@ function PostsGalleryContent() {
 
       {/* Grid / Loading / Empty */}
       {loading ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {[...Array(8)].map((_, idx) => (
             <div
               key={idx}
@@ -515,12 +567,28 @@ function PostsGalleryContent() {
             </Link>
           )}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      ) : viewMode === 'list' ? (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {posts.map((post) => (
             <PostCard
               key={post.id}
               post={post}
+              variant="list"
+              onView={setSelectedPost}
+              onPublish={handlePublish}
+              onRetry={handleRetry}
+              onDelete={handleDelete}
+              busyId={busyId}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          {posts.map((post) => (
+            <PostCard
+              key={post.id}
+              post={post}
+              variant="grid"
               onView={setSelectedPost}
               onPublish={handlePublish}
               onRetry={handleRetry}
