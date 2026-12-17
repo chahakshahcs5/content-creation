@@ -45,12 +45,52 @@ class PostRequest(BaseModel):
     sources: Optional[List[str]] = None
     targetStatus: Optional[str] = None
 
-def format_caption(caption: str, hashtags: Optional[List[str]]) -> str:
-    """Combine post caption and hashtags formatted with #."""
-    if not hashtags:
-        return caption
-    tags = " ".join([t if t.startswith("#") else f"#{t}" for t in hashtags if t])
-    return f"{caption}\n\n{tags}" if caption else tags
+def _extract_source_titles(
+    source_items: Optional[List[Dict[str, Any]]] = None,
+    raw_sources: Optional[List[str]] = None,
+) -> List[str]:
+    """Return deduplicated, human-readable source titles (omitting non-clickable URLs)."""
+    items: List[Dict[str, Any]] = []
+    if source_items:
+        items = [item for item in source_items if isinstance(item, dict)]
+    elif raw_sources:
+        items = _to_source_items(raw_sources)
+
+    titles: List[str] = []
+    seen = set()
+    for item in items:
+        title = " ".join(str(item.get("title") or "").split()).strip()
+        if not title:
+            continue
+        key = title.lower()
+        if key not in seen:
+            seen.add(key)
+            titles.append(title)
+    return titles
+
+
+def format_caption(
+    caption: str,
+    hashtags: Optional[List[str]],
+    sources: Optional[List[str]] = None,
+) -> str:
+    """Combine post caption, sources (when not already cited), and #hashtags."""
+    parts: List[str] = []
+    clean_caption = (caption or "").strip()
+    if clean_caption:
+        parts.append(clean_caption)
+
+    clean_sources = [s.strip() for s in (sources or []) if s and s.strip()]
+    if clean_sources and not re.search(r"(?im)^sources?\s*:", clean_caption):
+        sources_block = "Sources:\n" + "\n".join(f"• {s}" for s in clean_sources)
+        parts.append(sources_block)
+
+    if hashtags:
+        tags = " ".join([t if t.startswith("#") else f"#{t}" for t in hashtags if t])
+        if tags:
+            parts.append(tags)
+
+    return "\n\n".join(parts)
 
 def execute_process_pipeline(
     post_id: Optional[str] = None,
@@ -228,7 +268,8 @@ def execute_publish_pipeline(
     post_id: Optional[str] = None,
     slide_bytes: Optional[List[bytes]] = None,
     caption_override: Optional[str] = None,
-    hashtags_override: Optional[List[str]] = None
+    hashtags_override: Optional[List[str]] = None,
+    sources_override: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Publish processed post media to Instagram."""
     if not instagram_service.is_configured():
@@ -262,9 +303,20 @@ def execute_publish_pipeline(
                     raw = supabase_service.download_file(path)
                     slide_bytes.append(raw)
 
+        if sources_override is not None:
+            resolved_sources = _extract_source_titles(raw_sources=sources_override)
+        elif post:
+            resolved_sources = _extract_source_titles(
+                source_items=post.get("source_items"),
+                raw_sources=post.get("sources"),
+            )
+        else:
+            resolved_sources = []
+
         caption_text = format_caption(
             caption_override if caption_override is not None else (post.get("caption") or "" if post else ""),
-            hashtags_override if hashtags_override is not None else (post.get("hashtags") or [] if post else [])
+            hashtags_override if hashtags_override is not None else (post.get("hashtags") or [] if post else []),
+            sources=resolved_sources,
         )
 
         if len(slide_bytes) == 1:
@@ -273,12 +325,15 @@ def execute_publish_pipeline(
             pub_res = instagram_service.publish_carousel(slide_bytes, caption_text)
 
         if post_id:
+            current_version = (post.get("version") if post else None) or 1
             supabase_service.update_post_status(
                 post_id,
                 "PUBLISHED",
                 published_at="now()",
                 instagram_post_id=pub_res["media_id"],
-                instagram_url=pub_res["media_url"]
+                instagram_url=pub_res["media_url"],
+                synced_version=current_version,
+                last_synced_at="now()",
             )
 
         return {
@@ -321,7 +376,8 @@ def publish_post(req: PostRequest):
     return execute_publish_pipeline(
         post_id=req.postId,
         caption_override=req.caption,
-        hashtags_override=req.hashtags
+        hashtags_override=req.hashtags,
+        sources_override=req.sources,
     )
 
 @router.post("/process-and-publish")
@@ -332,13 +388,19 @@ def process_and_publish_post(req: PostRequest):
     Accepts { "postId": "..." } or { "filePath": "originals/...", "caption": "...", "hashtags": [...] }
     """
     path = req.filePath or req.storagePath
-    proc_res = execute_process_pipeline(post_id=req.postId, file_path=path, mime_type_override=req.mimeType)
+    proc_res = execute_process_pipeline(
+        post_id=req.postId,
+        file_path=path,
+        mime_type_override=req.mimeType,
+        sources_override=req.sources,
+    )
     cached_bytes = proc_res.pop("_slide_bytes", None)
     pub_res = execute_publish_pipeline(
         post_id=req.postId,
         slide_bytes=cached_bytes,
         caption_override=req.caption,
-        hashtags_override=req.hashtags
+        hashtags_override=req.hashtags,
+        sources_override=req.sources,
     )
     return {
         "success": True,
@@ -350,3 +412,79 @@ def process_and_publish_post(req: PostRequest):
         "media_url": pub_res.get("media_url"),
         "media_id": pub_res.get("media_id")
     }
+
+
+def execute_sync_caption_pipeline(
+    post_id: str,
+    caption_override: Optional[str] = None,
+    hashtags_override: Optional[List[str]] = None,
+    sources_override: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """Sync updated caption, hashtags, and sources to an existing Instagram post."""
+    if not post_id:
+        raise HTTPException(status_code=400, detail="postId is required")
+    if not instagram_service.is_configured():
+        raise HTTPException(status_code=400, detail="Instagram credentials are not configured")
+
+    post = supabase_service.get_post(post_id)
+    if not post:
+        raise HTTPException(status_code=404, detail=f"Post {post_id} not found")
+    if post.get("status") != "PUBLISHED" or not post.get("instagram_post_id"):
+        raise HTTPException(
+            status_code=400,
+            detail="Only published posts with an instagram_post_id can be synced in place",
+        )
+
+    if sources_override is not None:
+        resolved_sources = _extract_source_titles(raw_sources=sources_override)
+    else:
+        resolved_sources = _extract_source_titles(
+            source_items=post.get("source_items"),
+            raw_sources=post.get("sources"),
+        )
+
+    caption_text = format_caption(
+        caption_override if caption_override is not None else (post.get("caption") or ""),
+        hashtags_override if hashtags_override is not None else (post.get("hashtags") or []),
+        sources=resolved_sources,
+    )
+
+    try:
+        instagram_service.edit_caption(str(post["instagram_post_id"]), caption_text)
+        current_version = post.get("version") or 1
+        extra_fields: Dict[str, Any] = {
+            "synced_version": current_version,
+            "last_synced_at": "now()",
+        }
+        if caption_override is not None:
+            extra_fields["caption"] = caption_override
+        if hashtags_override is not None:
+            extra_fields["hashtags"] = hashtags_override
+        if sources_override is not None:
+            cleaned_sources = [s.strip() for s in sources_override if s and s.strip()]
+            extra_fields["sources"] = cleaned_sources
+            extra_fields["source_items"] = _to_source_items(cleaned_sources)
+
+        supabase_service.update_post_status(post_id, "PUBLISHED", **extra_fields)
+        return {
+            "success": True,
+            "post_id": post_id,
+            "status": "PUBLISHED",
+            "media_id": str(post["instagram_post_id"]),
+            "synced_version": current_version,
+        }
+    except Exception as e:
+        logger.error(f"Caption sync failed for post {post_id}: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Instagram caption sync failed: {str(e)}")
+
+
+@router.post("/sync-caption")
+@router.post("/api/sync-caption")
+def sync_caption_post(req: PostRequest):
+    """Sync updated caption, hashtags, and sources to a published Instagram post."""
+    return execute_sync_caption_pipeline(
+        post_id=req.postId or "",
+        caption_override=req.caption,
+        hashtags_override=req.hashtags,
+        sources_override=req.sources,
+    )

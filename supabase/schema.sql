@@ -39,7 +39,10 @@ CREATE TABLE IF NOT EXISTS posts (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     published_at TIMESTAMPTZ,
     instagram_post_id TEXT,
-    instagram_url TEXT
+    instagram_url TEXT,
+    version INT NOT NULL DEFAULT 1,
+    synced_version INT NOT NULL DEFAULT 0,
+    last_synced_at TIMESTAMPTZ
 );
 
 -- Safe additive migration for existing databases
@@ -47,6 +50,13 @@ ALTER TABLE posts ADD COLUMN IF NOT EXISTS sources TEXT[] DEFAULT '{}';
 -- Structured sources: ordered list of {"title": "...", "url": "https://..."} (url optional).
 -- `sources` is kept as the legacy flat citation text; the app reads `source_items`.
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS source_items JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS version INT NOT NULL DEFAULT 1;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS synced_version INT NOT NULL DEFAULT 0;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS last_synced_at TIMESTAMPTZ;
+UPDATE posts
+SET synced_version = version,
+    last_synced_at = COALESCE(last_synced_at, published_at)
+WHERE status = 'PUBLISHED' AND synced_version = 0;
 
 CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status);
 CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC);

@@ -128,6 +128,23 @@ export async function updatePost(id: string, payload: UpdatePostPayload): Promis
   return res.json();
 }
 
+export async function syncPostCaption(id: string): Promise<{
+  success: boolean;
+  post_id: string;
+  status: string;
+  media_id: string;
+  synced_version: number;
+}> {
+  const res = await fetch(`/api/posts/${id}/sync`, {
+    method: 'POST',
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || 'Failed to sync caption to Instagram');
+  }
+  return res.json();
+}
+
 export async function deletePost(id: string): Promise<void> {
   const res = await fetch(`/api/posts/${id}`, {
     method: 'DELETE',

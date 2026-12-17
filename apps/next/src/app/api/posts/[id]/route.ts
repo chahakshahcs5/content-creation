@@ -78,6 +78,21 @@ export async function PATCH(
       return NextResponse.json({ error: 'No updatable fields provided' }, { status: 400 });
     }
 
+    const hasCaptionFieldUpdate =
+      'caption' in updates ||
+      'hashtags' in updates ||
+      'sources' in updates ||
+      'source_items' in updates;
+
+    if (hasCaptionFieldUpdate) {
+      const { data: current } = await supabase
+        .from('posts')
+        .select('version')
+        .eq('id', id)
+        .single();
+      updates.version = (current?.version ?? 1) + 1;
+    }
+
     const { error: updateErr } = await supabase.from('posts').update(updates).eq('id', id);
     if (updateErr) throw updateErr;
 

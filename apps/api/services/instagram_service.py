@@ -344,4 +344,35 @@ class InstagramService:
                     except Exception:
                         pass
 
+    def edit_caption(self, media_id: str, caption: str) -> Dict[str, Any]:
+        """Update the caption of an already-published Instagram post in place."""
+        if not media_id:
+            raise ValueError("media_id is required to edit an Instagram caption")
+
+        cl = self.get_client()
+        logger.info(f"Updating Instagram caption for media_id={media_id}")
+        try:
+            try:
+                cl.media_edit(media_id, caption=caption)
+            except Exception as edit_err:
+                err_text = str(edit_err).lower()
+                if "login_required" in err_text or "403" in err_text:
+                    logger.warning("Session rejected during media_edit. Re-authenticating and retrying...")
+                    self.reset_client()
+                    cl_retry = self._reauthenticate_for_retry()
+                    if cl_retry:
+                        cl_retry.media_edit(media_id, caption=caption)
+                    else:
+                        raise edit_err
+                else:
+                    raise edit_err
+
+            return {
+                "success": True,
+                "media_id": str(media_id),
+            }
+        except Exception:
+            self.reset_client()
+            raise
+
 instagram_service = InstagramService()

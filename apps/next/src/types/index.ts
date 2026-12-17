@@ -56,6 +56,9 @@ export interface Post {
   published_at: string | null;
   instagram_post_id: string | null;
   instagram_url: string | null;
+  version?: number;
+  synced_version?: number;
+  last_synced_at?: string | null;
   media: Media[];
   processing_jobs?: ProcessingJob[];
 }

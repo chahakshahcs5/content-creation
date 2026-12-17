@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { Post, SourceItem } from '../types';
 import { PostStatusChip } from './PostStatusChip';
 import { SourcesInput } from './SourcesInput';
-import { updatePost } from '../lib/api-client';
+import { updatePost, syncPostCaption, fetchPost } from '../lib/api-client';
 import {
   X,
   ChevronLeft,
@@ -46,6 +46,14 @@ export const PostDetailModal: React.FC<Props> = ({
   const [draftSources, setDraftSources] = useState<SourceItem[]>([]);
   const [savingSources, setSavingSources] = useState(false);
   const [sourcesError, setSourcesError] = useState<string | null>(null);
+  const [editingCopy, setEditingCopy] = useState(false);
+  const [draftCaption, setDraftCaption] = useState('');
+  const [draftHashtags, setDraftHashtags] = useState('');
+  const [savingCopy, setSavingCopy] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const [syncingCaption, setSyncingCaption] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -67,7 +75,15 @@ export const PostDetailModal: React.FC<Props> = ({
     setDraftSources(post?.source_items || []);
     setSavingSources(false);
     setSourcesError(null);
-  }, [post?.id, post?.source_items]);
+    setEditingCopy(false);
+    setDraftCaption(post?.caption || '');
+    setDraftHashtags((post?.hashtags || []).map((t) => (t.startsWith('#') ? t : `#${t}`)).join(', '));
+    setSavingCopy(false);
+    setCopyError(null);
+    setSyncingCaption(false);
+    setSyncMessage(null);
+    setSyncError(null);
+  }, [post?.id, post?.source_items, post?.caption, post?.hashtags]);
 
   if (!mounted || !post) return null;
 
@@ -102,6 +118,50 @@ export const PostDetailModal: React.FC<Props> = ({
       setSavingSources(false);
     }
   };
+
+  const handleSaveCopy = async () => {
+    try {
+      setSavingCopy(true);
+      setCopyError(null);
+      const parsedTags = draftHashtags
+        .split(/[\s,]+/)
+        .map((t) => t.trim().replace(/^#+/, ''))
+        .filter(Boolean);
+      const updated = await updatePost(post.id, {
+        caption: draftCaption,
+        hashtags: parsedTags,
+      });
+      onUpdate?.(updated);
+      setEditingCopy(false);
+    } catch (err) {
+      setCopyError(err instanceof Error ? err.message : 'Failed to save caption & hashtags');
+    } finally {
+      setSavingCopy(false);
+    }
+  };
+
+  const handleSyncCaption = async () => {
+    try {
+      setSyncingCaption(true);
+      setSyncError(null);
+      setSyncMessage(null);
+      await syncPostCaption(post.id);
+      const refreshed = await fetchPost(post.id);
+      onUpdate?.(refreshed);
+      setSyncMessage('Synced to Instagram');
+      setTimeout(() => setSyncMessage(null), 2500);
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : 'Failed to sync caption to Instagram');
+    } finally {
+      setSyncingCaption(false);
+    }
+  };
+
+  const currentVersion = post.version ?? 1;
+  const isOutOfSync =
+    post.status === 'PUBLISHED' &&
+    post.synced_version !== undefined &&
+    post.synced_version < currentVersion;
 
   return createPortal(
     <div
@@ -216,22 +276,91 @@ export const PostDetailModal: React.FC<Props> = ({
             )}
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
+              <div className="flex items-center justify-between mb-1.5 gap-2">
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Caption & Copy
                 </label>
-                <button
-                  type="button"
-                  onClick={handleCopyCaption}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-pink-400 px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 transition-colors"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied!' : 'Copy Full Post'}</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  {!editingCopy && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDraftCaption(post.caption || '');
+                        setDraftHashtags(
+                          (post.hashtags || []).map((t) => (t.startsWith('#') ? t : `#${t}`)).join(', ')
+                        );
+                        setEditingCopy(true);
+                        setCopyError(null);
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-indigo-200 px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/20 transition-colors"
+                    >
+                      <Edit3 className="w-3 h-3" />
+                      <span>Edit</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleCopyCaption}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-pink-400 px-2 py-1 rounded-lg bg-stone-100 dark:bg-zinc-800 transition-colors"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copied ? 'Copied!' : 'Copy Full Post'}</span>
+                  </button>
+                </div>
               </div>
-              <p className="text-sm text-slate-800 dark:text-zinc-200 whitespace-pre-wrap bg-stone-50 dark:bg-zinc-950/70 p-3.5 rounded-xl border border-stone-200/80 dark:border-white/5 leading-relaxed max-h-52 overflow-y-auto">
-                {post.caption || <span className="italic text-slate-400 dark:text-zinc-500">No caption</span>}
-              </p>
+              {editingCopy ? (
+                <div className="space-y-2.5 p-3 rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10">
+                  <textarea
+                    rows={5}
+                    value={draftCaption}
+                    disabled={savingCopy}
+                    onChange={(e) => setDraftCaption(e.target.value)}
+                    placeholder="Write your Instagram caption..."
+                    className="w-full text-sm text-slate-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 p-2.5 rounded-lg border border-stone-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  />
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 block mb-1">
+                      Hashtags (comma or space separated)
+                    </label>
+                    <input
+                      type="text"
+                      value={draftHashtags}
+                      disabled={savingCopy}
+                      onChange={(e) => setDraftHashtags(e.target.value)}
+                      placeholder="#India, #DataStory, #Explainer"
+                      className="w-full text-xs text-slate-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 px-2.5 py-2 rounded-lg border border-stone-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    />
+                  </div>
+                  {copyError && (
+                    <p className="text-xs text-rose-600 dark:text-rose-400">{copyError}</p>
+                  )}
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      disabled={savingCopy}
+                      onClick={() => {
+                        setEditingCopy(false);
+                        setCopyError(null);
+                      }}
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-stone-200/70 dark:hover:bg-white/10 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={savingCopy}
+                      onClick={handleSaveCopy}
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                    >
+                      {savingCopy ? 'Saving...' : 'Save Caption'}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-slate-800 dark:text-zinc-200 whitespace-pre-wrap bg-stone-50 dark:bg-zinc-950/70 p-3.5 rounded-xl border border-stone-200/80 dark:border-white/5 leading-relaxed max-h-52 overflow-y-auto">
+                  {post.caption || <span className="italic text-slate-400 dark:text-zinc-500">No caption</span>}
+                </p>
+              )}
             </div>
 
             {post.hashtags && post.hashtags.length > 0 && (
@@ -372,6 +501,23 @@ export const PostDetailModal: React.FC<Props> = ({
             )}
           </div>
 
+          {/* Sync feedback */}
+          {(syncError || syncMessage || isOutOfSync) && (
+            <div className="pt-2">
+              {syncError && (
+                <p className="text-xs text-rose-600 dark:text-rose-400">{syncError}</p>
+              )}
+              {syncMessage && (
+                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{syncMessage}</p>
+              )}
+              {isOutOfSync && !syncError && !syncMessage && (
+                <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                  Local v{currentVersion} has unsynced caption, hashtag, or source edits (Instagram is on v{post.synced_version}).
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Action Footer */}
           <div className="pt-4 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
             {onDelete && (
@@ -389,6 +535,21 @@ export const PostDetailModal: React.FC<Props> = ({
             )}
 
             <div className="flex items-center gap-2">
+              {post.status === 'PUBLISHED' && post.instagram_post_id && (
+                <button
+                  type="button"
+                  disabled={syncingCaption || editingCopy || editingSources}
+                  onClick={handleSyncCaption}
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 ${
+                    isOutOfSync
+                      ? 'text-white bg-indigo-600 hover:bg-indigo-700 shadow-md'
+                      : 'text-slate-700 dark:text-zinc-200 bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 border border-stone-200 dark:border-white/10'
+                  }`}
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${syncingCaption ? 'animate-spin' : ''}`} />
+                  <span>{syncingCaption ? 'Syncing...' : 'Sync Caption to Instagram'}</span>
+                </button>
+              )}
               {post.status === 'FAILED' && onRetry && (
                 <button
                   type="button"
