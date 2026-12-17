@@ -65,9 +65,11 @@ export const PostDetailModal: React.FC<Props> = ({
 
   useEffect(() => {
     if (!post) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevOverscroll = document.body.style.overscrollBehavior;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overscrollBehavior = 'contain';
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -85,7 +87,8 @@ export const PostDetailModal: React.FC<Props> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overscrollBehavior = prevOverscroll;
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -715,7 +718,7 @@ export const PostDetailModal: React.FC<Props> = ({
           aria-modal="true"
           aria-label="Fullscreen slide preview"
           onClick={() => setIsFullscreen(false)}
-          className="fixed inset-0 z-[60] bg-black/95 flex flex-col justify-between overscroll-contain animate-in fade-in duration-150"
+          className="fixed inset-0 z-[60] bg-black/95 flex flex-col justify-between overflow-hidden overscroll-contain animate-in fade-in duration-150"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -738,7 +741,7 @@ export const PostDetailModal: React.FC<Props> = ({
             onClick={(e) => e.stopPropagation()}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative flex-1 min-h-0 flex items-center justify-center px-2 sm:px-10 py-2 touch-pan-y"
+            className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center px-2 sm:px-10 py-2 touch-pan-y"
           >
             <img
               src={slideUrl}
