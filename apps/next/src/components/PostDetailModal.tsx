@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Post, SourceItem } from '../types';
 import { PostStatusChip } from './PostStatusChip';
@@ -54,6 +54,8 @@ export const PostDetailModal: React.FC<Props> = ({
   const [syncingCaption, setSyncingCaption] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [mobileTab, setMobileTab] = useState<'slides' | 'details'>('slides');
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -70,6 +72,7 @@ export const PostDetailModal: React.FC<Props> = ({
 
   useEffect(() => {
     setActiveSlide(0);
+    setMobileTab('slides');
     setCopied(false);
     setEditingSources(false);
     setDraftSources(post?.source_items || []);
@@ -163,6 +166,24 @@ export const PostDetailModal: React.FC<Props> = ({
     post.synced_version !== undefined &&
     post.synced_version < currentVersion;
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || mediaList.length <= 1) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (endX === undefined) return;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    if (delta < 0) {
+      setActiveSlide((prev) => (prev < mediaList.length - 1 ? prev + 1 : 0));
+    } else {
+      setActiveSlide((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1));
+    }
+  };
+
   return createPortal(
     <div
       role="dialog"
@@ -172,26 +193,81 @@ export const PostDetailModal: React.FC<Props> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl max-h-[94dvh] md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-y-auto md:overflow-hidden shadow-2xl flex flex-col md:flex-row"
+        className="relative w-full max-w-5xl h-[92dvh] md:h-auto md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row"
       >
-        {/* Close Button */}
+        {/* Mobile Sticky Header & Tabs */}
+        <div className="md:hidden shrink-0 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-4 pt-3 pb-2.5 space-y-2.5">
+          <div className="mx-auto w-10 h-1 rounded-full bg-stone-300 dark:bg-zinc-700" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <PostStatusChip status={post.status} size="sm" />
+              <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">
+                {new Date(post.created_at).toLocaleDateString()}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-zinc-800/80">
+            <button
+              type="button"
+              onClick={() => setMobileTab('slides')}
+              className={`py-2 rounded-lg text-xs font-bold transition-all ${
+                mobileTab === 'slides'
+                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400'
+              }`}
+            >
+              Slides {mediaList.length > 0 ? `(${mediaList.length})` : ''}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileTab('details')}
+              className={`py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 ${
+                mobileTab === 'details'
+                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-600 dark:text-zinc-400'
+              }`}
+            >
+              <span>Caption &amp; Details</span>
+              {isOutOfSync && <span className="w-2 h-2 rounded-full bg-amber-500" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-black/60 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-stone-200 dark:border-white/10 shadow-sm transition-colors"
+          className="hidden md:flex absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 dark:bg-black/60 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border border-stone-200 dark:border-white/10 shadow-sm transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Left: Slide Viewer + Thumbnails */}
-        <div className="w-full md:w-[46%] shrink-0 bg-stone-100 dark:bg-zinc-950 flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200 dark:border-white/10">
-          <div className="relative flex-1 flex items-center justify-center p-3 sm:p-4 min-h-[240px] sm:min-h-[300px] md:min-h-[480px]">
+        <div
+          className={`${
+            mobileTab === 'slides' ? 'flex flex-1 min-h-0' : 'hidden'
+          } md:flex w-full md:w-[46%] shrink-0 bg-stone-100 dark:bg-zinc-950 flex-col justify-between md:border-r border-stone-200 dark:border-white/10 overflow-y-auto md:overflow-hidden`}
+        >
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex-1 flex items-center justify-center p-2 sm:p-4 min-h-[300px] md:min-h-[480px] touch-pan-y"
+          >
             {slideUrl ? (
               <img
                 src={slideUrl}
                 alt={`Slide ${activeSlide + 1}`}
-                className="max-h-[42dvh] md:max-h-[60vh] w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10"
+                className="max-h-[62dvh] w-full md:w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10 select-none"
               />
             ) : (
               <div className="text-slate-400 dark:text-zinc-500 text-sm">No preview available</div>
@@ -248,12 +324,29 @@ export const PostDetailModal: React.FC<Props> = ({
               })}
             </div>
           )}
+          {/* Mobile Quick Caption Snippet below Slides */}
+          <div className="md:hidden px-4 py-3 bg-white dark:bg-zinc-900 border-t border-stone-200 dark:border-white/10 flex items-center justify-between gap-3">
+            <p className="text-xs text-slate-700 dark:text-zinc-300 line-clamp-2 flex-1">
+              {post.caption || <span className="italic text-slate-400">No caption</span>}
+            </p>
+            <button
+              type="button"
+              onClick={() => setMobileTab('details')}
+              className="shrink-0 text-xs font-bold text-indigo-700 dark:text-indigo-300 px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/10"
+            >
+              Details &rarr;
+            </button>
+          </div>
         </div>
 
         {/* Right: Metadata & Controls */}
-        <div className="w-full md:w-[54%] p-4 sm:p-6 flex flex-col justify-between md:overflow-y-auto space-y-5">
-          <div className="space-y-4 pr-6 sm:pr-0">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          className={`${
+            mobileTab === 'details' ? 'flex flex-1 min-h-0' : 'hidden'
+          } md:flex w-full md:w-[54%] p-4 sm:p-6 flex-col justify-between overflow-y-auto space-y-5`}
+        >
+          <div className="space-y-4">
+            <div className="hidden md:flex flex-wrap items-center justify-between gap-2">
               <PostStatusChip status={post.status} size="md" />
               <span className="text-xs text-slate-500 dark:text-zinc-400 font-mono">
                 {new Date(post.created_at).toLocaleString()}
@@ -519,7 +612,7 @@ export const PostDetailModal: React.FC<Props> = ({
           )}
 
           {/* Action Footer */}
-          <div className="pt-4 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="sticky bottom-0 md:static bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md pt-3 pb-2 md:pb-0 md:pt-4 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2.5">
             {onDelete && (
               <button
                 type="button"
