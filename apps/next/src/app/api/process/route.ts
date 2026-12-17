@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase, getStoragePublicUrl } from '../../../lib/supabase';
 import { getPythonApiUrl } from '@/lib/python-url';
-import { normalizeSources } from '../../../lib/normalize-sources';
+import { normalizeSourceItems } from '../../../lib/normalize-sources';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120; // 2 minutes for processing
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const hashtags = Array.isArray(body.hashtags)
       ? body.hashtags
       : (body.hashtags || '').split(',').map((t: string) => t.trim().replace(/^#+/, '')).filter(Boolean);
-    const sources = normalizeSources(body.sources);
+    const sourceItems = normalizeSourceItems(body.source_items ?? body.sources);
     const altText = body.altText || null;
     const action = body.action || 'publish'; // 'publish' | 'process' | 'draft'
 
@@ -40,7 +40,8 @@ export async function POST(req: NextRequest) {
         status: initialStatus,
         caption,
         hashtags,
-        sources,
+        sources: sourceItems.map((s) => (s.url ? `${s.title} - ${s.url}` : s.title)),
+        source_items: sourceItems,
         alt_text: altText,
       })
       .select()

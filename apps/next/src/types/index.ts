@@ -10,6 +10,12 @@ export type PostStatus =
 
 export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
 
+/** A structured source: citation/title plus an optional link. */
+export interface SourceItem {
+  title: string;
+  url?: string | null;
+}
+
 export interface Media {
   id: string;
   post_id: string;
@@ -40,7 +46,10 @@ export interface Post {
   status: PostStatus;
   caption: string;
   hashtags: string[];
+  /** Legacy flat citations, kept in sync for older consumers. */
   sources?: string[];
+  /** Structured sources - the canonical field for the app UI. */
+  source_items?: SourceItem[];
   alt_text: string | null;
   created_at: string;
   updated_at: string;

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase, BUCKET_NAME, getStoragePublicUrl } from '../../../../lib/supabase';
-import { normalizeSources } from '../../../../lib/normalize-sources';
+import { normalizeSourceItems, composeSourceString } from '../../../../lib/normalize-sources';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -9,6 +9,9 @@ function formatEnrichedPost(post: any) {
   return {
     ...post,
     sources: Array.isArray(post.sources) ? post.sources : [],
+    source_items: normalizeSourceItems(
+      Array.isArray(post.source_items) && post.source_items.length > 0 ? post.source_items : post.sources
+    ),
     media: (post.media || [])
       .map((m: any) => ({
         ...m,
@@ -53,8 +56,11 @@ export async function PATCH(
     const body = await req.json();
 
     const updates: Record<string, any> = {};
-    if ('sources' in body) {
-      updates.sources = normalizeSources(body.sources);
+    if ('source_items' in body || 'sources' in body) {
+      const items = normalizeSourceItems(body.source_items ?? body.sources);
+      updates.source_items = items;
+      // Keep the legacy flat column in sync for older consumers.
+      updates.sources = items.map(composeSourceString);
     }
     if ('caption' in body && typeof body.caption === 'string') {
       updates.caption = body.caption;

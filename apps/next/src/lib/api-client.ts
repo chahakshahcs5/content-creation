@@ -1,4 +1,4 @@
-import { Post, DashboardStats, SystemStatus } from '../types';
+import { Post, DashboardStats, SystemStatus, SourceItem } from '../types';
 
 export async function fetchDashboard(): Promise<DashboardStats> {
   const res = await fetch('/api/dashboard');
@@ -65,7 +65,7 @@ export interface CreatePostPayload {
   mimeType?: string;
   caption?: string;
   hashtags?: string[];
-  sources?: string[];
+  sources?: SourceItem[];
   altText?: string | null;
   action?: 'publish' | 'process' | 'draft';
 }
@@ -73,7 +73,7 @@ export interface CreatePostPayload {
 export interface UpdatePostPayload {
   caption?: string;
   hashtags?: string[];
-  sources?: string[];
+  source_items?: SourceItem[];
   altText?: string | null;
 }
 

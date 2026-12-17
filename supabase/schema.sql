@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS posts (
     caption TEXT NOT NULL DEFAULT '',
     hashtags TEXT[] DEFAULT '{}',
     sources TEXT[] DEFAULT '{}',
+    source_items JSONB NOT NULL DEFAULT '[]'::jsonb,
     alt_text TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -43,6 +44,9 @@ CREATE TABLE IF NOT EXISTS posts (
 
 -- Safe additive migration for existing databases
 ALTER TABLE posts ADD COLUMN IF NOT EXISTS sources TEXT[] DEFAULT '{}';
+-- Structured sources: ordered list of {"title": "...", "url": "https://..."} (url optional).
+-- `sources` is kept as the legacy flat citation text; the app reads `source_items`.
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS source_items JSONB NOT NULL DEFAULT '[]'::jsonb;
 
 CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status);
 CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC);

@@ -283,7 +283,8 @@ function PostsGalleryContent() {
   const lastOnPage = Math.min(page * perPage, meta.total);
 
   return (
-    <div className="space-y-6">
+    <>
+      <div className="space-y-6">
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -594,6 +595,7 @@ function PostsGalleryContent() {
           </div>
         </div>
       )}
+      </div>
 
       <PostDetailModal
         post={selectedPost}
@@ -606,7 +608,7 @@ function PostsGalleryContent() {
           setPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
         }}
       />
-    </div>
+    </>
   );
 }
 

@@ -120,11 +120,11 @@ export const PostCard: React.FC<Props> = ({ post, onView, onPublish, onRetry, on
             </div>
           )}
 
-          {post.sources && post.sources.length > 0 && (
+          {post.source_items && post.source_items.length > 0 && (
             <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/20">
               <BookOpen className="w-3 h-3" />
               <span>
-                {post.sources.length} {post.sources.length === 1 ? 'source' : 'sources'}
+                {post.source_items.length} {post.source_items.length === 1 ? 'source' : 'sources'}
               </span>
             </div>
           )}

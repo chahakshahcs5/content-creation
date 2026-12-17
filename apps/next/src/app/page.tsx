@@ -110,7 +110,8 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <>
+      <div className="space-y-8">
       {/* Editorial Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-white dark:bg-white/[0.03] dark:border-white/10 p-6 sm:p-8 shadow-sm">
         <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br from-rose-100/70 via-amber-100/50 to-orange-100/40 dark:from-pink-500/10 dark:via-purple-500/10 dark:to-transparent blur-2xl" />
@@ -298,6 +299,7 @@ export default function DashboardPage() {
           </div>
         )}
       </section>
+      </div>
 
       <PostDetailModal
         post={selectedPost}
@@ -310,6 +312,6 @@ export default function DashboardPage() {
           setRecentPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
         }}
       />
-    </div>
+    </>
   );
 }

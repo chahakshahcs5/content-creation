@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase, BUCKET_NAME, getStoragePublicUrl } from '../../../lib/supabase';
 import { getPythonApiUrl } from '@/lib/python-url';
-import { normalizeSources } from '../../../lib/normalize-sources';
+import { normalizeSourceItems, composeSourceString } from '../../../lib/normalize-sources';
+import type { SourceItem } from '../../../types';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -64,6 +65,9 @@ export async function GET(req: NextRequest) {
     const enriched = (posts || []).map((p: any) => ({
       ...p,
       sources: Array.isArray(p.sources) ? p.sources : [],
+      source_items: normalizeSourceItems(
+        Array.isArray(p.source_items) && p.source_items.length > 0 ? p.source_items : p.sources
+      ),
       media: (p.media || [])
         .map((m: any) => ({
           ...m,
@@ -99,7 +103,7 @@ export async function POST(req: NextRequest) {
     let mimeType = 'image/jpeg';
     let caption = '';
     let hashtags: string[] = [];
-    let sources: string[] = [];
+    let sourceItems: SourceItem[] = [];
     let altText: string | null = null;
     let action = 'publish'; // 'publish' | 'process' | 'draft'
 
@@ -113,7 +117,7 @@ export async function POST(req: NextRequest) {
       hashtags = Array.isArray(body.hashtags)
         ? body.hashtags
         : (body.hashtags || '').split(',').map((t: string) => t.trim().replace(/^#+/, '')).filter(Boolean);
-      sources = normalizeSources(body.sources);
+      sourceItems = normalizeSourceItems(body.source_items ?? body.sources);
       altText = body.altText || null;
       action = body.action || 'publish';
 
@@ -126,7 +130,7 @@ export async function POST(req: NextRequest) {
       const file = formData.get('file') as File | null;
       caption = (formData.get('caption') as string) || '';
       const hashtagsRaw = (formData.get('hashtags') as string) || '';
-      sources = normalizeSources(formData.get('sources'));
+      sourceItems = normalizeSourceItems(formData.get('source_items') ?? formData.get('sources'));
       altText = (formData.get('altText') as string) || null;
       action = (formData.get('action') as string) || 'publish';
 
@@ -172,7 +176,8 @@ export async function POST(req: NextRequest) {
         status: initialStatus,
         caption,
         hashtags,
-        sources,
+        sources: sourceItems.map(composeSourceString),
+        source_items: sourceItems,
         alt_text: altText,
       })
       .select()

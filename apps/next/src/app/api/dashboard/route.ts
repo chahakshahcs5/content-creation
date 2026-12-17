@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getServiceSupabase, getStoragePublicUrl } from '../../../lib/supabase';
+import { normalizeSourceItems } from '../../../lib/normalize-sources';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -35,6 +36,9 @@ export async function GET() {
     const recentActivity = allPosts.slice(0, 10).map((p: any) => ({
       ...p,
       sources: Array.isArray(p.sources) ? p.sources : [],
+      source_items: normalizeSourceItems(
+        Array.isArray(p.source_items) && p.source_items.length > 0 ? p.source_items : p.sources
+      ),
       media: (p.media || [])
         .map((m: any) => ({
           ...m,

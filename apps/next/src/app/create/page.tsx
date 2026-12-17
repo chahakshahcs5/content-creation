@@ -6,6 +6,7 @@ import { FileDropzone } from '../../components/FileDropzone';
 import { HashtagInput } from '../../components/HashtagInput';
 import { SourcesInput } from '../../components/SourcesInput';
 import { createPost } from '../../lib/api-client';
+import type { SourceItem } from '../../types';
 import { supabase, BUCKET_NAME } from '../../lib/supabase';
 import {
   Send,
@@ -24,7 +25,7 @@ export default function CreatePostPage() {
   const [file, setFile] = useState<File | null>(null);
   const [caption, setCaption] = useState('');
   const [hashtags, setHashtags] = useState<string[]>([]);
-  const [sources, setSources] = useState<string[]>([]);
+  const [sources, setSources] = useState<SourceItem[]>([]);
   const [altText, setAltText] = useState('');
   const [actionType, setActionType] = useState<'publish' | 'process' | 'draft'>('process');
 

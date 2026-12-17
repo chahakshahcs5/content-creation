@@ -1,4 +1,5 @@
 import logging
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Optional, List, Dict, Any
@@ -13,6 +14,26 @@ from services.instagram_service import instagram_service
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["pipeline"])
+
+_URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
+
+
+def _to_source_items(raw_sources: List[str]) -> List[Dict[str, Optional[str]]]:
+    """Parse flat citation strings into {title, url} items matching the web app."""
+    items: List[Dict[str, Optional[str]]] = []
+    for raw in raw_sources:
+        text = " ".join((raw or "").split()).strip()
+        if not text:
+            continue
+        match = _URL_RE.search(text)
+        if not match:
+            items.append({"title": text, "url": None})
+            continue
+        url = match.group(0).rstrip(".,;:)]")
+        title = re.sub(r"\s*[-–—|]\s*$", "", text.replace(url, "")).strip()
+        title = re.sub(r"^\s*[-–—|]\s*", "", title).strip()
+        items.append({"title": title or url, "url": url})
+    return items
 
 class PostRequest(BaseModel):
     postId: Optional[str] = None
@@ -181,7 +202,9 @@ def execute_process_pipeline(
         if post_id:
             extra_fields: Dict[str, Any] = {"type": post_type}
             if sources_override is not None:
-                extra_fields["sources"] = [s.strip() for s in sources_override if s and s.strip()]
+                cleaned_sources = [s.strip() for s in sources_override if s and s.strip()]
+                extra_fields["sources"] = cleaned_sources
+                extra_fields["source_items"] = _to_source_items(cleaned_sources)
             supabase_service.update_post_status(post_id, target_status, **extra_fields)
 
         return {
