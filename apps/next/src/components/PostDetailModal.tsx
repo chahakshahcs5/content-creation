@@ -57,7 +57,15 @@ export const PostDetailModal: React.FC<Props> = ({
   const [syncError, setSyncError] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<'slides' | 'details'>('slides');
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
   const touchStartX = useRef<number | null>(null);
+  const isMultiTouch = useRef(false);
+  const pinchStartDist = useRef<number | null>(null);
+  const pinchStartZoom = useRef(1);
+  const panStart = useRef<{ x: number; y: number } | null>(null);
+  const panOrigin = useRef({ x: 0, y: 0 });
+  const lastTapTime = useRef(0);
 
   useEffect(() => {
     setMounted(true);
@@ -95,9 +103,16 @@ export const PostDetailModal: React.FC<Props> = ({
   }, [post, onClose, isFullscreen]);
 
   useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [activeSlide, isFullscreen]);
+
+  useEffect(() => {
     setActiveSlide(0);
     setMobileTab('slides');
     setIsFullscreen(false);
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
     setCopied(false);
     setEditingSources(false);
     setDraftSources(post?.source_items || []);
@@ -192,10 +207,20 @@ export const PostDetailModal: React.FC<Props> = ({
     post.synced_version < currentVersion;
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length > 1) {
+      isMultiTouch.current = true;
+      touchStartX.current = null;
+      return;
+    }
+    isMultiTouch.current = false;
     touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
+    if (isMultiTouch.current || e.touches.length > 0) {
+      if (e.touches.length === 0) isMultiTouch.current = false;
+      return;
+    }
     if (touchStartX.current === null || mediaList.length <= 1) return;
     const endX = e.changedTouches[0]?.clientX;
     if (endX === undefined) return;
@@ -206,6 +231,95 @@ export const PostDetailModal: React.FC<Props> = ({
       setActiveSlide((prev) => (prev < mediaList.length - 1 ? prev + 1 : 0));
     } else {
       setActiveSlide((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1));
+    }
+  };
+
+  const handleFullscreenTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist.current = Math.hypot(dx, dy);
+      pinchStartZoom.current = zoom;
+      panStart.current = null;
+      touchStartX.current = null;
+      isMultiTouch.current = true;
+      return;
+    }
+
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      const now = Date.now();
+      if (now - lastTapTime.current < 280) {
+        lastTapTime.current = 0;
+        if (zoom > 1) {
+          setZoom(1);
+          setPan({ x: 0, y: 0 });
+        } else {
+          setZoom(2.5);
+          setPan({ x: 0, y: 0 });
+        }
+        return;
+      }
+      lastTapTime.current = now;
+
+      if (zoom > 1) {
+        panStart.current = { x: t.clientX, y: t.clientY };
+        panOrigin.current = pan;
+        touchStartX.current = null;
+      } else {
+        touchStartX.current = t.clientX;
+        panStart.current = null;
+      }
+    }
+  };
+
+  const handleFullscreenTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 2 && pinchStartDist.current) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const nextZoom = Math.min(4, Math.max(1, pinchStartZoom.current * (dist / pinchStartDist.current)));
+      setZoom(nextZoom);
+      if (nextZoom <= 1.02) {
+        setPan({ x: 0, y: 0 });
+      }
+      return;
+    }
+
+    if (e.touches.length === 1 && zoom > 1 && panStart.current) {
+      const t = e.touches[0];
+      setPan({
+        x: panOrigin.current.x + (t.clientX - panStart.current.x),
+        y: panOrigin.current.y + (t.clientY - panStart.current.y),
+      });
+    }
+  };
+
+  const handleFullscreenTouchEnd = (e: React.TouchEvent) => {
+    if (e.touches.length < 2) {
+      pinchStartDist.current = null;
+    }
+    if (e.touches.length === 0) {
+      panStart.current = null;
+      if (zoom <= 1.05) {
+        setZoom(1);
+        setPan({ x: 0, y: 0 });
+      }
+      if (!isMultiTouch.current && zoom <= 1.05 && touchStartX.current !== null && mediaList.length > 1) {
+        const endX = e.changedTouches[0]?.clientX;
+        if (endX !== undefined) {
+          const delta = endX - touchStartX.current;
+          if (Math.abs(delta) >= 40) {
+            if (delta < 0) {
+              setActiveSlide((prev) => (prev < mediaList.length - 1 ? prev + 1 : 0));
+            } else {
+              setActiveSlide((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1));
+            }
+          }
+        }
+      }
+      touchStartX.current = null;
+      isMultiTouch.current = false;
     }
   };
 
@@ -286,7 +400,8 @@ export const PostDetailModal: React.FC<Props> = ({
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative flex-1 flex items-center justify-center p-2 sm:p-4 min-h-[300px] md:min-h-[480px] touch-pan-y"
+            style={{ touchAction: 'pan-y pinch-zoom' }}
+            className="relative flex-1 flex items-center justify-center p-2 sm:p-4 min-h-[300px] md:min-h-[480px]"
           >
             {slideUrl ? (
               <>
@@ -724,9 +839,23 @@ export const PostDetailModal: React.FC<Props> = ({
             onClick={(e) => e.stopPropagation()}
             className="flex items-center justify-between px-4 py-3 text-white shrink-0"
           >
-            <span className="text-xs font-bold tracking-wide bg-white/10 px-3 py-1 rounded-full">
-              {mediaList.length > 1 ? `Slide ${activeSlide + 1} of ${mediaList.length}` : 'Slide Preview'}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold tracking-wide bg-white/10 px-3 py-1 rounded-full">
+                {mediaList.length > 1 ? `Slide ${activeSlide + 1} of ${mediaList.length}` : 'Slide Preview'}
+              </span>
+              {zoom > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoom(1);
+                    setPan({ x: 0, y: 0 });
+                  }}
+                  className="text-xs font-bold bg-pink-500/80 hover:bg-pink-500 text-white px-2.5 py-1 rounded-full transition-colors"
+                >
+                  {zoom.toFixed(1)}× • Reset
+                </button>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => setIsFullscreen(false)}
@@ -739,14 +868,20 @@ export const PostDetailModal: React.FC<Props> = ({
 
           <div
             onClick={(e) => e.stopPropagation()}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center px-2 sm:px-10 py-2 touch-pan-y"
+            onTouchStart={handleFullscreenTouchStart}
+            onTouchMove={handleFullscreenTouchMove}
+            onTouchEnd={handleFullscreenTouchEnd}
+            style={{ touchAction: 'none' }}
+            className="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center px-2 sm:px-10 py-2"
           >
             <img
               src={slideUrl}
               alt={`Slide ${activeSlide + 1} fullscreen`}
-              className="max-h-full max-w-full object-contain select-none rounded-lg"
+              style={{
+                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                transition: pinchStartDist.current || panStart.current ? 'none' : 'transform 150ms ease-out',
+              }}
+              className="max-h-full max-w-full object-contain select-none rounded-lg will-change-transform"
             />
 
             {mediaList.length > 1 && (
