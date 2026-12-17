@@ -20,6 +20,7 @@ import {
   Trash2,
   Copy,
   Check,
+  Maximize2,
 } from 'lucide-react';
 
 interface Props {
@@ -55,6 +56,7 @@ export const PostDetailModal: React.FC<Props> = ({
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<'slides' | 'details'>('slides');
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -69,7 +71,17 @@ export const PostDetailModal: React.FC<Props> = ({
     document.body.style.overscrollBehavior = 'contain';
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isFullscreen) {
+          setIsFullscreen(false);
+        } else {
+          onClose();
+        }
+      } else if (e.key === 'ArrowLeft' && mediaList.length > 1) {
+        setActiveSlide((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1));
+      } else if (e.key === 'ArrowRight' && mediaList.length > 1) {
+        setActiveSlide((prev) => (prev < mediaList.length - 1 ? prev + 1 : 0));
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -77,11 +89,12 @@ export const PostDetailModal: React.FC<Props> = ({
       document.body.style.overscrollBehavior = prevOverscroll;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [post, onClose]);
+  }, [post, onClose, isFullscreen]);
 
   useEffect(() => {
     setActiveSlide(0);
     setMobileTab('slides');
+    setIsFullscreen(false);
     setCopied(false);
     setEditingSources(false);
     setDraftSources(post?.source_items || []);
@@ -273,11 +286,23 @@ export const PostDetailModal: React.FC<Props> = ({
             className="relative flex-1 flex items-center justify-center p-2 sm:p-4 min-h-[300px] md:min-h-[480px] touch-pan-y"
           >
             {slideUrl ? (
-              <img
-                src={slideUrl}
-                alt={`Slide ${activeSlide + 1}`}
-                className="max-h-[62dvh] w-full md:w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10 select-none"
-              />
+              <>
+                <img
+                  src={slideUrl}
+                  alt={`Slide ${activeSlide + 1}`}
+                  onClick={() => setIsFullscreen(true)}
+                  className="max-h-[62dvh] w-full md:w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10 select-none cursor-zoom-in"
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen(true)}
+                  aria-label="Open slide fullscreen"
+                  title="Fullscreen"
+                  className="absolute top-3 right-3 p-2 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white shadow-md backdrop-blur-sm border border-white/15 transition-colors"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+              </>
             ) : (
               <div className="text-slate-400 dark:text-zinc-500 text-sm">No preview available</div>
             )}
@@ -683,6 +708,91 @@ export const PostDetailModal: React.FC<Props> = ({
           </div>
         </div>
       </div>
+
+      {isFullscreen && slideUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Fullscreen slide preview"
+          onClick={() => setIsFullscreen(false)}
+          className="fixed inset-0 z-[60] bg-black/95 flex flex-col justify-between overscroll-contain animate-in fade-in duration-150"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-between px-4 py-3 text-white shrink-0"
+          >
+            <span className="text-xs font-bold tracking-wide bg-white/10 px-3 py-1 rounded-full">
+              {mediaList.length > 1 ? `Slide ${activeSlide + 1} of ${mediaList.length}` : 'Slide Preview'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsFullscreen(false)}
+              aria-label="Exit fullscreen"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex-1 min-h-0 flex items-center justify-center px-2 sm:px-10 py-2 touch-pan-y"
+          >
+            <img
+              src={slideUrl}
+              alt={`Slide ${activeSlide + 1} fullscreen`}
+              className="max-h-full max-w-full object-contain select-none rounded-lg"
+            />
+
+            {mediaList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev > 0 ? prev - 1 : mediaList.length - 1))}
+                  aria-label="Previous slide"
+                  className="absolute left-2 sm:left-4 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/15 transition-colors"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev < mediaList.length - 1 ? prev + 1 : 0))}
+                  aria-label="Next slide"
+                  className="absolute right-2 sm:right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/15 transition-colors"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {mediaList.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="px-4 py-3 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto border-t border-white/10 shrink-0"
+            >
+              {mediaList.map((m, idx) => {
+                const thumb = m.processed_url || m.original_url;
+                const active = idx === activeSlide;
+                return (
+                  <button
+                    key={m.id || idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    className={`relative w-10 h-12 rounded-md overflow-hidden shrink-0 border-2 transition-all ${
+                      active ? 'border-pink-500 scale-105' : 'border-transparent opacity-55 hover:opacity-100'
+                    }`}
+                  >
+                    {thumb && <img src={thumb} alt={`Slide ${idx + 1}`} className="w-full h-full object-cover" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>,
     document.body
   );
