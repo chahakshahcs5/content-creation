@@ -63,11 +63,20 @@ export const PostDetailModal: React.FC<Props> = ({
 
   useEffect(() => {
     if (!post) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevOverscroll = document.body.style.overscrollBehavior;
+    document.body.style.overflow = 'hidden';
+    document.body.style.overscrollBehavior = 'contain';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.overscrollBehavior = prevOverscroll;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [post, onClose]);
 
   useEffect(() => {
@@ -189,11 +198,11 @@ export const PostDetailModal: React.FC<Props> = ({
       role="dialog"
       aria-modal="true"
       onClick={onClose}
-      className="fixed inset-0 !m-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-900/55 dark:bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 !m-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-900/55 dark:bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 overscroll-contain"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl h-[92dvh] md:h-auto md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row"
+        className="relative w-full max-w-5xl h-[92dvh] md:h-auto md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row overscroll-contain"
       >
         {/* Mobile Sticky Header & Tabs */}
         <div className="md:hidden shrink-0 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-4 pt-3 pb-2.5 space-y-2.5">
@@ -256,7 +265,7 @@ export const PostDetailModal: React.FC<Props> = ({
         <div
           className={`${
             mobileTab === 'slides' ? 'flex flex-1 min-h-0' : 'hidden'
-          } md:flex w-full md:w-[46%] shrink-0 bg-stone-100 dark:bg-zinc-950 flex-col justify-between md:border-r border-stone-200 dark:border-white/10 overflow-y-auto md:overflow-hidden`}
+          } md:flex w-full md:w-[46%] shrink-0 bg-stone-100 dark:bg-zinc-950 flex-col justify-between md:border-r border-stone-200 dark:border-white/10 overflow-y-auto overscroll-contain md:overflow-hidden`}
         >
           <div
             onTouchStart={handleTouchStart}
@@ -343,7 +352,7 @@ export const PostDetailModal: React.FC<Props> = ({
         <div
           className={`${
             mobileTab === 'details' ? 'flex flex-1 min-h-0' : 'hidden'
-          } md:flex w-full md:w-[54%] p-4 sm:p-6 flex-col justify-between overflow-y-auto space-y-5`}
+          } md:flex w-full md:w-[54%] p-4 sm:p-6 flex-col justify-between overflow-y-auto overscroll-contain space-y-5`}
         >
           <div className="space-y-4">
             <div className="hidden md:flex flex-wrap items-center justify-between gap-2">
