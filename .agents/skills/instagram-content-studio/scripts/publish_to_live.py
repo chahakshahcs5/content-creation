@@ -17,7 +17,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Upload PNG or PPTX via the live Vercel content-creation app.")
     parser.add_argument("--file", required=True, help="Path to local .png, .jpg, or .pptx file")
     parser.add_argument("--caption", required=True, help="Post caption body (hashtags will be appended automatically)")
-    parser.add_argument("--hashtags", required=True, help="Comma-separated hashtags (max 5 recommended, without #)")
+    parser.add_argument("--hashtags", required=True, help="Comma-separated hashtags (at least 10 required, without #)")
     parser.add_argument(
         "--sources",
         action="append",
@@ -51,8 +51,8 @@ def main() -> None:
         raise FileNotFoundError(f"File not found: {file_path}")
 
     tags = [t.strip().lstrip("#") for t in args.hashtags.split(",") if t.strip()]
-    if len(tags) > 5:
-        print(f"[WARN] {len(tags)} hashtags provided; <= 5 hashtags is recommended for Instagram reliability.", file=sys.stderr)
+    if len(tags) < 10:
+        print(f"[WARN] {len(tags)} hashtags provided; at least 10 are required by the content policy.", file=sys.stderr)
 
     sources = []
     for raw_src in args.sources:

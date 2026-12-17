@@ -1,10 +1,12 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
   Filter,
   Layers,
   PlusCircle,
@@ -17,6 +19,8 @@ import {
   fetchPosts,
   processPost,
   publishPost,
+  type PostsMeta,
+  type PostSort,
 } from '@/lib/api-client';
 import type { Post, PostStatus, PostType } from '@/types';
 import { PostCard } from '@/components/PostCard';
@@ -40,44 +44,111 @@ const TYPE_OPTIONS: { value: TypeFilter; label: string }[] = [
   { value: 'IMAGE', label: 'Single Images' },
 ];
 
+const SORT_OPTIONS: { value: PostSort; label: string }[] = [
+  { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' },
+  { value: 'updated', label: 'Recently updated' },
+  { value: 'published', label: 'Recently published' },
+];
+
+const PER_PAGE_OPTIONS = [12, 24, 48, 96];
+const DEFAULT_PER_PAGE = 24;
+
 const VALID_STATUSES = new Set<StatusFilter>(STATUS_OPTIONS.map((o) => o.value));
+const VALID_TYPES = new Set<TypeFilter>(TYPE_OPTIONS.map((o) => o.value));
+const VALID_SORTS = new Set<PostSort>(SORT_OPTIONS.map((o) => o.value));
+
+function positiveInt(value: string | null): number | null {
+  if (!value) return null;
+  const parsed = parseInt(value, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+/** 1 .. total with ellipses around the current page, e.g. 1 ... 4 [5] 6 ... 12 */
+function pageItems(current: number, total: number): (number | 'gap')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const wanted = new Set<number>([1, total, current, current - 1, current + 1]);
+  const pages = Array.from(wanted).filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const out: (number | 'gap')[] = [];
+  let prev = 0;
+  for (const p of pages) {
+    if (p - prev > 1) out.push('gap');
+    out.push(p);
+    prev = p;
+  }
+  return out;
+}
 
 function PostsGalleryContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const initialStatusParam = searchParams.get('status')?.toUpperCase() as StatusFilter | undefined;
-  const resolvedInitialStatus: StatusFilter =
-    initialStatusParam && VALID_STATUSES.has(initialStatusParam)
-      ? initialStatusParam
-      : 'ALL';
+  const initialTypeParam = searchParams.get('type')?.toUpperCase() as TypeFilter | undefined;
+  const initialSearch = searchParams.get('q') || '';
+  const initialFrom = searchParams.get('from') || '';
+  const initialTo = searchParams.get('to') || '';
+  const initialSortParam = (searchParams.get('sort') || 'newest') as PostSort;
+  const initialPage = positiveInt(searchParams.get('page')) ?? 1;
+  const initialPerPage = positiveInt(searchParams.get('per_page')) ?? DEFAULT_PER_PAGE;
 
   const [posts, setPosts] = useState<Post[]>([]);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>(resolvedInitialStatus);
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>('ALL');
-  const [searchInput, setSearchInput] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [meta, setMeta] = useState<PostsMeta>({
+    total: 0,
+    page: initialPage,
+    limit: initialPerPage,
+    totalPages: 0,
+  });
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    initialStatusParam && VALID_STATUSES.has(initialStatusParam) ? initialStatusParam : 'ALL'
+  );
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>(
+    initialTypeParam && VALID_TYPES.has(initialTypeParam) ? initialTypeParam : 'ALL'
+  );
+  const [sort, setSort] = useState<PostSort>(VALID_SORTS.has(initialSortParam) ? initialSortParam : 'newest');
+  const [page, setPage] = useState<number>(initialPage);
+  const [perPage, setPerPage] = useState<number>(
+    PER_PAGE_OPTIONS.includes(initialPerPage) ? initialPerPage : DEFAULT_PER_PAGE
+  );
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
+  const [fromDate, setFromDate] = useState(initialFrom);
+  const [toDate, setToDate] = useState(initialTo);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const previousSearch = useRef(initialSearch);
 
+  // Debounce the search box.
   useEffect(() => {
-    const param = searchParams.get('status')?.toUpperCase() as StatusFilter | undefined;
-    if (param && VALID_STATUSES.has(param)) {
-      setStatusFilter(param);
-    } else if (!param) {
-      setStatusFilter('ALL');
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchInput.trim());
-    }, 250);
+    const timer = setTimeout(() => setDebouncedSearch(searchInput.trim()), 250);
     return () => clearTimeout(timer);
   }, [searchInput]);
+
+  // A new search term always starts from page 1.
+  useEffect(() => {
+    if (previousSearch.current !== debouncedSearch) {
+      previousSearch.current = debouncedSearch;
+      setPage(1);
+    }
+  }, [debouncedSearch]);
+
+  // Mirror every control into the URL so links are shareable and back works.
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (statusFilter !== 'ALL') params.set('status', statusFilter);
+    if (typeFilter !== 'ALL') params.set('type', typeFilter);
+    if (debouncedSearch) params.set('q', debouncedSearch);
+    if (fromDate) params.set('from', fromDate);
+    if (toDate) params.set('to', toDate);
+    if (sort !== 'newest') params.set('sort', sort);
+    if (page > 1) params.set('page', String(page));
+    if (perPage !== DEFAULT_PER_PAGE) params.set('per_page', String(perPage));
+    const qs = params.toString();
+    router.replace(qs ? `/posts?${qs}` : '/posts', { scroll: false });
+  }, [statusFilter, typeFilter, debouncedSearch, fromDate, toDate, sort, page, perPage, router]);
 
   const loadPosts = useCallback(
     async (isManual = false) => {
@@ -85,15 +156,24 @@ function PostsGalleryContent() {
         if (isManual) setRefreshing(true);
         else setLoading(true);
         setError(null);
-        const items = await fetchPosts({
+        const result = await fetchPosts({
           status: statusFilter !== 'ALL' ? statusFilter : undefined,
           type: typeFilter !== 'ALL' ? typeFilter : undefined,
           search: debouncedSearch || undefined,
+          from: fromDate || undefined,
+          to: toDate || undefined,
+          sort,
+          page,
+          limit: perPage,
         });
-        setPosts(items);
+        setPosts(result.items);
+        setMeta(result.meta);
         setSelectedPost((prev) =>
-          prev ? items.find((item) => item.id === prev.id) ?? prev : null
+          prev ? result.items.find((item) => item.id === prev.id) ?? prev : null
         );
+        if (page > 1 && (result.meta.totalPages === 0 || page > result.meta.totalPages)) {
+          setPage(Math.max(result.meta.totalPages, 1));
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load posts');
       } finally {
@@ -101,7 +181,7 @@ function PostsGalleryContent() {
         setRefreshing(false);
       }
     },
-    [statusFilter, typeFilter, debouncedSearch]
+    [statusFilter, typeFilter, debouncedSearch, fromDate, toDate, sort, page, perPage]
   );
 
   useEffect(() => {
@@ -110,14 +190,32 @@ function PostsGalleryContent() {
 
   const handleStatusChange = (nextStatus: StatusFilter) => {
     setStatusFilter(nextStatus);
-    const params = new URLSearchParams(searchParams.toString());
-    if (nextStatus === 'ALL') {
-      params.delete('status');
-    } else {
-      params.set('status', nextStatus);
-    }
-    const qs = params.toString();
-    router.replace(qs ? `/posts?${qs}` : '/posts', { scroll: false });
+    setPage(1);
+  };
+
+  const handleTypeChange = (nextType: TypeFilter) => {
+    setTypeFilter(nextType);
+    setPage(1);
+  };
+
+  const handleSortChange = (nextSort: PostSort) => {
+    setSort(nextSort);
+    setPage(1);
+  };
+
+  const handlePerPageChange = (nextPerPage: number) => {
+    setPerPage(nextPerPage);
+    setPage(1);
+  };
+
+  const handleFromDateChange = (value: string) => {
+    setFromDate(value);
+    setPage(1);
+  };
+
+  const handleToDateChange = (value: string) => {
+    setToDate(value);
+    setPage(1);
   };
 
   const handlePublish = async (id: string) => {
@@ -166,11 +264,23 @@ function PostsGalleryContent() {
     setSearchInput('');
     setDebouncedSearch('');
     setTypeFilter('ALL');
-    handleStatusChange('ALL');
+    setStatusFilter('ALL');
+    setFromDate('');
+    setToDate('');
+    setSort('newest');
+    setPage(1);
   };
 
   const hasActiveFilters =
-    statusFilter !== 'ALL' || typeFilter !== 'ALL' || searchInput.trim().length > 0;
+    statusFilter !== 'ALL' ||
+    typeFilter !== 'ALL' ||
+    fromDate !== '' ||
+    toDate !== '' ||
+    searchInput.trim().length > 0;
+
+  const totalPages = Math.max(meta.totalPages, 1);
+  const firstOnPage = meta.total === 0 ? 0 : (page - 1) * perPage + 1;
+  const lastOnPage = Math.min(page * perPage, meta.total);
 
   return (
     <div className="space-y-6">
@@ -178,7 +288,7 @@ function PostsGalleryContent() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Drafts & Posts
+            Drafts &amp; Posts
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
             Inspect rendered 4:5 slides, edit filters, and publish ready drafts to Instagram.
@@ -216,7 +326,7 @@ function PostsGalleryContent() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search captions or hashtags..."
+              placeholder="Search captions or alt text..."
               className="w-full rounded-xl border border-stone-200 bg-stone-50/70 pl-10 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-rose-400 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-black/30 dark:text-white dark:placeholder:text-zinc-500"
             />
             {searchInput && (
@@ -231,7 +341,7 @@ function PostsGalleryContent() {
             )}
           </div>
 
-          {/* Format Selector + Count */}
+          {/* Format + Sort + Reset */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-white/10 dark:bg-black/20">
               {TYPE_OPTIONS.map((option) => {
@@ -240,7 +350,7 @@ function PostsGalleryContent() {
                   <button
                     key={option.value}
                     type="button"
-                    onClick={() => setTypeFilter(option.value)}
+                    onClick={() => handleTypeChange(option.value)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                       active
                         ? 'bg-white text-slate-900 shadow-sm dark:bg-white/15 dark:text-white'
@@ -252,6 +362,43 @@ function PostsGalleryContent() {
                 );
               })}
             </div>
+
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
+              <span className="text-slate-400 dark:text-zinc-500">Published from</span>
+              <input
+                type="date"
+                value={fromDate}
+                max={toDate || undefined}
+                onChange={(e) => handleFromDateChange(e.target.value)}
+                className="cursor-pointer bg-transparent text-xs font-semibold text-slate-800 focus:outline-none [color-scheme:light] dark:text-white dark:[color-scheme:dark]"
+              />
+            </label>
+
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
+              <span className="text-slate-400 dark:text-zinc-500">to</span>
+              <input
+                type="date"
+                value={toDate}
+                min={fromDate || undefined}
+                onChange={(e) => handleToDateChange(e.target.value)}
+                className="cursor-pointer bg-transparent text-xs font-semibold text-slate-800 focus:outline-none [color-scheme:light] dark:text-white dark:[color-scheme:dark]"
+              />
+            </label>
+
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300">
+              <span className="text-slate-400 dark:text-zinc-500">Sort</span>
+              <select
+                value={sort}
+                onChange={(e) => handleSortChange(e.target.value as PostSort)}
+                className="cursor-pointer bg-transparent pr-1 text-xs font-semibold text-slate-800 focus:outline-none dark:text-white"
+              >
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value} className="text-slate-900">
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             {hasActiveFilters && (
               <button
@@ -293,7 +440,11 @@ function PostsGalleryContent() {
           </div>
 
           <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
-            {loading ? 'Loading posts...' : `${posts.length} ${posts.length === 1 ? 'post' : 'posts'} shown`}
+            {loading
+              ? 'Loading posts...'
+              : meta.total === 0
+                ? 'No posts'
+                : `Showing ${firstOnPage}-${lastOnPage} of ${meta.total} posts`}
           </p>
         </div>
       </div>
@@ -376,6 +527,71 @@ function PostsGalleryContent() {
               busyId={busyId}
             />
           ))}
+        </div>
+      )}
+
+      {/* Pagination */}
+      {!loading && meta.total > 0 && (
+        <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white px-4 py-3 shadow-sm sm:flex-row dark:border-white/10 dark:bg-white/[0.03]">
+          <label className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
+            Rows per page
+            <select
+              value={perPage}
+              onChange={(e) => handlePerPageChange(Number(e.target.value))}
+              className="rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none dark:border-white/10 dark:bg-black/30 dark:text-white"
+            >
+              {PER_PAGE_OPTIONS.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="flex items-center gap-1.5">
+            <span className="mr-1 text-xs font-medium text-slate-500 dark:text-zinc-400">
+              Page {page} of {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page <= 1}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 text-slate-600 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10"
+              aria-label="Previous page"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            {pageItems(page, totalPages).map((item, idx) =>
+              item === 'gap' ? (
+                <span key={`gap-${idx}`} className="px-1 text-xs text-slate-400">
+                  …
+                </span>
+              ) : (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setPage(item)}
+                  aria-current={item === page ? 'page' : undefined}
+                  className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-semibold transition-colors ${
+                    item === page
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                      : 'border border-stone-200 text-slate-600 hover:bg-stone-50 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {item}
+                </button>
+              )
+            )}
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 text-slate-600 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10"
+              aria-label="Next page"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       )}
 

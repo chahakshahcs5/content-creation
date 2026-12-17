@@ -15,14 +15,25 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get('status');
     const type = searchParams.get('type');
     const search = searchParams.get('search');
-    const page = parseInt(searchParams.get('page') || '1', 10);
-    const limit = parseInt(searchParams.get('limit') || '50', 10);
+    const from = searchParams.get('from');
+    const to = searchParams.get('to');
+    const sort = searchParams.get('sort') || 'newest';
+    const page = Math.max(parseInt(searchParams.get('page') || '1', 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '50', 10) || 50, 1), 100);
     const offset = (page - 1) * limit;
+
+    const SORT_MAP: Record<string, { column: string; ascending: boolean; nullsFirst?: boolean }> = {
+      newest: { column: 'created_at', ascending: false },
+      oldest: { column: 'created_at', ascending: true },
+      updated: { column: 'updated_at', ascending: false },
+      published: { column: 'published_at', ascending: false, nullsFirst: false },
+    };
+    const sortSpec = SORT_MAP[sort] || SORT_MAP.newest;
 
     let query = supabase
       .from('posts')
       .select('*, media(*)', { count: 'exact' })
-      .order('created_at', { ascending: false })
+      .order(sortSpec.column, { ascending: sortSpec.ascending, nullsFirst: sortSpec.nullsFirst })
       .range(offset, offset + limit - 1);
 
     if (status && status !== 'ALL') {
@@ -31,8 +42,19 @@ export async function GET(req: NextRequest) {
     if (type && type !== 'ALL') {
       query = query.eq('type', type);
     }
+    if (from) {
+      query = query.gte('published_at', from);
+    }
+    if (to) {
+      // Date-only values mean "through the end of that day".
+      query = query.lte('published_at', /^\d{4}-\d{2}-\d{2}$/.test(to) ? `${to}T23:59:59.999Z` : to);
+    }
     if (search) {
-      query = query.ilike('caption', `%${search}%`);
+      // PostgREST filter syntax is comma-delimited, so strip reserved characters.
+      const term = search.replace(/[%_,()]/g, ' ').trim();
+      if (term) {
+        query = query.or(`caption.ilike.%${term}%,alt_text.ilike.%${term}%`);
+      }
     }
 
     const { data: posts, count, error } = await query;
@@ -58,6 +80,7 @@ export async function GET(req: NextRequest) {
         page,
         limit,
         totalPages: Math.ceil((count || 0) / limit),
+        sort,
       },
     });
   } catch (error: any) {

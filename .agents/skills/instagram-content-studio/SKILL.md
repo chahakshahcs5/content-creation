@@ -26,7 +26,7 @@ Use this skill whenever creating a new single infographic (`.png`) or multi-slid
 4. **Editorial Pillars & Explanation Story Arcs**:
    * Structure every topic using one of the 5 proven storytelling blueprints (`Explainer / How It Works / What Is This`, `Event Timeline`, `Analytical / Data & Statistics`, `Insights / Why It Matters`, `Myth vs Fact`) and pick ready topics from [references/content-pillars-and-topics.md](./references/content-pillars-and-topics.md).
 5. **Instagram Caption & Hashtag Limits**:
-   * Keep `caption + hashtags` concise (**~950–1,400 chars**) with **at most 5 targeted hashtags** (brand tag + 4 topic tags) plus keyword-rich `altText`.
+   * Keep `caption + hashtags` concise (**~950–1,400 chars**) with **at least 10 targeted hashtags** (brand tag + topic tags, 10–15) plus keyword-rich `altText`.
    * Always end with a save/share/comment prompt and cite verified public sources.
    * After publishing live, read back the media metadata (`caption.text`, `original_width`, `original_height`, `carousel_media_count`) to confirm the caption saved cleanly.
 

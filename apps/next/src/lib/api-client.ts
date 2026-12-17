@@ -6,16 +6,50 @@ export async function fetchDashboard(): Promise<DashboardStats> {
   return res.json();
 }
 
-export async function fetchPosts(params?: { status?: string; type?: string; search?: string }): Promise<Post[]> {
+export type PostSort = 'newest' | 'oldest' | 'updated' | 'published';
+
+export interface PostsQuery {
+  status?: string;
+  type?: string;
+  search?: string;
+  from?: string;
+  to?: string;
+  page?: number;
+  limit?: number;
+  sort?: PostSort;
+}
+
+export interface PostsMeta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  sort?: string;
+}
+
+export interface PostsResponse {
+  items: Post[];
+  meta: PostsMeta;
+}
+
+export async function fetchPosts(params?: PostsQuery): Promise<PostsResponse> {
   const query = new URLSearchParams();
   if (params?.status) query.set('status', params.status);
   if (params?.type) query.set('type', params.type);
   if (params?.search) query.set('search', params.search);
+  if (params?.from) query.set('from', params.from);
+  if (params?.to) query.set('to', params.to);
+  if (params?.page) query.set('page', String(params.page));
+  if (params?.limit) query.set('limit', String(params.limit));
+  if (params?.sort) query.set('sort', params.sort);
 
   const res = await fetch(`/api/posts?${query.toString()}`);
   if (!res.ok) throw new Error('Failed to fetch posts');
   const data = await res.json();
-  return data.items || [];
+  return {
+    items: data.items || [],
+    meta: data.meta || { total: 0, page: 1, limit: params?.limit ?? 50, totalPages: 0 },
+  };
 }
 
 export async function fetchPost(id: string): Promise<Post> {
