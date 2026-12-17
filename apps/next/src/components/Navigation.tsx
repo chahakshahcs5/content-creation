@@ -121,22 +121,23 @@ export const Navigation: React.FC = () => {
       </div>
 
       {/* Compact Mobile Navigation */}
-      <nav className="md:hidden border-t border-stone-200/70 dark:border-white/5 px-3 py-2 flex items-center justify-around gap-1 bg-white/80 dark:bg-zinc-950/60">
+      <nav className="md:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 grid grid-cols-4 gap-1 bg-white/85 dark:bg-zinc-950/75">
         {navLinks.map((link) => {
           const Icon = link.icon;
           const isActive = pathname === link.href;
+          const mobileLabel = link.label === 'Drafts & Posts' ? 'Posts' : link.label;
           return (
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 min-h-[44px] rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 isActive
                   ? 'bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300'
                   : 'text-slate-600 dark:text-zinc-400'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{link.label}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span>{mobileLabel}</span>
             </Link>
           );
         })}

@@ -168,11 +168,11 @@ export const PostDetailModal: React.FC<Props> = ({
       role="dialog"
       aria-modal="true"
       onClick={onClose}
-      className="fixed inset-0 !m-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/55 dark:bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 !m-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-900/55 dark:bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl max-h-[92vh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row"
+        className="relative w-full max-w-5xl max-h-[94dvh] md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-y-auto md:overflow-hidden shadow-2xl flex flex-col md:flex-row"
       >
         {/* Close Button */}
         <button
@@ -185,13 +185,13 @@ export const PostDetailModal: React.FC<Props> = ({
         </button>
 
         {/* Left: Slide Viewer + Thumbnails */}
-        <div className="w-full md:w-[46%] bg-stone-100 dark:bg-zinc-950 flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200 dark:border-white/10">
-          <div className="relative flex-1 flex items-center justify-center p-4 min-h-[320px] md:min-h-[480px]">
+        <div className="w-full md:w-[46%] shrink-0 bg-stone-100 dark:bg-zinc-950 flex flex-col justify-between border-b md:border-b-0 md:border-r border-stone-200 dark:border-white/10">
+          <div className="relative flex-1 flex items-center justify-center p-3 sm:p-4 min-h-[240px] sm:min-h-[300px] md:min-h-[480px]">
             {slideUrl ? (
               <img
                 src={slideUrl}
                 alt={`Slide ${activeSlide + 1}`}
-                className="max-h-[60vh] w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10"
+                className="max-h-[42dvh] md:max-h-[60vh] w-auto object-contain rounded-xl shadow-md border border-stone-200/80 dark:border-white/10"
               />
             ) : (
               <div className="text-slate-400 dark:text-zinc-500 text-sm">No preview available</div>
@@ -251,7 +251,7 @@ export const PostDetailModal: React.FC<Props> = ({
         </div>
 
         {/* Right: Metadata & Controls */}
-        <div className="w-full md:w-[54%] p-6 flex flex-col justify-between overflow-y-auto space-y-5">
+        <div className="w-full md:w-[54%] p-4 sm:p-6 flex flex-col justify-between md:overflow-y-auto space-y-5">
           <div className="space-y-4 pr-6 sm:pr-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <PostStatusChip status={post.status} size="md" />
@@ -534,7 +534,7 @@ export const PostDetailModal: React.FC<Props> = ({
               </button>
             )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
               {post.status === 'PUBLISHED' && post.instagram_post_id && (
                 <button
                   type="button"

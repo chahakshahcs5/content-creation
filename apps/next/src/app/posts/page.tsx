@@ -321,7 +321,7 @@ function PostsGalleryContent() {
       <div className="rounded-2xl border border-stone-200/90 bg-white dark:border-white/10 dark:bg-white/[0.03] p-4 shadow-sm space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Search Input */}
-          <div className="relative flex-1 max-w-md">
+          <div className="relative w-full lg:flex-1 lg:max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-zinc-500" />
             <input
               type="text"
@@ -343,8 +343,8 @@ function PostsGalleryContent() {
           </div>
 
           {/* Format + Sort + Reset */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-white/10 dark:bg-black/20">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+            <div className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-white/10 dark:bg-black/20">
               {TYPE_OPTIONS.map((option) => {
                 const active = typeFilter === option.value;
                 return (
@@ -364,7 +364,7 @@ function PostsGalleryContent() {
               })}
             </div>
 
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
+            <label className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
               <span className="text-slate-400 dark:text-zinc-500">Published from</span>
               <input
                 type="date"
@@ -375,7 +375,7 @@ function PostsGalleryContent() {
               />
             </label>
 
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
+            <label className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300" title="Filters by Instagram publish date - drafts have no publish date">
               <span className="text-slate-400 dark:text-zinc-500">to</span>
               <input
                 type="date"
@@ -386,7 +386,7 @@ function PostsGalleryContent() {
               />
             </label>
 
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300">
+            <label className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300">
               <span className="text-slate-400 dark:text-zinc-500">Sort</span>
               <select
                 value={sort}
@@ -549,8 +549,8 @@ function PostsGalleryContent() {
             </select>
           </label>
 
-          <div className="flex items-center gap-1.5">
-            <span className="mr-1 text-xs font-medium text-slate-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <span className="hidden sm:inline mr-1 text-xs font-medium text-slate-500 dark:text-zinc-400">
               Page {page} of {totalPages}
             </span>
             <button

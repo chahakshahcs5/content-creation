@@ -211,7 +211,7 @@ export default function CreatePostPage() {
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Step 1: Upload Media */}
-        <div className="glass-card p-6 rounded-3xl space-y-3">
+        <div className="glass-card p-4 sm:p-6 rounded-3xl space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
               1. Upload Media File
@@ -225,7 +225,7 @@ export default function CreatePostPage() {
         </div>
 
         {/* Step 2: Post Caption, Hashtags, Sources & Alt Text */}
-        <div className="glass-card p-6 rounded-3xl space-y-5">
+        <div className="glass-card p-4 sm:p-6 rounded-3xl space-y-5">
           <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
             2. Caption, Hashtags, Sources & Accessibility
           </label>
@@ -253,9 +253,9 @@ export default function CreatePostPage() {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex justify-between text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex flex-wrap justify-between gap-1 text-xs text-slate-500 dark:text-zinc-400">
               <span className="font-medium text-slate-600 dark:text-zinc-300">
-                Sources & Data References (Recommended for PPTs)
+                Sources &amp; Data References (Recommended for PPTs)
               </span>
               <span>Saved to DB alongside this deck</span>
             </div>
@@ -263,11 +263,11 @@ export default function CreatePostPage() {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex justify-between text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex flex-wrap justify-between gap-1 text-xs text-slate-500 dark:text-zinc-400">
               <label htmlFor="alt-text-input" className="font-medium">
                 Alt Text (Optional)
               </label>
-              <span>Helpful for accessibility & topic context</span>
+              <span>Helpful for accessibility &amp; topic context</span>
             </div>
             <input
               id="alt-text-input"
@@ -282,7 +282,7 @@ export default function CreatePostPage() {
         </div>
 
         {/* Step 3: Action Selection & Submission */}
-        <div className="glass-card p-6 rounded-3xl space-y-6">
+        <div className="glass-card p-4 sm:p-6 rounded-3xl space-y-6">
           <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
             3. Choose Action Pipeline
           </label>
