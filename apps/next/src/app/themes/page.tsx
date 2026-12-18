@@ -478,17 +478,9 @@ export default function ThemesExplorePage() {
                         basePalette={th.palette}
                         overrides={ov}
                         mode="compact"
-                        onChange={(next) => {
-                          setThemeColorOverrides((prev) => ({
-                            ...prev,
-                            [th.brand_key]: next,
-                          }));
-                        }}
+                        readOnly
                       />
                     </div>
-                    <p className="text-[11px] font-medium text-slate-400 dark:text-zinc-500">
-                      Click any swatch to recolor live, or click card for full deck preview &amp; reset.
-                    </p>
                     <p className="text-xs text-slate-600 dark:text-zinc-400">{th.description}</p>
                     {th.recommended_keywords?.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-1">

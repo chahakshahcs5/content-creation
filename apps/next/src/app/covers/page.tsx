@@ -510,7 +510,7 @@ export default function CoversExplorePage() {
                       </p>
                     </div>
 
-                    {/* Cover Colors Used (Click any swatch to customize live, incl. Font color) */}
+                    {/* Cover Colors Used (Read-only preview indicator; edit inside Preview & Export modal) */}
                     <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
                         Colors Used
@@ -519,12 +519,7 @@ export default function CoversExplorePage() {
                         basePalette={cardTheme.palette}
                         overrides={mergedColors}
                         mode="compact"
-                        onChange={(next) => {
-                          setCardColorOverrides((prev) => ({
-                            ...prev,
-                            [cov.slug]: next,
-                          }));
-                        }}
+                        readOnly
                       />
                     </div>
                   </div>

@@ -122,10 +122,11 @@ export const COLOR_PALETTE_PRESETS: ColorPalettePreset[] = [
 interface PaletteSwatchEditorProps {
   basePalette: ThemePalette;
   overrides?: PaletteColorOverrides;
-  onChange: (next: PaletteColorOverrides) => void;
+  onChange?: (next: PaletteColorOverrides) => void;
   mode?: 'compact' | 'panel';
   title?: string;
   showPresets?: boolean;
+  readOnly?: boolean;
 }
 
 export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
@@ -135,9 +136,10 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
   mode = 'compact',
   title,
   showPresets,
+  readOnly = false,
 }) => {
   const hasAnyOverride = COLOR_SLOTS.some((s) => Boolean(overrides[s.key]));
-  const presetsVisible = showPresets ?? mode === 'panel';
+  const presetsVisible = !readOnly && (showPresets ?? mode === 'panel');
 
   const matchesPreset = (preset: ColorPalettePreset) =>
     COLOR_SLOTS.every(
@@ -153,7 +155,7 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
       <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
-          onClick={() => onChange({})}
+          onClick={() => onChange?.({})}
           className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border transition-all ${
             !hasAnyOverride
               ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
@@ -168,7 +170,7 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
             <button
               key={preset.id}
               type="button"
-              onClick={() => onChange({ ...preset.colors })}
+              onClick={() => onChange?.({ ...preset.colors })}
               className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[10px] font-semibold border transition-all ${
                 active
                   ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-pink-500/15 dark:text-pink-200 ring-1 ring-rose-500/25'
@@ -190,11 +192,13 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
   );
 
   const updateKey = (key: EditableColorRole, val: string) => {
+    if (readOnly || !onChange) return;
     if (overrides[key]?.toLowerCase() === val.toLowerCase()) return;
     onChange({ ...overrides, [key]: val });
   };
 
   const resetAll = () => {
+    if (readOnly || !onChange) return;
     onChange({});
   };
 
@@ -202,19 +206,28 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
     return (
       <div className="space-y-2.5">
         {presetsVisible && renderPresetStrip()}
-        <div className="flex flex-wrap items-start gap-2">
+        <div className={`flex flex-wrap items-start ${readOnly ? 'gap-1.5' : 'gap-2'}`}>
           {COLOR_SLOTS.map((slot) => {
             const val = resolveSlotHex(basePalette, overrides, slot.key);
             const isChanged = Boolean(overrides[slot.key]);
             const fg = contrastInkForDot(val);
+            const Wrapper: React.ElementType = readOnly ? 'span' : 'label';
             return (
-              <label
+              <Wrapper
                 key={slot.key}
-                title={`${slot.label}: ${val} — ${slot.hint} (Click to change)`}
-                className="group relative flex flex-col items-center gap-0.5 cursor-pointer select-none"
+                title={
+                  readOnly
+                    ? `${slot.label}: ${val} (Open Preview & Export to customize colors)`
+                    : `${slot.label}: ${val} — ${slot.hint} (Click to change)`
+                }
+                className={`group relative flex flex-col items-center gap-0.5 select-none ${
+                  readOnly ? '' : 'cursor-pointer'
+                }`}
               >
                 <span
-                  className={`relative inline-flex items-center justify-center w-6 h-6 rounded-full transition-transform group-hover:scale-110 border ${
+                  className={`relative inline-flex items-center justify-center rounded-full border ${
+                    readOnly ? 'w-5 h-5' : 'w-6 h-6 transition-transform group-hover:scale-110'
+                  } ${
                     isChanged
                       ? 'ring-2 ring-rose-500 ring-offset-1 dark:ring-offset-zinc-900 border-white/80'
                       : 'border-black/20 dark:border-white/25'
@@ -229,28 +242,32 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
                       A
                     </span>
                   )}
-                  <input
-                    type="color"
-                    value={val}
-                    aria-label={`Change ${slot.label}`}
-                    onInput={(e) => updateKey(slot.key, e.currentTarget.value)}
-                    onChange={(e) => updateKey(slot.key, e.currentTarget.value)}
-                    className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
-                  />
+                  {!readOnly && (
+                    <input
+                      type="color"
+                      value={val}
+                      aria-label={`Change ${slot.label}`}
+                      onInput={(e) => updateKey(slot.key, e.currentTarget.value)}
+                      onChange={(e) => updateKey(slot.key, e.currentTarget.value)}
+                      className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+                    />
+                  )}
                 </span>
-                <span
-                  className={`text-[9px] font-bold uppercase tracking-tight leading-none ${
-                    isChanged
-                      ? 'text-rose-600 dark:text-rose-400'
-                      : 'text-slate-500 dark:text-zinc-400'
-                  }`}
-                >
-                  {slot.shortLabel}
-                </span>
-              </label>
+                {!readOnly && (
+                  <span
+                    className={`text-[9px] font-bold uppercase tracking-tight leading-none ${
+                      isChanged
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-slate-500 dark:text-zinc-400'
+                    }`}
+                  >
+                    {slot.shortLabel}
+                  </span>
+                )}
+              </Wrapper>
             );
           })}
-          {hasAnyOverride && (
+          {!readOnly && hasAnyOverride && (
             <button
               type="button"
               onClick={resetAll}
