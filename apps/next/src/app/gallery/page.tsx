@@ -28,6 +28,7 @@ import { fetchStudioTemplates, fetchStudioThemes } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
+import { ThemePicker } from '@/components/studio/ThemePicker';
 import {
   PaletteSwatchEditor,
   buildColorQueryString,
@@ -391,23 +392,27 @@ export default function GalleryPage() {
                 </label>
                 <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
               </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  Live Gallery Theme / Background Layer
-                </label>
-                <select
-                  value={previewThemeKey}
-                  onChange={(e) => setPreviewThemeKey(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  <option value="auto">Auto (Matched Keyword Signature Theme)</option>
-                  {themes.map((th) => (
-                    <option key={th.brand_key} value={th.brand_key}>
-                      {th.name} ({th.polarity})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <ThemePicker
+                themes={themes}
+                value={previewThemeKey}
+                allowAuto
+                autoResolvedTheme={
+                  keywordFilter !== 'all'
+                    ? themes.find((t) =>
+                        KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes?.includes(
+                          t.brand_key
+                        )
+                      ) || themes[0]
+                    : themes[0]
+                }
+                recommendedKeys={
+                  keywordFilter !== 'all'
+                    ? KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes || []
+                    : []
+                }
+                title="Live Gallery Theme Preset"
+                onChange={setPreviewThemeKey}
+              />
             </div>
           )}
 

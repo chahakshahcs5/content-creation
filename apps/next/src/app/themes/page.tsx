@@ -13,8 +13,9 @@ import {
   Sun,
   Moon,
   Eye,
+  SlidersHorizontal,
 } from 'lucide-react';
-import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
+import { BUILTIN_THEMES, COVER_STYLES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderCoverSvg, renderInfographicSvg, renderInnerSlideSvg } from '@/lib/studio/svg-builder';
@@ -24,6 +25,7 @@ import {
   updateThemeRecord,
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
+import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
 import {
@@ -31,7 +33,7 @@ import {
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
-import type { BrandThemeRecord, KeywordSlug } from '@/types/studio';
+import type { AspectSpec, BrandThemeRecord, CoverStyleKey, KeywordSlug } from '@/types/studio';
 
 export default function ThemesExplorePage() {
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
@@ -39,6 +41,12 @@ export default function ThemesExplorePage() {
   const [styleFilter, setStyleFilter] = useState<string>('all');
   const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
   const [previewMode, setPreviewMode] = useState<'slide' | 'infographic' | 'cover'>('slide');
+  const [coverStylePreview, setCoverStylePreview] = useState<CoverStyleKey>('hero');
+  const [liveTopic, setLiveTopic] = useState('');
+  const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
+  const [showColorBar, setShowColorBar] = useState(false);
+  const [showControls, setShowControls] = useState(false);
+  const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
   const [showBranding, setShowBranding] = useState(true);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [previewTheme, setPreviewTheme] = useState<BrandThemeRecord | null>(null);
@@ -81,11 +89,11 @@ export default function ThemesExplorePage() {
     () =>
       buildTopicPayload({
         keywordSlug: keywordFilter === 'all' ? 'explainer' : keywordFilter,
+        topic: liveTopic.trim() || undefined,
         slideCount: 10,
       }),
-    [keywordFilter]
+    [keywordFilter, liveTopic]
   );
-  const previewAspect = useMemo(() => resolveAspectSpec('4:5'), []);
 
   const handleSetDefault = async (theme: BrandThemeRecord) => {
     if (!theme.id) return;
@@ -167,99 +175,181 @@ export default function ThemesExplorePage() {
           </div>
         </section>
 
-        {/* Filter & Live Layer Controls */}
-        <section className="glass-panel p-4 sm:p-5 rounded-3xl flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Polarity filter */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
-              {([
-                { v: 'all', l: 'All Tones', icon: Palette },
-                { v: 'light', l: 'Light', icon: Sun },
-                { v: 'dark', l: 'Dark', icon: Moon },
-              ] as const).map(({ v, l, icon: Icon }) => (
-                <button
-                  key={v}
-                  type="button"
-                  onClick={() => setPolarityFilter(v)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    polarityFilter === v
-                      ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-zinc-400'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{l}</span>
-                </button>
-              ))}
+        {/* Filter & Live Layer Controls (Matches Gallery Preview Toolbar) */}
+        <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+            <input
+              type="text"
+              value={liveTopic}
+              onChange={(e) => setLiveTopic(e.target.value)}
+              placeholder="Optional: Type a custom topic headline to preview live across all 60 themes..."
+              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+            />
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowColorBar((c) => !c)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  showColorBar || Object.values(globalColors).some(Boolean)
+                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
+                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
+                }`}
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>Customize Colors &amp; Font</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowControls((s) => !s)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Ratio &amp; Presets</span>
+              </button>
             </div>
-
-            <select
-              value={styleFilter}
-              onChange={(e) => setStyleFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-            >
-              {styleFamilies.map((st) => (
-                <option key={st} value={st}>
-                  Style: {st === 'all' ? 'All Families' : st}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={keywordFilter}
-              onChange={(e) => setKeywordFilter(e.target.value as 'all' | KeywordSlug)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-            >
-              <option value="all">Recommended For: All 37 Keywords</option>
-              {KEYWORDS.map((k) => (
-                <option key={k.slug} value={k.slug}>
-                  {k.name}
-                </option>
-              ))}
-            </select>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
-              {([
-                { v: 'slide', l: 'PPT Slide', icon: Layers },
-                { v: 'infographic', l: 'Infographic', icon: ImageIcon },
-                { v: 'cover', l: 'Cover', icon: Sparkles },
-              ] as const).map(({ v, l, icon: Icon }) => (
-                <button
-                  key={v}
-                  type="button"
-                  onClick={() => setPreviewMode(v)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${
-                    previewMode === v
-                      ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-zinc-400'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{l}</span>
-                </button>
-              ))}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Polarity filter */}
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
+                {([
+                  { v: 'all', l: 'All Tones', icon: Palette },
+                  { v: 'light', l: 'Light', icon: Sun },
+                  { v: 'dark', l: 'Dark', icon: Moon },
+                ] as const).map(({ v, l, icon: Icon }) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setPolarityFilter(v)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      polarityFilter === v
+                        ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
+                        : 'text-slate-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{l}</span>
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={styleFilter}
+                onChange={(e) => setStyleFilter(e.target.value)}
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                {styleFamilies.map((st) => (
+                  <option key={st} value={st}>
+                    Style: {st === 'all' ? 'All Families' : st}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={keywordFilter}
+                onChange={(e) => setKeywordFilter(e.target.value as 'all' | KeywordSlug)}
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">Recommended For: All 37 Keywords</option>
+                {KEYWORDS.map((k) => (
+                  <option key={k.slug} value={k.slug}>
+                    {k.name}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowBranding((b) => !b)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold border ${
-                showBranding
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-white/10 text-slate-600 dark:text-zinc-400'
-              }`}
-            >
-              Brand Chrome: {showBranding ? 'ON' : 'OFF (Optional)'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
+                {([
+                  { v: 'slide', l: 'PPT Slide', icon: Layers },
+                  { v: 'infographic', l: 'Infographic', icon: ImageIcon },
+                  { v: 'cover', l: 'Cover', icon: Sparkles },
+                ] as const).map(({ v, l, icon: Icon }) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setPreviewMode(v)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${
+                      previewMode === v
+                        ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
+                        : 'text-slate-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{l}</span>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowBranding((b) => !b)}
+                className={`px-3 py-2 rounded-xl text-xs font-bold border ${
+                  showBranding
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
+                    : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-white/10 text-slate-600 dark:text-zinc-400'
+                }`}
+              >
+                Brand Chrome: {showBranding ? 'ON' : 'OFF (Optional)'}
+              </button>
+            </div>
           </div>
+
+          {showColorBar && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
+              <PaletteSwatchEditor
+                basePalette={(themes[0] || BUILTIN_THEMES[0]).palette}
+                overrides={globalColors}
+                onChange={setGlobalColors}
+                mode="panel"
+                title="Override Colors & Font Across All Theme Previews (Synced to Studio)"
+              />
+            </div>
+          )}
+
+          {showControls && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                  Live Preview Aspect Ratio ({previewAspect.width}×{previewAspect.height})
+                </label>
+                <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                  Cover Edition Preset (When Previewing Covers)
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {COVER_STYLES.map((cs) => (
+                    <button
+                      key={cs.key}
+                      type="button"
+                      onClick={() => {
+                        setCoverStylePreview(cs.key);
+                        setPreviewMode('cover');
+                      }}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                        coverStylePreview === cs.key && previewMode === 'cover'
+                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
+                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100'
+                      }`}
+                    >
+                      {cs.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Themes Grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((th) => {
-            const ov = themeColorOverrides[th.brand_key] || {};
+            const ov = { ...globalColors, ...(themeColorOverrides[th.brand_key] || {}) };
             const hasEdits = Object.values(ov).some(Boolean);
             const tokens = resolveThemeTokens({
               theme: th,
@@ -275,6 +365,8 @@ export default function ThemesExplorePage() {
               kind: previewMode === 'infographic' ? 'infographic' : 'ppt',
               theme: th.brand_key,
               keyword: keywordFilter === 'all' ? undefined : keywordFilter,
+              coverStyle: previewMode === 'cover' ? coverStylePreview : undefined,
+              topic: liveTopic.trim() || undefined,
               brandingEnabled: showBranding,
               aspect: previewAspect,
               colors: ov,
@@ -302,7 +394,7 @@ export default function ThemesExplorePage() {
                     payload: samplePayload,
                     aspect: previewAspect,
                     tokens,
-                    coverStyle: 'hero',
+                    coverStyle: coverStylePreview,
                     branding,
                     bgDataUri: th.cover_bg_url || th.slide_bg_url || null,
                   })
@@ -454,7 +546,7 @@ export default function ThemesExplorePage() {
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        <span>Preview</span>
+                        <span>Preview &amp; Export</span>
                       </button>
 
                       <Link
@@ -482,8 +574,15 @@ export default function ThemesExplorePage() {
       <ThemePreviewModal
         theme={previewTheme}
         initialAspect={previewAspect}
+        initialKeyword={keywordFilter === 'all' ? undefined : keywordFilter}
+        initialCoverStyle={coverStylePreview}
+        initialViewMode={previewMode === 'infographic' ? 'infographic' : 'deck'}
+        initialBranding={showBranding}
+        initialTopic={liveTopic}
         initialColorOverrides={
-          previewTheme ? themeColorOverrides[previewTheme.brand_key] || {} : undefined
+          previewTheme
+            ? { ...globalColors, ...(themeColorOverrides[previewTheme.brand_key] || {}) }
+            : undefined
         }
         onColorsChange={(brandKey, next) =>
           setThemeColorOverrides((prev) => ({

@@ -35,6 +35,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
 import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
+import { ThemePicker } from '@/components/studio/ThemePicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -344,10 +345,14 @@ export default function CoversExplorePage() {
               <button
                 type="button"
                 onClick={() => setShowRatioBar((s) => !s)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  showRatioBar || themeKey !== 'auto'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30'
+                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900'
+                }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Ratio: {aspect.ratioText}</span>
+                <span>Ratio &amp; Theme ({aspect.ratioText})</span>
               </button>
             </div>
           </div>
@@ -365,8 +370,26 @@ export default function CoversExplorePage() {
           )}
 
           {showRatioBar && (
-            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
-              <AspectRatioPicker value={aspect} onChange={setAspect} compact />
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+                  Live Cover Aspect Ratio ({aspect.width}×{aspect.height})
+                </label>
+                <AspectRatioPicker value={aspect} onChange={setAspect} compact />
+              </div>
+              <ThemePicker
+                themes={themes}
+                value={themeKey}
+                allowAuto
+                autoResolvedTheme={resolveCardTheme(keywordFilter === 'all' ? 'explainer' : keywordFilter)}
+                recommendedKeys={
+                  keywordFilter !== 'all'
+                    ? KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes || []
+                    : []
+                }
+                title="Live Cover Theme Preset"
+                onChange={setThemeKey}
+              />
             </div>
           )}
         </section>
@@ -541,7 +564,7 @@ export default function CoversExplorePage() {
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        <span>Preview</span>
+                        <span>Preview &amp; Export</span>
                       </button>
 
                       <Link

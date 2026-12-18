@@ -1000,11 +1000,11 @@ function StudioWorkspace() {
                 <AspectRatioPicker value={aspect} onChange={setAspect} />
               </div>
 
-              {/* Quick Theme & Font Color Swatches */}
-              <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-2">
+              {/* Quick Theme, Cover & Color Presets (Matches Theme & Cover tab) */}
+              <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    4. Theme &amp; Font Colors ({activeTheme.name})
+                    4. Theme, Cover &amp; Color Presets
                     {Object.values(deckColors).some(Boolean) && (
                       <span className="ml-1.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-pink-500/20 dark:text-pink-300 text-[10px]">
                         Custom Active
@@ -1014,16 +1014,75 @@ function StudioWorkspace() {
                   <button
                     type="button"
                     onClick={() => setEditorTab('brand')}
-                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
                   >
-                    Theme &amp; Cover Options →
+                    Full Brand &amp; Uploads →
                   </button>
                 </div>
+
+                <ThemePicker
+                  themes={themes}
+                  value={themeKey}
+                  recommendedKeys={
+                    KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
+                  }
+                  title="Theme Presets (60 Looks)"
+                  compactQuickCount={5}
+                  onChange={(nextKey) => {
+                    setThemeKey(nextKey);
+                    setCustomBgUrl('');
+                    setDeckColors({});
+                  }}
+                />
+
+                {kind !== 'infographic' && (
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+                      Cover Edition Presets
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {COVER_STYLES.map((cs) => {
+                        const edName = getKeywordCoverEdition(keywordSlug, cs.key)?.name || cs.name;
+                        const isSelected = coverMode !== 'none' && coverStyle === cs.key;
+                        return (
+                          <button
+                            key={cs.key}
+                            type="button"
+                            onClick={() => {
+                              if (coverMode === 'none') handleCoverModeChange('dynamic');
+                              setCoverStyle(cs.key);
+                            }}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-semibold border transition-all ${
+                              isSelected
+                                ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
+                                : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100'
+                            }`}
+                          >
+                            {edName}
+                          </button>
+                        );
+                      })}
+                      <button
+                        type="button"
+                        onClick={() => handleCoverModeChange(coverMode === 'none' ? 'dynamic' : 'none')}
+                        className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all ${
+                          coverMode === 'none'
+                            ? 'bg-rose-600 text-white border-rose-600'
+                            : 'bg-white dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10 hover:bg-stone-100'
+                        }`}
+                      >
+                        {coverMode === 'none' ? 'Cover Skipped' : 'Skip Cover'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <PaletteSwatchEditor
                   basePalette={activeTheme.palette}
                   overrides={deckColors}
                   onChange={setDeckColors}
                   mode="compact"
+                  showPresets
                 />
               </div>
 
@@ -1516,8 +1575,8 @@ function StudioWorkspace() {
                   recommendedKeys={
                     KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
                   }
-                  title="Selected Theme Preset"
-                  compactQuickCount={4}
+                  title="Theme Presets (60 Looks)"
+                  compactQuickCount={5}
                   onChange={(nextKey) => {
                     setThemeKey(nextKey);
                     setCustomBgUrl('');
@@ -1605,11 +1664,12 @@ function StudioWorkspace() {
                 </div>
 
                 <PaletteSwatchEditor
-                  basePalette={tokens.palette}
+                  basePalette={activeTheme.palette}
                   overrides={deckColors}
                   onChange={setDeckColors}
                   mode="panel"
-                  title="All Palette Colors & Font (Applies to Whole PPT, Cover & Infographic)"
+                  showPresets
+                  title="All Palette Colors & Presets (Applies to Whole PPT, Cover & Infographic)"
                 />
               </div>
             </div>

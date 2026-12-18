@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Save,
   Sparkles,
+  Type,
   X,
 } from 'lucide-react';
 import { SvgCanvas } from './SvgCanvas';
@@ -33,6 +34,11 @@ import type {
 interface ThemePreviewModalProps {
   theme: BrandThemeRecord | null;
   initialAspect: AspectSpec;
+  initialKeyword?: KeywordSlug;
+  initialCoverStyle?: CoverStyleKey;
+  initialViewMode?: 'deck' | 'infographic';
+  initialBranding?: boolean;
+  initialTopic?: string;
   initialColorOverrides?: PaletteColorOverrides;
   onColorsChange?: (brandKey: string, next: PaletteColorOverrides) => void;
   onSaveCustomColors?: (
@@ -46,6 +52,11 @@ interface ThemePreviewModalProps {
 export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
   theme,
   initialAspect,
+  initialKeyword,
+  initialCoverStyle,
+  initialViewMode,
+  initialBranding = true,
+  initialTopic = '',
   initialColorOverrides,
   onColorsChange,
   onSaveCustomColors,
@@ -58,22 +69,41 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
   const [keywordSlug, setKeywordSlug] = useState<KeywordSlug>('explainer');
   const [coverStyle, setCoverStyle] = useState<CoverStyleKey>('hero');
   const [brandingEnabled, setBrandingEnabled] = useState(true);
+  const [topicText, setTopicText] = useState('');
   const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
 
   useEffect(() => {
     if (!theme) return;
     setAspect(initialAspect);
-    setKeywordSlug((theme.recommended_keywords?.[0] as KeywordSlug) || 'explainer');
-    setCoverStyle(theme.active_cover_style === 'custom' ? 'hero' : theme.active_cover_style || 'hero');
+    setKeywordSlug(initialKeyword || (theme.recommended_keywords?.[0] as KeywordSlug) || 'explainer');
+    setCoverStyle(
+      initialCoverStyle && initialCoverStyle !== 'custom'
+        ? initialCoverStyle
+        : theme.active_cover_style === 'custom'
+        ? 'hero'
+        : theme.active_cover_style || 'hero'
+    );
+    setBrandingEnabled(initialBranding);
+    setTopicText(initialTopic || '');
     setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
-    setViewMode('deck');
-    setSlideIdx(1);
-  }, [theme, initialAspect, initialColorOverrides]);
+    setViewMode(initialViewMode || 'deck');
+    setSlideIdx(initialViewMode === 'deck' && initialCoverStyle ? 0 : 1);
+  }, [
+    theme,
+    initialAspect,
+    initialKeyword,
+    initialCoverStyle,
+    initialViewMode,
+    initialBranding,
+    initialTopic,
+    initialColorOverrides,
+  ]);
 
   const { payload, deckSvgs, infographicSvg } = useMemo(() => {
     if (!theme) return { payload: null, deckSvgs: [], infographicSvg: '' };
     const p = buildTopicPayload({
       keywordSlug,
+      topic: topicText.trim() || undefined,
       slideCount: 10,
       includeCover: true,
       variantKey: 'editorial-signature',
@@ -121,7 +151,7 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
       bgDataUri: theme.slide_bg_url || null,
     });
     return { payload: p, deckSvgs: deck, infographicSvg: info };
-  }, [theme, keywordSlug, coverStyle, aspect, brandingEnabled, colorOverrides]);
+  }, [theme, keywordSlug, topicText, coverStyle, aspect, brandingEnabled, colorOverrides]);
 
   if (!theme || !payload) return null;
 
@@ -141,6 +171,7 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
     coverStyle,
     brandingEnabled,
     aspect,
+    topic: topicText.trim() || undefined,
     slideIdx: viewMode === 'deck' ? safeIdx : 0,
     colors: colorOverrides,
   });
@@ -304,6 +335,20 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
             <p className="lg:hidden text-xs text-slate-600 dark:text-zinc-400">
               {theme.description}
             </p>
+
+            {/* Optional Topic Title */}
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                <Type className="w-3 h-3" /> Test Custom Topic (Optional)
+              </label>
+              <input
+                type="text"
+                value={topicText}
+                onChange={(e) => setTopicText(e.target.value)}
+                placeholder={`Default sample: ${payload.topic}`}
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+              />
+            </div>
 
             {/* Live Sample Controls: Keyword & Cover Style & Chrome */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
