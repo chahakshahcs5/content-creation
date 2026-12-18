@@ -61,3 +61,6 @@ output/
 *.pptx
 templates/modes/pptx/
 templates/modes/previews/
+
+# Vercel local links
+.vercel/
