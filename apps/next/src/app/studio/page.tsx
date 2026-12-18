@@ -868,41 +868,9 @@ function StudioWorkspace() {
                             cover: p.cover ? { ...p.cover, subtitle: e.target.value } : null,
                           }))
                         }
-                        placeholder="Cover subtitle"
+                        placeholder="Cover subtitle (what this presentation is about)"
                         className="w-full p-3 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                       />
-                      <div className="grid grid-cols-3 gap-2">
-                        {payload.cover.metrics.map((m, mi) => (
-                          <div key={mi} className="space-y-1">
-                            <input
-                              type="text"
-                              value={m.value}
-                              onChange={(e) =>
-                                setPayload((p) => {
-                                  if (!p.cover) return p;
-                                  const next = [...p.cover.metrics];
-                                  next[mi] = { ...next[mi], value: e.target.value };
-                                  return { ...p, cover: { ...p.cover, metrics: next } };
-                                })
-                              }
-                              className="w-full px-2 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                            />
-                            <input
-                              type="text"
-                              value={m.label}
-                              onChange={(e) =>
-                                setPayload((p) => {
-                                  if (!p.cover) return p;
-                                  const next = [...p.cover.metrics];
-                                  next[mi] = { ...next[mi], label: e.target.value };
-                                  return { ...p, cover: { ...p.cover, metrics: next } };
-                                })
-                              }
-                              className="w-full px-2 py-1 rounded-lg text-[11px] bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                            />
-                          </div>
-                        ))}
-                      </div>
                     </div>
                   ) : safeSlideIdx === svgs.length - 1 ? (
                     /* Closing slide editor */

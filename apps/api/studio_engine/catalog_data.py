@@ -31,9 +31,9 @@ INFOGRAPHIC_VARIANTS: List[Dict[str, str]] = [
 ]
 
 COVER_STYLES: List[Dict[str, str]] = [
-    {"key": "hero", "name": "Hero Visual", "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics."},
-    {"key": "split", "name": "Editorial Split", "description": "Accent focal frame with structured kicker, topic headline, and highlight pills."},
-    {"key": "spotlight", "name": "Spotlight Hook", "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop."},
+    {"key": "hero", "name": "Minimal Title", "description": "Airy presentation title slide with commanding typography, generous breathing room, and pure atmosphere."},
+    {"key": "split", "name": "Two-Tone Split", "description": "Vibrant gradient poster panel paired with clean editorial contrast and architectural geometry."},
+    {"key": "spotlight", "name": "Framed Poster", "description": "Gallery-matte poster frame with focused headline, crisp subtitle, and subtle abstract motif."},
 ]
 
 
@@ -1285,9 +1285,9 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
             })
 
         _cover_vibe_desc = {
-            "hero": f"Bespoke {kw['name']} cover featuring '{kw['visualMotif'].replace('_', ' ')}' motif art and dynamic metrics.",
-            "split": f"High-contrast color-blocked {kw['name']} masthead split paired with keyword schematic visual.",
-            "spotlight": f"Oversized headline metric hook ('{kw['sampleData']['heroMetric']['value']}') leading into {kw['name']} preview art.",
+            "hero": f"Clean {kw['name']} presentation cover with minimal typography and '{kw['visualMotif'].replace('_', ' ')}' atmosphere.",
+            "split": f"Modern two-tone gradient {kw['name']} poster cover with crisp headline contrast.",
+            "spotlight": f"Framed gallery poster cover highlighting what your {kw['name']} deck is about.",
         }
         for cs in COVER_STYLES:
             covers.append({

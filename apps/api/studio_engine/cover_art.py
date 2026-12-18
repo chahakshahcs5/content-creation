@@ -93,7 +93,7 @@ def render_cover_decor(slug: str, w: int, h: int, pal: Dict[str, str], s: float)
         parts.append(f'<rect x="{m + 6*s:.1f}" y="{m + 6*s:.1f}" width="{w - 2*(m + 6*s):.1f}" height="{h - 2*(m + 6*s):.1f}" fill="none" stroke="{_e(pal["hairline"])}" stroke-width="1"/>')
     elif decor == "az-index":
         for idx, ch in enumerate(["A", "B", "C", "D", "E", "F", "Z"]):
-            parts.append(f'<text x="{w - 26*s:.1f}" y="{h*(0.2 + idx*0.085):.1f}" font-size="{16*s:.1f}" font-weight="900" fill="{_e(pal["accent"] if idx == 0 else pal["muted"])}" fill-opacity="0.45" text-anchor="middle" font-family="Segoe UI, sans-serif">{ch}</text>')
+            parts.append(f'<text x="{w - 26*s:.1f}" y="{h*(0.2 + idx*0.085):.1f}" font-size="{16*s:.1f}" font-weight="900" fill="{_e(pal["accent"] if idx == 0 else pal["muted"])}" fill-opacity="0.18" text-anchor="middle" font-family="Segoe UI, sans-serif">{ch}</text>')
     elif decor == "watermark-q":
         parts.append(f'<text x="{w*0.88:.1f}" y="{h*0.36:.1f}" font-size="{270*s:.1f}" font-weight="900" fill="{_e(pal["accent"])}" fill-opacity="0.11" text-anchor="end" font-family="Segoe UI, sans-serif">?</text>')
     elif decor == "perforated":
@@ -202,6 +202,73 @@ def render_cover_decor(slug: str, w: int, h: int, pal: Dict[str, str], s: float)
         parts.append(f'<text x="{w - 38*s:.1f}" y="{h*0.25:.1f}" font-size="{86*s:.1f}" font-weight="900" fill="{_e(pal["accent"])}" fill-opacity="0.14" text-anchor="end" font-family="Segoe UI, sans-serif">Q1</text>')
 
     return "".join(parts)
+
+
+def render_cover_abstract_art(
+    *,
+    composition: str,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    pal: Dict[str, str],
+    s: float,
+    opacity: float = 1.0,
+) -> str:
+    """Pure vector architectural & atmospheric artwork for covers (zero data/charts/text)."""
+    cx = x + w * 0.5
+    cy = y + h * 0.5
+    u = min(w, h)
+    gold = pal.get("gold", pal["accent"])
+    shapes: List[str] = []
+
+    if composition == "monument-stat":
+        bw = min(w * 0.16, 74.0 * s)
+        gap = bw * 0.35
+        total_w = bw * 4 + gap * 3
+        sx = cx - total_w / 2
+        shapes.append(f'<ellipse cx="{cx:.1f}" cy="{cy + u*0.18:.1f}" rx="{w*0.44:.1f}" ry="{u*0.13:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.32" stroke-width="{2.5*s:.1f}"/>')
+        for idx, hf in enumerate((0.36, 0.54, 0.78, 0.62)):
+            bh = u * 0.74 * hf
+            bx = sx + idx * (bw + gap)
+            by = cy + u * 0.34 - bh
+            col = pal["accent"] if idx == 2 else (pal["secondary"] if idx == 3 else pal["surfaceBg"])
+            op = 0.85 if idx == 2 else (0.68 if idx == 3 else 0.9)
+            shapes.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="{bw*0.28:.1f}" fill="{_e(col)}" fill-opacity="{op}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
+    elif composition == "kinetic-track":
+        x1, y1 = x + w * 0.12, y + h * 0.78
+        x2, y2 = x + w * 0.88, y + h * 0.22
+        shapes.append(f'<path d="M{x1:.1f} {y1:.1f} C{x + w*0.42:.1f} {y1:.1f} {x + w*0.56:.1f} {y2:.1f} {x2:.1f} {y2:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="{6*s:.1f}" stroke-linecap="round"/>')
+        shapes.append(f'<path d="M{x1:.1f} {y1 - 24*s:.1f} C{x + w*0.38:.1f} {y1 - 24*s:.1f} {x + w*0.52:.1f} {y2 - 24*s:.1f} {x2:.1f} {y2 - 24*s:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.45" stroke-width="{3*s:.1f}" stroke-dasharray="10 8"/>')
+        for px, py, r, col in ((x1, y1, 12*s, pal["secondary"]), (cx, cy, 18*s, pal["accent"]), (x2, y2, 14*s, gold)):
+            shapes.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r*1.55:.1f}" fill="{_e(col)}" fill-opacity="0.18"/>')
+            shapes.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{_e(col)}"/>')
+    elif composition == "color-clash":
+        r = u * 0.27
+        shapes.append(f'<circle cx="{cx - r*0.52:.1f}" cy="{cy - r*0.14:.1f}" r="{r:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.72"/>')
+        shapes.append(f'<circle cx="{cx + r*0.52:.1f}" cy="{cy + r*0.14:.1f}" r="{r:.1f}" fill="{_e(pal["secondary"])}" fill-opacity="0.68"/>')
+        shapes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r*0.36:.1f}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="{2.5*s:.1f}"/>')
+    elif composition == "centered-serif":
+        for idx, f in enumerate((0.42, 0.31, 0.20)):
+            shapes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{u*f:.1f}" fill="none" stroke="{_e(gold if idx == 1 else pal["accent"])}" stroke-opacity="{0.22 if idx == 0 else 0.42}" stroke-width="{2.5 if idx == 1 else 1.5:.1f}"/>')
+        d = u * 0.11
+        shapes.append(f'<polygon points="{cx:.1f},{cy - d:.1f} {cx + d:.1f},{cy:.1f} {cx:.1f},{cy + d:.1f} {cx - d:.1f},{cy:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.78"/>')
+    elif composition == "tactile-cards":
+        cw = min(w * 0.62, 240.0 * s)
+        ch = min(h * 0.66, 280.0 * s)
+        bx, by = cx - cw / 2, cy - ch / 2
+        shapes.append(f'<g transform="rotate(-8 {cx:.1f} {cy:.1f})"><rect x="{bx:.1f}" y="{by:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="24" fill="{_e(pal["secondary"])}" fill-opacity="0.34" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/></g>')
+        shapes.append(f'<g transform="rotate(6 {cx:.1f} {cy:.1f})"><rect x="{bx:.1f}" y="{by:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="24" fill="{_e(pal["accent"])}" fill-opacity="0.72"/></g>')
+        shapes.append(f'<circle cx="{cx + cw*0.18:.1f}" cy="{cy - ch*0.16:.1f}" r="{26*s:.1f}" fill="#FFFFFF" fill-opacity="0.36"/>')
+    else:
+        r = u * 0.34
+        shapes.append(f'<circle cx="{cx + u*0.16:.1f}" cy="{cy - u*0.14:.1f}" r="{r*0.72:.1f}" fill="{_e(pal["secondary"])}" fill-opacity="0.35"/>')
+        shapes.append(f'<rect x="{cx - u*0.32:.1f}" y="{cy - u*0.24:.1f}" width="{u*0.56:.1f}" height="{u*0.68:.1f}" rx="{u*0.28:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.76"/>')
+        shapes.append(f'<rect x="{cx - u*0.12:.1f}" y="{cy + u*0.04:.1f}" width="{u*0.44:.1f}" height="{u*0.38:.1f}" rx="{u*0.18:.1f}" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.88" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+        shapes.append(f'<circle cx="{cx + u*0.1:.1f}" cy="{cy + u*0.23:.1f}" r="{14*s:.1f}" fill="{_e(gold)}"/>')
+
+    inner = "".join(shapes)
+    return f'<g opacity="{opacity:.2f}">{inner}</g>' if opacity < 1.0 else inner
 
 
 def render_keyword_cover_art(

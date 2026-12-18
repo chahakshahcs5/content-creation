@@ -168,7 +168,7 @@ export function renderCoverDecor(
       const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'Z'];
       letters.forEach((ch, idx) => {
         const y = h * (0.2 + idx * 0.085);
-        parts.push(`<text x="${(w - 26 * s).toFixed(1)}" y="${y.toFixed(1)}" font-size="${(16 * s).toFixed(1)}" font-weight="900" fill="${esc(idx === 0 ? pal.accent : pal.muted)}" fill-opacity="0.45" text-anchor="middle" font-family="Segoe UI, sans-serif">${ch}</text>`);
+        parts.push(`<text x="${(w - 26 * s).toFixed(1)}" y="${y.toFixed(1)}" font-size="${(16 * s).toFixed(1)}" font-weight="900" fill="${esc(idx === 0 ? pal.accent : pal.muted)}" fill-opacity="0.18" text-anchor="middle" font-family="Segoe UI, sans-serif">${ch}</text>`);
       });
       break;
     }
@@ -360,6 +360,86 @@ export function renderCoverDecor(
   }
 
   return parts.join('');
+}
+
+export function renderCoverAbstractArt(opts: {
+  composition: CoverComposition;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  pal: Pal;
+  s: number;
+  opacity?: number;
+}): string {
+  const { composition, x, y, w, h, pal, s, opacity = 1 } = opts;
+  const cx = x + w * 0.5;
+  const cy = y + h * 0.5;
+  const u = Math.min(w, h);
+  const gold = pal.gold || pal.accent;
+  const shapes: string[] = [];
+
+  if (composition === 'monument-stat') {
+    const bw = Math.min(w * 0.16, 74 * s);
+    const gap = bw * 0.35;
+    const totalW = bw * 4 + gap * 3;
+    const sx = cx - totalW / 2;
+    const heights = [0.36, 0.54, 0.78, 0.62];
+    shapes.push(`<ellipse cx="${cx.toFixed(1)}" cy="${(cy + u * 0.18).toFixed(1)}" rx="${(w * 0.44).toFixed(1)}" ry="${(u * 0.13).toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.32" stroke-width="${(2.5 * s).toFixed(1)}"/>`);
+    heights.forEach((hf, idx) => {
+      const bh = u * 0.74 * hf;
+      const bx = sx + idx * (bw + gap);
+      const by = cy + u * 0.34 - bh;
+      const col = idx === 2 ? pal.accent : idx === 3 ? pal.secondary : pal.surfaceBg;
+      const op = idx >= 2 ? (idx === 2 ? 0.85 : 0.68) : 0.9;
+      shapes.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bw * 0.28).toFixed(1)}" fill="${esc(col)}" fill-opacity="${op}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
+    });
+  } else if (composition === 'kinetic-track') {
+    const x1 = x + w * 0.12;
+    const y1 = y + h * 0.78;
+    const x2 = x + w * 0.88;
+    const y2 = y + h * 0.22;
+    shapes.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x + w * 0.42).toFixed(1)} ${y1.toFixed(1)} ${(x + w * 0.56).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${(6 * s).toFixed(1)}" stroke-linecap="round"/>`);
+    shapes.push(`<path d="M${x1.toFixed(1)} ${(y1 - 24 * s).toFixed(1)} C${(x + w * 0.38).toFixed(1)} ${(y1 - 24 * s).toFixed(1)} ${(x + w * 0.52).toFixed(1)} ${(y2 - 24 * s).toFixed(1)} ${x2.toFixed(1)} ${(y2 - 24 * s).toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.45" stroke-width="${(3 * s).toFixed(1)}" stroke-dasharray="10 8"/>`);
+    [
+      { px: x1, py: y1, r: 12 * s, col: pal.secondary },
+      { px: cx, py: cy, r: 18 * s, col: pal.accent },
+      { px: x2, py: y2, r: 14 * s, col: gold },
+    ].forEach((pt) => {
+      shapes.push(`<circle cx="${pt.px.toFixed(1)}" cy="${pt.py.toFixed(1)}" r="${(pt.r * 1.55).toFixed(1)}" fill="${esc(pt.col)}" fill-opacity="0.18"/>`);
+      shapes.push(`<circle cx="${pt.px.toFixed(1)}" cy="${pt.py.toFixed(1)}" r="${pt.r.toFixed(1)}" fill="${esc(pt.col)}"/>`);
+    });
+  } else if (composition === 'color-clash') {
+    const r = u * 0.27;
+    shapes.push(`<circle cx="${(cx - r * 0.52).toFixed(1)}" cy="${(cy - r * 0.14).toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.72"/>`);
+    shapes.push(`<circle cx="${(cx + r * 0.52).toFixed(1)}" cy="${(cy + r * 0.14).toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(pal.secondary)}" fill-opacity="0.68"/>`);
+    shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.36).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="${(2.5 * s).toFixed(1)}"/>`);
+  } else if (composition === 'centered-serif') {
+    [0.42, 0.31, 0.20].forEach((f, idx) => {
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(u * f).toFixed(1)}" fill="none" stroke="${esc(idx === 1 ? gold : pal.accent)}" stroke-opacity="${idx === 0 ? 0.22 : 0.42}" stroke-width="${(idx === 1 ? 2.5 : 1.5).toFixed(1)}"/>`);
+    });
+    const d = u * 0.11;
+    shapes.push(`<polygon points="${cx.toFixed(1)},${(cy - d).toFixed(1)} ${(cx + d).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + d).toFixed(1)} ${(cx - d).toFixed(1)},${cy.toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.78"/>`);
+  } else if (composition === 'tactile-cards') {
+    const cw = Math.min(w * 0.62, 240 * s);
+    const ch = Math.min(h * 0.66, 280 * s);
+    const bx = cx - cw / 2;
+    const by = cy - ch / 2;
+    shapes.push(`<g transform="rotate(-8 ${cx.toFixed(1)} ${cy.toFixed(1)})"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="24" fill="${esc(pal.secondary)}" fill-opacity="0.34" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/></g>`);
+    shapes.push(`<g transform="rotate(6 ${cx.toFixed(1)} ${cy.toFixed(1)})"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="24" fill="${esc(pal.accent)}" fill-opacity="0.72"/></g>`);
+    shapes.push(`<circle cx="${(cx + cw * 0.18).toFixed(1)}" cy="${(cy - ch * 0.16).toFixed(1)}" r="${(26 * s).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.36"/>`);
+  } else {
+    // hero-editorial: layered architectural arches & luminous orb
+    const r = u * 0.34;
+    shapes.push(`<circle cx="${(cx + u * 0.16).toFixed(1)}" cy="${(cy - u * 0.14).toFixed(1)}" r="${(r * 0.72).toFixed(1)}" fill="${esc(pal.secondary)}" fill-opacity="0.35"/>`);
+    shapes.push(`<rect x="${(cx - u * 0.32).toFixed(1)}" y="${(cy - u * 0.24).toFixed(1)}" width="${(u * 0.56).toFixed(1)}" height="${(u * 0.68).toFixed(1)}" rx="${(u * 0.28).toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.76"/>`);
+    shapes.push(`<rect x="${(cx - u * 0.12).toFixed(1)}" y="${(cy + u * 0.04).toFixed(1)}" width="${(u * 0.44).toFixed(1)}" height="${(u * 0.38).toFixed(1)}" rx="${(u * 0.18).toFixed(1)}" fill="${esc(pal.surfaceBg)}" fill-opacity="0.88" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
+    shapes.push(`<circle cx="${(cx + u * 0.1).toFixed(1)}" cy="${(cy + u * 0.23).toFixed(1)}" r="${(14 * s).toFixed(1)}" fill="${esc(gold)}"/>`);
+  }
+
+  return opacity < 1
+    ? `<g opacity="${opacity.toFixed(2)}">${shapes.join('')}</g>`
+    : shapes.join('');
 }
 
 export function renderKeywordCoverArt(opts: {

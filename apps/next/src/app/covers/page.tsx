@@ -281,9 +281,9 @@ export default function CoversExplorePage() {
                 className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">All Styles</option>
-                <option value="hero">Hero Visual</option>
-                <option value="split">Editorial Split</option>
-                <option value="spotlight">Spotlight Hook</option>
+                <option value="hero">Minimal Title</option>
+                <option value="split">Two-Tone Split</option>
+                <option value="spotlight">Framed Poster</option>
                 <option value="custom">Custom Uploaded</option>
               </select>
 
