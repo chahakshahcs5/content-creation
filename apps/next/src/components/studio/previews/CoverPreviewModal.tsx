@@ -188,7 +188,7 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         className={`${
           isFullscreen
-            ? 'w-[98vw] max-w-none h-[96dvh] max-h-[96dvh]'
+            ? 'w-[calc(100vw-1rem)] sm:w-[calc(100vw-2.5rem)] max-w-none h-[calc(100dvh-1rem)] sm:h-[calc(100dvh-2.5rem)] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2.5rem)]'
             : 'w-full max-w-6xl max-h-[92dvh]'
         } bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row`}
       >
@@ -231,7 +231,7 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
           </div>
 
           <div className="flex-1 flex items-center justify-center min-h-[220px] sm:min-h-[260px] py-2">
-            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-2xl' : isFullscreen ? 'w-full max-w-[420px] sm:max-w-[520px]' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
+            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-2xl' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
               <SvgCanvas svg={svg} aspect={aspect} />
             </div>
           </div>
