@@ -287,7 +287,7 @@ export default function GalleryPage() {
 
           {/* Category & Keyword Dropdowns + Color & Ratio controls */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <select
                 value={categoryFilter}
                 aria-label="Filter by category"
@@ -296,7 +296,7 @@ export default function GalleryPage() {
                   setKeywordFilter('all');
                   setPage(1);
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">All 5 Categories</option>
                 {CATEGORIES.map((c) => (
@@ -313,7 +313,7 @@ export default function GalleryPage() {
                   setKeywordFilter(e.target.value as 'all' | KeywordSlug);
                   setPage(1);
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">
                   {categoryFilter === 'all'

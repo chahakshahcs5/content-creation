@@ -262,7 +262,7 @@ export default function CoversExplorePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <select
                 value={categoryFilter}
                 onChange={(e) => {
@@ -270,7 +270,7 @@ export default function CoversExplorePage() {
                   setKeywordFilter('all');
                   setPage(1);
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">All Categories</option>
                 {CATEGORIES.map((c) => (
@@ -286,7 +286,7 @@ export default function CoversExplorePage() {
                   setKeywordFilter(e.target.value as 'all' | KeywordSlug);
                   setPage(1);
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">All 37 Keywords</option>
                 {KEYWORDS.map((k) => (
@@ -302,7 +302,7 @@ export default function CoversExplorePage() {
                   setStyleFilter(e.target.value as 'all' | CoverStyleKey);
                   setPage(1);
                 }}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="all">All 6 Styles</option>
                 {COVER_STYLES.map((cs) => (
@@ -316,7 +316,7 @@ export default function CoversExplorePage() {
               <select
                 value={themeKey}
                 onChange={(e) => setThemeKey(e.target.value)}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="auto">Theme: Auto (Keyword Signature Vibe)</option>
                 {themes.map((t) => (

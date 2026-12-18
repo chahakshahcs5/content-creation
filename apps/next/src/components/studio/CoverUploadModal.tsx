@@ -70,7 +70,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSubmit}
-        className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl p-6 space-y-4"
+        className="w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl p-4 sm:p-6 space-y-4"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">

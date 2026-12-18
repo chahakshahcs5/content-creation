@@ -863,7 +863,7 @@ function StudioWorkspace() {
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   1. Output Type
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   {([
                     { v: 'ppt', l: 'PPT (10–20)', icon: Layers },
                     { v: 'infographic', l: 'Infographic', icon: ImageIcon },
@@ -881,14 +881,14 @@ function StudioWorkspace() {
                           setVariantKey('editorial-signature');
                         }
                       }}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 transition-all ${
+                      className={`py-2.5 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold border flex items-center justify-center gap-1 sm:gap-1.5 transition-all ${
                         kind === v
                           ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
                           : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10'
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{l}</span>
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{l}</span>
                     </button>
                   ))}
                 </div>
@@ -899,13 +899,13 @@ function StudioWorkspace() {
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   2. Topic &amp; Input Notes (Auto-Generates Slides)
                 </label>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={topicInput}
                     onChange={(e) => setTopicInput(e.target.value)}
                     placeholder="Enter any topic (e.g. 'Myth vs Fact on Solar Rooftops')"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   />
                   <button
                     type="button"
@@ -1350,7 +1350,7 @@ function StudioWorkspace() {
                   </div>
                   <div className="space-y-2 max-h-52 overflow-y-auto">
                     {payload.infographic.pillars.map((pil, idx) => (
-                      <div key={idx} className="grid grid-cols-3 gap-2">
+                      <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <input
                           type="text"
                           value={pil.title}
@@ -1373,7 +1373,7 @@ function StudioWorkspace() {
                               return { ...p, infographic: { ...p.infographic, pillars: next } };
                             })
                           }
-                          className="col-span-2 px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                          className="sm:col-span-2 px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                         />
                       </div>
                     ))}
@@ -1396,7 +1396,7 @@ function StudioWorkspace() {
                     Explore Covers →
                   </Link>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {([
                     { v: 'dynamic', l: 'Dynamic Cover' },
                     { v: 'custom', l: 'Custom Upload' },

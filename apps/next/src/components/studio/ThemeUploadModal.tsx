@@ -198,19 +198,29 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSave}
-        className="w-full max-w-4xl max-h-[92vh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col md:flex-row"
+        className="w-full max-w-4xl max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row"
       >
-        <div className="md:w-[44%] bg-stone-100 dark:bg-zinc-950 p-5 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-stone-200 dark:border-white/10">
+        <div className="md:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-stone-200 dark:border-white/10">
+          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <Palette className="w-4 h-4 text-rose-600 dark:text-pink-400" />
+            <span>Upload Background &amp; Brand Theme</span>
+          </h2>
+          <button type="button" onClick={onClose} className="p-1.5 rounded-full bg-stone-100 dark:bg-zinc-800">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="md:w-[44%] bg-stone-100 dark:bg-zinc-950 p-4 sm:p-5 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-stone-200 dark:border-white/10 shrink-0 md:shrink">
           <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-3">
             Live Template Layer Preview
           </div>
-          <div className="w-full max-w-[290px]">
+          <div className="w-full max-w-[230px] sm:max-w-[290px]">
             <SvgCanvas svg={previewSvg} aspect={resolveAspectSpec('4:5')} />
           </div>
         </div>
 
-        <div className="md:w-[56%] p-5 sm:p-6 overflow-y-auto space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="md:w-[56%] p-4 sm:p-6 md:overflow-y-auto space-y-4">
+          <div className="hidden md:flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <Palette className="w-5 h-5 text-rose-600 dark:text-pink-400" />
               <span>Upload Background &amp; Brand Theme</span>

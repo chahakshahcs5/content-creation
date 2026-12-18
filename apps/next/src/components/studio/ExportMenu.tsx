@@ -77,7 +77,7 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({
               type="button"
               disabled={Boolean(exporting)}
               onClick={() => handleExport(item.format)}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all disabled:opacity-60 ${
+              className={`flex items-center gap-2 px-2.5 sm:px-3 py-2.5 rounded-xl border text-left transition-all disabled:opacity-60 ${
                 item.highlight
                   ? 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800 dark:bg-gradient-to-r dark:from-pink-600 dark:to-purple-600 dark:border-pink-500/40'
                   : 'bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-zinc-800'
@@ -89,7 +89,7 @@ export const ExportMenu: React.FC<ExportMenuProps> = ({
                 <Icon className="w-4 h-4 shrink-0 opacity-85" />
               )}
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold truncate">{item.label}</div>
+                <div className="text-[11px] sm:text-xs font-bold truncate">{item.label}</div>
                 {!compact && <div className="text-[10px] opacity-75 truncate">{item.sub}</div>}
               </div>
               <Download className="w-3.5 h-3.5 opacity-60 shrink-0 hidden sm:block" />

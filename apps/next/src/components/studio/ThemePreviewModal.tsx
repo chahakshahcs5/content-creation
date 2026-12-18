@@ -161,10 +161,30 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-6xl max-h-[94vh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col lg:flex-row"
+        className="w-full max-w-6xl max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row"
       >
+        {/* Sticky Mobile Header */}
+        <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-3 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-stone-200 dark:border-white/10">
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400 truncate">
+              {theme.polarity} · {theme.style_family}
+            </div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              {theme.name}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close theme preview"
+            className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
         {/* Left: Live Rendered Preview across Cover, Slides, and Infographic */}
-        <div className="lg:w-[50%] bg-stone-100 dark:bg-zinc-950 p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-white/10 overflow-y-auto">
+        <div className="lg:w-[50%] bg-stone-100 dark:bg-zinc-950 p-3.5 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-white/10 lg:overflow-y-auto shrink-0 lg:shrink">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {quickSlides.map((q) => (
@@ -201,8 +221,8 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
             </span>
           </div>
 
-          <div className="relative flex-1 flex items-center justify-center min-h-[260px] py-2">
-            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-xl' : 'w-full max-w-[360px]'}>
+          <div className="relative flex-1 flex items-center justify-center min-h-[220px] sm:min-h-[260px] py-2">
+            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-xl' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
               {activeSvgs[safeIdx] && <SvgCanvas svg={activeSvgs[safeIdx]} aspect={aspect} />}
             </div>
 
@@ -248,9 +268,9 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
         </div>
 
         {/* Right: Palette Editor, Reset, Save & Studio Handoff */}
-        <div className="lg:w-[50%] p-4 sm:p-6 overflow-y-auto flex flex-col justify-between gap-4">
+        <div className="lg:w-[50%] p-4 sm:p-6 lg:overflow-y-auto flex flex-col justify-between gap-4">
           <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3">
+            <div className="hidden lg:flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">
@@ -281,6 +301,9 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
+            <p className="lg:hidden text-xs text-slate-600 dark:text-zinc-400">
+              {theme.description}
+            </p>
 
             {/* Live Sample Controls: Keyword & Cover Style & Chrome */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

@@ -183,10 +183,30 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-6xl max-h-[94vh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col lg:flex-row"
+        className="w-full max-w-6xl max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row"
       >
+        {/* Sticky Mobile Header */}
+        <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-3 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-stone-200 dark:border-white/10">
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400 truncate">
+              {cover.keyword_name} · Live Cover Preview
+            </div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              {cover.name}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close cover preview"
+            className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
         {/* Left: Live Cover Preview */}
-        <div className="lg:w-[48%] bg-stone-100 dark:bg-zinc-950 p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-white/10 overflow-y-auto">
+        <div className="lg:w-[48%] bg-stone-100 dark:bg-zinc-950 p-3.5 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-white/10 lg:overflow-y-auto shrink-0 lg:shrink">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300">
@@ -203,8 +223,8 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
             </span>
           </div>
 
-          <div className="flex-1 flex items-center justify-center min-h-[260px] py-2">
-            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-xl' : 'w-full max-w-[360px]'}>
+          <div className="flex-1 flex items-center justify-center min-h-[220px] sm:min-h-[260px] py-2">
+            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-xl' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
               <SvgCanvas svg={svg} aspect={aspect} />
             </div>
           </div>
@@ -235,9 +255,9 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
         </div>
 
         {/* Right: Color Picker, Text & Export Controls */}
-        <div className="lg:w-[52%] p-4 sm:p-6 overflow-y-auto flex flex-col justify-between gap-4">
+        <div className="lg:w-[52%] p-4 sm:p-6 lg:overflow-y-auto flex flex-col justify-between gap-4">
           <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3">
+            <div className="hidden lg:flex items-start justify-between gap-3">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
                   {cover.keyword_name} · Live Cover Preview
@@ -258,6 +278,9 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
+            <p className="lg:hidden text-xs text-slate-600 dark:text-zinc-400">
+              {cover.description}
+            </p>
 
             {/* Live Typography Content */}
             <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-2.5">
