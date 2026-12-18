@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Sparkles, LayoutTemplate } from 'lucide-react';
 import {
   COVER_STYLES,
@@ -207,6 +207,7 @@ export function CoverLayoutPicker({
   label,
 }: CoverLayoutPickerProps) {
   const keywordName = useMemo(() => getKeywordSpec(keywordSlug).name, [keywordSlug]);
+  const [hintKey, setHintKey] = useState<CoverStyleKey | null>(null);
 
   const { coreStyles, signatureStyles } = useMemo(() => {
     const core = COVER_STYLES.filter((s) => CORE_COVER_STYLE_KEYS.has(s.key));
@@ -248,7 +249,8 @@ export function CoverLayoutPicker({
                 key={cs.key}
                 type="button"
                 onClick={() => onChange(cs.key)}
-                title={cs.description}
+                onMouseEnter={() => setHintKey(cs.key)}
+                onFocus={() => setHintKey(cs.key)}
                 className={`group flex items-center gap-2 text-left rounded-xl border transition-all ${
                   compact ? 'px-2 py-1.5' : 'px-2.5 py-2'
                 } ${
@@ -296,7 +298,8 @@ export function CoverLayoutPicker({
                 key={cs.key}
                 type="button"
                 onClick={() => onChange(cs.key)}
-                title={edition?.description || cs.description}
+                onMouseEnter={() => setHintKey(cs.key)}
+                onFocus={() => setHintKey(cs.key)}
                 className={`group flex items-center gap-2 text-left rounded-xl border transition-all ${
                   compact ? 'px-2.5 py-1.5' : 'px-2.5 py-2'
                 } ${
@@ -319,6 +322,21 @@ export function CoverLayoutPicker({
           })}
         </div>
       </div>
+
+      {(() => {
+        const activeKey = hintKey || value;
+        const activeStyle = [...coreStyles, ...signatureStyles].find((st) => st.key === activeKey);
+        const edition = activeStyle ? getKeywordCoverEdition(keywordSlug, activeStyle.key) : null;
+        return (
+          <div className="min-h-[34px] rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200/80 dark:border-white/10 px-3 py-2 text-[11px] leading-snug text-slate-600 dark:text-zinc-400">
+            <span className="font-bold text-slate-800 dark:text-zinc-200">
+              {edition?.name || activeStyle?.name || 'Cover layout'}
+            </span>
+            {' · '}
+            {edition?.description || activeStyle?.description || 'Pick a cover layout to see what it is designed for.'}
+          </div>
+        );
+      })()}
     </div>
   );
 }
