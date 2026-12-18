@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { UploadCloud, X, Loader2, CheckCircle2, Image as ImageIcon } from 'lucide-react';
 import { KEYWORDS } from '@/lib/studio/catalog';
 import { createCustomCover, uploadStudioAsset } from '@/lib/studio/api';
+import { ModernSelect } from '../ModernSelect';
 import type { CoverTemplateRecord, KeywordSlug } from '@/types/studio';
 
 interface CoverUploadModalProps {
@@ -105,17 +106,19 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
           <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
             Tag Keyword
           </label>
-          <select
+          <ModernSelect
             value={keywordSlug}
-            onChange={(e) => setKeywordSlug(e.target.value as KeywordSlug)}
-            className="w-full px-3 py-2 rounded-xl text-sm bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-          >
-            {KEYWORDS.map((kw) => (
-              <option key={kw.slug} value={kw.slug}>
-                {kw.name} ({kw.categoryName})
-              </option>
-            ))}
-          </select>
+            ariaLabel="Tag Keyword"
+            fullWidth
+            searchable
+            searchPlaceholder="Search 37 keywords..."
+            onChange={(val) => setKeywordSlug(val as KeywordSlug)}
+            options={KEYWORDS.map((kw) => ({
+              value: kw.slug,
+              label: kw.name,
+              badge: kw.categoryName,
+            }))}
+          />
         </div>
 
         <label className="block p-5 rounded-2xl border-2 border-dashed border-stone-300 dark:border-white/15 hover:border-rose-400 cursor-pointer text-center bg-stone-50/70 dark:bg-zinc-950/50">

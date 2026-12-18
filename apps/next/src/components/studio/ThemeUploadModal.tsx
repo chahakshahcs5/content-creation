@@ -9,6 +9,7 @@ import { BUILTIN_THEMES, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { renderInnerSlideSvg } from '@/lib/studio/svg-builder';
 import { SvgCanvas } from './SvgCanvas';
+import { ModernSelect } from '../ModernSelect';
 import type {
   BrandThemeRecord,
   ThemeCardStyle,
@@ -358,20 +359,24 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
               <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                 Text Polarity
               </label>
-              <select
+              <ModernSelect
                 value={polarity}
-                onChange={(e) => {
-                  const next = e.target.value as ThemePolarity;
+                ariaLabel="Text Polarity"
+                fullWidth
+                size="sm"
+                searchable={false}
+                onChange={(val) => {
+                  const next = val as ThemePolarity;
                   setPolarity(next);
                   if (next === 'dark') setInkColor('#FFFFFF');
                   if (next === 'light') setInkColor('#0F2342');
                 }}
-                className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="auto">Auto</option>
-                <option value="light">Light BG (Dark Text)</option>
-                <option value="dark">Dark BG (Light Text)</option>
-              </select>
+                options={[
+                  { value: 'auto', label: 'Auto' },
+                  { value: 'light', label: 'Light BG (Dark Text)', dotColor: '#FAF5EB' },
+                  { value: 'dark', label: 'Dark BG (Light Text)', dotColor: '#0F172A' },
+                ]}
+              />
             </div>
           </div>
 
@@ -381,81 +386,99 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
                 <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                   Card Look
                 </label>
-                <select
+                <ModernSelect
                   value={cardStyle}
-                  onChange={(e) => setCardStyle(e.target.value as ThemeCardStyle)}
-                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  <option value="rounded">Classic Rounded</option>
-                  <option value="brutalist-shadow">Brutalist Shadow</option>
-                  <option value="glass-frost">Frosted Glass</option>
-                  <option value="editorial-flat">Editorial Flat</option>
-                  <option value="left-accent-bar">Left Accent Bar</option>
-                  <option value="notebook-ruled">Notebook Ruled</option>
-                  <option value="ticket-notch">Ticket Notch</option>
-                  <option value="double-frame">Museum Double</option>
-                </select>
+                  ariaLabel="Card Look"
+                  fullWidth
+                  size="sm"
+                  searchable={false}
+                  onChange={(val) => setCardStyle(val as ThemeCardStyle)}
+                  options={[
+                    { value: 'rounded', label: 'Classic Rounded' },
+                    { value: 'brutalist-shadow', label: 'Brutalist Shadow' },
+                    { value: 'glass-frost', label: 'Frosted Glass' },
+                    { value: 'editorial-flat', label: 'Editorial Flat' },
+                    { value: 'left-accent-bar', label: 'Left Accent Bar' },
+                    { value: 'notebook-ruled', label: 'Notebook Ruled' },
+                    { value: 'ticket-notch', label: 'Ticket Notch' },
+                    { value: 'double-frame', label: 'Museum Double' },
+                  ]}
+                />
               </div>
               <div>
                 <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                   Header Chrome
                 </label>
-                <select
+                <ModernSelect
                   value={chromeStyle}
-                  onChange={(e) => setChromeStyle(e.target.value as ThemeChromeStyle)}
-                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  <option value="pill-float">Floating Pills</option>
-                  <option value="classic">Classic Bar</option>
-                  <option value="minimal-clean">Minimal Clean</option>
-                  <option value="brutalist-box">Brutalist Box</option>
-                  <option value="magazine-masthead">Masthead Rules</option>
-                  <option value="terminal-hud">Terminal HUD</option>
-                  <option value="ribbon-split">Ribbon Split</option>
-                </select>
+                  ariaLabel="Header Chrome"
+                  fullWidth
+                  size="sm"
+                  searchable={false}
+                  onChange={(val) => setChromeStyle(val as ThemeChromeStyle)}
+                  options={[
+                    { value: 'pill-float', label: 'Floating Pills' },
+                    { value: 'classic', label: 'Classic Bar' },
+                    { value: 'minimal-clean', label: 'Minimal Clean' },
+                    { value: 'brutalist-box', label: 'Brutalist Box' },
+                    { value: 'magazine-masthead', label: 'Masthead Rules' },
+                    { value: 'terminal-hud', label: 'Terminal HUD' },
+                    { value: 'ribbon-split', label: 'Ribbon Split' },
+                  ]}
+                />
               </div>
               <div>
                 <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                   Typography
                 </label>
-                <select
+                <ModernSelect
                   value={fontStyle}
-                  onChange={(e) => setFontStyle(e.target.value as ThemeFontStyle)}
-                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  <option value="modern-sans">Modern Sans</option>
-                  <option value="editorial-serif">Editorial Serif</option>
-                  <option value="condensed-poster">Poster Bold</option>
-                  <option value="tech-mono">Tech Mono</option>
-                </select>
+                  ariaLabel="Typography"
+                  fullWidth
+                  size="sm"
+                  searchable={false}
+                  onChange={(val) => setFontStyle(val as ThemeFontStyle)}
+                  options={[
+                    { value: 'modern-sans', label: 'Modern Sans' },
+                    { value: 'editorial-serif', label: 'Editorial Serif' },
+                    { value: 'condensed-poster', label: 'Poster Bold' },
+                    { value: 'tech-mono', label: 'Tech Mono' },
+                  ]}
+                />
               </div>
               <div>
                 <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                   BG Texture
                 </label>
-                <select
+                <ModernSelect
                   value={pattern}
-                  onChange={(e) => setPattern(e.target.value as ThemePattern)}
-                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  <option value="gradient-mesh-aura">Aurora Aura</option>
-                  <option value="split-duotone">Split Color Block</option>
-                  <option value="notebook-grid">Ruled Notebook</option>
-                  <option value="retro-sunburst">Retro Sunburst</option>
-                  <option value="memphis-play">Memphis Confetti</option>
-                  <option value="newspaper-columns">Newsprint Cols</option>
-                  <option value="terminal-scan">Terminal CRT</option>
-                  <option value="risograph-grain">Risograph Print</option>
-                  <option value="comic-halftone">Comic Halftone</option>
-                  <option value="zen-waves">Zen Waves</option>
-                  <option value="celestial-orbit">Star Orbits</option>
-                  <option value="architect-draft">Drafting Ruler</option>
-                  <option value="botanical-arches">Botanical Arches</option>
-                  <option value="mosaic-checker">Mosaic Tiles</option>
-                  <option value="kinetic-stripe">Kinetic Stripes</option>
-                  <option value="ticket-stub">Ticket Stub</option>
-                  <option value="none">Clean Flat</option>
-                </select>
+                  ariaLabel="BG Texture"
+                  fullWidth
+                  size="sm"
+                  searchable
+                  searchPlaceholder="Search texture..."
+                  align="right"
+                  onChange={(val) => setPattern(val as ThemePattern)}
+                  options={[
+                    { value: 'gradient-mesh-aura', label: 'Aurora Aura' },
+                    { value: 'split-duotone', label: 'Split Color Block' },
+                    { value: 'notebook-grid', label: 'Ruled Notebook' },
+                    { value: 'retro-sunburst', label: 'Retro Sunburst' },
+                    { value: 'memphis-play', label: 'Memphis Confetti' },
+                    { value: 'newspaper-columns', label: 'Newsprint Cols' },
+                    { value: 'terminal-scan', label: 'Terminal CRT' },
+                    { value: 'risograph-grain', label: 'Risograph Print' },
+                    { value: 'comic-halftone', label: 'Comic Halftone' },
+                    { value: 'zen-waves', label: 'Zen Waves' },
+                    { value: 'celestial-orbit', label: 'Star Orbits' },
+                    { value: 'architect-draft', label: 'Drafting Ruler' },
+                    { value: 'botanical-arches', label: 'Botanical Arches' },
+                    { value: 'mosaic-checker', label: 'Mosaic Tiles' },
+                    { value: 'kinetic-stripe', label: 'Kinetic Stripes' },
+                    { value: 'ticket-stub', label: 'Ticket Stub' },
+                    { value: 'none', label: 'Clean Flat' },
+                  ]}
+                />
               </div>
             </div>
             <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-zinc-300 mb-1">

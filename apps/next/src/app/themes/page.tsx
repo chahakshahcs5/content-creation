@@ -28,6 +28,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
+import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -235,30 +236,34 @@ export default function ThemesExplorePage() {
                 ))}
               </div>
 
-              <select
+              <ModernSelect
                 value={styleFilter}
-                onChange={(e) => setStyleFilter(e.target.value)}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                {styleFamilies.map((st) => (
-                  <option key={st} value={st}>
-                    Style: {st === 'all' ? 'All Families' : st}
-                  </option>
-                ))}
-              </select>
+                ariaLabel="Filter by theme style family"
+                prefix="Style"
+                searchable={false}
+                onChange={setStyleFilter}
+                options={styleFamilies.map((st) => ({
+                  value: st,
+                  label: st === 'all' ? 'All Families' : st,
+                }))}
+              />
 
-              <select
+              <ModernSelect
                 value={keywordFilter}
-                onChange={(e) => setKeywordFilter(e.target.value as 'all' | KeywordSlug)}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">Recommended For: All 37 Keywords</option>
-                {KEYWORDS.map((k) => (
-                  <option key={k.slug} value={k.slug}>
-                    {k.name}
-                  </option>
-                ))}
-              </select>
+                ariaLabel="Filter themes by recommended keyword"
+                prefix="For"
+                searchable
+                searchPlaceholder="Search 37 keywords..."
+                onChange={(val) => setKeywordFilter(val as 'all' | KeywordSlug)}
+                options={[
+                  { value: 'all', label: 'All 37 Keywords' },
+                  ...KEYWORDS.map((k) => ({
+                    value: k.slug,
+                    label: `${k.num}. ${k.name}`,
+                    badge: k.categoryName,
+                  })),
+                ]}
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

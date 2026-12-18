@@ -14,6 +14,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import type { BrandThemeRecord } from '@/types/studio';
+import { ModernSelect } from '../ModernSelect';
 
 interface ThemePickerProps {
   themes: BrandThemeRecord[];
@@ -311,18 +312,18 @@ export const ThemePicker: React.FC<ThemePickerProps> = ({
               />
             </div>
 
-            <select
+            <ModernSelect
               value={familyFilter}
-              onChange={(e) => setFamilyFilter(e.target.value)}
-              aria-label="Filter theme style family"
-              className="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-semibold text-slate-700 dark:text-zinc-200"
-            >
-              {styleFamilies.map((fam) => (
-                <option key={fam} value={fam}>
-                  {fam === 'all' ? 'All Looks' : fam}
-                </option>
-              ))}
-            </select>
+              ariaLabel="Filter theme style family"
+              size="sm"
+              searchable={false}
+              align="right"
+              onChange={setFamilyFilter}
+              options={styleFamilies.map((fam) => ({
+                value: fam,
+                label: fam === 'all' ? 'All Looks' : fam,
+              }))}
+            />
           </div>
 
           {/* Polarity & Curated Filter Pills */}

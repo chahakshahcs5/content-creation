@@ -28,6 +28,7 @@ import {
 import type { Post, PostStatus, PostType } from '@/types';
 import { PostCard } from '@/components/PostCard';
 import { PostDetailModal } from '@/components/PostDetailModal';
+import { ModernSelect } from '@/components/ModernSelect';
 
 type StatusFilter = 'ALL' | PostStatus;
 type TypeFilter = 'ALL' | PostType;
@@ -438,20 +439,19 @@ function PostsGalleryContent() {
               />
             </label>
 
-            <label className="inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-black/20 dark:text-zinc-300">
-              <span className="text-slate-400 dark:text-zinc-500">Sort</span>
-              <select
-                value={sort}
-                onChange={(e) => handleSortChange(e.target.value as PostSort)}
-                className="cursor-pointer bg-transparent pr-1 text-xs font-semibold text-slate-800 focus:outline-none dark:text-white"
-              >
-                {SORT_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value} className="text-slate-900">
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ModernSelect
+              value={sort}
+              ariaLabel="Sort posts"
+              prefix="Sort"
+              size="sm"
+              searchable={false}
+              align="right"
+              onChange={(val) => handleSortChange(val as PostSort)}
+              options={SORT_OPTIONS.map((option) => ({
+                value: option.value,
+                label: option.label,
+              }))}
+            />
 
             {hasActiveFilters && (
               <button
@@ -602,20 +602,21 @@ function PostsGalleryContent() {
       {/* Pagination */}
       {!loading && meta.total > 0 && (
         <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white px-4 py-3 shadow-sm sm:flex-row dark:border-white/10 dark:bg-white/[0.03]">
-          <label className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
-            Rows per page
-            <select
-              value={perPage}
-              onChange={(e) => handlePerPageChange(Number(e.target.value))}
-              className="rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none dark:border-white/10 dark:bg-black/30 dark:text-white"
-            >
-              {PER_PAGE_OPTIONS.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
+            <span>Rows per page</span>
+            <ModernSelect
+              value={String(perPage)}
+              ariaLabel="Rows per page"
+              size="sm"
+              searchable={false}
+              buttonClassName="min-w-[74px]"
+              onChange={(val) => handlePerPageChange(Number(val))}
+              options={PER_PAGE_OPTIONS.map((n) => ({
+                value: String(n),
+                label: String(n),
+              }))}
+            />
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             <span className="hidden sm:inline mr-1 text-xs font-medium text-slate-500 dark:text-zinc-400">

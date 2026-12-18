@@ -54,6 +54,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
 import { ThemePicker } from '@/components/studio/ThemePicker';
+import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -930,10 +931,14 @@ function StudioWorkspace() {
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
                     Keyword (37 Modes)
                   </label>
-                  <select
+                  <ModernSelect
                     value={keywordSlug}
-                    onChange={(e) => {
-                      const next = e.target.value as KeywordSlug;
+                    ariaLabel="Select keyword mode"
+                    fullWidth
+                    searchable
+                    searchPlaceholder="Search 37 keywords..."
+                    onChange={(val) => {
+                      const next = val as KeywordSlug;
                       setKeywordSlug(next);
                       const matchedRec = KEYWORDS.find((k) => k.slug === next)?.recommendedThemes?.[0];
                       if (!initThemeParam && matchedRec && !customBgUrl) {
@@ -941,34 +946,32 @@ function StudioWorkspace() {
                       }
                       handleRebuildFromTopic(next, slideCount, coverMode, variantKey);
                     }}
-                    className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  >
-                    {KEYWORDS.map((k) => (
-                      <option key={k.slug} value={k.slug}>
-                        {String(k.num).padStart(2, '0')}. {k.name} — {k.categoryName}
-                      </option>
-                    ))}
-                  </select>
+                    options={KEYWORDS.map((k) => ({
+                      value: k.slug,
+                      label: `${String(k.num).padStart(2, '0')}. ${k.name}`,
+                      badge: k.categoryName,
+                    }))}
+                  />
                 </div>
 
                 <div>
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
                     Template Variant
                   </label>
-                  <select
+                  <ModernSelect
                     value={variantKey}
-                    onChange={(e) => {
-                      setVariantKey(e.target.value);
-                      setPayload((p) => ({ ...p, variantKey: e.target.value }));
+                    ariaLabel="Select template variant"
+                    fullWidth
+                    searchable={false}
+                    onChange={(val) => {
+                      setVariantKey(val);
+                      setPayload((p) => ({ ...p, variantKey: val }));
                     }}
-                    className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  >
-                    {(kind === 'infographic' ? INFOGRAPHIC_VARIANTS : PPT_VARIANTS).map((v) => (
-                      <option key={v.key} value={v.key}>
-                        {v.name}
-                      </option>
-                    ))}
-                  </select>
+                    options={(kind === 'infographic' ? INFOGRAPHIC_VARIANTS : PPT_VARIANTS).map((v) => ({
+                      value: v.key,
+                      label: v.name,
+                    }))}
+                  />
                 </div>
               </div>
 
@@ -1224,26 +1227,27 @@ function StudioWorkspace() {
                             <label className="text-[11px] font-bold text-slate-500 block mb-1">
                               Slide Layout
                             </label>
-                            <select
+                            <ModernSelect
                               value={activeInnerSlide.layout}
-                              onChange={(e) =>
+                              ariaLabel="Slide Layout"
+                              fullWidth
+                              searchable
+                              searchPlaceholder="Search layout..."
+                              onChange={(val) =>
                                 setPayload((p) => {
                                   const next = [...p.slides];
                                   next[innerSlideIndex] = {
                                     ...next[innerSlideIndex],
-                                    layout: e.target.value as SlideLayoutType,
+                                    layout: val as SlideLayoutType,
                                   };
                                   return { ...p, slides: next };
                                 })
                               }
-                              className="w-full px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                            >
-                              {SLIDE_LAYOUT_OPTIONS.map((opt) => (
-                                <option key={opt.value} value={opt.value}>
-                                  {opt.label}
-                                </option>
-                              ))}
-                            </select>
+                              options={SLIDE_LAYOUT_OPTIONS.map((opt) => ({
+                                value: opt.value,
+                                label: opt.label,
+                              }))}
+                            />
                           </div>
                           <div>
                             <label className="text-[11px] font-bold text-slate-500 block mb-1">
@@ -1652,15 +1656,18 @@ function StudioWorkspace() {
                     placeholder="@handle"
                     className="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   />
-                  <select
+                  <ModernSelect
                     value={polarity}
-                    onChange={(e) => setPolarity(e.target.value as ThemePolarity)}
-                    className="px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  >
-                    <option value="auto">Auto Mode</option>
-                    <option value="light">Force Light</option>
-                    <option value="dark">Force Dark</option>
-                  </select>
+                    ariaLabel="Text Polarity"
+                    fullWidth
+                    searchable={false}
+                    onChange={(val) => setPolarity(val as ThemePolarity)}
+                    options={[
+                      { value: 'auto', label: 'Auto Mode' },
+                      { value: 'light', label: 'Force Light', dotColor: '#FAF5EB' },
+                      { value: 'dark', label: 'Force Dark', dotColor: '#0F172A' },
+                    ]}
+                  />
                 </div>
 
                 <PaletteSwatchEditor

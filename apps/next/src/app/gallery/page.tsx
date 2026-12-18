@@ -29,6 +29,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
 import { ThemePicker } from '@/components/studio/ThemePicker';
+import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   buildColorQueryString,
@@ -289,44 +290,51 @@ export default function GalleryPage() {
           {/* Category & Keyword Dropdowns + Color & Ratio controls */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <select
+              <ModernSelect
                 value={categoryFilter}
-                aria-label="Filter by category"
-                onChange={(e) => {
-                  setCategoryFilter(e.target.value as 'all' | CategorySlug);
+                ariaLabel="Filter by category"
+                prefix="Category"
+                searchable={false}
+                onChange={(val) => {
+                  setCategoryFilter(val as 'all' | CategorySlug);
                   setKeywordFilter('all');
                   setPage(1);
                 }}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">All 5 Categories</option>
-                {CATEGORIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: 'all', label: 'All 5 Categories', badge: '37' },
+                  ...CATEGORIES.map((c) => ({
+                    value: c.slug,
+                    label: c.name,
+                    badge: String(KEYWORDS.filter((k) => k.categorySlug === c.slug).length),
+                  })),
+                ]}
+              />
 
-              <select
+              <ModernSelect
                 value={keywordFilter}
-                aria-label="Filter by keyword"
-                onChange={(e) => {
-                  setKeywordFilter(e.target.value as 'all' | KeywordSlug);
+                ariaLabel="Filter by keyword"
+                prefix="Keyword"
+                searchable
+                searchPlaceholder="Search 37 keywords..."
+                onChange={(val) => {
+                  setKeywordFilter(val as 'all' | KeywordSlug);
                   setPage(1);
                 }}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">
-                  {categoryFilter === 'all'
-                    ? `All ${KEYWORDS.length} Keywords`
-                    : `All Keywords (${visibleKeywords.length})`}
-                </option>
-                {visibleKeywords.map((kw) => (
-                  <option key={kw.slug} value={kw.slug}>
-                    {kw.num}. {kw.name}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  {
+                    value: 'all',
+                    label:
+                      categoryFilter === 'all'
+                        ? `All ${KEYWORDS.length} Keywords`
+                        : `All (${visibleKeywords.length})`,
+                  },
+                  ...visibleKeywords.map((kw) => ({
+                    value: kw.slug,
+                    label: `${kw.num}. ${kw.name}`,
+                    badge: kw.categoryName,
+                  })),
+                ]}
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -449,41 +457,6 @@ export default function GalleryPage() {
                 }`}
               >
                 {cat.name}
-              </button>
-            ))}
-          </div>
-
-          {/* Keyword Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => {
-                setKeywordFilter('all');
-                setPage(1);
-              }}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border ${
-                keywordFilter === 'all'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-stone-50 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10'
-              }`}
-            >
-              All Keywords
-            </button>
-            {visibleKeywords.map((kw) => (
-              <button
-                key={kw.slug}
-                type="button"
-                onClick={() => {
-                  setKeywordFilter(kw.slug);
-                  setPage(1);
-                }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 border transition-all ${
-                  keywordFilter === kw.slug
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-stone-50 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10 hover:border-indigo-300'
-                }`}
-              >
-                {kw.name}
               </button>
             ))}
           </div>

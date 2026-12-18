@@ -36,6 +36,7 @@ import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
 import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
 import { ThemePicker } from '@/components/studio/ThemePicker';
+import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -264,68 +265,75 @@ export default function CoversExplorePage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <select
+              <ModernSelect
                 value={categoryFilter}
-                onChange={(e) => {
-                  setCategoryFilter(e.target.value as 'all' | CategorySlug);
+                ariaLabel="Filter by category"
+                prefix="Category"
+                searchable={false}
+                onChange={(val) => {
+                  setCategoryFilter(val as 'all' | CategorySlug);
                   setKeywordFilter('all');
                   setPage(1);
                 }}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">All Categories</option>
-                {CATEGORIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: 'all', label: 'All Categories' },
+                  ...CATEGORIES.map((c) => ({ value: c.slug, label: c.name })),
+                ]}
+              />
 
-              <select
+              <ModernSelect
                 value={keywordFilter}
-                onChange={(e) => {
-                  setKeywordFilter(e.target.value as 'all' | KeywordSlug);
+                ariaLabel="Filter by keyword"
+                prefix="Keyword"
+                searchable
+                searchPlaceholder="Search 37 keywords..."
+                onChange={(val) => {
+                  setKeywordFilter(val as 'all' | KeywordSlug);
                   setPage(1);
                 }}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">All 37 Keywords</option>
-                {KEYWORDS.map((k) => (
-                  <option key={k.slug} value={k.slug}>
-                    {k.name}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: 'all', label: 'All 37 Keywords' },
+                  ...KEYWORDS.map((k) => ({
+                    value: k.slug,
+                    label: `${k.num}. ${k.name}`,
+                    badge: k.categoryName,
+                  })),
+                ]}
+              />
 
-              <select
+              <ModernSelect
                 value={styleFilter}
-                onChange={(e) => {
-                  setStyleFilter(e.target.value as 'all' | CoverStyleKey);
+                ariaLabel="Filter by cover style"
+                prefix="Style"
+                searchable={false}
+                onChange={(val) => {
+                  setStyleFilter(val as 'all' | CoverStyleKey);
                   setPage(1);
                 }}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="all">All 6 Styles</option>
-                {COVER_STYLES.map((cs) => (
-                  <option key={cs.key} value={cs.key}>
-                    {cs.name}
-                  </option>
-                ))}
-                <option value="custom">Custom Uploaded</option>
-              </select>
+                options={[
+                  { value: 'all', label: 'All 6 Styles' },
+                  ...COVER_STYLES.map((cs) => ({ value: cs.key, label: cs.name })),
+                  { value: 'custom', label: 'Custom Uploaded' },
+                ]}
+              />
 
-              <select
+              <ModernSelect
                 value={themeKey}
-                onChange={(e) => setThemeKey(e.target.value)}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              >
-                <option value="auto">Theme: Auto (Keyword Signature Vibe)</option>
-                {themes.map((t) => (
-                  <option key={t.brand_key} value={t.brand_key}>
-                    Theme: {t.name}
-                  </option>
-                ))}
-              </select>
+                ariaLabel="Filter or override cover theme"
+                prefix="Theme"
+                searchable
+                searchPlaceholder="Search 60 themes..."
+                onChange={setThemeKey}
+                options={[
+                  { value: 'auto', label: 'Auto (Keyword Vibe)' },
+                  ...themes.map((t) => ({
+                    value: t.brand_key,
+                    label: t.name,
+                    badge: t.polarity,
+                    dotColor: t.palette.canvasBg,
+                  })),
+                ]}
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
