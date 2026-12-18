@@ -146,6 +146,12 @@ export type ThemePattern =
   | 'risograph-grain'
   | 'comic-halftone'
   | 'celestial-orbit'
+  | 'data-table'
+  | 'quote-wall'
+  | 'circuit-trace'
+  | 'stamp-seal'
+  | 'map-contour'
+  | 'signal-bars'
   | 'none';
 
 export type ThemeChromeStyle =

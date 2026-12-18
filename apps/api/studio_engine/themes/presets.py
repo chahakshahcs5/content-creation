@@ -260,7 +260,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#1C2E20",
             "footerInk": "#F3F6F1",
         },
-        "theme_config": {"pattern": "soft-arcs", "chromeStyle": "pill-float", "cardStyle": "left-accent-bar", "fontStyle": "modern-sans", "scrimOpacity": 0.1},
+        "theme_config": {"pattern": "map-contour", "chromeStyle": "pill-float", "cardStyle": "left-accent-bar", "fontStyle": "modern-sans", "scrimOpacity": 0.1},
     },
     {
         "brand_key": "nordic-slate",
@@ -410,7 +410,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#1E293B",
             "footerInk": "#FBF9F4",
         },
-        "theme_config": {"pattern": "newspaper-columns", "chromeStyle": "magazine-masthead", "cardStyle": "editorial-flat", "fontStyle": "editorial-serif", "scrimOpacity": 0.08},
+        "theme_config": {"pattern": "quote-wall", "chromeStyle": "magazine-masthead", "cardStyle": "editorial-flat", "fontStyle": "editorial-serif", "scrimOpacity": 0.08},
     },
     {
         "brand_key": "plum-noir",
@@ -460,7 +460,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#271A0C",
             "footerInk": "#FEF3C7",
         },
-        "theme_config": {"pattern": "iso-diamonds", "scrimOpacity": 0.08},
+        "theme_config": {"pattern": "data-table", "scrimOpacity": 0.08},
     },
     {
         "brand_key": "cobalt-civic",
@@ -810,7 +810,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#2A0812",
             "footerInk": "#FAF6F3",
         },
-        "theme_config": {"pattern": "editorial-frame", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.1},
+        "theme_config": {"pattern": "stamp-seal", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.1},
     },
     {
         "brand_key": "retro-brutalist-acid",
@@ -910,7 +910,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#1E1B4B",
             "footerInk": "#EEF2FF",
         },
-        "theme_config": {"pattern": "gradient-mesh-aura", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.1},
+        "theme_config": {"pattern": "circuit-trace", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.1},
     },
     {
         "brand_key": "vintage-postage-ticket",
@@ -960,7 +960,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#040608",
             "footerInk": "#4ADE80",
         },
-        "theme_config": {"pattern": "terminal-scan", "chromeStyle": "terminal-hud", "cardStyle": "left-accent-bar", "fontStyle": "tech-mono", "scrimOpacity": 0.36},
+        "theme_config": {"pattern": "circuit-trace", "chromeStyle": "terminal-hud", "cardStyle": "left-accent-bar", "fontStyle": "tech-mono", "scrimOpacity": 0.36},
     },
     {
         "brand_key": "synthwave-chrome-84",
@@ -1135,7 +1135,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#0F2942",
             "footerInk": "#F4F6F9",
         },
-        "theme_config": {"pattern": "architect-draft", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.08},
+        "theme_config": {"pattern": "data-table", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.08},
     },
     {
         "brand_key": "botanical-herbarium",
@@ -1160,7 +1160,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#1E3323",
             "footerInk": "#F8F4EC",
         },
-        "theme_config": {"pattern": "botanical-arches", "chromeStyle": "minimal-clean", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.08},
+        "theme_config": {"pattern": "circuit-trace", "chromeStyle": "minimal-clean", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.08},
     },
     {
         "brand_key": "comic-pop-press",
@@ -1260,7 +1260,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#121212",
             "footerInk": "#FAF9F5",
         },
-        "theme_config": {"pattern": "newspaper-columns", "chromeStyle": "magazine-masthead", "cardStyle": "editorial-flat", "fontStyle": "editorial-serif", "scrimOpacity": 0.05},
+        "theme_config": {"pattern": "stamp-seal", "chromeStyle": "magazine-masthead", "cardStyle": "editorial-flat", "fontStyle": "editorial-serif", "scrimOpacity": 0.05},
     },
     {
         "brand_key": "obsidian-glass-ios",
@@ -1285,7 +1285,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#05060A",
             "footerInk": "#E0E7FF",
         },
-        "theme_config": {"pattern": "gradient-mesh-aura", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.32},
+        "theme_config": {"pattern": "data-table", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.32},
     },
     {
         "brand_key": "chalkboard-academy",
@@ -1335,7 +1335,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#291B12",
             "footerInk": "#EAE0D0",
         },
-        "theme_config": {"pattern": "ticket-stub", "chromeStyle": "magazine-masthead", "cardStyle": "ticket-notch", "fontStyle": "editorial-serif", "scrimOpacity": 0.1},
+        "theme_config": {"pattern": "data-table", "chromeStyle": "magazine-masthead", "cardStyle": "ticket-notch", "fontStyle": "editorial-serif", "scrimOpacity": 0.1},
     },
     {
         "brand_key": "split-monolith-red",
@@ -1385,7 +1385,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#3B1510",
             "footerInk": "#FFF3EC",
         },
-        "theme_config": {"pattern": "gradient-mesh-aura", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.08},
+        "theme_config": {"pattern": "map-contour", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.08},
     },
     {
         "brand_key": "cyber-amber-mainframe",
@@ -1460,7 +1460,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#14040A",
             "footerInk": "#FDE68A",
         },
-        "theme_config": {"pattern": "iso-diamonds", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.34},
+        "theme_config": {"pattern": "quote-wall", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.34},
     },
     {
         "brand_key": "hologram-y2k-silver",
@@ -1560,7 +1560,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#050607",
             "footerInk": "#FBBF24",
         },
-        "theme_config": {"pattern": "terminal-scan", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.4},
+        "theme_config": {"pattern": "signal-bars", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.4},
     },
     {
         "brand_key": "lab-report-cyan",
@@ -1860,7 +1860,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#060316",
             "footerInk": "#EDE9FE",
         },
-        "theme_config": {"pattern": "aurora-mesh", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.4},
+        "theme_config": {"pattern": "signal-bars", "chromeStyle": "pill-float", "cardStyle": "glass-frost", "fontStyle": "modern-sans", "scrimOpacity": 0.4},
     },
     {
         "brand_key": "government-gazette-cream",
@@ -1935,7 +1935,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#14120D",
             "footerInk": "#F4F1E8",
         },
-        "theme_config": {"pattern": "comic-halftone", "chromeStyle": "brutalist-box", "cardStyle": "brutalist-shadow", "fontStyle": "condensed-poster", "scrimOpacity": 0.05},
+        "theme_config": {"pattern": "stamp-seal", "chromeStyle": "brutalist-box", "cardStyle": "brutalist-shadow", "fontStyle": "condensed-poster", "scrimOpacity": 0.05},
     },
     {
         "brand_key": "botanical-field-guide",
@@ -2035,7 +2035,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#03050B",
             "footerInk": "#93C5FD",
         },
-        "theme_config": {"pattern": "terminal-scan", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.4},
+        "theme_config": {"pattern": "circuit-trace", "chromeStyle": "terminal-hud", "cardStyle": "ticket-notch", "fontStyle": "tech-mono", "scrimOpacity": 0.4},
     },
     {
         "brand_key": "kids-workbook-primary",
@@ -2085,7 +2085,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#1C1608",
             "footerInk": "#FCF9F1",
         },
-        "theme_config": {"pattern": "iso-diamonds", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.05},
+        "theme_config": {"pattern": "data-table", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.05},
     },
     {
         "brand_key": "data-science-notebook",
@@ -2160,7 +2160,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#122617",
             "footerInk": "#ECFDF3",
         },
-        "theme_config": {"pattern": "swiss-dots", "chromeStyle": "minimal-clean", "cardStyle": "rounded", "fontStyle": "tech-mono", "scrimOpacity": 0.05},
+        "theme_config": {"pattern": "data-table", "chromeStyle": "minimal-clean", "cardStyle": "rounded", "fontStyle": "tech-mono", "scrimOpacity": 0.05},
     },
     {
         "brand_key": "court-transcript-burgundy",
@@ -2210,7 +2210,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#040A14",
             "footerInk": "#D4AF5F",
         },
-        "theme_config": {"pattern": "celestial-orbit", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.42},
+        "theme_config": {"pattern": "map-contour", "chromeStyle": "magazine-masthead", "cardStyle": "double-frame", "fontStyle": "editorial-serif", "scrimOpacity": 0.42},
     },
     {
         "brand_key": "riso-mint-zine",
@@ -2235,7 +2235,7 @@ BUILTIN_THEMES: List[Dict[str, Any]] = [
             "footerBg": "#10231A",
             "footerInk": "#EEF8F1",
         },
-        "theme_config": {"pattern": "risograph-grain", "chromeStyle": "brutalist-box", "cardStyle": "brutalist-shadow", "fontStyle": "condensed-poster", "scrimOpacity": 0.05},
+        "theme_config": {"pattern": "signal-bars", "chromeStyle": "brutalist-box", "cardStyle": "brutalist-shadow", "fontStyle": "condensed-poster", "scrimOpacity": 0.05},
     },
     {
         "brand_key": "forge-industrial-iron",

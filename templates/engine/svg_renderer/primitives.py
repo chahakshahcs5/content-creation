@@ -569,6 +569,56 @@ def _render_backdrop(
             for fx, fy in ((0.14, 0.14), (0.88, 0.18), (0.82, 0.84), (0.16, 0.82)):
                 sx, sy = int(w * fx), int(h * fy)
                 parts.append(f'<path d="M{sx} {sy - 9} L{sx + 2.5} {sy - 2.5} L{sx + 9} {sy} L{sx + 2.5} {sy + 2.5} L{sx} {sy + 9} L{sx - 2.5} {sy + 2.5} L{sx - 9} {sy} L{sx - 2.5} {sy - 2.5} Z" fill="{_e(pal.get("gold", pal["accent"]))}" fill-opacity="0.52"/>')
+        elif pattern == "data-table":
+            rows = 8
+            top = int(h * 0.09)
+            step = int((h * 0.8) / rows)
+            rule_lines = [f'<line x1="{int(w*0.06)}" y1="{top + i*step}" x2="{int(w*0.94)}" y2="{top + i*step}"/>' for i in range(1, rows + 1)]
+            parts.append(f'<g stroke="{_e(pal["surfaceBorder"])}" stroke-opacity="0.5" stroke-width="1">{"".join(rule_lines)}</g>')
+            parts.append(f'<rect x="{int(w*0.06)}" y="{top}" width="{int(w*0.88)}" height="{max(3, int(4 * (min(w, h) / 1080)))}" fill="{_e(pal["accent"])}" fill-opacity="0.6"/>')
+            for i in range(3):
+                parts.append(f'<rect x="{int(w*(0.18 + i*0.22))}" y="{top + step*2}" width="{int(w*0.14)}" height="{int(step*0.5)}" fill="{_e(pal["accent"] if i == 1 else pal["secondary"])}" fill-opacity="0.14"/>')
+        elif pattern == "quote-wall":
+            m = min(w, h)
+            parts.append(f'<text x="{int(w*0.05)}" y="{int(h*0.34)}" font-size="{int(m*0.34)}" font-weight="900" font-family="Georgia, serif" fill="{_e(pal["accent"])}" fill-opacity="0.12">“</text>')
+            parts.append(f'<text x="{int(w*0.84)}" y="{int(h*0.88)}" font-size="{int(m*0.22)}" font-weight="900" font-family="Georgia, serif" fill="{_e(pal["secondary"])}" fill-opacity="0.1" text-anchor="end">”</text>')
+            parts.append(f'<line x1="{int(w*0.08)}" y1="{int(h*0.9)}" x2="{int(w*0.55)}" y2="{int(h*0.9)}" stroke="{_e(pal.get("gold", pal["accent"]))}" stroke-opacity="0.4" stroke-width="3"/>')
+        elif pattern == "circuit-trace":
+            m = min(w, h)
+            traces = [
+                f'M{int(w*0.08)} {int(h*0.2)} H{int(w*0.34)} V{int(h*0.42)} H{int(w*0.58)}',
+                f'M{int(w*0.92)} {int(h*0.3)} H{int(w*0.7)} V{int(h*0.56)} H{int(w*0.46)}',
+                f'M{int(w*0.12)} {int(h*0.78)} H{int(w*0.4)} V{int(h*0.62)} H{int(w*0.66)}',
+            ]
+            paths = "".join(f'<path d="{d}"/>' for d in traces)
+            parts.append(f'<g fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.22" stroke-width="{max(1.5, 2.5 * (m / 1080)):.1f}">{paths}</g>')
+            for fx, fy in ((0.34, 0.42), (0.7, 0.56), (0.4, 0.62), (0.58, 0.2), (0.46, 0.56)):
+                parts.append(f'<circle cx="{int(w*fx)}" cy="{int(h*fy)}" r="{max(3, 5 * (m / 1080)):.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.55"/>')
+        elif pattern == "stamp-seal":
+            m = min(w, h)
+            cx, cy, r = w * 0.82, h * 0.18, m * 0.13
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.3" stroke-width="{max(2, 3 * (m / 1080)):.1f}"/>')
+            parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r*0.72:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 5"/>')
+            ticks = []
+            for i in range(24):
+                a = (i / 24) * math.pi * 2
+                ticks.append(f'<line x1="{cx + math.cos(a)*r*0.78:.1f}" y1="{cy + math.sin(a)*r*0.78:.1f}" x2="{cx + math.cos(a)*r*0.9:.1f}" y2="{cy + math.sin(a)*r*0.9:.1f}"/>')
+            parts.append(f'<g stroke="{_e(pal["secondary"])}" stroke-opacity="0.35" stroke-width="1">{"".join(ticks)}</g>')
+        elif pattern == "map-contour":
+            m = min(w, h)
+            for i in range(1, 6):
+                parts.append(f'<line x1="{int(w*i/6)}" y1="0" x2="{int(w*i/6)}" y2="{h}" stroke="{_e(pal["secondary"])}" stroke-opacity="0.08" stroke-width="1"/>')
+                parts.append(f'<line x1="0" y1="{int(h*i/6)}" x2="{w}" y2="{int(h*i/6)}" stroke="{_e(pal["secondary"])}" stroke-opacity="0.08" stroke-width="1"/>')
+            parts.append(f'<ellipse cx="{int(w*0.3)}" cy="{int(h*0.4)}" rx="{int(m*0.2)}" ry="{int(m*0.12)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.18" stroke-width="1.5" transform="rotate(-20 {int(w*0.3)} {int(h*0.4)})"/>')
+            parts.append(f'<ellipse cx="{int(w*0.74)}" cy="{int(h*0.72)}" rx="{int(m*0.16)}" ry="{int(m*0.09)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.14" stroke-width="1.5" transform="rotate(15 {int(w*0.74)} {int(h*0.72)})"/>')
+            parts.append(f'<circle cx="{int(w*0.62)}" cy="{int(h*0.3)}" r="{max(4, int(m*0.012))}" fill="{_e(pal["accent"])}" fill-opacity="0.6"/>')
+        elif pattern == "signal-bars":
+            n = 16
+            bw = w / n
+            eq_heights = [0.08, 0.16, 0.1, 0.22, 0.14, 0.3, 0.18, 0.24, 0.12, 0.2, 0.28, 0.16, 0.1, 0.22, 0.13, 0.18]
+            for i, f in enumerate(eq_heights):
+                parts.append(f'<rect x="{int(i*bw + bw*0.2)}" y="{int(h - h*f)}" width="{int(bw*0.6)}" height="{int(h*f)}" fill="{_e(pal["accent"] if i % 3 == 0 else pal["secondary"])}" fill-opacity="0.1"/>')
+            parts.append(f'<path d="M0 {int(h*0.3)} L{int(w*0.2)} {int(h*0.26)} L{int(w*0.4)} {int(h*0.32)} L{int(w*0.6)} {int(h*0.24)} L{int(w*0.8)} {int(h*0.3)} L{w} {int(h*0.22)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.18" stroke-width="2"/>')
 
     return "".join(parts)
 

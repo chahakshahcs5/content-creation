@@ -690,6 +690,65 @@ export function renderBackdrop(
         const sy = Math.round(h * fy);
         parts.push(`<path d="M${sx} ${sy - 9} L${sx + 2.5} ${sy - 2.5} L${sx + 9} ${sy} L${sx + 2.5} ${sy + 2.5} L${sx} ${sy + 9} L${sx - 2.5} ${sy + 2.5} L${sx - 9} ${sy} L${sx - 2.5} ${sy - 2.5} Z" fill="${esc(pal.gold || pal.accent)}" fill-opacity="0.52"/>`);
       });
+    } else if (pattern === 'data-table') {
+      const rows = 8;
+      const top = Math.round(h * 0.09);
+      const step = Math.round((h * 0.8) / rows);
+      const ruleLines: string[] = [];
+      for (let i = 1; i <= rows; i++) {
+        ruleLines.push(`<line x1="${Math.round(w * 0.06)}" y1="${top + i * step}" x2="${Math.round(w * 0.94)}" y2="${top + i * step}"/>`);
+      }
+      parts.push(`<g stroke="${esc(pal.surfaceBorder)}" stroke-opacity="0.5" stroke-width="1">${ruleLines.join('')}</g>`);
+      parts.push(`<rect x="${Math.round(w * 0.06)}" y="${top}" width="${Math.round(w * 0.88)}" height="${Math.max(3, Math.round(4 * (Math.min(w, h) / 1080)))}" fill="${esc(pal.accent)}" fill-opacity="0.6"/>`);
+      [0, 1, 2].forEach((i) => {
+        parts.push(`<rect x="${Math.round(w * (0.18 + i * 0.22))}" y="${top + step * 2}" width="${Math.round(w * 0.14)}" height="${Math.round(step * 0.5)}" fill="${esc(i === 1 ? pal.accent : pal.secondary)}" fill-opacity="0.14"/>`);
+      });
+    } else if (pattern === 'quote-wall') {
+      const m = Math.min(w, h);
+      parts.push(`<text x="${Math.round(w * 0.05)}" y="${Math.round(h * 0.34)}" font-size="${Math.round(m * 0.34)}" font-weight="900" font-family="Georgia, serif" fill="${esc(pal.accent)}" fill-opacity="0.12">“</text>`);
+      parts.push(`<text x="${Math.round(w * 0.84)}" y="${Math.round(h * 0.88)}" font-size="${Math.round(m * 0.22)}" font-weight="900" font-family="Georgia, serif" fill="${esc(pal.secondary)}" fill-opacity="0.1" text-anchor="end">”</text>`);
+      parts.push(`<line x1="${Math.round(w * 0.08)}" y1="${Math.round(h * 0.9)}" x2="${Math.round(w * 0.55)}" y2="${Math.round(h * 0.9)}" stroke="${esc(pal.gold || pal.accent)}" stroke-opacity="0.4" stroke-width="3"/>`);
+    } else if (pattern === 'circuit-trace') {
+      const m = Math.min(w, h);
+      const traces = [
+        `M${Math.round(w * 0.08)} ${Math.round(h * 0.2)} H${Math.round(w * 0.34)} V${Math.round(h * 0.42)} H${Math.round(w * 0.58)}`,
+        `M${Math.round(w * 0.92)} ${Math.round(h * 0.3)} H${Math.round(w * 0.7)} V${Math.round(h * 0.56)} H${Math.round(w * 0.46)}`,
+        `M${Math.round(w * 0.12)} ${Math.round(h * 0.78)} H${Math.round(w * 0.4)} V${Math.round(h * 0.62)} H${Math.round(w * 0.66)}`,
+      ];
+      parts.push(`<g fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.22" stroke-width="${Math.max(1.5, 2.5 * (m / 1080)).toFixed(1)}">${traces.map((d) => `<path d="${d}"/>`).join('')}</g>`);
+      [[0.34, 0.42], [0.7, 0.56], [0.4, 0.62], [0.58, 0.2], [0.46, 0.56]].forEach(([fx, fy]) => {
+        parts.push(`<circle cx="${Math.round(w * fx)}" cy="${Math.round(h * fy)}" r="${Math.max(3, 5 * (m / 1080)).toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.55"/>`);
+      });
+    } else if (pattern === 'stamp-seal') {
+      const m = Math.min(w, h);
+      const cx = w * 0.82;
+      const cy = h * 0.18;
+      const r = m * 0.13;
+      parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.3" stroke-width="${Math.max(2, 3 * (m / 1080)).toFixed(1)}"/>`);
+      parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.72).toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="4 5"/>`);
+      const sealTicks: string[] = [];
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        sealTicks.push(`<line x1="${(cx + Math.cos(a) * r * 0.78).toFixed(1)}" y1="${(cy + Math.sin(a) * r * 0.78).toFixed(1)}" x2="${(cx + Math.cos(a) * r * 0.9).toFixed(1)}" y2="${(cy + Math.sin(a) * r * 0.9).toFixed(1)}"/>`);
+      }
+      parts.push(`<g stroke="${esc(pal.secondary)}" stroke-opacity="0.35" stroke-width="1">${sealTicks.join('')}</g>`);
+    } else if (pattern === 'map-contour') {
+      const m = Math.min(w, h);
+      for (let i = 1; i < 6; i++) {
+        parts.push(`<line x1="${Math.round((w * i) / 6)}" y1="0" x2="${Math.round((w * i) / 6)}" y2="${h}" stroke="${esc(pal.secondary)}" stroke-opacity="0.08" stroke-width="1"/>`);
+        parts.push(`<line x1="0" y1="${Math.round((h * i) / 6)}" x2="${w}" y2="${Math.round((h * i) / 6)}" stroke="${esc(pal.secondary)}" stroke-opacity="0.08" stroke-width="1"/>`);
+      }
+      parts.push(`<ellipse cx="${Math.round(w * 0.3)}" cy="${Math.round(h * 0.4)}" rx="${Math.round(m * 0.2)}" ry="${Math.round(m * 0.12)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.18" stroke-width="1.5" transform="rotate(-20 ${Math.round(w * 0.3)} ${Math.round(h * 0.4)})"/>`);
+      parts.push(`<ellipse cx="${Math.round(w * 0.74)}" cy="${Math.round(h * 0.72)}" rx="${Math.round(m * 0.16)}" ry="${Math.round(m * 0.09)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.14" stroke-width="1.5" transform="rotate(15 ${Math.round(w * 0.74)} ${Math.round(h * 0.72)})"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.62)}" cy="${Math.round(h * 0.3)}" r="${Math.max(4, Math.round(m * 0.012))}" fill="${esc(pal.accent)}" fill-opacity="0.6"/>`);
+    } else if (pattern === 'signal-bars') {
+      const n = 16;
+      const bw = w / n;
+      const eqHeights = [0.08, 0.16, 0.1, 0.22, 0.14, 0.3, 0.18, 0.24, 0.12, 0.2, 0.28, 0.16, 0.1, 0.22, 0.13, 0.18];
+      eqHeights.forEach((f, i) => {
+        parts.push(`<rect x="${Math.round(i * bw + bw * 0.2)}" y="${Math.round(h - h * f)}" width="${Math.round(bw * 0.6)}" height="${Math.round(h * f)}" fill="${esc(i % 3 === 0 ? pal.accent : pal.secondary)}" fill-opacity="0.1"/>`);
+      });
+      parts.push(`<path d="M0 ${Math.round(h * 0.3)} L${Math.round(w * 0.2)} ${Math.round(h * 0.26)} L${Math.round(w * 0.4)} ${Math.round(h * 0.32)} L${Math.round(w * 0.6)} ${Math.round(h * 0.24)} L${Math.round(w * 0.8)} ${Math.round(h * 0.3)} L${w} ${Math.round(h * 0.22)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.18" stroke-width="2"/>`);
     }
   }
   return parts.join('');

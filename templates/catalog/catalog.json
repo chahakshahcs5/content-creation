@@ -6678,7 +6678,7 @@
         "footerInk": "#F3F6F1"
       },
       "theme_config": {
-        "pattern": "soft-arcs",
+        "pattern": "map-contour",
         "chromeStyle": "pill-float",
         "cardStyle": "left-accent-bar",
         "fontStyle": "modern-sans",
@@ -6897,7 +6897,7 @@
         "footerInk": "#FBF9F4"
       },
       "theme_config": {
-        "pattern": "newspaper-columns",
+        "pattern": "quote-wall",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "editorial-flat",
         "fontStyle": "editorial-serif",
@@ -6968,7 +6968,7 @@
         "footerInk": "#FEF3C7"
       },
       "theme_config": {
-        "pattern": "iso-diamonds",
+        "pattern": "data-table",
         "scrimOpacity": 0.08
       }
     },
@@ -7452,7 +7452,7 @@
         "footerInk": "#FAF6F3"
       },
       "theme_config": {
-        "pattern": "editorial-frame",
+        "pattern": "stamp-seal",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "double-frame",
         "fontStyle": "editorial-serif",
@@ -7599,7 +7599,7 @@
         "footerInk": "#EEF2FF"
       },
       "theme_config": {
-        "pattern": "gradient-mesh-aura",
+        "pattern": "circuit-trace",
         "chromeStyle": "pill-float",
         "cardStyle": "glass-frost",
         "fontStyle": "modern-sans",
@@ -7673,7 +7673,7 @@
         "footerInk": "#4ADE80"
       },
       "theme_config": {
-        "pattern": "terminal-scan",
+        "pattern": "circuit-trace",
         "chromeStyle": "terminal-hud",
         "cardStyle": "left-accent-bar",
         "fontStyle": "tech-mono",
@@ -7929,7 +7929,7 @@
         "footerInk": "#F4F6F9"
       },
       "theme_config": {
-        "pattern": "architect-draft",
+        "pattern": "data-table",
         "chromeStyle": "terminal-hud",
         "cardStyle": "ticket-notch",
         "fontStyle": "tech-mono",
@@ -7966,7 +7966,7 @@
         "footerInk": "#F8F4EC"
       },
       "theme_config": {
-        "pattern": "botanical-arches",
+        "pattern": "circuit-trace",
         "chromeStyle": "minimal-clean",
         "cardStyle": "double-frame",
         "fontStyle": "editorial-serif",
@@ -8113,7 +8113,7 @@
         "footerInk": "#FAF9F5"
       },
       "theme_config": {
-        "pattern": "newspaper-columns",
+        "pattern": "stamp-seal",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "editorial-flat",
         "fontStyle": "editorial-serif",
@@ -8150,7 +8150,7 @@
         "footerInk": "#E0E7FF"
       },
       "theme_config": {
-        "pattern": "gradient-mesh-aura",
+        "pattern": "data-table",
         "chromeStyle": "pill-float",
         "cardStyle": "glass-frost",
         "fontStyle": "modern-sans",
@@ -8223,7 +8223,7 @@
         "footerInk": "#EAE0D0"
       },
       "theme_config": {
-        "pattern": "ticket-stub",
+        "pattern": "data-table",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "ticket-notch",
         "fontStyle": "editorial-serif",
@@ -8295,7 +8295,7 @@
         "footerInk": "#FFF3EC"
       },
       "theme_config": {
-        "pattern": "gradient-mesh-aura",
+        "pattern": "map-contour",
         "chromeStyle": "pill-float",
         "cardStyle": "glass-frost",
         "fontStyle": "modern-sans",
@@ -8403,7 +8403,7 @@
         "footerInk": "#FDE68A"
       },
       "theme_config": {
-        "pattern": "iso-diamonds",
+        "pattern": "quote-wall",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "double-frame",
         "fontStyle": "editorial-serif",
@@ -8549,7 +8549,7 @@
         "footerInk": "#FBBF24"
       },
       "theme_config": {
-        "pattern": "terminal-scan",
+        "pattern": "signal-bars",
         "chromeStyle": "terminal-hud",
         "cardStyle": "ticket-notch",
         "fontStyle": "tech-mono",
@@ -8993,7 +8993,7 @@
         "footerInk": "#EDE9FE"
       },
       "theme_config": {
-        "pattern": "aurora-mesh",
+        "pattern": "signal-bars",
         "chromeStyle": "pill-float",
         "cardStyle": "glass-frost",
         "fontStyle": "modern-sans",
@@ -9104,7 +9104,7 @@
         "footerInk": "#F4F1E8"
       },
       "theme_config": {
-        "pattern": "comic-halftone",
+        "pattern": "stamp-seal",
         "chromeStyle": "brutalist-box",
         "cardStyle": "brutalist-shadow",
         "fontStyle": "condensed-poster",
@@ -9252,7 +9252,7 @@
         "footerInk": "#93C5FD"
       },
       "theme_config": {
-        "pattern": "terminal-scan",
+        "pattern": "circuit-trace",
         "chromeStyle": "terminal-hud",
         "cardStyle": "ticket-notch",
         "fontStyle": "tech-mono",
@@ -9326,7 +9326,7 @@
         "footerInk": "#FCF9F1"
       },
       "theme_config": {
-        "pattern": "iso-diamonds",
+        "pattern": "data-table",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "double-frame",
         "fontStyle": "editorial-serif",
@@ -9437,7 +9437,7 @@
         "footerInk": "#ECFDF3"
       },
       "theme_config": {
-        "pattern": "swiss-dots",
+        "pattern": "data-table",
         "chromeStyle": "minimal-clean",
         "cardStyle": "rounded",
         "fontStyle": "tech-mono",
@@ -9511,7 +9511,7 @@
         "footerInk": "#D4AF5F"
       },
       "theme_config": {
-        "pattern": "celestial-orbit",
+        "pattern": "map-contour",
         "chromeStyle": "magazine-masthead",
         "cardStyle": "double-frame",
         "fontStyle": "editorial-serif",
@@ -9548,7 +9548,7 @@
         "footerInk": "#EEF8F1"
       },
       "theme_config": {
-        "pattern": "risograph-grain",
+        "pattern": "signal-bars",
         "chromeStyle": "brutalist-box",
         "cardStyle": "brutalist-shadow",
         "fontStyle": "condensed-poster",
