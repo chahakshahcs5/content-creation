@@ -272,12 +272,12 @@ def _fit_cover_headline(
     text: str, text_w: float, base_size: float, min_size: float, max_lines: int
 ) -> Tuple[List[str], float]:
     font_size = base_size
-    max_chars = max(12, int(text_w / (font_size * 0.54)))
+    max_chars = max(12, int(text_w / (font_size * 0.60)))
     lines = _wrap(text, max_chars, max_lines=max_lines)
     clipped = len(lines) >= max_lines and lines[-1].endswith("…")
     if len(lines) > 3 or clipped:
         font_size = max(min_size, base_size * 0.82)
-        max_chars = max(14, int(text_w / (font_size * 0.54)))
+        max_chars = max(14, int(text_w / (font_size * 0.60)))
         lines = _wrap(text, max_chars, max_lines=max_lines)
     return lines, font_size
 

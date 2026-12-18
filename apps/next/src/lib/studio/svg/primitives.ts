@@ -308,12 +308,12 @@ export function fitCoverHeadline(
   maxLines: number
 ): { lines: string[]; fontSize: number } {
   let fontSize = baseSize;
-  let maxChars = Math.max(12, Math.floor(textW / (fontSize * 0.54)));
+  let maxChars = Math.max(12, Math.floor(textW / (fontSize * 0.60)));
   let lines = wrapLines(text, maxChars, maxLines);
   const clipped = lines.length >= maxLines && lines[lines.length - 1].endsWith('…');
   if (lines.length > 3 || clipped) {
     fontSize = Math.max(minSize, baseSize * 0.82);
-    maxChars = Math.max(14, Math.floor(textW / (fontSize * 0.54)));
+    maxChars = Math.max(14, Math.floor(textW / (fontSize * 0.60)));
     lines = wrapLines(text, maxChars, maxLines);
   }
   return { lines, fontSize };
