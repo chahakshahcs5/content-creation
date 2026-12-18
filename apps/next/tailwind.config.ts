@@ -9,6 +9,17 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      // Extra opacity steps used across the UI (e.g. bg-white/98, border-white/15).
+      // Without these, Tailwind silently drops the utility.
+      opacity: {
+        15: "0.15",
+        35: "0.35",
+        45: "0.45",
+        55: "0.55",
+        65: "0.65",
+        85: "0.85",
+        98: "0.98",
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

@@ -62,7 +62,7 @@ function CoverMiniWireframe({
   return (
     <svg
       viewBox="0 0 28 34"
-      className="w-6 h-7 shrink-0 rounded-[4px] border border-current/15 bg-white/70 dark:bg-zinc-900/70"
+      className="w-6 h-7 shrink-0 rounded-[4px] border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70"
       aria-hidden="true"
     >
       {styleKey === 'hero' && (

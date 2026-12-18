@@ -438,13 +438,6 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
           {/* Primary Studio Action */}
           <div className="pt-4 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800"
-              >
-                Close Preview
-              </button>
               {originalPptxUrl && (
                 <a
                   href={originalPptxUrl}
