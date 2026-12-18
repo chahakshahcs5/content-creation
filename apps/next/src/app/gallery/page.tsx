@@ -548,7 +548,7 @@ export default function GalleryPage() {
                       </p>
                     </div>
 
-                    {/* Colors Used (like Themes & Covers; click any swatch incl. A Font to customize live) */}
+                    {/* Colors Used (Read-only preview indicator; edit inside Preview & Export modal) */}
                     <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
                         Colors Used
@@ -557,12 +557,7 @@ export default function GalleryPage() {
                         basePalette={cardTheme.palette}
                         overrides={mergedColors}
                         mode="compact"
-                        onChange={(next) => {
-                          setCardColorOverrides((prev) => ({
-                            ...prev,
-                            [tpl.slug]: next,
-                          }));
-                        }}
+                        readOnly
                       />
                     </div>
                   </div>
