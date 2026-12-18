@@ -37,6 +37,8 @@ COVER_STYLES: List[Dict[str, str]] = [
     {"key": "monograph", "name": "Bold Monograph", "description": "High-contrast monograph cover with crisp structural framing and luminous keyword centerpiece."},
     {"key": "blueprint", "name": "Keyword Plate", "description": "Precision exhibition plate with corner registration brackets, spine index, and secondary keyword artwork."},
     {"key": "dashboard", "name": "Metric Dashboard", "description": "Data-room cover with KPI chips, a mini chart strip, and a clean telemetry header."},
+    {"key": "index", "name": "Index Ledger", "description": "Editorial index plate listing every core idea with numbered rows and a metric footer strip."},
+    {"key": "frame", "name": "Architect Frame", "description": "Full-bleed double frame with corner registration ticks and a centered typographic stage."},
 ]
 
 KEYWORD_COVER_EDITIONS: Dict[str, Dict[str, Dict[str, str]]] = {

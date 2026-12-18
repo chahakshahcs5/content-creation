@@ -13,7 +13,9 @@ import {
   Sun,
   Moon,
   Eye,
+  Search,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
@@ -37,11 +39,16 @@ import {
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type { AspectSpec, BrandThemeRecord, CoverStyleKey, KeywordSlug } from '@/types/studio';
 
+const PER_PAGE = 18;
+
 export default function ThemesExplorePage() {
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
   const [polarityFilter, setPolarityFilter] = useState<'all' | 'light' | 'dark'>('all');
   const [styleFilter, setStyleFilter] = useState<string>('all');
   const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
+  const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState<'featured' | 'name' | 'tone'>('featured');
+  const [page, setPage] = useState(1);
   const [previewMode, setPreviewMode] = useState<'slide' | 'infographic' | 'cover'>('slide');
   const [coverStylePreview, setCoverStylePreview] = useState<CoverStyleKey>('hero');
   const [liveTopic, setLiveTopic] = useState('');
@@ -77,15 +84,84 @@ export default function ThemesExplorePage() {
   }, [themes]);
 
   const filtered = useMemo(() => {
-    return themes.filter((t) => {
+    const q = search.trim().toLowerCase();
+    const list = themes.filter((t) => {
       if (polarityFilter !== 'all' && t.polarity !== polarityFilter) return false;
       if (styleFilter !== 'all' && t.style_family !== styleFilter) return false;
       if (keywordFilter !== 'all' && !(t.recommended_keywords || []).includes(keywordFilter)) {
         return false;
       }
+      if (q) {
+        const hay = [
+          t.name,
+          t.description,
+          t.style_family,
+          t.polarity,
+          t.theme_config?.pattern,
+          t.theme_config?.cardStyle,
+          t.theme_config?.fontStyle,
+          ...(t.recommended_keywords || []),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [themes, polarityFilter, styleFilter, keywordFilter]);
+    if (sortBy === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'tone') {
+      return [...list].sort(
+        (a, b) => a.polarity.localeCompare(b.polarity) || a.name.localeCompare(b.name)
+      );
+    }
+    return list;
+  }, [themes, polarityFilter, styleFilter, keywordFilter, search, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  const activeFilterCount =
+    (polarityFilter !== 'all' ? 1 : 0) +
+    (styleFilter !== 'all' ? 1 : 0) +
+    (keywordFilter !== 'all' ? 1 : 0) +
+    (search.trim() ? 1 : 0);
+
+  const resetFilters = () => {
+    setPolarityFilter('all');
+    setStyleFilter('all');
+    setKeywordFilter('all');
+    setSearch('');
+    setSortBy('featured');
+    setPage(1);
+  };
+
+  const activeChips: Array<{ key: string; label: string; clear: () => void }> = [];
+  if (polarityFilter !== 'all') {
+    activeChips.push({
+      key: 'polarity',
+      label: polarityFilter === 'dark' ? 'Dark tone' : 'Light tone',
+      clear: () => setPolarityFilter('all'),
+    });
+  }
+  if (styleFilter !== 'all') {
+    activeChips.push({ key: 'style', label: styleFilter, clear: () => setStyleFilter('all') });
+  }
+  if (keywordFilter !== 'all') {
+    activeChips.push({
+      key: 'keyword',
+      label: KEYWORDS.find((k) => k.slug === keywordFilter)?.name || keywordFilter,
+      clear: () => setKeywordFilter('all'),
+    });
+  }
+  if (search.trim()) {
+    activeChips.push({
+      key: 'search',
+      label: `“${search.trim()}”`,
+      clear: () => setSearch(''),
+    });
+  }
 
   const samplePayload = useMemo(
     () =>
@@ -184,7 +260,7 @@ export default function ThemesExplorePage() {
               type="text"
               value={liveTopic}
               onChange={(e) => setLiveTopic(e.target.value)}
-              placeholder="Optional: Type a custom topic headline to preview live across all 60 themes..."
+              placeholder={`Optional: Type a custom topic headline to preview live across all ${themes.length} themes...`}
               className="flex-1 min-w-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
             />
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -210,6 +286,37 @@ export default function ThemesExplorePage() {
                 <span>Ratio &amp; Presets</span>
               </button>
             </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder={`Search ${themes.length} themes by name, style, tone, pattern, keyword...`}
+                className="w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+              />
+            </div>
+            <ModernSelect
+              value={sortBy}
+              ariaLabel="Sort themes"
+              prefix="Sort"
+              searchable={false}
+              onChange={(val) => {
+                setSortBy(val as 'featured' | 'name' | 'tone');
+                setPage(1);
+              }}
+              options={[
+                { value: 'featured', label: 'Featured Order' },
+                { value: 'name', label: 'Name A–Z' },
+                { value: 'tone', label: 'By Tone' },
+              ]}
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -338,9 +445,67 @@ export default function ThemesExplorePage() {
           )}
         </section>
 
+        {/* Results meta + active filters + pagination */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-zinc-400">
+          <span>
+            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> themes
+            {activeFilterCount > 0
+              ? ` · ${activeFilterCount} filter${activeFilterCount > 1 ? 's' : ''} active`
+              : ''}
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => {
+                  chip.clear();
+                  setPage(1);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-200 hover:border-rose-300 hover:text-rose-700 dark:hover:text-pink-300"
+              >
+                <span>{chip.label}</span>
+                <X className="w-3 h-3" />
+              </button>
+            ))}
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-pink-400 hover:bg-rose-50 dark:hover:bg-pink-500/10"
+              >
+                Reset all
+              </button>
+            )}
+            {totalPages > 1 && (
+              <>
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
+                >
+                  Prev
+                </button>
+                <span className="px-2 font-bold">
+                  Page {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
+                >
+                  Next
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
         {/* Themes Grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((th) => {
+          {pageItems.map((th) => {
             const ov = { ...globalColors, ...(themeColorOverrides[th.brand_key] || {}) };
             const hasEdits = Object.values(ov).some(Boolean);
             const tokens = resolveThemeTokens({
@@ -547,6 +712,48 @@ export default function ThemesExplorePage() {
             );
           })}
         </section>
+
+        {pageItems.length === 0 && (
+          <section className="glass-card rounded-3xl p-10 text-center space-y-3">
+            <Search className="w-8 h-8 mx-auto text-slate-300 dark:text-zinc-600" />
+            <p className="font-bold text-slate-900 dark:text-white">No themes match these filters</p>
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              Try a different search term, or clear the active filters to browse all themes.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 dark:bg-pink-600 hover:bg-rose-600"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Clear all filters</span>
+            </button>
+          </section>
+        )}
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 pt-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="px-4 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-bold disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <span className="text-xs font-bold px-3">
+              Page {safePage} of {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="px-4 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-bold disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
 
       <ThemeUploadModal

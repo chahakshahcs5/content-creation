@@ -19,8 +19,8 @@ from ..aspect import ASPECT_PRESETS
 
 def build_full_catalog_manifest() -> Dict[str, Any]:
     """Generate complete catalog manifest of 37 keywords x 3 PPT + 3 Infographic + 6 Cover + Themes."""
-    from .themes import BUILTIN_THEMES
-    from .aspect import ASPECT_PRESETS
+    from ..themes import BUILTIN_THEMES
+    from ..aspect import ASPECT_PRESETS
 
     templates: List[Dict[str, Any]] = []
     covers: List[Dict[str, Any]] = []
@@ -75,6 +75,8 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
             "journal": f"Broadsheet front-page {kw['name']} cover with ruled masthead, abstract column, and figure box.",
             "badge": f"Modern keynote showcase {kw['name']} cover with centered typography above a framed visual stage.",
             "dashboard": f"Telemetry-style {kw['name']} cover with KPI chips, mini chart strip, and a data-room header.",
+            "index": f"Numbered index plate for {kw['name']} briefings with metric strip and editorial rules.",
+            "frame": f"Archival framed {kw['name']} cover with corner registration ticks and centered typography.",
         }
         kw_editions = KEYWORD_COVER_EDITIONS.get(kw["slug"], {})
         for cs in COVER_STYLES:
@@ -114,7 +116,7 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
 def export_catalog_json(repo_root: Optional[Path] = None) -> List[Path]:
     """Write canonical catalog JSON for both Python and Next.js TypeScript."""
     if repo_root is None:
-        repo_root = Path(__file__).resolve().parents[2]
+        repo_root = Path(__file__).resolve().parents[3]
     manifest = build_full_catalog_manifest()
     payload = json.dumps(manifest, indent=2, ensure_ascii=False)
     targets = [

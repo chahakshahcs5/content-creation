@@ -189,7 +189,7 @@ export default function DashboardPage() {
         <Link href="/themes" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <Palette className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span className="text-[11px] font-bold text-slate-400">24+ Themes</span>
+            <span className="text-[11px] font-bold text-slate-400">90+ Themes</span>
           </div>
           <div className="font-bold text-sm text-slate-900 dark:text-white">Explore Themes &amp; BGs</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
@@ -200,7 +200,7 @@ export default function DashboardPage() {
         <Link href="/covers" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <ImageIcon className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            <span className="text-[11px] font-bold text-slate-400">111+ Covers</span>
+            <span className="text-[11px] font-bold text-slate-400">480+ Covers</span>
           </div>
           <div className="font-bold text-sm text-slate-900 dark:text-white">Explore Covers</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">

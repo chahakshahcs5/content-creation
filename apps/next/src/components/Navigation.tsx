@@ -49,7 +49,6 @@ export const Navigation: React.FC = () => {
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/gallery', label: 'Gallery', icon: LayoutGrid },
     { href: '/templates', label: 'Templates', icon: Layers },
-    { href: '/studio', label: 'Studio', icon: Sparkles },
     { href: '/themes', label: 'Themes', icon: Palette },
     { href: '/covers', label: 'Covers', icon: ImageIcon },
     { href: '/posts', label: 'Posts', icon: History },

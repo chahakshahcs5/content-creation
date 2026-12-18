@@ -12,6 +12,8 @@ import {
   Loader2,
   ArrowRight,
   Eye,
+  Search,
+  X,
 } from 'lucide-react';
 import {
   BUILTIN_COVERS,
@@ -61,6 +63,7 @@ export default function CoversExplorePage() {
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
   const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
   const [styleFilter, setStyleFilter] = useState<'all' | CoverStyleKey>('all');
+  const [search, setSearch] = useState('');
   const [liveTopic, setLiveTopic] = useState('');
   const [liveKicker, setLiveKicker] = useState('');
   const [liveSubtitle, setLiveSubtitle] = useState('');
@@ -108,17 +111,69 @@ export default function CoversExplorePage() {
   );
 
   const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return covers.filter((c) => {
       if (categoryFilter !== 'all' && c.category_slug !== categoryFilter) return false;
       if (keywordFilter !== 'all' && c.keyword_slug !== keywordFilter) return false;
       if (styleFilter !== 'all' && c.style_key !== styleFilter) return false;
+      if (q) {
+        const hay = [
+          c.name,
+          c.keyword_name,
+          c.description,
+          c.style_key,
+          CATEGORIES.find((cat) => cat.slug === c.category_slug)?.name,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [covers, categoryFilter, keywordFilter, styleFilter]);
+  }, [covers, categoryFilter, keywordFilter, styleFilter, search]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
   const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  const activeChips: Array<{ key: string; label: string; clear: () => void }> = [];
+  if (categoryFilter !== 'all') {
+    activeChips.push({
+      key: 'category',
+      label: CATEGORIES.find((c) => c.slug === categoryFilter)?.name || categoryFilter,
+      clear: () => setCategoryFilter('all'),
+    });
+  }
+  if (keywordFilter !== 'all') {
+    activeChips.push({
+      key: 'keyword',
+      label: KEYWORDS.find((k) => k.slug === keywordFilter)?.name || keywordFilter,
+      clear: () => setKeywordFilter('all'),
+    });
+  }
+  if (styleFilter !== 'all') {
+    activeChips.push({
+      key: 'style',
+      label: styleFilter,
+      clear: () => setStyleFilter('all'),
+    });
+  }
+  if (search.trim()) {
+    activeChips.push({
+      key: 'search',
+      label: `“${search.trim()}”`,
+      clear: () => setSearch(''),
+    });
+  }
+
+  const resetFilters = () => {
+    setCategoryFilter('all');
+    setKeywordFilter('all');
+    setStyleFilter('all');
+    setSearch('');
+    setPage(1);
+  };
 
   const buildCoverPreview = (cov: CoverTemplateRecord) => {
     const cardTheme = resolveCardTheme(cov.keyword_slug);
@@ -264,6 +319,20 @@ export default function CoversExplorePage() {
             </div>
           </div>
 
+          <div className="relative">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              placeholder={`Search ${covers.length} covers by name, keyword, layout, description...`}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <ModernSelect
@@ -327,7 +396,7 @@ export default function CoversExplorePage() {
                 ariaLabel="Filter or override cover theme"
                 prefix="Theme"
                 searchable
-                searchPlaceholder="Search 60 themes..."
+                searchPlaceholder={`Search ${themes.length} themes...`}
                 onChange={setThemeKey}
                 options={[
                   { value: 'auto', label: 'Auto (Keyword Vibe)' },
@@ -408,9 +477,34 @@ export default function CoversExplorePage() {
         </section>
 
         {/* Pagination Top */}
-        <div className="flex items-center justify-between text-xs text-slate-600 dark:text-zinc-400">
-          <span>
-            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> covers
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-zinc-400">
+          <span className="flex flex-wrap items-center gap-2">
+            <span>
+              Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> covers
+            </span>
+            {activeChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => {
+                  chip.clear();
+                  setPage(1);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-200 hover:border-rose-300 hover:text-rose-700 dark:hover:text-pink-300"
+              >
+                <span>{chip.label}</span>
+                <X className="w-3 h-3" />
+              </button>
+            ))}
+            {activeChips.length > 0 && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-pink-400 hover:bg-rose-50 dark:hover:bg-pink-500/10"
+              >
+                Reset all
+              </button>
+            )}
           </span>
           {totalPages > 1 && (
             <div className="flex items-center gap-2">
@@ -436,6 +530,24 @@ export default function CoversExplorePage() {
             </div>
           )}
         </div>
+
+        {pageItems.length === 0 && (
+          <section className="glass-card rounded-3xl p-10 text-center space-y-3">
+            <Search className="w-8 h-8 mx-auto text-slate-300 dark:text-zinc-600" />
+            <p className="font-bold text-slate-900 dark:text-white">No covers match these filters</p>
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              Try a different search term, or clear the active filters to browse all covers.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 dark:bg-pink-600 hover:bg-rose-600"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Clear all filters</span>
+            </button>
+          </section>
+        )}
 
         {/* Cover Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

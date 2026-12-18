@@ -261,6 +261,62 @@ def render_cover_svg(
         foot_y = card_y + card_h - 18 * s
         body_parts.append(f'<text x="{card_x + in_pad:.1f}" y="{foot_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
         body_parts.append(f'<text x="{card_x + card_w - in_pad:.1f}" y="{foot_y:.1f}" text-anchor="end" font-size="{max(14, 17*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} · {_e(aspect.ratio_text)}</text>')
+    elif cover_style == "index":
+        text_w = usable_w
+        t_lines, t_sz = _fit_cover_headline(title_text, text_w, 58 * s, 34 * s, 3)
+        s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=2)
+        body_parts.append(_render_cover_typography_stack(
+            x=pad_x, width=text_w, zone_top=content_start_y, zone_h=avail_h * 0.4,
+            v_bias=0.4, align="middle" if is_centered else "start",
+            kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+            title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+            is_centered=is_centered, is_track=is_track, s=s,
+            inks={"kicker": pal["accent"], "pillBg": pal["canvasBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["accent"]},
+        ))
+
+        rows_top = content_start_y + avail_h * 0.44
+        entries = list((payload.get("infographic") or {}).get("pillars") or [])[:4]
+        row_h = min(48 * s, (avail_h * 0.32) / max(1, len(entries)))
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{rows_top:.1f}" x2="{w - pad_x:.1f}" y2="{rows_top:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2" stroke-opacity="0.55"/>')
+        for i, p in enumerate(entries):
+            ry = rows_top + (i + 1) * row_h - row_h * 0.3
+            body_parts.append(f'<text x="{pad_x:.1f}" y="{ry:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{i + 1:02d}</text>')
+            body_parts.append(f'<text x="{pad_x + 34*s:.1f}" y="{ry:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(p.get("title", ""))}</text>')
+            body_parts.append(f'<text x="{w - pad_x:.1f}" y="{ry:.1f}" text-anchor="end" font-size="{max(12, 15*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(p.get("code", ""))}</text>')
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{ry + 10*s:.1f}" x2="{w - pad_x:.1f}" y2="{ry + 10*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1"/>')
+
+        strip_y = content_start_y + avail_h - 64 * s
+        metrics = list((cov.get("metrics") or [])[:3])
+        for i, m in enumerate(metrics):
+            mx = pad_x + i * (usable_w / max(1, len(metrics)))
+            body_parts.append(f'<text x="{mx:.1f}" y="{strip_y + 18*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{_font_family("title", tokens)}">{_e(m.get("value", ""))}</text>')
+            body_parts.append(f'<text x="{mx:.1f}" y="{strip_y + 38*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(m.get("label", ""))}</text>')
+        body_parts.append(f'<text x="{w - pad_x:.1f}" y="{strip_y + 18*s:.1f}" text-anchor="end" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["secondary"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} · {_e(aspect.ratio_text)}</text>')
+    elif cover_style == "frame":
+        fm = 24 * s
+        body_parts.append(f'<rect x="{fm:.1f}" y="{fm:.1f}" width="{w - 2*fm:.1f}" height="{h - 2*fm:.1f}" fill="none" stroke="{_e(pal["ink"])}" stroke-width="{max(2, 2.5*s):.1f}" stroke-opacity="0.5"/>')
+        body_parts.append(f'<rect x="{fm + 8*s:.1f}" y="{fm + 8*s:.1f}" width="{w - 2*(fm + 8*s):.1f}" height="{h - 2*(fm + 8*s):.1f}" fill="none" stroke="{_e(pal["hairline"])}" stroke-width="1"/>')
+        for cx, cy, dx, dy in ((fm, fm, 1, 1), (w - fm, fm, -1, 1), (fm, h - fm, 1, -1), (w - fm, h - fm, -1, -1)):
+            body_parts.append(f'<path d="M{cx:.1f} {cy + 22*s*dy:.1f} L{cx:.1f} {cy:.1f} L{cx + 22*s*dx:.1f} {cy:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="{max(2, 3*s):.1f}"/>')
+
+        text_w = usable_w * 0.84
+        bx = pad_x + (usable_w - text_w) / 2
+        t_lines, t_sz = _fit_cover_headline(title_text, text_w, 64 * s, 36 * s, 4)
+        s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=2)
+        body_parts.append(_render_cover_typography_stack(
+            x=bx, width=text_w, zone_top=content_start_y + avail_h * 0.08, zone_h=avail_h * 0.56,
+            v_bias=0.42, align="middle",
+            kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+            title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+            is_centered=True, is_track=False, s=s,
+            inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal.get("gold", pal["accent"])},
+        ))
+        body_parts.append(render_cover_abstract_art(
+            slug=slug, composition=comp, x=bx, y=content_start_y + avail_h * 0.64, w=text_w, h=avail_h * 0.2, pal=pal, s=s, opacity=0.9
+        ))
+        foot_y = h - fm - 18 * s
+        body_parts.append(f'<text x="{fm + 18*s:.1f}" y="{foot_y:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
+        body_parts.append(f'<text x="{w - fm - 18*s:.1f}" y="{foot_y:.1f}" text-anchor="end" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} · {_e(aspect.ratio_text)}</text>')
     elif cover_style == "masthead":
         bar_col = pal["secondary"] if is_clash else pal["accent"]
         on_bar_ink = _contrast_text_on(bar_col)

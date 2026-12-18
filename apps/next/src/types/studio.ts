@@ -63,6 +63,8 @@ export type CoverStyleKey =
   | 'monograph'
   | 'blueprint'
   | 'dashboard'
+  | 'index'
+  | 'frame'
   | 'custom';
 export type CoverMode = 'dynamic' | 'custom' | 'none';
 

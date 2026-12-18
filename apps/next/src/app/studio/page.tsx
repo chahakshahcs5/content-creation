@@ -897,7 +897,7 @@ function StudioWorkspace() {
                   recommendedKeys={
                     KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
                   }
-                  title="Theme Presets (60 Looks)"
+                  title={`Theme Presets (${themes.length} Looks)`}
                   compactQuickCount={5}
                   onChange={(nextKey) => {
                     setThemeKey(nextKey);
@@ -1422,7 +1422,7 @@ function StudioWorkspace() {
                   recommendedKeys={
                     KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
                   }
-                  title="Theme Presets (60 Looks)"
+                  title={`Theme Presets (${themes.length} Looks)`}
                   compactQuickCount={5}
                   onChange={(nextKey) => {
                     setThemeKey(nextKey);

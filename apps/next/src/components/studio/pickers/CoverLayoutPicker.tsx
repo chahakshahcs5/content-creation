@@ -18,6 +18,8 @@ export const CORE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverSt
   'journal',
   'badge',
   'dashboard',
+  'index',
+  'frame',
 ]);
 
 export const SIGNATURE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverStyleKey>([
@@ -35,6 +37,8 @@ const STYLE_HINTS: Partial<Record<CoverStyleKey, string>> = {
   journal: 'Broadsheet',
   badge: 'Keynote card',
   dashboard: 'Data sheet',
+  index: 'Index ledger',
+  frame: 'Architect frame',
 };
 
 interface CoverLayoutPickerProps {
@@ -138,6 +142,33 @@ function CoverMiniWireframe({
           <rect x="9" y="24.5" width="3" height="4" rx="0.5" fill={accent} opacity="0.7" />
           <rect x="13.5" y="25.5" width="3" height="3" rx="0.5" fill={muted} opacity="0.5" />
           <rect x="18" y="23.5" width="3" height="5" rx="0.5" fill={accent} opacity="0.85" />
+        </>
+      )}
+      {styleKey === 'index' && (
+        <>
+          <rect x="2.5" y="3" width="23" height="28" rx="2" fill="none" stroke={muted} strokeWidth="1" opacity="0.7" />
+          <rect x="4.5" y="6" width="12" height="2.6" rx="1" fill={accent} />
+          <rect x="4.5" y="10" width="19" height="1.6" rx="0.8" fill={muted} opacity="0.45" />
+          <line x1="4.5" y1="14" x2="23.5" y2="14" stroke={accent} strokeWidth="0.9" />
+          <text x="5" y="18.5" fontSize="2.6" fontWeight="900" fill={accent}>01</text>
+          <rect x="9" y="17" width="10" height="1.6" rx="0.8" fill={muted} opacity="0.8" />
+          <text x="5" y="22.5" fontSize="2.6" fontWeight="900" fill={accent}>02</text>
+          <rect x="9" y="21" width="12" height="1.6" rx="0.8" fill={muted} opacity="0.8" />
+          <text x="5" y="26.5" fontSize="2.6" fontWeight="900" fill={accent}>03</text>
+          <rect x="9" y="25" width="8" height="1.6" rx="0.8" fill={muted} opacity="0.8" />
+        </>
+      )}
+      {styleKey === 'frame' && (
+        <>
+          <rect x="2.5" y="3" width="23" height="28" fill="none" stroke={accent} strokeWidth="1.3" />
+          <rect x="4.5" y="5" width="19" height="24" fill="none" stroke={muted} strokeWidth="0.6" opacity="0.7" />
+          <path d="M2.5 8 L2.5 3 L7.5 3" fill="none" stroke={accent} strokeWidth="1.4" />
+          <path d="M25.5 8 L25.5 3 L20.5 3" fill="none" stroke={accent} strokeWidth="1.4" />
+          <path d="M2.5 26 L2.5 31 L7.5 31" fill="none" stroke={accent} strokeWidth="1.4" />
+          <path d="M25.5 26 L25.5 31 L20.5 31" fill="none" stroke={accent} strokeWidth="1.4" />
+          <rect x="7" y="11" width="14" height="2.6" rx="1" fill={muted} opacity="0.85" />
+          <rect x="9" y="15.5" width="10" height="1.8" rx="0.9" fill={muted} opacity="0.5" />
+          <circle cx="14" cy="22" r="3.4" fill="none" stroke={accent} strokeWidth="1" opacity="0.8" />
         </>
       )}
       {styleKey === 'masthead' && (

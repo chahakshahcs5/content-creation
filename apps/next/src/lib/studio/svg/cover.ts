@@ -403,6 +403,98 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
     const footY = cardY + cardH - 18 * s;
     parts.push(`<text x="${(cardX + inPad).toFixed(1)}" y="${footY.toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
     parts.push(`<text x="${(cardX + cardW - inPad).toFixed(1)}" y="${footY.toFixed(1)}" text-anchor="end" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} · ${esc(aspect.ratioText)}</text>`);
+  } else if (coverStyle === 'index') {
+    const textW = usableW;
+    const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 58 * s, 34 * s, 3);
+    const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 2);
+    parts.push(renderCoverTypographyStack({
+      x: padX,
+      width: textW,
+      zoneTop: contentStartY,
+      zoneH: availH * 0.4,
+      vBias: 0.4,
+      align: isCentered ? 'middle' : 'start',
+      kickerText,
+      titleLines: tLines,
+      titleSize: tSz,
+      titleFontAttr,
+      subLines: sLines,
+      subSize,
+      isCentered,
+      isTrack,
+      s,
+      inks: { kicker: pal.accent, pillBg: pal.canvasBg, pillBorder: pal.surfaceBorder, title: pal.inkStrong, sub: pal.body, rule: pal.accent },
+    }));
+
+    const rowsTop = contentStartY + availH * 0.44;
+    const entries = (payload.infographic?.pillars || []).slice(0, 4);
+    const rowH = Math.min(48 * s, (availH * 0.32) / Math.max(1, entries.length));
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${rowsTop.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${rowsTop.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2" stroke-opacity="0.55"/>`);
+    entries.forEach((p, i) => {
+      const ry = rowsTop + (i + 1) * rowH - rowH * 0.3;
+      parts.push(`<text x="${padX.toFixed(1)}" y="${ry.toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${String(i + 1).padStart(2, '0')}</text>`);
+      parts.push(`<text x="${(padX + 34 * s).toFixed(1)}" y="${ry.toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${ry.toFixed(1)}" text-anchor="end" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(p.code || '')}</text>`);
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(ry + 10 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(ry + 10 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1"/>`);
+    });
+
+    const stripY = contentStartY + availH - 64 * s;
+    const metrics = (cov.metrics || []).slice(0, 3);
+    metrics.forEach((m, i) => {
+      const mx = padX + i * (usableW / Math.max(1, metrics.length));
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(stripY + 18 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${fontFamilyFor('title', tk)}">${esc(m.value)}</text>`);
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(stripY + 38 * s).toFixed(1)}" font-size="${Math.max(10, 12 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+    });
+    parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(stripY + 18 * s).toFixed(1)}" text-anchor="end" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.secondary)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} · ${esc(aspect.ratioText)}</text>`);
+  } else if (coverStyle === 'frame') {
+    const fm = 24 * s;
+    parts.push(`<rect x="${fm.toFixed(1)}" y="${fm.toFixed(1)}" width="${(w - 2 * fm).toFixed(1)}" height="${(h - 2 * fm).toFixed(1)}" fill="none" stroke="${esc(pal.ink)}" stroke-width="${Math.max(2, 2.5 * s).toFixed(1)}" stroke-opacity="0.5"/>`);
+    parts.push(`<rect x="${(fm + 8 * s).toFixed(1)}" y="${(fm + 8 * s).toFixed(1)}" width="${(w - 2 * (fm + 8 * s)).toFixed(1)}" height="${(h - 2 * (fm + 8 * s)).toFixed(1)}" fill="none" stroke="${esc(pal.hairline)}" stroke-width="1"/>`);
+    [
+      [fm, fm, 1, 1],
+      [w - fm, fm, -1, 1],
+      [fm, h - fm, 1, -1],
+      [w - fm, h - fm, -1, -1],
+    ].forEach(([cx, cy, dx, dy]) => {
+      parts.push(`<path d="M${cx.toFixed(1)} ${(cy + 22 * s * dy).toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)} L${(cx + 22 * s * dx).toFixed(1)} ${cy.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${Math.max(2, 3 * s).toFixed(1)}"/>`);
+    });
+
+    const textW = usableW * 0.84;
+    const bx = padX + (usableW - textW) / 2;
+    const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 64 * s, 36 * s, 4);
+    const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 2);
+    parts.push(renderCoverTypographyStack({
+      x: bx,
+      width: textW,
+      zoneTop: contentStartY + availH * 0.08,
+      zoneH: availH * 0.56,
+      vBias: 0.42,
+      align: 'middle',
+      kickerText,
+      titleLines: tLines,
+      titleSize: tSz,
+      titleFontAttr,
+      subLines: sLines,
+      subSize,
+      isCentered: true,
+      isTrack: false,
+      s,
+      inks: { kicker: pal.accent, pillBg: pal.surfaceBg, pillBorder: pal.surfaceBorder, title: pal.inkStrong, sub: pal.body, rule: pal.gold || pal.accent },
+    }));
+    parts.push(renderCoverAbstractArt({
+      slug: payload.keywordSlug,
+      composition: comp,
+      x: bx,
+      y: contentStartY + availH * 0.64,
+      w: textW,
+      h: availH * 0.2,
+      pal,
+      s,
+      opacity: 0.9,
+    }));
+    const footY = h - fm - 18 * s;
+    parts.push(`<text x="${(fm + 18 * s).toFixed(1)}" y="${footY.toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
+    parts.push(`<text x="${(w - fm - 18 * s).toFixed(1)}" y="${footY.toFixed(1)}" text-anchor="end" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} · ${esc(aspect.ratioText)}</text>`);
   } else if (coverStyle === 'masthead') {
     // Broadsheet Masthead Edition: Newspaper banner + double rules + keyword-bespoke Masthead artwork
     const barCol = isClash ? pal.secondary : pal.accent;
