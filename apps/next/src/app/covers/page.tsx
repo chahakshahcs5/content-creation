@@ -112,7 +112,7 @@ export default function CoversExplorePage() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return covers.filter((c) => {
+    const list = covers.filter((c) => {
       if (categoryFilter !== 'all' && c.category_slug !== categoryFilter) return false;
       if (keywordFilter !== 'all' && c.keyword_slug !== keywordFilter) return false;
       if (styleFilter !== 'all' && c.style_key !== styleFilter) return false;
@@ -131,7 +131,21 @@ export default function CoversExplorePage() {
       }
       return true;
     });
+    // Covers are layouts: show each design once. In the all-keywords view,
+    // rotate the keyword flavor per layout so the grid shows their diversity.
+    const byStyle = new Map<string, typeof list>();
+    for (const c of list) {
+      const arr = byStyle.get(c.style_key) || [];
+      arr.push(c);
+      byStyle.set(c.style_key, arr);
+    }
+    return Array.from(byStyle.values()).map((arr, i) => arr[i % arr.length]);
   }, [covers, categoryFilter, keywordFilter, styleFilter, search]);
+
+  const uniqueStyleCount = useMemo(
+    () => new Set(covers.map((c) => c.style_key)).size,
+    [covers]
+  );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages);
@@ -257,13 +271,15 @@ export default function CoversExplorePage() {
             <div className="max-w-2xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
                 <ImageIcon className="w-3.5 h-3.5" />
-                <span>Explore Covers · All 37 Keywords × {COVER_STYLES.length} Layouts ({covers.length})</span>
+                <span>Explore Covers · {uniqueStyleCount} Unique Layouts · Keyword-Flavored · Usable With Any Keyword</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Dynamic Cover Pages &amp; Custom Cover Studio
               </h1>
               <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Type your topic below to preview every keyword&apos;s cover dynamically in real time across any aspect ratio or theme — or upload your own custom cover design. Covers remain completely optional when generating PPT decks.
+                Covers are designed around a keyword&apos;s vibe but are never bound to it &mdash; use
+                any cover with any keyword and any theme. Each layout is shown once; pick a keyword
+                below to preview its flavor.
               </p>
             </div>
 
@@ -328,7 +344,7 @@ export default function CoversExplorePage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder={`Search ${covers.length} covers by name, keyword, layout, description...`}
+              placeholder={`Search ${uniqueStyleCount} cover layouts by name, style, description...`}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
             />
           </div>
@@ -624,11 +640,11 @@ export default function CoversExplorePage() {
                   <div className="space-y-2.5">
                     <div>
                       <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-                        <span>{cov.keyword_name}</span>
+                        <span>{cov.keyword_name} Flavor</span>
                         <span className="text-slate-400 dark:text-zinc-500">{cov.style_key}</span>
                       </div>
                       <h3 className="font-bold text-sm text-slate-900 dark:text-white mt-0.5">
-                        {cov.name}
+                        {COVER_STYLES.find((cs) => cs.key === cov.style_key)?.name || cov.name}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
                         {cov.description}

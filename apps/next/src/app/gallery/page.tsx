@@ -233,8 +233,15 @@ export default function ShowcaseGalleryPage() {
     const thmItems: ShowcaseItem[] = themes
       .filter(matchesTheme)
       .map((t) => ({ type: 'theme', key: `theme:${t.brand_key}`, name: t.name, theme: t }));
+    const seenCoverStyles = new Set<string>();
     const covItems: ShowcaseItem[] = covers
       .filter(matchesCover)
+      .filter((c) => {
+        // Covers are layouts: show each design once, not once per keyword.
+        if (seenCoverStyles.has(c.style_key)) return false;
+        seenCoverStyles.add(c.style_key);
+        return true;
+      })
       .map((c) => ({ type: 'cover', key: `cover:${c.slug}`, name: c.name, cover: c }));
 
     const counts = {
