@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import {
@@ -44,6 +44,13 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   const [selectedThemeKey, setSelectedThemeKey] = useState<string>('warm-parchment');
   const [coverMode, setCoverMode] = useState<CoverMode>('dynamic');
   const [brandingEnabled, setBrandingEnabled] = useState(true);
+
+  useEffect(() => {
+    if (template) {
+      setSelectedThemeKey(template.recommended_themes?.[0] || 'warm-parchment');
+      setSlideIdx(0);
+    }
+  }, [template]);
 
   const activeTheme = useMemo(
     () => themes.find((t) => t.brand_key === selectedThemeKey) || themes[0] || BUILTIN_THEMES[0],

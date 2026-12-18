@@ -94,7 +94,11 @@ function StudioWorkspace() {
   const initKind = (searchParams.get('kind') as ProjectKind) || 'ppt';
   const initKeyword = (searchParams.get('keyword') as KeywordSlug) || 'explainer';
   const initVariant = searchParams.get('variant') || (initKind === 'infographic' ? 'broadsheet' : 'editorial-signature');
-  const initTheme = searchParams.get('theme') || 'warm-parchment';
+  const initThemeParam = searchParams.get('theme');
+  const initTheme =
+    initThemeParam ||
+    KEYWORDS.find((k) => k.slug === initKeyword)?.recommendedThemes?.[0] ||
+    'warm-parchment';
   const initAspect = searchParams.get('aspect') || '4:5';
   const initCoverStyle = (searchParams.get('coverStyle') as CoverStyleKey) || 'hero';
   const initCustomCover = searchParams.get('customCover') || '';
@@ -310,6 +314,10 @@ function StudioWorkspace() {
     if (!topicInput.trim()) return;
     const detected = detectKeywordFromTopic(topicInput);
     setKeywordSlug(detected.slug);
+    const matchedRec = detected.recommendedThemes?.[0];
+    if (!initThemeParam && matchedRec && !customBgUrl) {
+      setThemeKey(matchedRec);
+    }
     handleRebuildFromTopic(detected.slug, slideCount, coverMode, variantKey);
   };
 
@@ -713,6 +721,10 @@ function StudioWorkspace() {
                     onChange={(e) => {
                       const next = e.target.value as KeywordSlug;
                       setKeywordSlug(next);
+                      const matchedRec = KEYWORDS.find((k) => k.slug === next)?.recommendedThemes?.[0];
+                      if (!initThemeParam && matchedRec && !customBgUrl) {
+                        setThemeKey(matchedRec);
+                      }
                       handleRebuildFromTopic(next, slideCount, coverMode, variantKey);
                     }}
                     className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"

@@ -47,7 +47,7 @@ export default function GalleryPage() {
   const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
   const [search, setSearch] = useState('');
   const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
-  const [previewThemeKey, setPreviewThemeKey] = useState<string>('warm-parchment');
+  const [previewThemeKey, setPreviewThemeKey] = useState<string>('auto');
   const [showControls, setShowControls] = useState(false);
   const [activeTemplate, setActiveTemplate] = useState<TemplateRecord | null>(null);
   const [page, setPage] = useState(1);
@@ -62,11 +62,6 @@ export default function GalleryPage() {
       }
     });
   }, []);
-
-  const activeTheme = useMemo(
-    () => themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0],
-    [themes, previewThemeKey]
-  );
 
   const detectedKeyword = useMemo(() => {
     if (!search.trim()) return null;
@@ -101,17 +96,23 @@ export default function GalleryPage() {
     return KEYWORDS.filter((k) => k.categorySlug === categoryFilter);
   }, [categoryFilter]);
 
-  const themeTokens = useMemo(
-    () =>
-      resolveThemeTokens({
-        theme: activeTheme,
-        hasCustomBgImage: Boolean(activeTheme.slide_bg_url),
-        backgroundEnabled: true,
-      }),
-    [activeTheme]
-  );
+  const resolveTemplateTheme = (tpl: TemplateRecord): BrandThemeRecord => {
+    if (previewThemeKey !== 'auto') {
+      return themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0];
+    }
+    const recKey =
+      tpl.recommended_themes?.[0] ||
+      KEYWORDS.find((k) => k.slug === tpl.keyword_slug)?.recommendedThemes?.[0];
+    return themes.find((t) => t.brand_key === recKey) || themes[0] || BUILTIN_THEMES[0];
+  };
 
   const renderCardThumbnail = (tpl: TemplateRecord) => {
+    const cardTheme = resolveTemplateTheme(tpl);
+    const cardTokens = resolveThemeTokens({
+      theme: cardTheme,
+      hasCustomBgImage: Boolean(cardTheme.slide_bg_url),
+      backgroundEnabled: true,
+    });
     const payload = buildTopicPayload({
       keywordSlug: tpl.keyword_slug,
       slideCount: tpl.kind === 'ppt' ? 10 : 10,
@@ -121,21 +122,24 @@ export default function GalleryPage() {
     const branding = {
       brandingEnabled: true,
       backgroundEnabled: true,
-      brandHandle: activeTheme.handle || '@content.studio',
-      brandName: activeTheme.brand_name || 'Content Studio',
-      brandLogoUrl: activeTheme.logo_url || null,
-      polarity: activeTheme.polarity,
+      brandHandle: cardTheme.handle || '@content.studio',
+      brandName: cardTheme.brand_name || 'Content Studio',
+      brandLogoUrl: cardTheme.logo_url || null,
+      polarity: cardTheme.polarity,
     };
 
     if (tpl.kind === 'infographic') {
-      return renderInfographicSvg({
-        payload,
-        aspect: previewAspect,
-        tokens: themeTokens,
-        variantKey: tpl.variant_key as 'broadsheet' | 'bento' | 'split',
-        branding,
-        bgDataUri: activeTheme.slide_bg_url || null,
-      });
+      return {
+        svg: renderInfographicSvg({
+          payload,
+          aspect: previewAspect,
+          tokens: cardTokens,
+          variantKey: tpl.variant_key as 'broadsheet' | 'bento' | 'split',
+          branding,
+          bgDataUri: cardTheme.slide_bg_url || null,
+        }),
+        cardTheme,
+      };
     }
 
     const coverStyle =
@@ -144,16 +148,19 @@ export default function GalleryPage() {
         : tpl.variant_key === 'executive-brief'
         ? 'split'
         : 'hero';
-    return renderCoverSvg({
-      payload,
-      aspect: previewAspect,
-      tokens: themeTokens,
-      coverStyle,
-      branding,
-      bgDataUri: activeTheme.cover_bg_url || activeTheme.slide_bg_url || null,
-      slideNum: 1,
-      totalSlides: 10,
-    });
+    return {
+      svg: renderCoverSvg({
+        payload,
+        aspect: previewAspect,
+        tokens: cardTokens,
+        coverStyle,
+        branding,
+        bgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
+        slideNum: 1,
+        totalSlides: 10,
+      }),
+      cardTheme,
+    };
   };
 
   return (
@@ -286,6 +293,7 @@ export default function GalleryPage() {
                   onChange={(e) => setPreviewThemeKey(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                 >
+                  <option value="auto">Auto (Matched Keyword Signature Theme)</option>
                   {themes.map((th) => (
                     <option key={th.brand_key} value={th.brand_key}>
                       {th.name} ({th.polarity})
@@ -403,7 +411,7 @@ export default function GalleryPage() {
         {/* Template Grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {pageItems.map((tpl) => {
-            const thumbSvg = renderCardThumbnail(tpl);
+            const { svg: thumbSvg, cardTheme } = renderCardThumbnail(tpl);
             return (
               <div
                 key={tpl.slug}
@@ -457,7 +465,7 @@ export default function GalleryPage() {
                     </button>
 
                     <Link
-                      href={`/studio?kind=${tpl.kind}&keyword=${tpl.keyword_slug}&variant=${tpl.variant_key}&theme=${activeTheme.brand_key}&aspect=${previewAspect.key}`}
+                      href={`/studio?kind=${tpl.kind}&keyword=${tpl.keyword_slug}&variant=${tpl.variant_key}&theme=${cardTheme.brand_key}&aspect=${previewAspect.key}`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
                     >
                       <Layers className="w-3.5 h-3.5" />

@@ -132,6 +132,11 @@ def seed_all() -> None:
     # 3. Seed 111 Cover Templates (37 keywords x 3 styles)
     cover_rows = []
     for kw in KEYWORD_LIST:
+        vibe_desc = {
+            "hero": f"Bespoke {kw['name']} cover featuring '{kw['visualMotif'].replace('_', ' ')}' motif art and dynamic metrics.",
+            "split": f"High-contrast color-blocked {kw['name']} masthead split paired with keyword schematic visual.",
+            "spotlight": f"Oversized headline metric hook ('{kw['sampleData']['heroMetric']['value']}') leading into {kw['name']} preview art.",
+        }
         for cs in COVER_STYLES:
             cover_rows.append({
                 "slug": f"{kw['slug']}--cover--{cs['key']}",
@@ -140,7 +145,7 @@ def seed_all() -> None:
                 "category_slug": kw["categorySlug"],
                 "name": f"{kw['name']} · {cs['name']}",
                 "style_key": cs["key"],
-                "description": cs["description"],
+                "description": vibe_desc.get(cs["key"], cs["description"]),
                 "default_cover_data": kw["sampleData"]["cover"],
                 "is_builtin": True,
                 "is_custom": False,

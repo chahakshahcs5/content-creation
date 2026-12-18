@@ -22,6 +22,7 @@ import {
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderCoverSvg } from '@/lib/studio/svg-builder';
+import { getKeywordVibe } from '@/lib/studio/cover-art';
 import { generateExportBlob, triggerBlobDownload } from '@/lib/studio/exporter';
 import {
   deleteCustomCover,
@@ -53,7 +54,7 @@ export default function CoversExplorePage() {
   const [liveKicker, setLiveKicker] = useState('');
   const [liveSubtitle, setLiveSubtitle] = useState('');
   const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
-  const [themeKey, setThemeKey] = useState('warm-parchment');
+  const [themeKey, setThemeKey] = useState('auto');
   const [showRatioBar, setShowRatioBar] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [exportingKey, setExportingKey] = useState<string | null>(null);
@@ -73,19 +74,20 @@ export default function CoversExplorePage() {
     loadData();
   }, [loadData]);
 
-  const activeTheme = useMemo(
-    () => themes.find((t) => t.brand_key === themeKey) || themes[0] || BUILTIN_THEMES[0],
+  const resolveCardTheme = useCallback(
+    (kwSlug: KeywordSlug): BrandThemeRecord => {
+      if (themeKey !== 'auto') {
+        return themes.find((t) => t.brand_key === themeKey) || themes[0] || BUILTIN_THEMES[0];
+      }
+      const kwSpec = KEYWORDS.find((k) => k.slug === kwSlug);
+      const recKey = kwSpec?.recommendedThemes?.[0];
+      return (
+        themes.find((t) => t.brand_key === recKey) ||
+        themes[0] ||
+        BUILTIN_THEMES[0]
+      );
+    },
     [themes, themeKey]
-  );
-
-  const tokens = useMemo(
-    () =>
-      resolveThemeTokens({
-        theme: activeTheme,
-        hasCustomBgImage: Boolean(activeTheme.cover_bg_url || activeTheme.slide_bg_url),
-        backgroundEnabled: true,
-      }),
-    [activeTheme]
   );
 
   const filtered = useMemo(() => {
@@ -102,6 +104,12 @@ export default function CoversExplorePage() {
   const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
 
   const buildCoverPreview = (cov: CoverTemplateRecord) => {
+    const cardTheme = resolveCardTheme(cov.keyword_slug);
+    const cardTokens = resolveThemeTokens({
+      theme: cardTheme,
+      hasCustomBgImage: Boolean(cardTheme.cover_bg_url || cardTheme.slide_bg_url),
+      backgroundEnabled: true,
+    });
     const payload = buildTopicPayload({
       keywordSlug: cov.keyword_slug,
       topic: liveTopic.trim() || undefined,
@@ -115,23 +123,23 @@ export default function CoversExplorePage() {
     const svg = renderCoverSvg({
       payload,
       aspect,
-      tokens,
+      tokens: cardTokens,
       coverStyle: cov.style_key === 'custom' ? 'hero' : cov.style_key,
       branding: {
         brandingEnabled: true,
         backgroundEnabled: true,
-        brandHandle: activeTheme.handle || '@content.studio',
-        brandName: activeTheme.brand_name || 'Content Studio',
-        brandLogoUrl: activeTheme.logo_url || null,
-        polarity: activeTheme.polarity,
+        brandHandle: cardTheme.handle || '@content.studio',
+        brandName: cardTheme.brand_name || 'Content Studio',
+        brandLogoUrl: cardTheme.logo_url || null,
+        polarity: cardTheme.polarity,
       },
-      bgDataUri: activeTheme.cover_bg_url || activeTheme.slide_bg_url || null,
+      bgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
       customCoverUri: cov.is_custom && cov.image_url ? cov.image_url : null,
       customCoverOverlay: true,
       slideNum: 1,
       totalSlides: 10,
     });
-    return { payload, svg };
+    return { payload, svg, cardTheme };
   };
 
   const handleQuickExport = async (cov: CoverTemplateRecord, fmt: ExportFormat) => {
@@ -284,6 +292,7 @@ export default function CoversExplorePage() {
                 onChange={(e) => setThemeKey(e.target.value)}
                 className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
+                <option value="auto">Theme: Auto (Keyword Signature Vibe)</option>
                 {themes.map((t) => (
                   <option key={t.brand_key} value={t.brand_key}>
                     Theme: {t.name}
@@ -342,8 +351,9 @@ export default function CoversExplorePage() {
         {/* Cover Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {pageItems.map((cov) => {
-            const { svg } = buildCoverPreview(cov);
-            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${activeTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}`;
+            const { svg, cardTheme } = buildCoverPreview(cov);
+            const vibe = getKeywordVibe(cov.keyword_slug);
+            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${cardTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}`;
 
             return (
               <div
@@ -351,8 +361,20 @@ export default function CoversExplorePage() {
                 className="glass-card rounded-3xl overflow-hidden flex flex-col justify-between"
               >
                 <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-stone-200 dark:border-white/10">
-                    {cov.style_key}
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-stone-200 dark:border-white/10 shrink-0">
+                      {cov.style_key}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300 truncate">
+                      {vibe.badgeTag}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[120px]">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+                      style={{ background: cardTheme.palette.accent }}
+                    />
+                    <span className="truncate">{cardTheme.name}</span>
                   </span>
                   {cov.is_custom && (
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-indigo-600 text-white">

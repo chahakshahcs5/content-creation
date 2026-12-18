@@ -9,6 +9,7 @@ import type {
   StudioPayload,
 } from '@/types/studio';
 import type { ResolvedThemeTokens } from './themes';
+import { getKeywordVibe, renderCoverDecor, renderKeywordCoverArt } from './cover-art';
 
 function esc(val: unknown): string {
   return String(val ?? '')
@@ -62,7 +63,10 @@ function tspans(
   const body = lines
     .map((ln, idx) => `<tspan x="${x.toFixed(1)}" dy="${idx === 0 ? '0' : lineH.toFixed(1)}">${esc(ln)}</tspan>`)
     .join('');
-  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fontSize.toFixed(1)}" font-weight="${weight}" fill="${esc(fill)}" text-anchor="${anchor}" font-family="Segoe UI, Plus Jakarta Sans, system-ui, sans-serif" ${extraAttrs}>${body}</text>`;
+  const fontAttr = /font-family\s*=/.test(extraAttrs)
+    ? ''
+    : ' font-family="Segoe UI, Plus Jakarta Sans, system-ui, sans-serif"';
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fontSize.toFixed(1)}" font-weight="${weight}" fill="${esc(fill)}" text-anchor="${anchor}"${fontAttr}${extraAttrs ? ` ${extraAttrs}` : ''}>${body}</text>`;
 }
 
 function renderBackdrop(
@@ -293,20 +297,24 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   const s = Math.min(w, h) / 1080;
   const pal = tk.palette;
   const padX = Math.max(36, 54 * s);
+  const vibe = getKeywordVibe(payload.keywordSlug);
+  const comp = vibe.composition || 'hero-editorial';
+  const titleFontAttr = vibe.serifTitle ? `font-family="Georgia, 'Times New Roman', serif"` : '';
 
   if (customCoverUri && !customCoverOverlay) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><image href="${esc(customCoverUri)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
   }
 
   const effectiveBg = customCoverUri || coverBgDataUri || bgDataUri;
-  const backdrop = renderBackdrop(
-    w,
-    h,
-    tk,
-    effectiveBg,
-    branding.backgroundEnabled || Boolean(customCoverUri),
-    customCoverUri ? 0.42 : undefined
-  );
+  const backdrop =
+    renderBackdrop(
+      w,
+      h,
+      tk,
+      effectiveBg,
+      branding.backgroundEnabled || Boolean(customCoverUri),
+      customCoverUri ? 0.42 : undefined
+    ) + (!customCoverUri ? renderCoverDecor(payload.keywordSlug, w, h, pal, s) : '');
   const chrome = renderChrome({
     w,
     h,
@@ -328,14 +336,26 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   const usableW = w - 2 * padX;
   const usableH = chrome.botY - chrome.topY;
   const isLand = aspect.orientation === 'landscape';
-  const titleSize = Math.max(34, (isLand ? 54 : 60) * s);
-  const titleMaxChars = Math.max(18, Math.floor((usableW * (isLand ? 0.55 : 0.94)) / (titleSize * 0.56)));
-  const titleLines = wrapLines(cov.title || payload.topic, titleMaxChars, 3);
-  const subSize = Math.max(18, 23 * s);
-  const subLines = wrapLines(cov.subtitle || '', Math.max(24, Math.floor((usableW * (isLand ? 0.54 : 0.94)) / (subSize * 0.52))), 3);
+  const isCentered = comp === 'centered-serif' && !isLand;
+  const isMonument = comp === 'monument-stat';
+  const isTrack = comp === 'kinetic-track';
+  const isClash = comp === 'color-clash';
+  const isTactile = comp === 'tactile-cards';
+
+  const titleScale = isMonument ? 0.88 : isClash ? 0.92 : 1.0;
+  const titleSize = Math.max(30, (isLand ? 48 : 54) * titleScale * s);
+  const titleWidthFactor = isLand ? 0.52 : isTrack ? 0.9 : 0.94;
+  const titleMaxChars = Math.max(18, Math.floor((usableW * titleWidthFactor) / (titleSize * 0.56)));
+  const titleLines = wrapLines(cov.title || payload.topic, titleMaxChars, isMonument ? 2 : 3);
+  const subSize = Math.max(16, (isMonument ? 19 : 21) * s);
+  const subLines = wrapLines(
+    cov.subtitle || '',
+    Math.max(24, Math.floor((usableW * titleWidthFactor) / (subSize * 0.52))),
+    isMonument || isClash ? 2 : 2
+  );
 
   const parts: string[] = [];
-  let curY = chrome.topY + 28 * s;
+  let curY = chrome.topY + 24 * s;
 
   if (branding.brandingEnabled) {
     let lx = padX;
@@ -344,76 +364,161 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       parts.push(`<image href="${esc(branding.brandLogoUrl)}" x="${lx.toFixed(1)}" y="${(chrome.topY - 6 * s).toFixed(1)}" width="${lsz.toFixed(1)}" height="${lsz.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`);
       lx += lsz + 10 * s;
     }
-    parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 16 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
-    parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(chrome.topY + 16 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(payload.meta.modeLabel)}</text>`);
-    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 30 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 30 * s).toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2"/>`);
-    curY = chrome.topY + 70 * s;
-  }
-
-  if (isLand) {
-    const leftW = usableW * 0.58;
-    const rightX = padX + leftW + 28 * s;
-    const rightW = usableW - leftW - 28 * s;
-    parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="700" font-style="italic" fill="${esc(pal.accent)}" font-family="Georgia, serif">${esc(cov.kicker)}</text>`);
-    curY += titleSize * 1.05 + 10 * s;
-    parts.push(tspans(titleLines, padX, curY, titleSize * 1.14, titleSize, pal.inkStrong, 900));
-    curY += Math.max(0, titleLines.length - 1) * titleSize * 1.14 + 34 * s;
-    parts.push(tspans(subLines, padX, curY, subSize * 1.35, subSize, pal.body, 500));
-
-    const panelH = usableH * 0.62;
-    const py = chrome.topY + 54 * s;
-    parts.push(`<rect x="${rightX.toFixed(1)}" y="${py.toFixed(1)}" width="${rightW.toFixed(1)}" height="${panelH.toFixed(1)}" rx="20" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-    if (coverStyle === 'spotlight') {
-      const hm = cov.metrics[0] || { value: payload.keywordName.toUpperCase(), label: payload.categoryName };
-      parts.push(`<text x="${(rightX + rightW / 2).toFixed(1)}" y="${(py + panelH * 0.48).toFixed(1)}" font-size="${Math.max(36, 54 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.value)}</text>`);
-      parts.push(`<text x="${(rightX + rightW / 2).toFixed(1)}" y="${(py + panelH * 0.66).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.body)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.label)}</text>`);
+    parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 16 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
+    const pillW = Math.min(208 * s, Math.max(148 * s, vibe.badgeTag.length * 10.5 * s + 34 * s));
+    const pillFill = isMonument || isClash ? pal.accent : pal.surfaceBg;
+    const pillStroke = isMonument || isClash ? pal.accent : pal.accent;
+    const pillInk = isMonument || isClash ? '#FFFFFF' : pal.accent;
+    parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(26 * s).toFixed(1)}" rx="${isCentered ? 4 : 13}" fill="${esc(pillFill)}" fill-opacity="${isMonument || isClash ? '0.95' : '0.88'}" stroke="${esc(pillStroke)}" stroke-width="1.5"/>`);
+    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 14 * s).toFixed(1)}" font-size="${Math.max(10.5, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(pillInk)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(vibe.badgeTag)}</text>`);
+    if (isCentered) {
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 30 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 30 * s).toFixed(1)}" stroke="${esc(pal.gold || pal.accent)}" stroke-width="2"/>`);
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 35 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 35 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1"/>`);
     } else {
-      parts.push(renderMotifDiagram(payload.infographic.visualType, rightX + 16 * s, py + 14 * s, rightW - 32 * s, panelH - 28 * s, pal));
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 30 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 30 * s).toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2"/>`);
     }
-  } else {
-    if (coverStyle === 'split') {
-      const bandH = Math.max(70, usableH * 0.1);
-      parts.push(`<rect x="${padX.toFixed(1)}" y="${(curY - 26 * s).toFixed(1)}" width="${usableW.toFixed(1)}" height="${bandH.toFixed(1)}" rx="16" fill="${esc(pal.accent)}"/>`);
-      parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY - 26 * s + bandH * 0.62).toFixed(1)}" font-size="${Math.max(16, 20 * s).toFixed(1)}" font-weight="800" fill="#FFFFFF" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
-      curY += bandH + titleSize * 0.72 + 12 * s;
-    } else {
-      parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="700" font-style="italic" fill="${esc(pal.accent)}" font-family="Georgia, serif">${esc(cov.kicker)}</text>`);
-      curY += titleSize * 1.05 + 14 * s;
-    }
-
-    parts.push(tspans(titleLines, padX, curY, titleSize * 1.14, titleSize, pal.inkStrong, 900));
-    curY += Math.max(0, titleLines.length - 1) * titleSize * 1.14 + 38 * s;
-    parts.push(tspans(subLines, padX, curY, subSize * 1.38, subSize, pal.body, 500));
-    curY += Math.max(1, subLines.length) * subSize * 1.38 + 20 * s;
-
-    const metricsH = cov.metrics.length > 0 ? Math.max(110, 130 * s) : 0;
-    const diagH = Math.max(130, chrome.botY - curY - metricsH - 24 * s);
-    if (diagH >= 120) {
-      if (coverStyle === 'spotlight') {
-        const hm = cov.metrics[0] || { value: payload.keywordName.toUpperCase(), label: payload.categoryName };
-        parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${diagH.toFixed(1)}" rx="22" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`);
-        parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + diagH * 0.48).toFixed(1)}" font-size="${Math.max(42, 70 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.value)}</text>`);
-        parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + diagH * 0.68).toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.body)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.label)}</text>`);
-      } else {
-        parts.push(renderMotifDiagram(payload.infographic.visualType, padX, curY, usableW, diagH, pal));
-      }
-    }
+    curY = chrome.topY + 62 * s;
   }
 
   const metrics = cov.metrics.slice(0, 3);
-  if (metrics.length > 0) {
-    const mY = chrome.botY - 108 * s;
-    parts.push(`<line x1="${padX.toFixed(1)}" y1="${mY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${mY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
-    const colW = usableW / metrics.length;
-    metrics.forEach((m, i) => {
-      const mx = padX + i * colW;
-      if (i > 0) {
-        parts.push(`<line x1="${mx.toFixed(1)}" y1="${(mY + 14 * s).toFixed(1)}" x2="${mx.toFixed(1)}" y2="${(chrome.botY - 8 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+  const metricsH = metrics.length > 0 ? Math.max(94, 106 * s) : 0;
+
+  if (isLand) {
+    const leftW = usableW * 0.51;
+    const rightX = padX + leftW + 24 * s;
+    const rightW = usableW - leftW - 24 * s;
+    if (coverStyle === 'split') {
+      const slabH = usableH - metricsH - 22 * s;
+      const slabCol = isClash ? pal.secondary : pal.accent;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(curY - 24 * s).toFixed(1)}" width="${leftW.toFixed(1)}" height="${slabH.toFixed(1)}" rx="22" fill="${esc(slabCol)}"/>`);
+      parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + 12 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="#FFFFFF" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+      parts.push(tspans(titleLines, padX + 24 * s, curY + 56 * s, titleSize * 1.12, titleSize * 0.9, '#FFFFFF', 900, 'start', titleFontAttr));
+      parts.push(tspans(subLines, padX + 24 * s, curY + 68 * s + titleLines.length * titleSize * 1.0, subSize * 1.28, subSize * 0.92, '#FFFFFF', 500));
+    } else {
+      const textX = isTrack ? padX + 18 * s : padX;
+      const blockStart = curY - 12 * s;
+      parts.push(`<text x="${textX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" font-style="italic" fill="${esc(pal.accent)}" font-family="Georgia, serif">${esc(cov.kicker)}</text>`);
+      curY += titleSize * 1.02 + 8 * s;
+      parts.push(tspans(titleLines, textX, curY, titleSize * 1.12, titleSize, pal.inkStrong, 900, 'start', titleFontAttr));
+      curY += Math.max(0, titleLines.length - 1) * titleSize * 1.12 + 32 * s;
+      parts.push(tspans(subLines, textX, curY, subSize * 1.32, subSize, pal.body, 500));
+      const blockEnd = curY + Math.max(1, subLines.length) * subSize * 1.1;
+      if (isTrack) {
+        parts.push(`<rect x="${padX.toFixed(1)}" y="${blockStart.toFixed(1)}" width="${(6 * s).toFixed(1)}" height="${Math.max(60 * s, blockEnd - blockStart).toFixed(1)}" rx="3" fill="${esc(pal.accent)}"/>`);
       }
-      const ox = mx + (i > 0 ? 16 * s : 0);
-      parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 52 * s).toFixed(1)}" font-size="${Math.max(24, 36 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
-      parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 82 * s).toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
-    });
+    }
+
+    const panelTop = chrome.topY + 46 * s;
+    const panelH = Math.max(140, chrome.botY - panelTop - metricsH - 22 * s);
+    if (coverStyle === 'spotlight') {
+      const hm = metrics[0] || { value: payload.keywordName.toUpperCase(), label: payload.categoryName };
+      const spotH = panelH * 0.34;
+      parts.push(`<rect x="${rightX.toFixed(1)}" y="${panelTop.toFixed(1)}" width="${rightW.toFixed(1)}" height="${spotH.toFixed(1)}" rx="18" fill="${esc(pal.accent)}"/>`);
+      parts.push(`<text x="${(rightX + rightW / 2).toFixed(1)}" y="${(panelTop + spotH * 0.52).toFixed(1)}" font-size="${Math.max(26, 40 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.value)}</text>`);
+      parts.push(`<text x="${(rightX + rightW / 2).toFixed(1)}" y="${(panelTop + spotH * 0.8).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(hm.label)}</text>`);
+      parts.push(renderKeywordCoverArt({ payload, x: rightX, y: panelTop + spotH + 14 * s, w: rightW, h: panelH - spotH - 14 * s, pal, s }));
+    } else {
+      parts.push(renderKeywordCoverArt({ payload, x: rightX, y: panelTop, w: rightW, h: panelH, pal, s }));
+    }
+  } else {
+    if (coverStyle === 'split') {
+      const slabH = titleLines.length * titleSize * 1.1 + 78 * s;
+      const slabCol = isClash ? pal.secondary : pal.accent;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(curY - 22 * s).toFixed(1)}" width="${usableW.toFixed(1)}" height="${slabH.toFixed(1)}" rx="${isCentered ? 14 : 22}" fill="${esc(slabCol)}"/>`);
+      if (isCentered) {
+        parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + 12 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+        parts.push(tspans(titleLines, w / 2, curY + 54 * s, titleSize * 1.08, titleSize * 0.88, '#FFFFFF', 900, 'middle', titleFontAttr));
+      } else {
+        parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + 12 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="#FFFFFF" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+        parts.push(tspans(titleLines, padX + 24 * s, curY + 54 * s, titleSize * 1.08, titleSize * 0.88, '#FFFFFF', 900, 'start', titleFontAttr));
+      }
+      curY = curY - 22 * s + slabH + 22 * s;
+      if (subLines.length) {
+        parts.push(tspans(subLines, isCentered ? w / 2 : padX, curY, subSize * 1.3, subSize, pal.body, 500, isCentered ? 'middle' : 'start'));
+        curY += subLines.length * subSize * 1.3 + 12 * s;
+      }
+    } else if (isCentered) {
+      parts.push(`<text x="${(w / 2).toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="middle" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+      curY += titleSize * 1.04 + 10 * s;
+      parts.push(tspans(titleLines, w / 2, curY, titleSize * 1.14, titleSize, pal.inkStrong, 900, 'middle', titleFontAttr));
+      curY += Math.max(0, titleLines.length - 1) * titleSize * 1.14 + 24 * s;
+      parts.push(`<line x1="${(w / 2 - 90 * s).toFixed(1)}" y1="${curY.toFixed(1)}" x2="${(w / 2 + 90 * s).toFixed(1)}" y2="${curY.toFixed(1)}" stroke="${esc(pal.gold || pal.accent)}" stroke-width="2"/>`);
+      parts.push(`<polygon points="${(w / 2).toFixed(1)},${(curY - 6 * s).toFixed(1)} ${(w / 2 + 6 * s).toFixed(1)},${curY.toFixed(1)} ${(w / 2).toFixed(1)},${(curY + 6 * s).toFixed(1)} ${(w / 2 - 6 * s).toFixed(1)},${curY.toFixed(1)}" fill="${esc(pal.accent)}"/>`);
+      curY += 26 * s;
+      parts.push(tspans(subLines, w / 2, curY, subSize * 1.34, subSize, pal.body, 500, 'middle', 'font-style="italic"'));
+      curY += Math.max(1, subLines.length) * subSize * 1.34 + 14 * s;
+    } else if (isTrack) {
+      const tx = padX + 20 * s;
+      const startY = curY - 14 * s;
+      parts.push(`<text x="${tx.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+      curY += titleSize * 1.0 + 8 * s;
+      parts.push(tspans(titleLines, tx, curY, titleSize * 1.12, titleSize, pal.inkStrong, 900, 'start', titleFontAttr));
+      curY += Math.max(0, titleLines.length - 1) * titleSize * 1.12 + 32 * s;
+      parts.push(tspans(subLines, tx, curY, subSize * 1.32, subSize, pal.body, 500));
+      curY += Math.max(1, subLines.length) * subSize * 1.32 + 12 * s;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${startY.toFixed(1)}" width="${(6 * s).toFixed(1)}" height="${Math.max(70 * s, curY - startY - 14 * s).toFixed(1)}" rx="3" fill="${esc(pal.accent)}"/>`);
+    } else if (isTactile) {
+      const kwW = Math.min(usableW, Math.max(180 * s, cov.kicker.length * 10 * s + 34 * s));
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(curY - 18 * s).toFixed(1)}" width="${kwW.toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="${esc(pal.secondary)}" fill-opacity="0.16"/>`);
+      parts.push(`<text x="${(padX + 14 * s).toFixed(1)}" y="${(curY + 1 * s).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.secondary)}" font-family="Segoe UI, sans-serif">${esc(cov.kicker)}</text>`);
+      curY += titleSize * 1.0 + 14 * s;
+      parts.push(tspans(titleLines, padX, curY, titleSize * 1.12, titleSize, pal.inkStrong, 900, 'start', titleFontAttr));
+      curY += Math.max(0, titleLines.length - 1) * titleSize * 1.12 + 32 * s;
+      parts.push(tspans(subLines, padX, curY, subSize * 1.32, subSize, pal.body, 500));
+      curY += Math.max(1, subLines.length) * subSize * 1.32 + 14 * s;
+    } else {
+      parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" font-style="italic" fill="${esc(pal.accent)}" font-family="Georgia, serif">${esc(cov.kicker)}</text>`);
+      curY += titleSize * 1.02 + 10 * s;
+      parts.push(tspans(titleLines, padX, curY, titleSize * 1.12, titleSize, pal.inkStrong, 900, 'start', titleFontAttr));
+      curY += Math.max(0, titleLines.length - 1) * titleSize * 1.12 + 32 * s;
+      parts.push(tspans(subLines, padX, curY, subSize * 1.32, subSize, pal.body, 500));
+      curY += Math.max(1, subLines.length) * subSize * 1.32 + 14 * s;
+    }
+
+    const diagH = Math.max(150, chrome.botY - curY - metricsH - 18 * s);
+    if (diagH >= 130) {
+      if (coverStyle === 'spotlight') {
+        const hm = metrics[0] || { value: payload.keywordName.toUpperCase(), label: payload.categoryName };
+        const spotH = Math.min(118 * s, diagH * 0.34);
+        parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${spotH.toFixed(1)}" rx="18" fill="${esc(pal.accent)}"/>`);
+        parts.push(`<text x="${(padX + 22 * s).toFixed(1)}" y="${(curY + spotH * 0.62).toFixed(1)}" font-size="${Math.max(28, 44 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">${esc(hm.value)}</text>`);
+        parts.push(`<text x="${(w - padX - 20 * s).toFixed(1)}" y="${(curY + spotH * 0.58).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="700" fill="#FFFFFF" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(hm.label)}</text>`);
+        const artY = curY + spotH + 14 * s;
+        const artH = diagH - spotH - 14 * s;
+        if (artH >= 90) {
+          parts.push(renderKeywordCoverArt({ payload, x: padX, y: artY, w: usableW, h: artH, pal, s }));
+        }
+      } else {
+        parts.push(renderKeywordCoverArt({ payload, x: padX, y: curY, w: usableW, h: diagH, pal, s }));
+      }
+    }
+  }
+
+  if (metrics.length > 0) {
+    const mY = chrome.botY - 100 * s;
+    if (isMonument || isTactile || isClash) {
+      const mGap = 10 * s;
+      const cellW = (usableW - mGap * (metrics.length - 1)) / metrics.length;
+      const cellH = 88 * s;
+      metrics.forEach((m, i) => {
+        const mx = padX + i * (cellW + mGap);
+        parts.push(`<rect x="${mx.toFixed(1)}" y="${(mY + 6 * s).toFixed(1)}" width="${cellW.toFixed(1)}" height="${cellH.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
+        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 30 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? pal.accent : pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
+        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 74 * s).toFixed(1)}" font-size="${Math.max(11, 15 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+      });
+    } else {
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${mY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${mY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+      const colW = usableW / metrics.length;
+      metrics.forEach((m, i) => {
+        const mx = padX + i * colW;
+        if (i > 0) {
+          parts.push(`<line x1="${mx.toFixed(1)}" y1="${(mY + 14 * s).toFixed(1)}" x2="${mx.toFixed(1)}" y2="${(chrome.botY - 6 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+        }
+        const ox = mx + (i > 0 ? 16 * s : 0);
+        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 48 * s).toFixed(1)}" font-size="${Math.max(22, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
+        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 78 * s).toFixed(1)}" font-size="${Math.max(12, 17 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+      });
+    }
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${backdrop}${parts.join('')}${chrome.svg}</svg>`;

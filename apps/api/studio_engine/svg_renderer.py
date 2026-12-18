@@ -8,6 +8,7 @@ import textwrap
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .aspect import AspectSpec
+from .cover_art import get_keyword_vibe, render_cover_decor, render_keyword_cover_art
 
 
 def _e(val: Any) -> str:
@@ -29,7 +30,9 @@ def _wrap(text: str, max_chars: int, max_lines: int = 3) -> List[str]:
 def _tspans(lines: List[str], x: float, y: float, line_h: float, font_size: float, fill: str, weight: int = 600, anchor: str = "start", extra_attrs: str = "") -> str:
     if not lines:
         return ""
-    parts = [f'<text x="{x:.1f}" y="{y:.1f}" font-size="{font_size:.1f}" font-weight="{weight}" fill="{_e(fill)}" text-anchor="{anchor}" font-family="Segoe UI, system-ui, sans-serif" {extra_attrs}>']
+    font_attr = "" if "font-family=" in extra_attrs else ' font-family="Segoe UI, system-ui, sans-serif"'
+    extra = f" {extra_attrs}" if extra_attrs else ""
+    parts = [f'<text x="{x:.1f}" y="{y:.1f}" font-size="{font_size:.1f}" font-weight="{weight}" fill="{_e(fill)}" text-anchor="{anchor}"{font_attr}{extra}>']
     for idx, ln in enumerate(lines):
         dy = "0" if idx == 0 else f"{line_h:.1f}"
         parts.append(f'<tspan x="{x:.1f}" dy="{dy}">{_e(ln)}</tspan>')
@@ -243,6 +246,10 @@ def render_cover_svg(
     s = min(w, h) / 1080.0
     pal = tokens["palette"]
     pad_x = max(36.0, 54.0 * s)
+    slug = payload.get("keywordSlug", "explainer")
+    vibe = get_keyword_vibe(slug)
+    comp = vibe.get("composition", "hero-editorial")
+    title_font_attr = 'font-family="Georgia, \'Times New Roman\', serif"' if vibe["serifTitle"] else ""
 
     if custom_cover_uri and not custom_cover_overlay:
         return (
@@ -252,7 +259,8 @@ def render_cover_svg(
         )
 
     bg_uri_effective = custom_cover_uri or bg_data_uri
-    backdrop = _render_backdrop(w=w, h=h, tokens=tokens, bg_data_uri=bg_uri_effective, background_enabled=background_enabled or bool(custom_cover_uri), scrim_override=0.42 if custom_cover_uri else None)
+    decor = "" if custom_cover_uri else render_cover_decor(slug, w, h, pal, s)
+    backdrop = _render_backdrop(w=w, h=h, tokens=tokens, bg_data_uri=bg_uri_effective, background_enabled=background_enabled or bool(custom_cover_uri), scrim_override=0.42 if custom_cover_uri else None) + decor
     chrome, top_y, bot_y = _render_chrome(
         w=w, h=h, tokens=tokens, branding_enabled=branding_enabled,
         brand_handle=brand_handle, brand_name=brand_name, brand_logo_uri=brand_logo_uri,
@@ -269,82 +277,164 @@ def render_cover_svg(
     usable_w = w - 2 * pad_x
     usable_h = bot_y - top_y
     is_land = aspect.orientation == "landscape"
+    is_centered = comp == "centered-serif" and not is_land
+    is_monument = comp == "monument-stat"
+    is_track = comp == "kinetic-track"
+    is_clash = comp == "color-clash"
+    is_tactile = comp == "tactile-cards"
 
-    title_size = max(34.0, (56.0 if is_land else 62.0) * s)
-    title_max_chars = max(18, int((usable_w * (0.56 if is_land else 0.94)) / (title_size * 0.56)))
-    title_lines = _wrap(cov.get("title", payload["topic"]), title_max_chars, max_lines=3)
-    sub_size = max(18.0, 23.0 * s)
-    sub_lines = _wrap(cov.get("subtitle", ""), max(26, int((usable_w * (0.55 if is_land else 0.94)) / (sub_size * 0.52))), max_lines=3)
+    title_scale = 0.88 if is_monument else (0.92 if is_clash else 1.0)
+    title_size = max(30.0, (48.0 if is_land else 54.0) * title_scale * s)
+    title_w_factor = 0.52 if is_land else (0.90 if is_track else 0.94)
+    title_max_chars = max(18, int((usable_w * title_w_factor) / (title_size * 0.56)))
+    title_lines = _wrap(cov.get("title", payload["topic"]), title_max_chars, max_lines=2 if is_monument else 3)
+    sub_size = max(16.0, (19.0 if is_monument else 21.0) * s)
+    sub_lines = _wrap(cov.get("subtitle", ""), max(24, int((usable_w * title_w_factor) / (sub_size * 0.52))), max_lines=2)
 
     body_parts: List[str] = []
-    # Header bar for cover
+    cur_y = top_y + 24 * s
     if branding_enabled:
-        body_parts.append(f'<text x="{pad_x:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" font-family="Segoe UI, sans-serif">{_e(brand_handle or brand_name)}</text>')
-        body_parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(payload["meta"]["modeLabel"])}</text>')
-        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{top_y + 30*s:.1f}" x2="{w - pad_x:.1f}" y2="{top_y + 30*s:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2"/>')
-        cur_y = top_y + 72 * s
-    else:
-        cur_y = top_y + 32 * s
+        body_parts.append(f'<text x="{pad_x:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(14, 19*s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" font-family="Segoe UI, sans-serif">{_e(brand_handle or brand_name)}</text>')
+        pill_w = min(208.0 * s, max(148.0 * s, len(vibe["badgeTag"]) * 10.5 * s + 34.0 * s))
+        pill_fill = pal["accent"] if (is_monument or is_clash) else pal["surfaceBg"]
+        pill_ink = "#FFFFFF" if (is_monument or is_clash) else pal["accent"]
+        pill_op = "0.95" if (is_monument or is_clash) else "0.88"
+        pill_rx = "4" if is_centered else "13"
+        body_parts.append(f'<rect x="{w - pad_x - pill_w:.1f}" y="{top_y - 4*s:.1f}" width="{pill_w:.1f}" height="{26*s:.1f}" rx="{pill_rx}" fill="{_e(pill_fill)}" fill-opacity="{pill_op}" stroke="{_e(pal["accent"])}" stroke-width="1.5"/>')
+        body_parts.append(f'<text x="{w - pad_x - pill_w/2:.1f}" y="{top_y + 14*s:.1f}" font-size="{max(10.5, 13.5*s):.1f}" font-weight="900" fill="{_e(pill_ink)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(vibe["badgeTag"])}</text>')
+        if is_centered:
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{top_y + 30*s:.1f}" x2="{w - pad_x:.1f}" y2="{top_y + 30*s:.1f}" stroke="{_e(pal.get("gold", pal["accent"]))}" stroke-width="2"/>')
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{top_y + 35*s:.1f}" x2="{w - pad_x:.1f}" y2="{top_y + 35*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1"/>')
+        else:
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{top_y + 30*s:.1f}" x2="{w - pad_x:.1f}" y2="{top_y + 30*s:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2"/>')
+        cur_y = top_y + 62 * s
+
+    metrics = list(cov.get("metrics") or [])[:3]
+    metrics_h = max(94.0, 106.0 * s) if metrics else 0.0
 
     if is_land:
-        left_w = usable_w * 0.58
-        right_x = pad_x + left_w + 28 * s
-        right_w = usable_w - left_w - 28 * s
-        body_parts.append(f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(16, 22*s):.1f}" font-weight="700" font-style="italic" fill="{_e(pal["accent"])}" font-family="Georgia, serif">{_e(cov.get("kicker", ""))}</text>')
-        cur_y += title_size * 1.05 + 10 * s
-        body_parts.append(_tspans(title_lines, pad_x, cur_y, title_size * 1.14, title_size, pal["inkStrong"], weight=900))
-        cur_y += max(0, len(title_lines) - 1) * title_size * 1.14 + 34 * s
-        body_parts.append(_tspans(sub_lines, pad_x, cur_y, sub_size * 1.35, sub_size, pal["body"], weight=500))
-
-        # Right panel: keyword motif or spotlight card
-        panel_h = usable_h * 0.62
-        body_parts.append(f'<rect x="{right_x:.1f}" y="{top_y + 58*s:.1f}" width="{right_w:.1f}" height="{panel_h:.1f}" rx="20" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
-        if cover_style == "spotlight":
-            hero_m = (cov.get("metrics") or [{"value": payload["keywordName"].upper(), "label": payload["categoryName"]}])[0]
-            body_parts.append(f'<text x="{right_x + right_w/2:.1f}" y="{top_y + 58*s + panel_h*0.48:.1f}" font-size="{max(36, 56*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["value"])}</text>')
-            body_parts.append(f'<text x="{right_x + right_w/2:.1f}" y="{top_y + 58*s + panel_h*0.65:.1f}" font-size="{max(16, 20*s):.1f}" font-weight="700" fill="{_e(pal["body"])}" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["label"])}</text>')
+        left_w = usable_w * 0.51
+        right_x = pad_x + left_w + 24 * s
+        right_w = usable_w - left_w - 24 * s
+        if cover_style == "split":
+            slab_h = usable_h - metrics_h - 22 * s
+            slab_col = pal["secondary"] if is_clash else pal["accent"]
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y - 24*s:.1f}" width="{left_w:.1f}" height="{slab_h:.1f}" rx="22" fill="{_e(slab_col)}"/>')
+            body_parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{cur_y + 12*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="#FFFFFF" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
+            body_parts.append(_tspans(title_lines, pad_x + 24*s, cur_y + 56*s, title_size * 1.12, title_size * 0.9, "#FFFFFF", weight=900, extra_attrs=title_font_attr))
+            body_parts.append(_tspans(sub_lines, pad_x + 24*s, cur_y + 68*s + len(title_lines) * title_size * 1.0, sub_size * 1.28, sub_size * 0.92, "#FFFFFF", weight=500))
         else:
-            body_parts.append(_motif_diagram(payload.get("infographic", {}).get("visualType", "flow"), right_x + 16*s, top_y + 72*s, right_w - 32*s, panel_h - 28*s, pal))
+            tx = pad_x + 18 * s if is_track else pad_x
+            b_start = cur_y - 12 * s
+            body_parts.append(f'<text x="{tx:.1f}" y="{cur_y:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="700" font-style="italic" fill="{_e(pal["accent"])}" font-family="Georgia, serif">{_e(cov.get("kicker", ""))}</text>')
+            cur_y += title_size * 1.02 + 8 * s
+            body_parts.append(_tspans(title_lines, tx, cur_y, title_size * 1.12, title_size, pal["inkStrong"], weight=900, extra_attrs=title_font_attr))
+            cur_y += max(0, len(title_lines) - 1) * title_size * 1.12 + 32 * s
+            body_parts.append(_tspans(sub_lines, tx, cur_y, sub_size * 1.32, sub_size, pal["body"], weight=500))
+            b_end = cur_y + max(1, len(sub_lines)) * sub_size * 1.1
+            if is_track:
+                body_parts.append(f'<rect x="{pad_x:.1f}" y="{b_start:.1f}" width="{6*s:.1f}" height="{max(60*s, b_end - b_start):.1f}" rx="3" fill="{_e(pal["accent"])}"/>')
+
+        panel_top = top_y + 46 * s
+        panel_h = max(140.0, bot_y - panel_top - metrics_h - 22 * s)
+        if cover_style == "spotlight":
+            hero_m = (metrics or [{"value": payload["keywordName"].upper(), "label": payload["categoryName"]}])[0]
+            spot_h = panel_h * 0.34
+            body_parts.append(f'<rect x="{right_x:.1f}" y="{panel_top:.1f}" width="{right_w:.1f}" height="{spot_h:.1f}" rx="18" fill="{_e(pal["accent"])}"/>')
+            body_parts.append(f'<text x="{right_x + right_w/2:.1f}" y="{panel_top + spot_h*0.52:.1f}" font-size="{max(26, 40*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["value"])}</text>')
+            body_parts.append(f'<text x="{right_x + right_w/2:.1f}" y="{panel_top + spot_h*0.8:.1f}" font-size="{max(12, 15*s):.1f}" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["label"])}</text>')
+            body_parts.append(render_keyword_cover_art(payload=payload, x=right_x, y=panel_top + spot_h + 14*s, w=right_w, h=panel_h - spot_h - 14*s, pal=pal, s=s))
+        else:
+            body_parts.append(render_keyword_cover_art(payload=payload, x=right_x, y=panel_top, w=right_w, h=panel_h, pal=pal, s=s))
     else:
         if cover_style == "split":
-            band_h = max(72.0, usable_h * 0.10)
-            body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y - 26*s:.1f}" width="{usable_w:.1f}" height="{band_h:.1f}" rx="16" fill="{_e(pal["accent"])}"/>')
-            body_parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{cur_y - 26*s + band_h*0.62:.1f}" font-size="{max(16, 20*s):.1f}" font-weight="800" fill="#FFFFFF" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
-            cur_y += band_h + title_size * 0.72 + 12 * s
-        else:
-            body_parts.append(f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(18, 24*s):.1f}" font-weight="700" font-style="italic" fill="{_e(pal["accent"])}" font-family="Georgia, serif">{_e(cov.get("kicker", ""))}</text>')
-            cur_y += title_size * 1.05 + 14 * s
-
-        body_parts.append(_tspans(title_lines, pad_x, cur_y, title_size * 1.14, title_size, pal["inkStrong"], weight=900))
-        cur_y += max(0, len(title_lines) - 1) * title_size * 1.14 + 38 * s
-        body_parts.append(_tspans(sub_lines, pad_x, cur_y, sub_size * 1.38, sub_size, pal["body"], weight=500))
-        cur_y += max(1, len(sub_lines)) * sub_size * 1.38 + 20 * s
-
-        # Visual center zone
-        metrics_h = max(110.0, 130.0 * s) if (cov.get("metrics")) else 0.0
-        diag_h = max(140.0, bot_y - cur_y - metrics_h - 24 * s)
-        if diag_h >= 120:
-            if cover_style == "spotlight":
-                hero_m = (cov.get("metrics") or [{"value": payload["keywordName"].upper(), "label": payload["categoryName"]}])[0]
-                body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{usable_w:.1f}" height="{diag_h:.1f}" rx="22" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>')
-                body_parts.append(f'<text x="{w/2:.1f}" y="{cur_y + diag_h*0.48:.1f}" font-size="{max(44, 72*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["value"])}</text>')
-                body_parts.append(f'<text x="{w/2:.1f}" y="{cur_y + diag_h*0.68:.1f}" font-size="{max(18, 23*s):.1f}" font-weight="700" fill="{_e(pal["body"])}" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(hero_m["label"])}</text>')
+            slab_h = len(title_lines) * title_size * 1.1 + 78 * s
+            slab_col = pal["secondary"] if is_clash else pal["accent"]
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y - 22*s:.1f}" width="{usable_w:.1f}" height="{slab_h:.1f}" rx="{14 if is_centered else 22}" fill="{_e(slab_col)}"/>')
+            if is_centered:
+                body_parts.append(f'<text x="{w/2:.1f}" y="{cur_y + 12*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
+                body_parts.append(_tspans(title_lines, w/2, cur_y + 54*s, title_size * 1.08, title_size * 0.88, "#FFFFFF", weight=900, anchor="middle", extra_attrs=title_font_attr))
             else:
-                body_parts.append(_motif_diagram(payload.get("infographic", {}).get("visualType", "flow"), pad_x, cur_y, usable_w, diag_h, pal))
+                body_parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{cur_y + 12*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="#FFFFFF" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
+                body_parts.append(_tspans(title_lines, pad_x + 24*s, cur_y + 54*s, title_size * 1.08, title_size * 0.88, "#FFFFFF", weight=900, extra_attrs=title_font_attr))
+            cur_y = cur_y - 22 * s + slab_h + 22 * s
+            if sub_lines:
+                body_parts.append(_tspans(sub_lines, w/2 if is_centered else pad_x, cur_y, sub_size * 1.3, sub_size, pal["body"], weight=500, anchor="middle" if is_centered else "start"))
+                cur_y += len(sub_lines) * sub_size * 1.3 + 12 * s
+        elif is_centered:
+            body_parts.append(f'<text x="{w/2:.1f}" y="{cur_y:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="middle" letter-spacing="1.6" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
+            cur_y += title_size * 1.04 + 10 * s
+            body_parts.append(_tspans(title_lines, w/2, cur_y, title_size * 1.14, title_size, pal["inkStrong"], weight=900, anchor="middle", extra_attrs=title_font_attr))
+            cur_y += max(0, len(title_lines) - 1) * title_size * 1.14 + 24 * s
+            body_parts.append(f'<line x1="{w/2 - 90*s:.1f}" y1="{cur_y:.1f}" x2="{w/2 + 90*s:.1f}" y2="{cur_y:.1f}" stroke="{_e(pal.get("gold", pal["accent"]))}" stroke-width="2"/>')
+            body_parts.append(f'<polygon points="{w/2:.1f},{cur_y - 6*s:.1f} {w/2 + 6*s:.1f},{cur_y:.1f} {w/2:.1f},{cur_y + 6*s:.1f} {w/2 - 6*s:.1f},{cur_y:.1f}" fill="{_e(pal["accent"])}"/>')
+            cur_y += 26 * s
+            body_parts.append(_tspans(sub_lines, w/2, cur_y, sub_size * 1.34, sub_size, pal["body"], weight=500, anchor="middle", extra_attrs='font-style="italic"'))
+            cur_y += max(1, len(sub_lines)) * sub_size * 1.34 + 14 * s
+        elif is_track:
+            tx = pad_x + 20 * s
+            start_y = cur_y - 14 * s
+            body_parts.append(f'<text x="{tx:.1f}" y="{cur_y:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(cov.get("kicker", ""))}</text>')
+            cur_y += title_size * 1.0 + 8 * s
+            body_parts.append(_tspans(title_lines, tx, cur_y, title_size * 1.12, title_size, pal["inkStrong"], weight=900, extra_attrs=title_font_attr))
+            cur_y += max(0, len(title_lines) - 1) * title_size * 1.12 + 32 * s
+            body_parts.append(_tspans(sub_lines, tx, cur_y, sub_size * 1.32, sub_size, pal["body"], weight=500))
+            cur_y += max(1, len(sub_lines)) * sub_size * 1.32 + 12 * s
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{start_y:.1f}" width="{6*s:.1f}" height="{max(70*s, cur_y - start_y - 14*s):.1f}" rx="3" fill="{_e(pal["accent"])}"/>')
+        elif is_tactile:
+            kicker_txt = cov.get("kicker", "")
+            kw_w = min(usable_w, max(180.0 * s, len(kicker_txt) * 10.0 * s + 34.0 * s))
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y - 18*s:.1f}" width="{kw_w:.1f}" height="{28*s:.1f}" rx="14" fill="{_e(pal["secondary"])}" fill-opacity="0.16"/>')
+            body_parts.append(f'<text x="{pad_x + 14*s:.1f}" y="{cur_y + 1*s:.1f}" font-size="{max(12, 15*s):.1f}" font-weight="800" fill="{_e(pal["secondary"])}" font-family="Segoe UI, sans-serif">{_e(kicker_txt)}</text>')
+            cur_y += title_size * 1.0 + 14 * s
+            body_parts.append(_tspans(title_lines, pad_x, cur_y, title_size * 1.12, title_size, pal["inkStrong"], weight=900, extra_attrs=title_font_attr))
+            cur_y += max(0, len(title_lines) - 1) * title_size * 1.12 + 32 * s
+            body_parts.append(_tspans(sub_lines, pad_x, cur_y, sub_size * 1.32, sub_size, pal["body"], weight=500))
+            cur_y += max(1, len(sub_lines)) * sub_size * 1.32 + 14 * s
+        else:
+            body_parts.append(f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="700" font-style="italic" fill="{_e(pal["accent"])}" font-family="Georgia, serif">{_e(cov.get("kicker", ""))}</text>')
+            cur_y += title_size * 1.02 + 10 * s
+            body_parts.append(_tspans(title_lines, pad_x, cur_y, title_size * 1.12, title_size, pal["inkStrong"], weight=900, extra_attrs=title_font_attr))
+            cur_y += max(0, len(title_lines) - 1) * title_size * 1.12 + 32 * s
+            body_parts.append(_tspans(sub_lines, pad_x, cur_y, sub_size * 1.32, sub_size, pal["body"], weight=500))
+            cur_y += max(1, len(sub_lines)) * sub_size * 1.32 + 14 * s
 
-    # Bottom 3 metric callouts
-    metrics = list(cov.get("metrics") or [])[:3]
+        diag_h = max(150.0, bot_y - cur_y - metrics_h - 18 * s)
+        if diag_h >= 130:
+            if cover_style == "spotlight":
+                hero_m = (metrics or [{"value": payload["keywordName"].upper(), "label": payload["categoryName"]}])[0]
+                spot_h = min(118.0 * s, diag_h * 0.34)
+                body_parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{usable_w:.1f}" height="{spot_h:.1f}" rx="18" fill="{_e(pal["accent"])}"/>')
+                body_parts.append(f'<text x="{pad_x + 22*s:.1f}" y="{cur_y + spot_h*0.62:.1f}" font-size="{max(28, 44*s):.1f}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">{_e(hero_m["value"])}</text>')
+                body_parts.append(f'<text x="{w - pad_x - 20*s:.1f}" y="{cur_y + spot_h*0.58:.1f}" font-size="{max(12, 16*s):.1f}" font-weight="700" fill="#FFFFFF" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(hero_m["label"])}</text>')
+                art_y = cur_y + spot_h + 14 * s
+                art_h = diag_h - spot_h - 14 * s
+                if art_h >= 90:
+                    body_parts.append(render_keyword_cover_art(payload=payload, x=pad_x, y=art_y, w=usable_w, h=art_h, pal=pal, s=s))
+            else:
+                body_parts.append(render_keyword_cover_art(payload=payload, x=pad_x, y=cur_y, w=usable_w, h=diag_h, pal=pal, s=s))
+
     if metrics:
-        m_y = bot_y - 108 * s
-        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{m_y:.1f}" x2="{w - pad_x:.1f}" y2="{m_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
-        col_w = usable_w / len(metrics)
-        for i, m in enumerate(metrics):
-            mx = pad_x + i * col_w
-            if i > 0:
-                body_parts.append(f'<line x1="{mx:.1f}" y1="{m_y + 14*s:.1f}" x2="{mx:.1f}" y2="{bot_y - 8*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
-            ox = mx + (16 * s if i > 0 else 0)
-            body_parts.append(f'<text x="{ox:.1f}" y="{m_y + 52*s:.1f}" font-size="{max(24, 38*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(m.get("value",""))}</text>')
-            body_parts.append(f'<text x="{ox:.1f}" y="{m_y + 82*s:.1f}" font-size="{max(13, 18*s):.1f}" font-weight="600" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(m.get("label",""))}</text>')
+        m_y = bot_y - 100 * s
+        if is_monument or is_tactile or is_clash:
+            m_gap = 10 * s
+            cell_w = (usable_w - m_gap * (len(metrics) - 1)) / len(metrics)
+            cell_h = 88 * s
+            for i, m in enumerate(metrics):
+                mx = pad_x + i * (cell_w + m_gap)
+                body_parts.append(f'<rect x="{mx:.1f}" y="{m_y + 6*s:.1f}" width="{cell_w:.1f}" height="{cell_h:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
+                body_parts.append(f'<text x="{mx + 14*s:.1f}" y="{m_y + 46*s:.1f}" font-size="{max(20, 30*s):.1f}" font-weight="900" fill="{_e(pal["accent"] if i == 0 else pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(m.get("value",""))}</text>')
+                body_parts.append(f'<text x="{mx + 14*s:.1f}" y="{m_y + 74*s:.1f}" font-size="{max(11, 15*s):.1f}" font-weight="600" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(m.get("label",""))}</text>')
+        else:
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{m_y:.1f}" x2="{w - pad_x:.1f}" y2="{m_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+            col_w = usable_w / len(metrics)
+            for i, m in enumerate(metrics):
+                mx = pad_x + i * col_w
+                if i > 0:
+                    body_parts.append(f'<line x1="{mx:.1f}" y1="{m_y + 14*s:.1f}" x2="{mx:.1f}" y2="{bot_y - 6*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+                ox = mx + (16 * s if i > 0 else 0)
+                body_parts.append(f'<text x="{ox:.1f}" y="{m_y + 48*s:.1f}" font-size="{max(22, 34*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(m.get("value",""))}</text>')
+                body_parts.append(f'<text x="{ox:.1f}" y="{m_y + 78*s:.1f}" font-size="{max(12, 17*s):.1f}" font-weight="600" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(m.get("label",""))}</text>')
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'

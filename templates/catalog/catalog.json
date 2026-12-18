@@ -192,8 +192,8 @@
       ],
       "visualMotif": "split",
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "modeScript": "mode_02_what_is_this.py",
@@ -785,8 +785,8 @@
       ],
       "visualMotif": "checklist",
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "modeScript": "mode_06_glossary.py",
@@ -1079,8 +1079,8 @@
       ],
       "visualMotif": "kpi_grid",
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "modeScript": "mode_08_cheat_sheet.py",
@@ -1538,8 +1538,8 @@
       ],
       "visualMotif": "bars",
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "modeScript": "mode_11_analytical.py",
@@ -2128,7 +2128,7 @@
       ],
       "visualMotif": "hero_stat",
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -2424,9 +2424,9 @@
       ],
       "visualMotif": "bars",
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "modeScript": "mode_17_ranking_top_n.py",
       "sampleTopic": "Top 7 States Driving India's Renewable Energy Capacity",
@@ -2735,8 +2735,8 @@
       ],
       "visualMotif": "timeline",
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "modeScript": "mode_19_timeline.py",
@@ -2882,8 +2882,8 @@
       ],
       "visualMotif": "before_after",
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "modeScript": "mode_20_before_after.py",
@@ -3326,9 +3326,9 @@
       ],
       "visualMotif": "kpi_grid",
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "modeScript": "mode_23_state_of_play.py",
       "sampleTopic": "State of Play: India's EV Adoption Across Segments Today",
@@ -3473,8 +3473,8 @@
       ],
       "visualMotif": "editorial_split",
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "modeScript": "mode_24_insights.py",
@@ -3767,9 +3767,9 @@
       ],
       "visualMotif": "winners_losers",
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "modeScript": "mode_26_winners_losers.py",
       "sampleTopic": "ONDC Open Commerce: Who Wins, Who Pays?",
@@ -3914,9 +3914,9 @@
       ],
       "visualMotif": "editorial_split",
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "modeScript": "mode_27_case_study.py",
       "sampleTopic": "Case Study: How Indore Built India's Cleanest City Engine",
@@ -4061,8 +4061,8 @@
       ],
       "visualMotif": "quote",
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "modeScript": "mode_28_profile.py",
@@ -4209,8 +4209,8 @@
       ],
       "visualMotif": "quote",
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "modeScript": "mode_29_quote.py",
@@ -4504,8 +4504,8 @@
       ],
       "visualMotif": "bars",
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "modeScript": "mode_31_deep_dive.py",
@@ -4653,9 +4653,9 @@
       ],
       "visualMotif": "checklist",
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "modeScript": "mode_32_policy_primer.py",
       "sampleTopic": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
@@ -4959,9 +4959,9 @@
       ],
       "visualMotif": "bars",
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "modeScript": "mode_34_cost_of_x.py",
       "sampleTopic": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
@@ -5107,9 +5107,9 @@
       ],
       "visualMotif": "checklist",
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "modeScript": "mode_35_checklist.py",
       "sampleTopic": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
@@ -5403,9 +5403,9 @@
       ],
       "visualMotif": "quiz",
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "modeScript": "mode_37_quiz.py",
       "sampleTopic": "Can You Score 4/4 on India's Economy & Infrastructure?",
@@ -6623,8 +6623,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -6652,8 +6652,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -6681,8 +6681,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -6710,8 +6710,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -6737,8 +6737,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -6764,8 +6764,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "warm-parchment",
         "cobalt-civic",
+        "warm-parchment",
         "minimal-studio-white"
       ],
       "tags": [
@@ -7295,8 +7295,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7324,8 +7324,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7353,8 +7353,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7382,8 +7382,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7409,8 +7409,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7436,8 +7436,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "clean-plain-neutral",
         "sage-botanical",
+        "clean-plain-neutral",
         "warm-parchment"
       ],
       "tags": [
@@ -7631,8 +7631,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -7660,8 +7660,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -7689,8 +7689,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -7718,8 +7718,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -7745,8 +7745,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -7772,8 +7772,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "blueprint-grid",
         "sunset-gradient",
+        "blueprint-grid",
         "lavender-studio"
       ],
       "tags": [
@@ -8135,8 +8135,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8164,8 +8164,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8193,8 +8193,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8222,8 +8222,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8249,8 +8249,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8276,8 +8276,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "broadsheet-newsprint",
         "royal-indigo",
+        "broadsheet-newsprint",
         "graphite-pro"
       ],
       "tags": [
@@ -8807,7 +8807,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -8836,7 +8836,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -8865,7 +8865,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -8894,7 +8894,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -8921,7 +8921,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -8948,7 +8948,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "minimal-studio-white",
+        "golden-hour-editorial",
         "carbon-emerald",
         "amber-ledger"
       ],
@@ -9143,9 +9143,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9172,9 +9172,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9201,9 +9201,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9230,9 +9230,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9257,9 +9257,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9284,9 +9284,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "plum-noir",
         "carbon-emerald",
-        "amber-ledger",
-        "minimal-studio-white"
+        "amber-ledger"
       ],
       "tags": [
         "data-evidence",
@@ -9479,8 +9479,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9508,8 +9508,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9537,8 +9537,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9566,8 +9566,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9593,8 +9593,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9620,8 +9620,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "ivory-classic",
+        "terracotta-warmth",
         "sage-botanical"
       ],
       "tags": [
@@ -9647,8 +9647,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -9676,8 +9676,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -9705,8 +9705,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -9734,8 +9734,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -9761,8 +9761,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -9788,8 +9788,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "terracotta-warmth",
         "sunset-gradient",
+        "terracotta-warmth",
         "warm-parchment"
       ],
       "tags": [
@@ -10151,9 +10151,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10180,9 +10180,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10209,9 +10209,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10238,9 +10238,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10265,9 +10265,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10292,9 +10292,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "ocean-teal-deep",
         "emerald-civic",
-        "nordic-slate",
-        "ocean-teal-deep"
+        "nordic-slate"
       ],
       "tags": [
         "change-over-time",
@@ -10319,8 +10319,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10348,8 +10348,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10377,8 +10377,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10406,8 +10406,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10433,8 +10433,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10460,8 +10460,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "royal-indigo",
+        "midnight-navy-gold",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -10655,9 +10655,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10684,9 +10684,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10713,9 +10713,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10742,9 +10742,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10769,9 +10769,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10796,9 +10796,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "crimson-crimson-dark",
         "charcoal-signal",
-        "ocean-teal-deep",
-        "crimson-crimson-dark"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10823,9 +10823,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10852,9 +10852,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10881,9 +10881,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10910,9 +10910,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10937,9 +10937,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10964,9 +10964,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "golden-hour-editorial",
         "terracotta-warmth",
-        "ocean-teal-deep",
-        "golden-hour-editorial"
+        "ocean-teal-deep"
       ],
       "tags": [
         "people-interpretation",
@@ -10991,8 +10991,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11020,8 +11020,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11049,8 +11049,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11078,8 +11078,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11105,8 +11105,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11132,8 +11132,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "midnight-navy-gold",
+        "ivory-classic",
         "golden-hour-editorial"
       ],
       "tags": [
@@ -11159,8 +11159,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11188,8 +11188,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11217,8 +11217,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11246,8 +11246,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11273,8 +11273,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11300,8 +11300,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "ivory-classic",
         "plum-noir",
+        "ivory-classic",
         "monochrome-brutalist"
       ],
       "tags": [
@@ -11495,8 +11495,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11524,8 +11524,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11553,8 +11553,8 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11582,8 +11582,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11609,8 +11609,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11636,8 +11636,8 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "midnight-navy-gold",
         "graphite-pro",
+        "midnight-navy-gold",
         "plum-noir"
       ],
       "tags": [
@@ -11663,9 +11663,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11692,9 +11692,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11721,9 +11721,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11750,9 +11750,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11777,9 +11777,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11804,9 +11804,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "nordic-slate",
         "warm-parchment",
-        "emerald-civic",
-        "nordic-slate"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -11999,9 +11999,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12028,9 +12028,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12057,9 +12057,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12086,9 +12086,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12113,9 +12113,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12140,9 +12140,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "warm-parchment",
         "amber-ledger",
-        "broadsheet-newsprint",
-        "warm-parchment"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "practical",
@@ -12167,9 +12167,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12196,9 +12196,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12225,9 +12225,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12254,9 +12254,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12281,9 +12281,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12308,9 +12308,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "sage-botanical",
         "emerald-civic",
-        "clean-plain-neutral",
-        "sage-botanical"
+        "clean-plain-neutral"
       ],
       "tags": [
         "practical",
@@ -12503,9 +12503,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12532,9 +12532,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12561,9 +12561,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12590,9 +12590,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12617,9 +12617,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12644,9 +12644,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "lavender-studio",
         "charcoal-signal",
-        "royal-indigo",
-        "lavender-studio"
+        "royal-indigo"
       ],
       "tags": [
         "practical",
@@ -12665,7 +12665,7 @@
       "categorySlug": "understanding",
       "name": "Explainer · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Explainer cover featuring 'flow' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "An Illustrated Field Guide to",
         "title": "How India's Account Aggregator Framework Works",
@@ -12694,7 +12694,7 @@
       "categorySlug": "understanding",
       "name": "Explainer · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Explainer masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "An Illustrated Field Guide to",
         "title": "How India's Account Aggregator Framework Works",
@@ -12723,7 +12723,7 @@
       "categorySlug": "understanding",
       "name": "Explainer · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹3.82L Cr') leading into Explainer preview art.",
       "defaultCoverData": {
         "kicker": "An Illustrated Field Guide to",
         "title": "How India's Account Aggregator Framework Works",
@@ -12752,7 +12752,7 @@
       "categorySlug": "understanding",
       "name": "What Is This? · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke What Is This? cover featuring 'split' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Concept Specimen · 10-Second Definition",
         "title": "What Is India's Unified Lending Interface (ULI)?",
@@ -12781,7 +12781,7 @@
       "categorySlug": "understanding",
       "name": "What Is This? · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked What Is This? masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Concept Specimen · 10-Second Definition",
         "title": "What Is India's Unified Lending Interface (ULI)?",
@@ -12810,7 +12810,7 @@
       "categorySlug": "understanding",
       "name": "What Is This? · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹27,000+ Cr') leading into What Is This? preview art.",
       "defaultCoverData": {
         "kicker": "Concept Specimen · 10-Second Definition",
         "title": "What Is India's Unified Lending Interface (ULI)?",
@@ -12839,7 +12839,7 @@
       "categorySlug": "understanding",
       "name": "How It Works · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke How It Works cover featuring 'flow' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Technical Schematic · Step-by-Step Signal",
         "title": "How Barrier-Free FASTag & Satellite Tolling Work",
@@ -12868,7 +12868,7 @@
       "categorySlug": "understanding",
       "name": "How It Works · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked How It Works masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Technical Schematic · Step-by-Step Signal",
         "title": "How Barrier-Free FASTag & Satellite Tolling Work",
@@ -12897,7 +12897,7 @@
       "categorySlug": "understanding",
       "name": "How It Works · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('<400 ms') leading into How It Works preview art.",
       "defaultCoverData": {
         "kicker": "Technical Schematic · Step-by-Step Signal",
         "title": "How Barrier-Free FASTag & Satellite Tolling Work",
@@ -12926,7 +12926,7 @@
       "categorySlug": "understanding",
       "name": "Simplified · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Simplified cover featuring 'comparison' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Zero Jargon · Everyday Analogy",
         "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
@@ -12955,7 +12955,7 @@
       "categorySlug": "understanding",
       "name": "Simplified · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Simplified masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Zero Jargon · Everyday Analogy",
         "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
@@ -12984,7 +12984,7 @@
       "categorySlug": "understanding",
       "name": "Simplified · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('1 Dial') leading into Simplified preview art.",
       "defaultCoverData": {
         "kicker": "Zero Jargon · Everyday Analogy",
         "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
@@ -13013,7 +13013,7 @@
       "categorySlug": "understanding",
       "name": "Knowledge · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Knowledge cover featuring 'kpi grid' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Evergreen Knowledge · News Context",
         "title": "How Global Shipping Chokepoints Shape Everyday Prices",
@@ -13042,7 +13042,7 @@
       "categorySlug": "understanding",
       "name": "Knowledge · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Knowledge masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Evergreen Knowledge · News Context",
         "title": "How Global Shipping Chokepoints Shape Everyday Prices",
@@ -13071,7 +13071,7 @@
       "categorySlug": "understanding",
       "name": "Knowledge · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('~80%') leading into Knowledge preview art.",
       "defaultCoverData": {
         "kicker": "Evergreen Knowledge · News Context",
         "title": "How Global Shipping Chokepoints Shape Everyday Prices",
@@ -13100,7 +13100,7 @@
       "categorySlug": "understanding",
       "name": "Glossary · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Glossary cover featuring 'checklist' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Tech Lexicon · 8 Core Terms Decoded",
         "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
@@ -13129,7 +13129,7 @@
       "categorySlug": "understanding",
       "name": "Glossary · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Glossary masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Tech Lexicon · 8 Core Terms Decoded",
         "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
@@ -13158,7 +13158,7 @@
       "categorySlug": "understanding",
       "name": "Glossary · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('8 Terms') leading into Glossary preview art.",
       "defaultCoverData": {
         "kicker": "Tech Lexicon · 8 Core Terms Decoded",
         "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
@@ -13187,7 +13187,7 @@
       "categorySlug": "understanding",
       "name": "FAQ · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke FAQ cover featuring 'checklist' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Straight Answers · Zero Fine-Print Fog",
         "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
@@ -13216,7 +13216,7 @@
       "categorySlug": "understanding",
       "name": "FAQ · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked FAQ masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Straight Answers · Zero Fine-Print Fog",
         "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
@@ -13245,7 +13245,7 @@
       "categorySlug": "understanding",
       "name": "FAQ · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('50%') leading into FAQ preview art.",
       "defaultCoverData": {
         "kicker": "Straight Answers · Zero Fine-Print Fog",
         "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
@@ -13274,7 +13274,7 @@
       "categorySlug": "understanding",
       "name": "Cheat Sheet · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Cheat Sheet cover featuring 'kpi grid' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Pocket Reference · Everything on One Card",
         "title": "New Income Tax Regime FY26–27 Cheat Sheet",
@@ -13303,7 +13303,7 @@
       "categorySlug": "understanding",
       "name": "Cheat Sheet · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Cheat Sheet masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Pocket Reference · Everything on One Card",
         "title": "New Income Tax Regime FY26–27 Cheat Sheet",
@@ -13332,7 +13332,7 @@
       "categorySlug": "understanding",
       "name": "Cheat Sheet · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹12.75L') leading into Cheat Sheet preview art.",
       "defaultCoverData": {
         "kicker": "Pocket Reference · Everything on One Card",
         "title": "New Income Tax Regime FY26–27 Cheat Sheet",
@@ -13361,7 +13361,7 @@
       "categorySlug": "data-evidence",
       "name": "Data · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Data cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Visual Data · Numbers as the Argument",
         "title": "India's Real-Time UPI Explosion in 8 Charts",
@@ -13390,7 +13390,7 @@
       "categorySlug": "data-evidence",
       "name": "Data · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Data masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Visual Data · Numbers as the Argument",
         "title": "India's Real-Time UPI Explosion in 8 Charts",
@@ -13419,7 +13419,7 @@
       "categorySlug": "data-evidence",
       "name": "Data · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('24,162 Cr') leading into Data preview art.",
       "defaultCoverData": {
         "kicker": "Visual Data · Numbers as the Argument",
         "title": "India's Real-Time UPI Explosion in 8 Charts",
@@ -13448,7 +13448,7 @@
       "categorySlug": "data-evidence",
       "name": "Statistics · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Statistics cover featuring 'kpi grid' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Official Aggregates · MoSPI PLFS Survey",
         "title": "India's Female Workforce Surge: Official PLFS Figures",
@@ -13477,7 +13477,7 @@
       "categorySlug": "data-evidence",
       "name": "Statistics · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Statistics masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Official Aggregates · MoSPI PLFS Survey",
         "title": "India's Female Workforce Surge: Official PLFS Figures",
@@ -13506,7 +13506,7 @@
       "categorySlug": "data-evidence",
       "name": "Statistics · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('41.7%') leading into Statistics preview art.",
       "defaultCoverData": {
         "kicker": "Official Aggregates · MoSPI PLFS Survey",
         "title": "India's Female Workforce Surge: Official PLFS Figures",
@@ -13535,7 +13535,7 @@
       "categorySlug": "data-evidence",
       "name": "Analytical · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Analytical cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Causal Decomposition · What Moved & Why",
         "title": "Why India's Electronics Exports Tripled in 5 Years",
@@ -13564,7 +13564,7 @@
       "categorySlug": "data-evidence",
       "name": "Analytical · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Analytical masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Causal Decomposition · What Moved & Why",
         "title": "Why India's Electronics Exports Tripled in 5 Years",
@@ -13593,7 +13593,7 @@
       "categorySlug": "data-evidence",
       "name": "Analytical · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('+$26B') leading into Analytical preview art.",
       "defaultCoverData": {
         "kicker": "Causal Decomposition · What Moved & Why",
         "title": "Why India's Electronics Exports Tripled in 5 Years",
@@ -13622,7 +13622,7 @@
       "categorySlug": "data-evidence",
       "name": "Facts · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Facts cover featuring 'kpi grid' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Verified Claims Only · Zero Opinion",
         "title": "10 Verified Facts About India's Clean Energy Grid",
@@ -13651,7 +13651,7 @@
       "categorySlug": "data-evidence",
       "name": "Facts · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Facts masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Verified Claims Only · Zero Opinion",
         "title": "10 Verified Facts About India's Clean Energy Grid",
@@ -13680,7 +13680,7 @@
       "categorySlug": "data-evidence",
       "name": "Facts · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('50%+') leading into Facts preview art.",
       "defaultCoverData": {
         "kicker": "Verified Claims Only · Zero Opinion",
         "title": "10 Verified Facts About India's Clean Energy Grid",
@@ -13709,7 +13709,7 @@
       "categorySlug": "data-evidence",
       "name": "Myth vs Fact · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Myth vs Fact cover featuring 'myth fact' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Reality Check · Misconceptions Debunked",
         "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
@@ -13738,7 +13738,7 @@
       "categorySlug": "data-evidence",
       "name": "Myth vs Fact · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Myth vs Fact masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Reality Check · Misconceptions Debunked",
         "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
@@ -13767,7 +13767,7 @@
       "categorySlug": "data-evidence",
       "name": "Myth vs Fact · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹25,000+ Cr') leading into Myth vs Fact preview art.",
       "defaultCoverData": {
         "kicker": "Reality Check · Misconceptions Debunked",
         "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
@@ -13796,7 +13796,7 @@
       "categorySlug": "data-evidence",
       "name": "Fact Check / Data Check · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Fact Check / Data Check cover featuring 'comparison' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
         "title": "Data Check: Are Indian Household Savings Really Collapsing?",
@@ -13825,7 +13825,7 @@
       "categorySlug": "data-evidence",
       "name": "Fact Check / Data Check · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Fact Check / Data Check masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
         "title": "Data Check: Are Indian Household Savings Really Collapsing?",
@@ -13854,7 +13854,7 @@
       "categorySlug": "data-evidence",
       "name": "Fact Check / Data Check · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('5.1%–5.3%') leading into Fact Check / Data Check preview art.",
       "defaultCoverData": {
         "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
         "title": "Data Check: Are Indian Household Savings Really Collapsing?",
@@ -13883,7 +13883,7 @@
       "categorySlug": "data-evidence",
       "name": "One Number Decoded · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke One Number Decoded cover featuring 'hero stat' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Single Metric Dissected · Anatomy of a Figure",
         "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
@@ -13912,7 +13912,7 @@
       "categorySlug": "data-evidence",
       "name": "One Number Decoded · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked One Number Decoded masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Single Metric Dissected · Anatomy of a Figure",
         "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
@@ -13941,7 +13941,7 @@
       "categorySlug": "data-evidence",
       "name": "One Number Decoded · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('$4.1T+') leading into One Number Decoded preview art.",
       "defaultCoverData": {
         "kicker": "Single Metric Dissected · Anatomy of a Figure",
         "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
@@ -13970,7 +13970,7 @@
       "categorySlug": "data-evidence",
       "name": "Paradox · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Paradox cover featuring 'paradox' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Two True Numbers · One Industry Puzzle",
         "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
@@ -13999,7 +13999,7 @@
       "categorySlug": "data-evidence",
       "name": "Paradox · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Paradox masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Two True Numbers · One Industry Puzzle",
         "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
@@ -14028,7 +14028,7 @@
       "categorySlug": "data-evidence",
       "name": "Paradox · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('16.5 Cr vs 2%') leading into Paradox preview art.",
       "defaultCoverData": {
         "kicker": "Two True Numbers · One Industry Puzzle",
         "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
@@ -14057,7 +14057,7 @@
       "categorySlug": "data-evidence",
       "name": "Ranking / Top N · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Ranking / Top N cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Ordered Leaderboard · MNRE Official Figures",
         "title": "Top 7 States Driving India's Renewable Energy Capacity",
@@ -14086,7 +14086,7 @@
       "categorySlug": "data-evidence",
       "name": "Ranking / Top N · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Ranking / Top N masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Ordered Leaderboard · MNRE Official Figures",
         "title": "Top 7 States Driving India's Renewable Energy Capacity",
@@ -14115,7 +14115,7 @@
       "categorySlug": "data-evidence",
       "name": "Ranking / Top N · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('#1 Rajasthan') leading into Ranking / Top N preview art.",
       "defaultCoverData": {
         "kicker": "Ordered Leaderboard · MNRE Official Figures",
         "title": "Top 7 States Driving India's Renewable Energy Capacity",
@@ -14144,7 +14144,7 @@
       "categorySlug": "data-evidence",
       "name": "Comparison · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Comparison cover featuring 'comparison' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
         "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
@@ -14173,7 +14173,7 @@
       "categorySlug": "data-evidence",
       "name": "Comparison · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Comparison masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
         "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
@@ -14202,7 +14202,7 @@
       "categorySlug": "data-evidence",
       "name": "Comparison · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('3 Rails') leading into Comparison preview art.",
       "defaultCoverData": {
         "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
         "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
@@ -14231,7 +14231,7 @@
       "categorySlug": "change-over-time",
       "name": "Timeline · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Timeline cover featuring 'timeline' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Chronology & Inflection Points · 1984–2026",
         "title": "42 Years of India's Semiconductor Push: 1984–2026",
@@ -14260,7 +14260,7 @@
       "categorySlug": "change-over-time",
       "name": "Timeline · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Timeline masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Chronology & Inflection Points · 1984–2026",
         "title": "42 Years of India's Semiconductor Push: 1984–2026",
@@ -14289,7 +14289,7 @@
       "categorySlug": "change-over-time",
       "name": "Timeline · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('1984 → 2026') leading into Timeline preview art.",
       "defaultCoverData": {
         "kicker": "Chronology & Inflection Points · 1984–2026",
         "title": "42 Years of India's Semiconductor Push: 1984–2026",
@@ -14318,7 +14318,7 @@
       "categorySlug": "change-over-time",
       "name": "Before / After · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Before / After cover featuring 'before after' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Two States Contrasted · Logistics Transformation",
         "title": "Port Turnaround Before vs After Sagarmala Automation",
@@ -14347,7 +14347,7 @@
       "categorySlug": "change-over-time",
       "name": "Before / After · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Before / After masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Two States Contrasted · Logistics Transformation",
         "title": "Port Turnaround Before vs After Sagarmala Automation",
@@ -14376,7 +14376,7 @@
       "categorySlug": "change-over-time",
       "name": "Before / After · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('94h → 48h') leading into Before / After preview art.",
       "defaultCoverData": {
         "kicker": "Two States Contrasted · Logistics Transformation",
         "title": "Port Turnaround Before vs After Sagarmala Automation",
@@ -14405,7 +14405,7 @@
       "categorySlug": "change-over-time",
       "name": "Then vs Now · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Then vs Now cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
         "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
@@ -14434,7 +14434,7 @@
       "categorySlug": "change-over-time",
       "name": "Then vs Now · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Then vs Now masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
         "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
@@ -14463,7 +14463,7 @@
       "categorySlug": "change-over-time",
       "name": "Then vs Now · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹269 → ₹11') leading into Then vs Now preview art.",
       "defaultCoverData": {
         "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
         "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
@@ -14492,7 +14492,7 @@
       "categorySlug": "change-over-time",
       "name": "Roadmap / What's Next · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Roadmap / What's Next cover featuring 'timeline' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Announced Targets & Dates · Orbital Horizon",
         "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
@@ -14521,7 +14521,7 @@
       "categorySlug": "change-over-time",
       "name": "Roadmap / What's Next · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Roadmap / What's Next masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Announced Targets & Dates · Orbital Horizon",
         "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
@@ -14550,7 +14550,7 @@
       "categorySlug": "change-over-time",
       "name": "Roadmap / What's Next · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('2026 → 2035') leading into Roadmap / What's Next preview art.",
       "defaultCoverData": {
         "kicker": "Announced Targets & Dates · Orbital Horizon",
         "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
@@ -14579,7 +14579,7 @@
       "categorySlug": "change-over-time",
       "name": "State of Play · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke State of Play cover featuring 'kpi grid' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Current Snapshot · Zero History",
         "title": "State of Play: India's EV Adoption Across Segments Today",
@@ -14608,7 +14608,7 @@
       "categorySlug": "change-over-time",
       "name": "State of Play · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked State of Play masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Current Snapshot · Zero History",
         "title": "State of Play: India's EV Adoption Across Segments Today",
@@ -14637,7 +14637,7 @@
       "categorySlug": "change-over-time",
       "name": "State of Play · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('7.6%+') leading into State of Play preview art.",
       "defaultCoverData": {
         "kicker": "Current Snapshot · Zero History",
         "title": "State of Play: India's EV Adoption Across Segments Today",
@@ -14666,7 +14666,7 @@
       "categorySlug": "people-interpretation",
       "name": "Insights · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Insights cover featuring 'editorial split' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Strategic Reading · Beyond Headline Jobs",
         "title": "Second-Order Insights From India's Global Capability Centres",
@@ -14695,7 +14695,7 @@
       "categorySlug": "people-interpretation",
       "name": "Insights · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Insights masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Strategic Reading · Beyond Headline Jobs",
         "title": "Second-Order Insights From India's Global Capability Centres",
@@ -14724,7 +14724,7 @@
       "categorySlug": "people-interpretation",
       "name": "Insights · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('1,700+') leading into Insights preview art.",
       "defaultCoverData": {
         "kicker": "Strategic Reading · Beyond Headline Jobs",
         "title": "Second-Order Insights From India's Global Capability Centres",
@@ -14753,7 +14753,7 @@
       "categorySlug": "people-interpretation",
       "name": "Why It Matters · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Why It Matters cover featuring 'editorial split' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "From Macro Headline to Your Wallet",
         "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
@@ -14782,7 +14782,7 @@
       "categorySlug": "people-interpretation",
       "name": "Why It Matters · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Why It Matters masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "From Macro Headline to Your Wallet",
         "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
@@ -14811,7 +14811,7 @@
       "categorySlug": "people-interpretation",
       "name": "Why It Matters · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('$25B+') leading into Why It Matters preview art.",
       "defaultCoverData": {
         "kicker": "From Macro Headline to Your Wallet",
         "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
@@ -14840,7 +14840,7 @@
       "categorySlug": "people-interpretation",
       "name": "Winners & Losers · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Winners & Losers cover featuring 'winners losers' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Incentives & Tradeoffs · Stakeholder Map",
         "title": "ONDC Open Commerce: Who Wins, Who Pays?",
@@ -14869,7 +14869,7 @@
       "categorySlug": "people-interpretation",
       "name": "Winners & Losers · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Winners & Losers masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Incentives & Tradeoffs · Stakeholder Map",
         "title": "ONDC Open Commerce: Who Wins, Who Pays?",
@@ -14898,7 +14898,7 @@
       "categorySlug": "people-interpretation",
       "name": "Winners & Losers · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('14M+') leading into Winners & Losers preview art.",
       "defaultCoverData": {
         "kicker": "Incentives & Tradeoffs · Stakeholder Map",
         "title": "ONDC Open Commerce: Who Wins, Who Pays?",
@@ -14927,7 +14927,7 @@
       "categorySlug": "people-interpretation",
       "name": "Case Study · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Case Study cover featuring 'editorial split' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Institutional Lens · Municipal Turnaround",
         "title": "Case Study: How Indore Built India's Cleanest City Engine",
@@ -14956,7 +14956,7 @@
       "categorySlug": "people-interpretation",
       "name": "Case Study · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Case Study masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Institutional Lens · Municipal Turnaround",
         "title": "Case Study: How Indore Built India's Cleanest City Engine",
@@ -14985,7 +14985,7 @@
       "categorySlug": "people-interpretation",
       "name": "Case Study · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('#1 × 7+') leading into Case Study preview art.",
       "defaultCoverData": {
         "kicker": "Institutional Lens · Municipal Turnaround",
         "title": "Case Study: How Indore Built India's Cleanest City Engine",
@@ -15014,7 +15014,7 @@
       "categorySlug": "people-interpretation",
       "name": "Profile · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Profile cover featuring 'quote' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Institution Dossier · Not-for-Profit Switch",
         "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
@@ -15043,7 +15043,7 @@
       "categorySlug": "people-interpretation",
       "name": "Profile · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Profile masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Institution Dossier · Not-for-Profit Switch",
         "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
@@ -15072,7 +15072,7 @@
       "categorySlug": "people-interpretation",
       "name": "Profile · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('Section 8') leading into Profile preview art.",
       "defaultCoverData": {
         "kicker": "Institution Dossier · Not-for-Profit Switch",
         "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
@@ -15101,7 +15101,7 @@
       "categorySlug": "people-interpretation",
       "name": "Quote · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Quote cover featuring 'quote' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Primary Source Line · Unpacked",
         "title": "“Data Should Empower Citizens Before It Monetizes Them”",
@@ -15130,7 +15130,7 @@
       "categorySlug": "people-interpretation",
       "name": "Quote · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Quote masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Primary Source Line · Unpacked",
         "title": "“Data Should Empower Citizens Before It Monetizes Them”",
@@ -15159,7 +15159,7 @@
       "categorySlug": "people-interpretation",
       "name": "Quote · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('3 Layers') leading into Quote preview art.",
       "defaultCoverData": {
         "kicker": "Primary Source Line · Unpacked",
         "title": "“Data Should Empower Citizens Before It Monetizes Them”",
@@ -15188,7 +15188,7 @@
       "categorySlug": "people-interpretation",
       "name": "Counterpoint · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Counterpoint cover featuring 'before after' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Steelman Objection · Both Arguments Unpacked",
         "title": "The Strongest Case Against Hyper-Subsidized Free Power",
@@ -15217,7 +15217,7 @@
       "categorySlug": "people-interpretation",
       "name": "Counterpoint · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Counterpoint masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Steelman Objection · Both Arguments Unpacked",
         "title": "The Strongest Case Against Hyper-Subsidized Free Power",
@@ -15246,7 +15246,7 @@
       "categorySlug": "people-interpretation",
       "name": "Counterpoint · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹1.8L+ Cr') leading into Counterpoint preview art.",
       "defaultCoverData": {
         "kicker": "Steelman Objection · Both Arguments Unpacked",
         "title": "The Strongest Case Against Hyper-Subsidized Free Power",
@@ -15275,7 +15275,7 @@
       "categorySlug": "people-interpretation",
       "name": "Deep Dive · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Deep Dive cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
         "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
@@ -15304,7 +15304,7 @@
       "categorySlug": "people-interpretation",
       "name": "Deep Dive · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Deep Dive masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
         "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
@@ -15333,7 +15333,7 @@
       "categorySlug": "people-interpretation",
       "name": "Deep Dive · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('13–14% → 8%') leading into Deep Dive preview art.",
       "defaultCoverData": {
         "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
         "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
@@ -15362,7 +15362,7 @@
       "categorySlug": "practical",
       "name": "Policy Primer · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Policy Primer cover featuring 'checklist' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
         "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
@@ -15391,7 +15391,7 @@
       "categorySlug": "practical",
       "name": "Policy Primer · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Policy Primer masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
         "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
@@ -15420,7 +15420,7 @@
       "categorySlug": "practical",
       "name": "Policy Primer · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹250 Cr') leading into Policy Primer preview art.",
       "defaultCoverData": {
         "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
         "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
@@ -15449,7 +15449,7 @@
       "categorySlug": "practical",
       "name": "Budget Breakdown · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Budget Breakdown cover featuring 'donut' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "100 Paise Decoded · Receipts vs Outlays",
         "title": "Union Budget 2026–27: Where Every ₹100 Goes",
@@ -15478,7 +15478,7 @@
       "categorySlug": "practical",
       "name": "Budget Breakdown · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Budget Breakdown masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "100 Paise Decoded · Receipts vs Outlays",
         "title": "Union Budget 2026–27: Where Every ₹100 Goes",
@@ -15507,7 +15507,7 @@
       "categorySlug": "practical",
       "name": "Budget Breakdown · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹53.5L Cr') leading into Budget Breakdown preview art.",
       "defaultCoverData": {
         "kicker": "100 Paise Decoded · Receipts vs Outlays",
         "title": "Union Budget 2026–27: Where Every ₹100 Goes",
@@ -15536,7 +15536,7 @@
       "categorySlug": "practical",
       "name": "Cost of X · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Cost of X cover featuring 'bars' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Unit Economics · Total Cost of Ownership",
         "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
@@ -15565,7 +15565,7 @@
       "categorySlug": "practical",
       "name": "Cost of X · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Cost of X masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Unit Economics · Total Cost of Ownership",
         "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
@@ -15594,7 +15594,7 @@
       "categorySlug": "practical",
       "name": "Cost of X · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('₹10.2 / km vs ₹13.4') leading into Cost of X preview art.",
       "defaultCoverData": {
         "kicker": "Unit Economics · Total Cost of Ownership",
         "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
@@ -15623,7 +15623,7 @@
       "categorySlug": "practical",
       "name": "Checklist · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Checklist cover featuring 'checklist' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Actionable Verification · Save & Check",
         "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
@@ -15652,7 +15652,7 @@
       "categorySlug": "practical",
       "name": "Checklist · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Checklist masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Actionable Verification · Save & Check",
         "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
@@ -15681,7 +15681,7 @@
       "categorySlug": "practical",
       "name": "Checklist · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('8 Checks') leading into Checklist preview art.",
       "defaultCoverData": {
         "kicker": "Actionable Verification · Save & Check",
         "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
@@ -15710,7 +15710,7 @@
       "categorySlug": "practical",
       "name": "Map · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Map cover featuring 'map' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
         "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
@@ -15739,7 +15739,7 @@
       "categorySlug": "practical",
       "name": "Map · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Map masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
         "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
@@ -15768,7 +15768,7 @@
       "categorySlug": "practical",
       "name": "Map · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('2,843 km') leading into Map preview art.",
       "defaultCoverData": {
         "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
         "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
@@ -15797,7 +15797,7 @@
       "categorySlug": "practical",
       "name": "Quiz · Hero Visual",
       "styleKey": "hero",
-      "description": "Bold headline paired with keyword-matched vector schematic and 3 anchor metrics.",
+      "description": "Bespoke Quiz cover featuring 'quiz' motif art and dynamic metrics.",
       "defaultCoverData": {
         "kicker": "Interactive Challenge · Answers Revealed at End",
         "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
@@ -15826,7 +15826,7 @@
       "categorySlug": "practical",
       "name": "Quiz · Editorial Split",
       "styleKey": "split",
-      "description": "Accent focal frame with structured kicker, topic headline, and highlight pills.",
+      "description": "High-contrast color-blocked Quiz masthead split paired with keyword schematic visual.",
       "defaultCoverData": {
         "kicker": "Interactive Challenge · Answers Revealed at End",
         "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
@@ -15855,7 +15855,7 @@
       "categorySlug": "practical",
       "name": "Quiz · Spotlight Hook",
       "styleKey": "spotlight",
-      "description": "Oversized spotlight number or provocative question badge for maximum scroll-stop.",
+      "description": "Oversized headline metric hook ('4 / 4') leading into Quiz preview art.",
       "defaultCoverData": {
         "kicker": "Interactive Challenge · Answers Revealed at End",
         "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
