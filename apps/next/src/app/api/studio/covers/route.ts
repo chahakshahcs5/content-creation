@@ -35,14 +35,22 @@ export async function GET(req: NextRequest) {
     // Fallback below
   }
 
+  const matchingBuiltins = BUILTIN_COVERS.filter((c) => {
+    if (customOnly && !c.is_custom) return false;
+    if (keyword && keyword !== 'all' && c.keyword_slug !== keyword) return false;
+    if (style && style !== 'all' && c.style_key !== style) return false;
+    if (category && category !== 'all' && c.category_slug !== category) return false;
+    return true;
+  });
+
   if (items.length === 0) {
-    items = BUILTIN_COVERS.filter((c) => {
-      if (customOnly && !c.is_custom) return false;
-      if (keyword && keyword !== 'all' && c.keyword_slug !== keyword) return false;
-      if (style && style !== 'all' && c.style_key !== style) return false;
-      if (category && category !== 'all' && c.category_slug !== category) return false;
-      return true;
-    });
+    items = matchingBuiltins;
+  } else {
+    // Merge any newer built-in editions that haven't been synced into DB yet
+    const bySlug = new Map(items.map((item) => [item.slug, item]));
+    const customItems = items.filter((item) => item.is_custom);
+    const orderedBuiltins = matchingBuiltins.map((b) => bySlug.get(b.slug) || b);
+    items = [...customItems, ...orderedBuiltins];
   }
 
   return NextResponse.json({ items, total: items.length });

@@ -24,6 +24,10 @@ import {
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
+import {
+  PaletteSwatchEditor,
+  type PaletteColorOverrides,
+} from '@/components/studio/PaletteSwatchEditor';
 import type { BrandThemeRecord, KeywordSlug } from '@/types/studio';
 
 export default function ThemesExplorePage() {
@@ -35,6 +39,10 @@ export default function ThemesExplorePage() {
   const [showBranding, setShowBranding] = useState(true);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [themeColorOverrides, setThemeColorOverrides] = useState<
+    Record<string, PaletteColorOverrides>
+  >({});
+  const [savingColorsKey, setSavingColorsKey] = useState<string | null>(null);
 
   const loadThemes = useCallback(async () => {
     try {
@@ -95,6 +103,31 @@ export default function ThemesExplorePage() {
       await loadThemes();
     } finally {
       setBusyId(null);
+    }
+  };
+
+  const handleSaveCustomThemeColors = async (theme: BrandThemeRecord) => {
+    const ov = themeColorOverrides[theme.brand_key];
+    if (!theme.id || !theme.is_custom || !ov) return;
+    try {
+      setSavingColorsKey(theme.brand_key);
+      const nextPalette = {
+        ...theme.palette,
+        ...(ov.canvasBg ? { canvasBg: ov.canvasBg, canvasBgAlt: ov.canvasBg } : {}),
+        ...(ov.accent ? { accent: ov.accent } : {}),
+        ...(ov.secondary ? { secondary: ov.secondary } : {}),
+        ...(ov.gold ? { gold: ov.gold } : {}),
+        ...(ov.ink ? { ink: ov.ink, inkStrong: ov.ink, body: ov.ink } : {}),
+      };
+      await updateThemeRecord(theme.id, { palette: nextPalette });
+      setThemeColorOverrides((prev) => {
+        const next = { ...prev };
+        delete next[theme.brand_key];
+        return next;
+      });
+      await loadThemes();
+    } finally {
+      setSavingColorsKey(null);
     }
   };
 
@@ -219,11 +252,26 @@ export default function ThemesExplorePage() {
         {/* Themes Grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((th) => {
+            const ov = themeColorOverrides[th.brand_key] || {};
+            const hasEdits = Object.values(ov).some(Boolean);
             const tokens = resolveThemeTokens({
               theme: th,
               hasCustomBgImage: Boolean(th.slide_bg_url),
+              bgColorOverride: ov.canvasBg || null,
+              accentOverride: ov.accent || null,
+              secondaryOverride: ov.secondary || null,
+              goldOverride: ov.gold || null,
+              inkOverride: ov.ink || null,
               backgroundEnabled: true,
             });
+            const colorParams = new URLSearchParams();
+            if (ov.canvasBg) colorParams.set('bgColor', ov.canvasBg);
+            if (ov.accent) colorParams.set('accent', ov.accent);
+            if (ov.secondary) colorParams.set('secondary', ov.secondary);
+            if (ov.gold) colorParams.set('gold', ov.gold);
+            if (ov.ink) colorParams.set('fontColor', ov.ink);
+            const colorQs = colorParams.toString();
+            const studioThemeHref = `/studio?theme=${th.brand_key}${colorQs ? `&${colorQs}` : ''}`;
             const branding = {
               brandingEnabled: showBranding,
               backgroundEnabled: true,
@@ -299,27 +347,24 @@ export default function ThemesExplorePage() {
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-bold text-base text-slate-900 dark:text-white">{th.name}</h3>
-                      <div className="flex items-center gap-1">
-                        <span
-                          className="w-4 h-4 rounded-full border border-black/15"
-                          style={{ background: th.palette.canvasBg }}
-                          title="Canvas color"
-                        />
-                        <span
-                          className="w-4 h-4 rounded-full border border-black/15"
-                          style={{ background: th.palette.accent }}
-                          title="Accent color"
-                        />
-                        <span
-                          className="w-4 h-4 rounded-full border border-black/15"
-                          style={{ background: th.palette.secondary }}
-                          title="Secondary color"
-                        />
-                      </div>
+                      <PaletteSwatchEditor
+                        basePalette={th.palette}
+                        overrides={ov}
+                        mode="compact"
+                        onChange={(next) => {
+                          setThemeColorOverrides((prev) => ({
+                            ...prev,
+                            [th.brand_key]: next,
+                          }));
+                        }}
+                      />
                     </div>
+                    <p className="text-[11px] font-medium text-slate-400 dark:text-zinc-500">
+                      Click any swatch (incl. <strong className="text-slate-600 dark:text-zinc-300">A</strong> Font) to preview custom theme colors across PPT slides, infographics &amp; covers.
+                    </p>
                     <p className="text-xs text-slate-600 dark:text-zinc-400">{th.description}</p>
                     {th.recommended_keywords?.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-1">
@@ -337,6 +382,16 @@ export default function ThemesExplorePage() {
 
                   <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
+                      {th.is_custom && th.id && hasEdits && (
+                        <button
+                          type="button"
+                          disabled={savingColorsKey === th.brand_key}
+                          onClick={() => handleSaveCustomThemeColors(th)}
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50"
+                        >
+                          {savingColorsKey === th.brand_key ? 'Saving...' : 'Save Colors'}
+                        </button>
+                      )}
                       {th.id && !th.is_default && (
                         <button
                           type="button"
@@ -361,7 +416,7 @@ export default function ThemesExplorePage() {
                     </div>
 
                     <Link
-                      href={`/studio?theme=${th.brand_key}`}
+                      href={studioThemeHref}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
                     >
                       <Sparkles className="w-3.5 h-3.5" />

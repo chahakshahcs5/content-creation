@@ -9,7 +9,12 @@ import type {
   StudioPayload,
 } from '@/types/studio';
 import type { ResolvedThemeTokens } from './themes';
-import { getKeywordVibe, renderCoverAbstractArt, renderCoverDecor } from './cover-art';
+import {
+  getKeywordEditionBadge,
+  getKeywordVibe,
+  renderCoverAbstractArt,
+  renderCoverDecor,
+} from './cover-art';
 
 function esc(val: unknown): string {
   return String(val ?? '')
@@ -95,6 +100,12 @@ function parseHexRgb(hex: string): [number, number, number] | null {
     ];
   }
   return null;
+}
+
+function hexLuma255(hex: string): number {
+  const rgb = parseHexRgb(hex);
+  if (!rgb) return 240;
+  return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
 }
 
 function contrastTextOn(hex: string): '#0F172A' | '#FFFFFF' {
@@ -606,6 +617,7 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   const padX = Math.max(36, 54 * s);
   const vibe = getKeywordVibe(payload.keywordSlug);
   const comp = vibe.composition || 'hero-editorial';
+  const badgeTag = getKeywordEditionBadge(payload.keywordSlug, coverStyle);
   const titleFontAttr = vibe.serifTitle ? `font-family="Georgia, 'Times New Roman', serif"` : '';
 
   if (customCoverUri && !customCoverOverlay) {
@@ -656,9 +668,9 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       lx += lsz + 10 * s;
     }
     parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 18 * s).toFixed(1)}" font-size="${Math.max(16, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" fill-opacity="0.86" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
-    const pillW = Math.min(240 * s, Math.max(156 * s, vibe.badgeTag.length * 11.4 * s + 34 * s));
+    const pillW = Math.min(310 * s, Math.max(156 * s, badgeTag.length * 11.4 * s + 34 * s));
     parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="${isCentered ? 5 : 14}" fill="${esc(pal.surfaceBg)}" fill-opacity="0.85" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.2"/>`);
-    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 15 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(vibe.badgeTag)}</text>`);
+    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 15 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
   }
 
   const contentStartY = chrome.topY + (branding.brandingEnabled ? 54 * s : 22 * s);
@@ -677,8 +689,10 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       endStop = mixHex(baseStop, onSlabInk === '#FFFFFF' ? '#090D16' : '#FFFFFF', 0.18);
     }
     const gId = `covclip_${shortSvgId(`${baseStop}:${endStop}:${w}x${h}`)}`;
-
-    const onSubInk = onSlabInk;
+    const useCustomSplitInk =
+      Boolean(tk.hasInkOverride) && Math.abs(hexLuma255(pal.inkStrong) - hexLuma255(baseStop)) >= 42;
+    const splitTitleInk = useCustomSplitInk ? pal.inkStrong : onSlabInk;
+    const onSubInk = useCustomSplitInk ? mixHex(pal.inkStrong, baseStop, 0.14) : onSlabInk;
     const slabPillBg = onSlabInk === '#FFFFFF' ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.12)';
     const slabPillBorder = onSlabInk === '#FFFFFF' ? 'rgba(255,255,255,0.42)' : 'rgba(15,23,42,0.28)';
 
@@ -711,12 +725,12 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         isTrack,
         s,
         inks: {
-          kicker: onSlabInk,
+          kicker: splitTitleInk,
           pillBg: slabPillBg,
           pillBorder: slabPillBorder,
-          title: onSlabInk,
+          title: splitTitleInk,
           sub: onSubInk,
-          rule: onSlabInk,
+          rule: splitTitleInk,
         },
       }));
 
@@ -759,12 +773,12 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         isTrack,
         s,
         inks: {
-          kicker: onSlabInk,
+          kicker: splitTitleInk,
           pillBg: slabPillBg,
           pillBorder: slabPillBorder,
-          title: onSlabInk,
+          title: splitTitleInk,
           sub: onSubInk,
-          rule: onSlabInk,
+          rule: splitTitleInk,
         },
       }));
 
@@ -879,6 +893,353 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       parts.push(`<line x1="${(padX + inPad).toFixed(1)}" y1="${(botMetaY - 26 * s).toFixed(1)}" x2="${(w - padX - inPad).toFixed(1)}" y2="${(botMetaY - 26 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
       parts.push(`<text x="${(padX + inPad).toFixed(1)}" y="${botMetaY.toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
       parts.push(`<text x="${(w - padX - inPad).toFixed(1)}" y="${botMetaY.toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)}</text>`);
+    }
+  } else if (coverStyle === 'masthead') {
+    // Broadsheet Masthead Edition: Newspaper banner + double rules + keyword-bespoke Masthead artwork
+    const barCol = isClash ? pal.secondary : pal.accent;
+    const onBarInk = contrastTextOn(barCol);
+    const barH = 42 * s;
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${contentStartY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${barH.toFixed(1)}" rx="8" fill="${esc(barCol)}"/>`);
+    parts.push(`<text x="${(padX + 18 * s).toFixed(1)}" y="${(contentStartY + barH * 0.66).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(onBarInk)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} EDITION</text>`);
+    parts.push(`<text x="${(w - padX - 18 * s).toFixed(1)}" y="${(contentStartY + barH * 0.66).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(onBarInk)}" fill-opacity="0.9" text-anchor="end" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.meta.issueCode)}</text>`);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(contentStartY + barH + 8 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(contentStartY + barH + 8 * s).toFixed(1)}" stroke="${esc(pal.inkStrong)}" stroke-width="2.2"/>`);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(contentStartY + barH + 14 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(contentStartY + barH + 14 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1"/>`);
+
+    const bodyTop = contentStartY + barH + 26 * s;
+    const bodyH = Math.max(180 * s, chrome.botY - bodyTop - 16 * s);
+    if (isLand) {
+      const textW = usableW * 0.52;
+      const rightX = padX + textW + 28 * s;
+      const rightW = usableW - textW - 28 * s;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 56 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX,
+        width: textW,
+        zoneTop: bodyTop,
+        zoneH: bodyH - 12 * s,
+        vBias: 0.44,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: pal.accent,
+        },
+      }));
+      parts.push(`<rect x="${rightX.toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${rightW.toFixed(1)}" height="${(bodyH - 18 * s).toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
+      parts.push(`<rect x="${rightX.toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${rightW.toFixed(1)}" height="${(8 * s).toFixed(1)}" rx="4" fill="${esc(pal.secondary)}"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'masthead',
+        x: rightX + 16 * s,
+        y: bodyTop + 22 * s,
+        w: rightW - 32 * s,
+        h: bodyH - 54 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+    } else {
+      const textW = usableW * 0.96;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 62 * s, 38 * s, 4);
+      const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX,
+        width: textW,
+        zoneTop: bodyTop,
+        zoneH: bodyH * 0.48,
+        vBias: 0.36,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: pal.accent,
+        },
+      }));
+      const plateY = bodyTop + bodyH * 0.51;
+      const plateH = bodyH * 0.39;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${plateY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${plateH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.8"/>`);
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${plateY.toFixed(1)}" width="${(10 * s).toFixed(1)}" height="${plateH.toFixed(1)}" rx="5" fill="${esc(barCol)}"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'masthead',
+        x: padX + 26 * s,
+        y: plateY + 14 * s,
+        w: usableW - 44 * s,
+        h: plateH - 28 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+      const sigY = chrome.botY - 14 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(sigY - 24 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(sigY - 24 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${sigY.toFixed(1)}" font-size="${Math.max(13, 15 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${sigY.toFixed(1)}" font-size="${Math.max(13, 15 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
+    }
+  } else if (coverStyle === 'monograph') {
+    // High-Contrast Statement Monograph Edition
+    const slabBg = tk.isDark
+      ? mixHex(pal.accent, '#090D16', 0.56)
+      : mixHex(pal.inkStrong, pal.accent, 0.24);
+    const onMono = contrastTextOn(slabBg);
+    const useCustomMonoInk =
+      Boolean(tk.hasInkOverride) && Math.abs(hexLuma255(pal.inkStrong) - hexLuma255(slabBg)) >= 42;
+    const monoTextInk = useCustomMonoInk ? pal.inkStrong : onMono;
+    const monoSubInk = useCustomMonoInk ? mixHex(pal.inkStrong, slabBg, 0.14) : mixHex(onMono, slabBg, 0.16);
+    const bump = (col: string) =>
+      onMono === '#FFFFFF'
+        ? mixHex(col, '#FFFFFF', contrastTextOn(col) === '#0F172A' ? 0.14 : 0.44)
+        : mixHex(col, '#0F172A', 0.25);
+    const monoGold = bump(pal.gold || pal.accent);
+    const monoPal: typeof pal = {
+      ...pal,
+      canvasBg: slabBg,
+      canvasBgAlt: mixHex(slabBg, onMono, 0.08),
+      surfaceBg: mixHex(slabBg, onMono, 0.1),
+      surfaceBorder: mixHex(slabBg, onMono, 0.26),
+      ink: monoTextInk,
+      inkStrong: monoTextInk,
+      body: monoSubInk,
+      muted: mixHex(onMono, slabBg, 0.34),
+      accent: bump(pal.accent),
+      secondary: bump(pal.secondary),
+      gold: monoGold,
+      hairline: mixHex(slabBg, onMono, 0.22),
+    };
+    const cardH = availH - 8 * s;
+    const inPad = 42 * s;
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${contentStartY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="24" fill="${esc(slabBg)}"/>`);
+    parts.push(`<rect x="${(padX + 16 * s).toFixed(1)}" y="${(contentStartY + 16 * s).toFixed(1)}" width="${(usableW - 32 * s).toFixed(1)}" height="${(cardH - 32 * s).toFixed(1)}" rx="16" fill="none" stroke="${esc(monoGold)}" stroke-opacity="0.45" stroke-width="1.5"/>`);
+    const pillBgM = mixHex(slabBg, onMono, 0.14);
+    const pillBdM = mixHex(slabBg, onMono, 0.34);
+
+    if (isLand) {
+      const textW = usableW * 0.52;
+      const rightX = padX + textW + inPad + 14 * s;
+      const rightW = usableW - textW - inPad * 2 - 14 * s;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 56 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX + inPad,
+        width: textW,
+        zoneTop: contentStartY + 26 * s,
+        zoneH: cardH - 52 * s,
+        vBias: 0.48,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: monoTextInk,
+          pillBg: pillBgM,
+          pillBorder: pillBdM,
+          title: monoTextInk,
+          sub: monoPal.body,
+          rule: monoGold,
+        },
+      }));
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'monograph',
+        x: rightX,
+        y: contentStartY + 38 * s,
+        w: rightW,
+        h: cardH - 76 * s,
+        pal: monoPal,
+        s,
+        opacity: 0.98,
+      }));
+    } else {
+      const textW = usableW - 2 * inPad;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 60 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX + inPad,
+        width: textW,
+        zoneTop: contentStartY + 34 * s,
+        zoneH: cardH * 0.48,
+        vBias: 0.4,
+        align: 'middle',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: true,
+        isTrack: false,
+        s,
+        inks: {
+          kicker: monoGold,
+          pillBg: pillBgM,
+          pillBorder: pillBdM,
+          title: monoTextInk,
+          sub: monoPal.body,
+          rule: monoGold,
+        },
+      }));
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'monograph',
+        x: padX + inPad,
+        y: contentStartY + cardH * 0.52,
+        w: textW,
+        h: cardH * 0.34,
+        pal: monoPal,
+        s,
+        opacity: 0.98,
+      }));
+      const footY = contentStartY + cardH - 34 * s;
+      parts.push(`<text x="${(w * 0.5).toFixed(1)}" y="${footY.toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="800" fill="${esc(monoGold)}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} MONOGRAPH · ${esc(badgeTag)}</text>`);
+    }
+  } else if (coverStyle === 'blueprint') {
+    // Architectural Keyword Plate with corner registration brackets & vertical left spine
+    const arm = 24 * s;
+    const bx0 = padX;
+    const by0 = contentStartY;
+    const bx1 = w - padX;
+    const by1 = chrome.botY - 10 * s;
+    const bhFull = Math.max(200 * s, by1 - by0);
+    const bkAttr = `fill="none" stroke="${esc(pal.accent)}" stroke-width="${(3 * s).toFixed(1)}" stroke-linecap="square"`;
+    parts.push(`<polyline points="${(bx0 + arm).toFixed(1)},${by0.toFixed(1)} ${bx0.toFixed(1)},${by0.toFixed(1)} ${bx0.toFixed(1)},${(by0 + arm).toFixed(1)}" ${bkAttr}/>`);
+    parts.push(`<polyline points="${(bx1 - arm).toFixed(1)},${by0.toFixed(1)} ${bx1.toFixed(1)},${by0.toFixed(1)} ${bx1.toFixed(1)},${(by0 + arm).toFixed(1)}" ${bkAttr}/>`);
+    parts.push(`<polyline points="${(bx0 + arm).toFixed(1)},${by1.toFixed(1)} ${bx0.toFixed(1)},${by1.toFixed(1)} ${bx0.toFixed(1)},${(by1 - arm).toFixed(1)}" ${bkAttr}/>`);
+    parts.push(`<polyline points="${(bx1 - arm).toFixed(1)},${by1.toFixed(1)} ${bx1.toFixed(1)},${by1.toFixed(1)} ${bx1.toFixed(1)},${(by1 - arm).toFixed(1)}" ${bkAttr}/>`);
+
+    const spineW = 44 * s;
+    const spineMidX = bx0 + 20 * s;
+    const spineMidY = by0 + bhFull * 0.5;
+    parts.push(`<line x1="${(bx0 + spineW).toFixed(1)}" y1="${(by0 + 14 * s).toFixed(1)}" x2="${(bx0 + spineW).toFixed(1)}" y2="${(by1 - 14 * s).toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2.2"/>`);
+    parts.push(`<text x="${spineMidX.toFixed(1)}" y="${spineMidY.toFixed(1)}" transform="rotate(-90 ${spineMidX.toFixed(1)} ${spineMidY.toFixed(1)})" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.muted)}" text-anchor="middle" letter-spacing="2" font-family="Segoe UI, sans-serif">PLATE · ${esc(payload.meta.issueCode)} · ${esc(badgeTag)}</text>`);
+
+    const mainX = bx0 + spineW + 24 * s;
+    const mainW = Math.max(180 * s, usableW - spineW - 36 * s);
+
+    if (isLand) {
+      const textW = mainW * 0.5;
+      const plateX = mainX + textW + 24 * s;
+      const plateW = mainW - textW - 24 * s;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 54 * s, 34 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: mainX,
+        width: textW,
+        zoneTop: by0 + 16 * s,
+        zoneH: bhFull - 32 * s,
+        vBias: 0.46,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack: false,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: pal.secondary,
+        },
+      }));
+      parts.push(`<rect x="${plateX.toFixed(1)}" y="${(by0 + 18 * s).toFixed(1)}" width="${plateW.toFixed(1)}" height="${(bhFull - 36 * s).toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="1.8" stroke-dasharray="7 4"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'blueprint',
+        x: plateX + 14 * s,
+        y: by0 + 30 * s,
+        w: plateW - 28 * s,
+        h: bhFull - 86 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+      parts.push(`<text x="${(plateX + 18 * s).toFixed(1)}" y="${(by1 - 30 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
+    } else {
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, mainW, 60 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(20, Math.floor(mainW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: mainX,
+        width: mainW,
+        zoneTop: by0 + 16 * s,
+        zoneH: bhFull * 0.48,
+        vBias: 0.42,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack: false,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: pal.secondary,
+        },
+      }));
+      const specY = by0 + bhFull * 0.52;
+      const specH = bhFull * 0.4;
+      parts.push(`<rect x="${mainX.toFixed(1)}" y="${specY.toFixed(1)}" width="${mainW.toFixed(1)}" height="${specH.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="1.8" stroke-dasharray="8 5"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        variant: 'blueprint',
+        x: mainX + 18 * s,
+        y: specY + 14 * s,
+        w: mainW - 36 * s,
+        h: specH - 52 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+      parts.push(`<line x1="${(mainX + 18 * s).toFixed(1)}" y1="${(specY + specH - 36 * s).toFixed(1)}" x2="${(mainX + mainW - 18 * s).toFixed(1)}" y2="${(specY + specH - 36 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
+      parts.push(`<text x="${(mainX + 18 * s).toFixed(1)}" y="${(specY + specH - 14 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">SPECIMEN · ${esc(badgeTag)}</text>`);
+      parts.push(`<text x="${(mainX + mainW - 18 * s).toFixed(1)}" y="${(specY + specH - 14 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())}</text>`);
     }
   } else {
     // 'hero': Minimal Architectural Title Cover

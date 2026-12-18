@@ -27,6 +27,9 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
   const [brandName, setBrandName] = useState('My Brand');
   const [polarity, setPolarity] = useState<ThemePolarity>('auto');
   const [accent, setAccent] = useState('#D9480F');
+  const [secondary, setSecondary] = useState('#116924');
+  const [gold, setGold] = useState('#D97706');
+  const [inkColor, setInkColor] = useState('#0F2342');
   const [canvasBg, setCanvasBg] = useState('#FAF5EB');
   const [scrimOpacity, setScrimOpacity] = useState(0.22);
   const [bgFile, setBgFile] = useState<File | null>(null);
@@ -48,6 +51,10 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
         ...base.palette,
         canvasBg,
         accent,
+        secondary,
+        gold,
+        ink: inkColor,
+        inkStrong: inkColor,
       },
     };
     const tokens = resolveThemeTokens({
@@ -56,6 +63,9 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       bgColorOverride: bgPreviewUrl ? null : canvasBg,
       hasCustomBgImage: Boolean(bgPreviewUrl),
       accentOverride: accent,
+      secondaryOverride: secondary,
+      goldOverride: gold,
+      inkOverride: inkColor,
       scrimOverride: scrimOpacity,
     });
     const sample = buildTopicPayload({ keywordSlug: 'explainer', slideCount: 10 });
@@ -76,7 +86,7 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       },
       bgDataUri: bgPreviewUrl || null,
     });
-  }, [name, handle, brandName, polarity, accent, canvasBg, scrimOpacity, bgPreviewUrl, logoPreviewUrl]);
+  }, [name, handle, brandName, polarity, accent, secondary, gold, inkColor, canvasBg, scrimOpacity, bgPreviewUrl, logoPreviewUrl]);
 
   if (!open) return null;
 
@@ -121,6 +131,15 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       }
 
       const base = BUILTIN_THEMES[polarity === 'dark' ? 1 : 0];
+      const finalPalette = resolveThemeTokens({
+        theme: base,
+        polarityOverride: polarity,
+        bgColorOverride: canvasBg,
+        accentOverride: accent,
+        secondaryOverride: secondary,
+        goldOverride: gold,
+        inkOverride: inkColor,
+      }).palette;
       const created = await createCustomTheme({
         name: name.trim() || 'Custom Brand Theme',
         handle,
@@ -132,11 +151,7 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
         cover_bg_url: slideBgUrl,
         logo_path: logoPath,
         logo_url: logoUrl,
-        palette: {
-          ...base.palette,
-          canvasBg,
-          accent,
-        },
+        palette: finalPalette,
         theme_config: {
           pattern: bgFile ? 'none' : 'radial-swoosh',
           scrimOpacity,
@@ -252,10 +267,10 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
             </label>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
-                Base Color
+                Background Color
               </label>
               <input
                 type="color"
@@ -266,7 +281,18 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
             </div>
             <div>
               <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
-                Accent Color
+                Font Color
+              </label>
+              <input
+                type="color"
+                value={inkColor}
+                onChange={(e) => setInkColor(e.target.value)}
+                className="w-full h-9 rounded-lg cursor-pointer border border-stone-200 dark:border-white/10"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                Primary Accent
               </label>
               <input
                 type="color"
@@ -277,11 +303,38 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
             </div>
             <div>
               <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                Secondary Accent
+              </label>
+              <input
+                type="color"
+                value={secondary}
+                onChange={(e) => setSecondary(e.target.value)}
+                className="w-full h-9 rounded-lg cursor-pointer border border-stone-200 dark:border-white/10"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                Highlight / Gold
+              </label>
+              <input
+                type="color"
+                value={gold}
+                onChange={(e) => setGold(e.target.value)}
+                className="w-full h-9 rounded-lg cursor-pointer border border-stone-200 dark:border-white/10"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-600 dark:text-zinc-300 block mb-1">
                 Text Polarity
               </label>
               <select
                 value={polarity}
-                onChange={(e) => setPolarity(e.target.value as ThemePolarity)}
+                onChange={(e) => {
+                  const next = e.target.value as ThemePolarity;
+                  setPolarity(next);
+                  if (next === 'dark') setInkColor('#FFFFFF');
+                  if (next === 'light') setInkColor('#0F2342');
+                }}
                 className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
                 <option value="auto">Auto</option>

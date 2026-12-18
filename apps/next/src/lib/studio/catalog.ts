@@ -22,6 +22,7 @@ interface RawCatalog {
   pptVariants: VariantSpec<PptVariantKey>[];
   infographicVariants: VariantSpec<InfographicVariantKey>[];
   coverStyles: VariantSpec<CoverStyleKey>[];
+  keywordCoverEditions?: Record<string, Partial<Record<CoverStyleKey, { name: string; badge: string; description: string }>>>;
   themes: Array<{
     brand_key: string;
     name: string;
@@ -69,6 +70,14 @@ export const KEYWORDS: KeywordSpec[] = raw.keywords;
 export const PPT_VARIANTS: VariantSpec<PptVariantKey>[] = raw.pptVariants;
 export const INFOGRAPHIC_VARIANTS: VariantSpec<InfographicVariantKey>[] = raw.infographicVariants;
 export const COVER_STYLES: VariantSpec<CoverStyleKey>[] = raw.coverStyles;
+export const KEYWORD_COVER_EDITIONS = raw.keywordCoverEditions || {};
+
+export function getKeywordCoverEdition(
+  keywordSlug: KeywordSlug | string,
+  styleKey: CoverStyleKey | string
+): { name: string; badge: string; description: string } | null {
+  return KEYWORD_COVER_EDITIONS[keywordSlug]?.[styleKey as CoverStyleKey] || null;
+}
 
 export const BUILTIN_THEMES: BrandThemeRecord[] = raw.themes.map((t, idx) => ({
   brand_key: t.brand_key,

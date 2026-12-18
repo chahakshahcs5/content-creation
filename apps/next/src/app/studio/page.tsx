@@ -31,6 +31,7 @@ import {
   PPT_VARIANTS,
   buildTopicPayload,
   detectKeywordFromTopic,
+  getKeywordCoverEdition,
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { analyzeImageColors, resolveThemeTokens } from '@/lib/studio/themes';
@@ -52,6 +53,10 @@ import {
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
+import {
+  PaletteSwatchEditor,
+  type PaletteColorOverrides,
+} from '@/components/studio/PaletteSwatchEditor';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -104,6 +109,11 @@ function StudioWorkspace() {
   const initCustomCover = searchParams.get('customCover') || '';
   const initTopic = searchParams.get('topic') || '';
   const initProjectId = searchParams.get('projectId') || '';
+  const initBgColor = searchParams.get('bgColor') || '';
+  const initAccent = searchParams.get('accent') || '';
+  const initSecondary = searchParams.get('secondary') || '';
+  const initGold = searchParams.get('gold') || '';
+  const initFontColor = searchParams.get('fontColor') || '';
 
   const [kind, setKind] = useState<ProjectKind>(
     ['ppt', 'infographic', 'cover'].includes(initKind) ? initKind : 'ppt'
@@ -120,10 +130,14 @@ function StudioWorkspace() {
   // Cover options (optional)
   const [coverMode, setCoverMode] = useState<CoverMode>(initCustomCover ? 'custom' : 'dynamic');
   const [coverStyle, setCoverStyle] = useState<CoverStyleKey>(
-    ['hero', 'split', 'spotlight'].includes(initCoverStyle) ? initCoverStyle : 'hero'
+    ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(initCoverStyle)
+      ? initCoverStyle
+      : 'hero'
   );
   const [customCoverUrl, setCustomCoverUrl] = useState<string>(initCustomCover);
   const [customCoverOverlay, setCustomCoverOverlay] = useState<boolean>(true);
+  const [separateCoverColors, setSeparateCoverColors] = useState<boolean>(false);
+  const [coverColors, setCoverColors] = useState<PaletteColorOverrides>({});
 
   // Branding & Theme/Background options (optional)
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
@@ -135,7 +149,13 @@ function StudioWorkspace() {
   const [brandLogoUrl, setBrandLogoUrl] = useState<string>('');
   const [customBgUrl, setCustomBgUrl] = useState<string>('');
   const [polarity, setPolarity] = useState<ThemePolarity>('auto');
-  const [accentOverride, setAccentOverride] = useState<string>('');
+  const [deckColors, setDeckColors] = useState<PaletteColorOverrides>(() => ({
+    ...(initBgColor ? { canvasBg: initBgColor } : {}),
+    ...(initAccent ? { accent: initAccent } : {}),
+    ...(initSecondary ? { secondary: initSecondary } : {}),
+    ...(initGold ? { gold: initGold } : {}),
+    ...(initFontColor ? { ink: initFontColor } : {}),
+  }));
   const [scrimOpacity, setScrimOpacity] = useState<number>(0.22);
 
   // Payload & Editor state
@@ -193,13 +213,47 @@ function StudioWorkspace() {
       resolveThemeTokens({
         theme: activeTheme,
         polarityOverride: polarity,
+        bgColorOverride: deckColors.canvasBg || null,
         hasCustomBgImage: Boolean(customBgUrl || activeTheme.slide_bg_url),
-        accentOverride: accentOverride || null,
+        accentOverride: deckColors.accent || null,
+        secondaryOverride: deckColors.secondary || null,
+        goldOverride: deckColors.gold || null,
+        inkOverride: deckColors.ink || null,
         backgroundEnabled,
         scrimOverride: scrimOpacity,
       }),
-    [activeTheme, polarity, customBgUrl, accentOverride, backgroundEnabled, scrimOpacity]
+    [activeTheme, polarity, customBgUrl, deckColors, backgroundEnabled, scrimOpacity]
   );
+
+  const coverTokens = useMemo(() => {
+    const hasCustomCoverPalette =
+      separateCoverColors && Object.values(coverColors).some((v) => Boolean(v));
+    if (!hasCustomCoverPalette) return tokens;
+    return resolveThemeTokens({
+      theme: activeTheme,
+      polarityOverride: polarity,
+      bgColorOverride: coverColors.canvasBg || deckColors.canvasBg || null,
+      hasCustomBgImage: Boolean(
+        customBgUrl || activeTheme.cover_bg_url || activeTheme.slide_bg_url
+      ),
+      accentOverride: coverColors.accent || deckColors.accent || null,
+      secondaryOverride: coverColors.secondary || deckColors.secondary || null,
+      goldOverride: coverColors.gold || deckColors.gold || null,
+      inkOverride: coverColors.ink || deckColors.ink || null,
+      backgroundEnabled,
+      scrimOverride: scrimOpacity,
+    });
+  }, [
+    separateCoverColors,
+    coverColors,
+    tokens,
+    activeTheme,
+    polarity,
+    customBgUrl,
+    deckColors,
+    backgroundEnabled,
+    scrimOpacity,
+  ]);
 
   const svgs = useMemo(() => {
     const branding = {
@@ -208,8 +262,13 @@ function StudioWorkspace() {
       brandHandle,
       brandName,
       brandLogoUrl: brandLogoUrl || activeTheme.logo_url || null,
+      customBgColor: deckColors.canvasBg || null,
       polarity,
-      accentOverride: accentOverride || null,
+      accentOverride: deckColors.accent || null,
+      secondaryOverride: deckColors.secondary || null,
+      goldOverride: deckColors.gold || null,
+      inkOverride: deckColors.ink || null,
+      coverColors: separateCoverColors ? coverColors : undefined,
       scrimOpacity,
     };
     const effectiveBg = customBgUrl || activeTheme.slide_bg_url || null;
@@ -233,6 +292,7 @@ function StudioWorkspace() {
           payload,
           aspect,
           tokens,
+          coverTokens,
           coverStyle,
           branding,
           bgDataUri: effectiveCoverBg,
@@ -247,6 +307,7 @@ function StudioWorkspace() {
       payload,
       aspect,
       tokens,
+      coverTokens,
       variantKey,
       coverMode,
       coverStyle,
@@ -261,6 +322,7 @@ function StudioWorkspace() {
     payload,
     aspect,
     tokens,
+    coverTokens,
     variantKey,
     coverMode,
     coverStyle,
@@ -271,7 +333,9 @@ function StudioWorkspace() {
     brandLogoUrl,
     activeTheme,
     polarity,
-    accentOverride,
+    deckColors,
+    separateCoverColors,
+    coverColors,
     scrimOpacity,
     customBgUrl,
     customCoverUrl,
@@ -438,8 +502,13 @@ function StudioWorkspace() {
           brandName,
           brandLogoUrl: brandLogoUrl || null,
           customBgUrl: customBgUrl || null,
+          customBgColor: deckColors.canvasBg || null,
           polarity,
-          accentOverride: accentOverride || null,
+          accentOverride: deckColors.accent || null,
+          secondaryOverride: deckColors.secondary || null,
+          goldOverride: deckColors.gold || null,
+          inkOverride: deckColors.ink || null,
+          coverColors: separateCoverColors ? coverColors : undefined,
           scrimOpacity,
         },
         input_data: payload,
@@ -519,7 +588,27 @@ function StudioWorkspace() {
       setBrandLogoUrl(proj.brand_config.brandLogoUrl || '');
       setCustomBgUrl(proj.brand_config.customBgUrl || '');
       setPolarity(proj.brand_config.polarity || 'auto');
-      setAccentOverride(proj.brand_config.accentOverride || '');
+      setDeckColors({
+        ...(proj.brand_config.customBgColor ? { canvasBg: proj.brand_config.customBgColor } : {}),
+        ...(proj.brand_config.accentOverride ? { accent: proj.brand_config.accentOverride } : {}),
+        ...(proj.brand_config.secondaryOverride
+          ? { secondary: proj.brand_config.secondaryOverride }
+          : {}),
+        ...(proj.brand_config.goldOverride ? { gold: proj.brand_config.goldOverride } : {}),
+        ...(proj.brand_config.inkOverride ? { ink: proj.brand_config.inkOverride } : {}),
+      });
+      if (proj.brand_config.coverColors) {
+        const cc = proj.brand_config.coverColors;
+        const hasCc = Boolean(cc.canvasBg || cc.accent || cc.secondary || cc.gold || cc.ink);
+        setSeparateCoverColors(hasCc);
+        setCoverColors({
+          ...(cc.canvasBg ? { canvasBg: cc.canvasBg } : {}),
+          ...(cc.accent ? { accent: cc.accent } : {}),
+          ...(cc.secondary ? { secondary: cc.secondary } : {}),
+          ...(cc.gold ? { gold: cc.gold } : {}),
+          ...(cc.ink ? { ink: cc.ink } : {}),
+        });
+      }
       if (proj.brand_config.scrimOpacity !== undefined) setScrimOpacity(proj.brand_config.scrimOpacity);
     }
     if (proj.input_data) {
@@ -784,6 +873,28 @@ function StudioWorkspace() {
                   3. Aspect Ratio &amp; Dimensions
                 </label>
                 <AspectRatioPicker value={aspect} onChange={setAspect} />
+              </div>
+
+              {/* Quick Theme & Font Color Swatches */}
+              <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    4. Theme &amp; Font Colors ({activeTheme.name})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEditorTab('brand')}
+                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                  >
+                    Theme &amp; Cover Options →
+                  </button>
+                </div>
+                <PaletteSwatchEditor
+                  basePalette={tokens.palette}
+                  overrides={deckColors}
+                  onChange={setDeckColors}
+                  mode="compact"
+                />
               </div>
 
               <button
@@ -1177,21 +1288,25 @@ function StudioWorkspace() {
                 </div>
 
                 {coverMode === 'dynamic' && (
-                  <div className="grid grid-cols-3 gap-2">
-                    {COVER_STYLES.map((cs) => (
-                      <button
-                        key={cs.key}
-                        type="button"
-                        onClick={() => setCoverStyle(cs.key)}
-                        className={`py-2 px-2 rounded-xl text-xs font-semibold border ${
-                          coverStyle === cs.key
-                            ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300'
-                            : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950'
-                        }`}
-                      >
-                        {cs.name}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {COVER_STYLES.map((cs) => {
+                      const edName = getKeywordCoverEdition(keywordSlug, cs.key)?.name || cs.name;
+                      return (
+                        <button
+                          key={cs.key}
+                          type="button"
+                          onClick={() => setCoverStyle(cs.key)}
+                          className={`py-2 px-2 rounded-xl text-xs font-semibold border truncate ${
+                            coverStyle === cs.key
+                              ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300'
+                              : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950'
+                          }`}
+                          title={getKeywordCoverEdition(keywordSlug, cs.key)?.description || cs.description}
+                        >
+                          {edName}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
 
@@ -1216,6 +1331,29 @@ function StudioWorkspace() {
                       />
                       <span>Overlay dynamic topic text</span>
                     </label>
+                  </div>
+                )}
+
+                {coverMode !== 'none' && (
+                  <div className="pt-1.5 space-y-2">
+                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={separateCoverColors}
+                        onChange={(e) => setSeparateCoverColors(e.target.checked)}
+                        className="accent-rose-600 rounded"
+                      />
+                      <span>Customize cover colors &amp; font independently from slides</span>
+                    </label>
+                    {separateCoverColors && (
+                      <PaletteSwatchEditor
+                        basePalette={coverTokens.palette}
+                        overrides={coverColors}
+                        onChange={setCoverColors}
+                        mode="panel"
+                        title="Cover Colors & Font Only"
+                      />
+                    )}
                   </div>
                 )}
               </div>
@@ -1247,6 +1385,7 @@ function StudioWorkspace() {
                   onChange={(e) => {
                     setThemeKey(e.target.value);
                     setCustomBgUrl('');
+                    setDeckColors({});
                   }}
                   className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                 >
@@ -1317,42 +1456,32 @@ function StudioWorkspace() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <input
                     type="text"
                     value={brandHandle}
                     onChange={(e) => setBrandHandle(e.target.value)}
                     placeholder="@handle"
-                    className="col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                    className="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   />
                   <select
                     value={polarity}
                     onChange={(e) => setPolarity(e.target.value as ThemePolarity)}
                     className="px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   >
-                    <option value="auto">Auto</option>
-                    <option value="light">Light</option>
-                    <option value="dark">Dark</option>
+                    <option value="auto">Auto Mode</option>
+                    <option value="light">Force Light</option>
+                    <option value="dark">Force Dark</option>
                   </select>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      type="color"
-                      value={accentOverride || activeTheme.palette.accent}
-                      onChange={(e) => setAccentOverride(e.target.value)}
-                      className="w-full h-9 rounded-lg cursor-pointer border border-stone-200 dark:border-white/10"
-                      title="Accent override"
-                    />
-                    {accentOverride && (
-                      <button
-                        type="button"
-                        onClick={() => setAccentOverride('')}
-                        className="text-[10px] font-bold px-1.5 py-1 rounded bg-stone-100 dark:bg-zinc-800"
-                      >
-                        Reset
-                      </button>
-                    )}
-                  </div>
                 </div>
+
+                <PaletteSwatchEditor
+                  basePalette={tokens.palette}
+                  overrides={deckColors}
+                  onChange={setDeckColors}
+                  mode="panel"
+                  title="All Palette Colors & Font (Applies to Whole PPT, Cover & Infographic)"
+                />
               </div>
             </div>
           )}

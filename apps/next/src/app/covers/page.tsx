@@ -16,13 +16,14 @@ import {
   BUILTIN_COVERS,
   BUILTIN_THEMES,
   CATEGORIES,
+  COVER_STYLES,
   KEYWORDS,
   buildTopicPayload,
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderCoverSvg } from '@/lib/studio/svg-builder';
-import { getKeywordVibe } from '@/lib/studio/cover-art';
+import { getKeywordEditionBadge } from '@/lib/studio/cover-art';
 import { generateExportBlob, triggerBlobDownload } from '@/lib/studio/exporter';
 import {
   deleteCustomCover,
@@ -32,6 +33,10 @@ import {
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
+import {
+  PaletteSwatchEditor,
+  type PaletteColorOverrides,
+} from '@/components/studio/PaletteSwatchEditor';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -56,6 +61,11 @@ export default function CoversExplorePage() {
   const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
   const [themeKey, setThemeKey] = useState('auto');
   const [showRatioBar, setShowRatioBar] = useState(false);
+  const [showColorBar, setShowColorBar] = useState(false);
+  const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
+  const [cardColorOverrides, setCardColorOverrides] = useState<
+    Record<string, PaletteColorOverrides>
+  >({});
   const [uploadOpen, setUploadOpen] = useState(false);
   const [exportingKey, setExportingKey] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -105,9 +115,18 @@ export default function CoversExplorePage() {
 
   const buildCoverPreview = (cov: CoverTemplateRecord) => {
     const cardTheme = resolveCardTheme(cov.keyword_slug);
+    const mergedColors: PaletteColorOverrides = {
+      ...globalColors,
+      ...(cardColorOverrides[cov.slug] || {}),
+    };
     const cardTokens = resolveThemeTokens({
       theme: cardTheme,
       hasCustomBgImage: Boolean(cardTheme.cover_bg_url || cardTheme.slide_bg_url),
+      bgColorOverride: mergedColors.canvasBg || null,
+      accentOverride: mergedColors.accent || null,
+      secondaryOverride: mergedColors.secondary || null,
+      goldOverride: mergedColors.gold || null,
+      inkOverride: mergedColors.ink || null,
       backgroundEnabled: true,
     });
     const payload = buildTopicPayload({
@@ -139,7 +158,7 @@ export default function CoversExplorePage() {
       slideNum: 1,
       totalSlides: 10,
     });
-    return { payload, svg, cardTheme };
+    return { payload, svg, cardTheme, cardTokens, mergedColors };
   };
 
   const handleQuickExport = async (cov: CoverTemplateRecord, fmt: ExportFormat) => {
@@ -175,7 +194,7 @@ export default function CoversExplorePage() {
             <div className="max-w-2xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
                 <ImageIcon className="w-3.5 h-3.5" />
-                <span>Explore Covers · All 37 Keywords × 3 Styles ({covers.length})</span>
+                <span>Explore Covers · All 37 Keywords × 6 Editions ({covers.length})</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Dynamic Cover Pages &amp; Custom Cover Studio
@@ -280,10 +299,12 @@ export default function CoversExplorePage() {
                 }}
                 className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               >
-                <option value="all">All Styles</option>
-                <option value="hero">Minimal Title</option>
-                <option value="split">Two-Tone Split</option>
-                <option value="spotlight">Framed Poster</option>
+                <option value="all">All 6 Styles</option>
+                {COVER_STYLES.map((cs) => (
+                  <option key={cs.key} value={cs.key}>
+                    {cs.name}
+                  </option>
+                ))}
                 <option value="custom">Custom Uploaded</option>
               </select>
 
@@ -301,15 +322,42 @@ export default function CoversExplorePage() {
               </select>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowRatioBar((s) => !s)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Ratio: {aspect.ratioText}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowColorBar((c) => !c)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  showColorBar || Object.values(globalColors).some(Boolean)
+                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
+                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Customize All Colors &amp; Font</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowRatioBar((s) => !s)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Ratio: {aspect.ratioText}</span>
+              </button>
+            </div>
           </div>
+
+          {showColorBar && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
+              <PaletteSwatchEditor
+                basePalette={(resolveCardTheme(keywordFilter === 'all' ? 'explainer' : keywordFilter)).palette}
+                overrides={globalColors}
+                onChange={setGlobalColors}
+                mode="panel"
+                title="Override Colors & Font Across All Cover Previews (Synced Into Studio / PPT)"
+              />
+            </div>
+          )}
 
           {showRatioBar && (
             <div className="pt-3 border-t border-stone-200 dark:border-white/10">
@@ -351,9 +399,19 @@ export default function CoversExplorePage() {
         {/* Cover Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {pageItems.map((cov) => {
-            const { svg, cardTheme } = buildCoverPreview(cov);
-            const vibe = getKeywordVibe(cov.keyword_slug);
-            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${cardTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}`;
+            const { svg, cardTheme, cardTokens, mergedColors } = buildCoverPreview(cov);
+            const badgeLabel = getKeywordEditionBadge(
+              cov.keyword_slug,
+              cov.style_key === 'custom' ? 'hero' : cov.style_key
+            );
+            const colorParams = new URLSearchParams();
+            if (mergedColors.canvasBg) colorParams.set('bgColor', mergedColors.canvasBg);
+            if (mergedColors.accent) colorParams.set('accent', mergedColors.accent);
+            if (mergedColors.secondary) colorParams.set('secondary', mergedColors.secondary);
+            if (mergedColors.gold) colorParams.set('gold', mergedColors.gold);
+            if (mergedColors.ink) colorParams.set('fontColor', mergedColors.ink);
+            const colorQs = colorParams.toString();
+            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${cardTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}${colorQs ? `&${colorQs}` : ''}`;
 
             return (
               <div
@@ -366,13 +424,13 @@ export default function CoversExplorePage() {
                       {cov.style_key}
                     </span>
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300 truncate">
-                      {vibe.badgeTag}
+                      {badgeLabel}
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[120px]">
                     <span
                       className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
-                      style={{ background: cardTheme.palette.accent }}
+                      style={{ background: cardTokens.palette.accent }}
                     />
                     <span className="truncate">{cardTheme.name}</span>
                   </span>
@@ -389,17 +447,37 @@ export default function CoversExplorePage() {
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-                      <span>{cov.keyword_name}</span>
-                      <span className="text-slate-400 dark:text-zinc-500">{cov.style_key}</span>
+                  <div className="space-y-2.5">
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
+                        <span>{cov.keyword_name}</span>
+                        <span className="text-slate-400 dark:text-zinc-500">{cov.style_key}</span>
+                      </div>
+                      <h3 className="font-bold text-sm text-slate-900 dark:text-white mt-0.5">
+                        {cov.name}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
+                        {cov.description}
+                      </p>
                     </div>
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white mt-0.5">
-                      {cov.name}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
-                      {cov.description}
-                    </p>
+
+                    {/* Cover Colors Used (Click any swatch to customize live, incl. Font color) */}
+                    <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
+                        Colors Used
+                      </span>
+                      <PaletteSwatchEditor
+                        basePalette={cardTheme.palette}
+                        overrides={mergedColors}
+                        mode="compact"
+                        onChange={(next) => {
+                          setCardColorOverrides((prev) => ({
+                            ...prev,
+                            [cov.slug]: next,
+                          }));
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2">

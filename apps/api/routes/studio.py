@@ -84,7 +84,7 @@ class GenerateStudioRequest(BaseModel):
     bgColor: Optional[str] = None
     coverBgUrl: Optional[str] = None
     coverMode: str = Field(default="dynamic", pattern="^(dynamic|custom|none)$")
-    coverStyle: str = Field(default="hero", pattern="^(hero|split|spotlight)$")
+    coverStyle: str = Field(default="hero", pattern="^(hero|split|spotlight|masthead|monograph|blueprint)$")
     customCoverUrl: Optional[str] = None
     customCoverOverlay: bool = True
     brandingEnabled: bool = True
@@ -93,6 +93,8 @@ class GenerateStudioRequest(BaseModel):
     brandName: str = "Content Studio"
     brandLogoUrl: Optional[str] = None
     accentColor: Optional[str] = None
+    secondaryColor: Optional[str] = None
+    goldColor: Optional[str] = None
     inkColor: Optional[str] = None
     exportFormat: str = Field(default="json")
     saveToSupabase: bool = False
@@ -139,6 +141,8 @@ def generate_studio_asset(req: GenerateStudioRequest):
         bg_color=req.bgColor,
         polarity=req.polarity,
         accent_override=req.accentColor,
+        secondary_override=req.secondaryColor,
+        gold_override=req.goldColor,
         ink_override=req.inkColor,
         background_enabled=req.backgroundEnabled,
     )
@@ -148,6 +152,8 @@ def generate_studio_asset(req: GenerateStudioRequest):
         bg_color=req.bgColor,
         polarity=req.polarity,
         accent_override=req.accentColor,
+        secondary_override=req.secondaryColor,
+        gold_override=req.goldColor,
         ink_override=req.inkColor,
         background_enabled=req.backgroundEnabled,
     )

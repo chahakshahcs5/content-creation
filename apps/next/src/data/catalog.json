@@ -5583,8 +5583,654 @@
       "key": "spotlight",
       "name": "Framed Poster",
       "description": "Gallery-matte poster frame with focused headline, crisp subtitle, and subtle abstract motif."
+    },
+    {
+      "key": "masthead",
+      "name": "Editorial Masthead",
+      "description": "Front-page magazine masthead paired with a dedicated keyword-specific feature emblem plate."
+    },
+    {
+      "key": "monograph",
+      "name": "Bold Monograph",
+      "description": "High-contrast monograph cover with crisp structural framing and luminous keyword centerpiece."
+    },
+    {
+      "key": "blueprint",
+      "name": "Keyword Plate",
+      "description": "Precision exhibition plate with corner registration brackets, spine index, and secondary keyword artwork."
     }
   ],
+  "keywordCoverEditions": {
+    "explainer": {
+      "masthead": {
+        "name": "Field Gazette",
+        "badge": "WALKTHROUGH EDITION",
+        "description": "Front-page walkthrough edition with z-fold narrative brochure visual for Explainer decks."
+      },
+      "monograph": {
+        "name": "Reader's Monograph",
+        "badge": "PLAIN BRIEF",
+        "description": "High-contrast nested overview cover communicating plain-language clarity at a glance."
+      },
+      "blueprint": {
+        "name": "Concept Plate",
+        "badge": "MECHANISM PLATE",
+        "description": "Structured concept-block plate mapping core ideas cleanly for Explainer presentations."
+      }
+    },
+    "what-is-this": {
+      "masthead": {
+        "name": "Lexicon Front",
+        "badge": "CORE DEFINITION",
+        "description": "Dictionary headword masthead centered on defining the concept clearly before context."
+      },
+      "monograph": {
+        "name": "Term Specimen",
+        "badge": "SPECIMEN BRIEF",
+        "description": "High-contrast aperture cover spotlighting the core term inside an editorial frame."
+      },
+      "blueprint": {
+        "name": "Boundary Plate",
+        "badge": "TAXONOMY PLATE",
+        "description": "Structural boundary plate separating what the concept is from adjacent noise."
+      }
+    },
+    "how-it-works": {
+      "masthead": {
+        "name": "System Broadsheet",
+        "badge": "FLOW ENGINE",
+        "description": "Process-oriented front page showing staged mechanism progression cleanly."
+      },
+      "monograph": {
+        "name": "Circuit Monograph",
+        "badge": "PIPELINE SPEC",
+        "description": "High-contrast mechanical emblem framing a step-by-step system presentation."
+      },
+      "blueprint": {
+        "name": "Schematic Plate",
+        "badge": "SYSTEM BLUEPRINT",
+        "description": "Precision orthogonal node schematic tuned specifically for How It Works walkthroughs."
+      }
+    },
+    "simplified": {
+      "masthead": {
+        "name": "Plain-English Digest",
+        "badge": "PLAIN ENGLISH",
+        "description": "Tangled complexity unknotted into one clear arrow on a breathable digest cover."
+      },
+      "monograph": {
+        "name": "Distilled Monograph",
+        "badge": "DISTILLED VIEW",
+        "description": "High-contrast clarity emblem distilling layered jargon down to one essence."
+      },
+      "blueprint": {
+        "name": "Analogy Plate",
+        "badge": "EVERYDAY ANALOGY",
+        "description": "Architectural bridge plate linking complex concepts to everyday intuition."
+      }
+    },
+    "knowledge": {
+      "masthead": {
+        "name": "Encyclopedia Front",
+        "badge": "ARCHIVE BRIEF",
+        "description": "Foundational anthology cover pairing classical folio spines with crisp evergreen typography."
+      },
+      "monograph": {
+        "name": "Canon Monograph",
+        "badge": "FOUNDATION",
+        "description": "Timeless high-contrast reference book aesthetic built for enduring Knowledge briefings."
+      },
+      "blueprint": {
+        "name": "Foundation Plate",
+        "badge": "CORE PILLARS",
+        "description": "Tri-pillar architectural keystone plate built for foundational explainer decks."
+      }
+    },
+    "glossary": {
+      "masthead": {
+        "name": "Directory Broadsheet",
+        "badge": "A–Z DIRECTORY",
+        "description": "Stepped A–Z dictionary tab masthead tailored for multi-term glossary decks."
+      },
+      "monograph": {
+        "name": "Lexicon Monograph",
+        "badge": "TERM DECODER",
+        "description": "Typographic specimen tiles spotlighting decoded terminology on high-contrast stock."
+      },
+      "blueprint": {
+        "name": "Cross-Ref Plate",
+        "badge": "LEXICON GRID",
+        "description": "Connected vocabulary branch diagram framing structured term lookups."
+      }
+    },
+    "faq": {
+      "masthead": {
+        "name": "Reader Q&A Front",
+        "badge": "TOP QUESTIONS",
+        "description": "Front-page Q&A queue highlighting real audience doubts and crisp answers."
+      },
+      "monograph": {
+        "name": "Inquiry Monograph",
+        "badge": "DIRECT ANSWERS",
+        "description": "Bold high-contrast question-to-answer split cover with zero clutter."
+      },
+      "blueprint": {
+        "name": "Clarifier Plate",
+        "badge": "DOUBT CLEARING",
+        "description": "Structured branching plate resolving one core question into clear takeaways."
+      }
+    },
+    "cheat-sheet": {
+      "masthead": {
+        "name": "Pocket Broadsheet",
+        "badge": "RAPID SUMMARY",
+        "description": "Dog-eared quick-reference sheet styling made for high-retention Cheat Sheets."
+      },
+      "monograph": {
+        "name": "Digest Monograph",
+        "badge": "HIGH-DENSITY",
+        "description": "High-contrast modular tile block capturing full-topic compression cleanly."
+      },
+      "blueprint": {
+        "name": "Matrix Plate",
+        "badge": "MASTER MATRIX",
+        "description": "Perforated pegboard index grid tailored specifically for rapid revision decks."
+      }
+    },
+    "data": {
+      "masthead": {
+        "name": "Chart Gazette",
+        "badge": "EVIDENCE REPORT",
+        "description": "Editorial data cover led by clean stepped trend geometry and crisp hierarchy."
+      },
+      "monograph": {
+        "name": "Empirical Monograph",
+        "badge": "CHART ARCHIVE",
+        "description": "High-contrast bilateral bar composition evoking quantitative rigor without clutter."
+      },
+      "blueprint": {
+        "name": "Telemetry Plate",
+        "badge": "AXIS SPECIMEN",
+        "description": "Precision XY scatter specimen frame built for metric-driven Data presentations."
+      }
+    },
+    "statistics": {
+      "masthead": {
+        "name": "Census Broadsheet",
+        "badge": "AGGREGATE STATS",
+        "description": "Clean segmented survey gauge masthead suited for official statistics reports."
+      },
+      "monograph": {
+        "name": "Survey Monograph",
+        "badge": "SAMPLE CENSUS",
+        "description": "High-contrast distribution curve emblem highlighting population benchmarks."
+      },
+      "blueprint": {
+        "name": "Distribution Plate",
+        "badge": "CENSUS GRID",
+        "description": "Grouped dot-matrix census plate signaling official survey figures cleanly."
+      }
+    },
+    "analytical": {
+      "masthead": {
+        "name": "Causal Front",
+        "badge": "FACTOR ANALYSIS",
+        "description": "Stepped bridge composition emphasizing causal drivers and net movement."
+      },
+      "monograph": {
+        "name": "Synthesis Monograph",
+        "badge": "ROOT CAUSE",
+        "description": "High-contrast analytical matrix spotlighting diagonal factor relationships."
+      },
+      "blueprint": {
+        "name": "Driver Plate",
+        "badge": "DRIVER TREE",
+        "description": "Structured causal vector diagram designed specifically for Analytical breakdowns."
+      }
+    },
+    "facts": {
+      "masthead": {
+        "name": "Record Gazette",
+        "badge": "VERIFIED RECORD",
+        "description": "Official ledger front stamped with verification checks for fact-first decks."
+      },
+      "monograph": {
+        "name": "Registry Monograph",
+        "badge": "ZERO OPINION",
+        "description": "Stark high-contrast hexagonal seal framing verified claim presentations."
+      },
+      "blueprint": {
+        "name": "Proof Plate",
+        "badge": "CLAIM LEDGER",
+        "description": "Structured claim verification plate signaling primary-record rigor."
+      }
+    },
+    "myth-vs-fact": {
+      "masthead": {
+        "name": "Debunk Broadsheet",
+        "badge": "FACT OVER MYTH",
+        "description": "High-contrast cleave cover contrasting crossed misconception against verified reality."
+      },
+      "monograph": {
+        "name": "Rebuttal Monograph",
+        "badge": "MYTH BUSTED",
+        "description": "Dramatic stacked contrast cover putting misconception on notice and truth in front."
+      },
+      "blueprint": {
+        "name": "Verdict Plate",
+        "badge": "TRUTH AUDIT",
+        "description": "Filter aperture plate passing verified fact cleanly past blocked noise."
+      }
+    },
+    "fact-check": {
+      "masthead": {
+        "name": "Audit Gazette",
+        "badge": "CLAIM VERDICT",
+        "description": "Front-page verdict gauge built specifically for viral claim verification decks."
+      },
+      "monograph": {
+        "name": "Forensic Monograph",
+        "badge": "PRIMARY DATA",
+        "description": "High-contrast scanner beam cover inspecting headline assertions against evidence."
+      },
+      "blueprint": {
+        "name": "Traceability Plate",
+        "badge": "SOURCE TRACE",
+        "description": "Precision trace-back diagram linking an audited claim to grounded sources."
+      }
+    },
+    "one-number-decoded": {
+      "masthead": {
+        "name": "Spotlight Front",
+        "badge": "FIGURE UNPACKED",
+        "description": "Target bullseye masthead decomposing one headline figure into counts vs caveats."
+      },
+      "monograph": {
+        "name": "Anatomy Monograph",
+        "badge": "DEEP DISSECT",
+        "description": "Exploded square-layer cover dissecting headline figures on high-contrast matte."
+      },
+      "blueprint": {
+        "name": "Denominator Plate",
+        "badge": "NUMERATOR / DENOM",
+        "description": "Fraction-bar specimen plate built for unpacking what a single number hides."
+      }
+    },
+    "paradox": {
+      "masthead": {
+        "name": "Friction Broadsheet",
+        "badge": "DUAL REALITY",
+        "description": "Sharp angular infinity bands expressing two true contradictions cleanly."
+      },
+      "monograph": {
+        "name": "Divergence Monograph",
+        "badge": "TENSION STUDY",
+        "description": "High-contrast crossing vector study framing counter-intuitive findings."
+      },
+      "blueprint": {
+        "name": "Tension Plate",
+        "badge": "OPPOSING VECTORS",
+        "description": "Symmetrical opposing peak diagram anchored around a sharp center fulcrum."
+      }
+    },
+    "ranking-top-n": {
+      "masthead": {
+        "name": "Leaderboard Front",
+        "badge": "ORDERED RANK",
+        "description": "Ordered league bar masthead crowned cleanly with an unmistakable #1 mark."
+      },
+      "monograph": {
+        "name": "Apex Monograph",
+        "badge": "APEX TIER",
+        "description": "High-contrast ascending terrace cover leading up to a top-rank crest."
+      },
+      "blueprint": {
+        "name": "Tier Plate",
+        "badge": "TIER MATRIX",
+        "description": "Tiered hierarchy pyramid plate tailored for Top-N ranked decks."
+      }
+    },
+    "comparison": {
+      "masthead": {
+        "name": "Scorecard Gazette",
+        "badge": "REGIME AUDIT",
+        "description": "Side-by-side editorial scorecard masthead weighing multiple models cleanly."
+      },
+      "monograph": {
+        "name": "Dialectic Monograph",
+        "badge": "DUAL BENCHMARK",
+        "description": "High-contrast paired horizontal benchmark cover built for structured comparisons."
+      },
+      "blueprint": {
+        "name": "Matrix Plate",
+        "badge": "FEATURE GRID",
+        "description": "Crisp 3×3 benchmark matrix plate built for direct entity comparisons."
+      }
+    },
+    "timeline": {
+      "masthead": {
+        "name": "Chronicle Front",
+        "badge": "ERA CHRONICLE",
+        "description": "Vertical spine broadsheet alternating milestone flagstones across historical eras."
+      },
+      "monograph": {
+        "name": "Annals Monograph",
+        "badge": "DECADE ARCHIVE",
+        "description": "Museum-grade stepped cascade cover tracing key milestones from origin to now."
+      },
+      "blueprint": {
+        "name": "Era Plate",
+        "badge": "DATE SPINE PLATE",
+        "description": "Graduated ruler plate highlighting inflection dates along a chronological track."
+      }
+    },
+    "before-after": {
+      "masthead": {
+        "name": "Shift Broadsheet",
+        "badge": "TWO STATES",
+        "description": "Clean vertical bisect comparing fractured old state against cohesive new state."
+      },
+      "monograph": {
+        "name": "Delta Monograph",
+        "badge": "STATE CHANGE",
+        "description": "High-contrast two-band transformation cover moving from fragmented to unified."
+      },
+      "blueprint": {
+        "name": "Transition Plate",
+        "badge": "DELTA SPEC",
+        "description": "Diagonal architectural state-shift plate contrasting legacy vs upgraded geometry."
+      }
+    },
+    "then-vs-now": {
+      "masthead": {
+        "name": "Horizon Gazette",
+        "badge": "LONG HORIZON",
+        "description": "Cross-trajectory masthead tracking long-run metric divergence from Then to Now."
+      },
+      "monograph": {
+        "name": "Epoch Monograph",
+        "badge": "EPOCH SHIFT",
+        "description": "Nested concentric expansion squares capturing multi-decade transformation."
+      },
+      "blueprint": {
+        "name": "Slope Plate",
+        "badge": "LONG-TERM DELTA",
+        "description": "Precision slopegraph plate comparing historical baseline to modern reality."
+      }
+    },
+    "roadmap": {
+      "masthead": {
+        "name": "Horizon Front",
+        "badge": "FUTURE TARGETS",
+        "description": "Multi-lane Gantt runway cover marching forward to upcoming target gates."
+      },
+      "monograph": {
+        "name": "Trajectory Monograph",
+        "badge": "2026+ OUTLOOK",
+        "description": "High-contrast ascending chevron path pointing decisively to a milestone beacon."
+      },
+      "blueprint": {
+        "name": "Milestone Plate",
+        "badge": "TARGET GATES",
+        "description": "Dual-track checkpoint blueprint leading to an explicit target finish banner."
+      }
+    },
+    "state-of-play": {
+      "masthead": {
+        "name": "Dispatch Broadsheet",
+        "badge": "LIVE BRIEFING",
+        "description": "Current-status dispatch cover led by a live beacon and status signal bars."
+      },
+      "monograph": {
+        "name": "Baseline Monograph",
+        "badge": "TODAY'S REALITY",
+        "description": "Crisp present-day snapshot monograph bisecting current reality cleanly."
+      },
+      "blueprint": {
+        "name": "Diagnostic Plate",
+        "badge": "SYSTEM SNAPSHOT",
+        "description": "Four-quadrant sector diagnostic plate highlighting where things stand right now."
+      }
+    },
+    "insights": {
+      "masthead": {
+        "name": "Strategic Front",
+        "badge": "SECOND-ORDER READ",
+        "description": "Iceberg prism broadsheet revealing deep structural currents beneath surface news."
+      },
+      "monograph": {
+        "name": "Thesis Monograph",
+        "badge": "STRATEGIC LENS",
+        "description": "High-contrast converging lens rays focusing signal into strategic insight."
+      },
+      "blueprint": {
+        "name": "Cascade Plate",
+        "badge": "CAUSAL DEPTH",
+        "description": "Stepped second-order ripple diagram tracing knock-on strategic effects."
+      }
+    },
+    "why-it-matters": {
+      "masthead": {
+        "name": "Impact Broadsheet",
+        "badge": "REAL-WORLD STAKES",
+        "description": "Transmission wave front page connecting macro events directly to daily life."
+      },
+      "monograph": {
+        "name": "Stakes Monograph",
+        "badge": "EVERYDAY LENS",
+        "description": "High-contrast telescoping square zoom framing public policy through daily stakes."
+      },
+      "blueprint": {
+        "name": "Transmission Plate",
+        "badge": "IMPACT PATH",
+        "description": "Expanding fan-ray blueprint tracing real-world impact across everyday touchpoints."
+      }
+    },
+    "winners-losers": {
+      "masthead": {
+        "name": "Payoff Gazette",
+        "badge": "WHO GAINS / PAYS",
+        "description": "Tilted seesaw fulcrum cover highlighting stark upside vs downside divergence."
+      },
+      "monograph": {
+        "name": "Asymmetry Monograph",
+        "badge": "ASYMMETRY",
+        "description": "High-contrast zero-axis bar split showing positive gainers vs negative losers."
+      },
+      "blueprint": {
+        "name": "Stakeholder Plate",
+        "badge": "STAKEHOLDER MAP",
+        "description": "Directional opposing diamond vectors tailored for Winners & Losers analysis."
+      }
+    },
+    "case-study": {
+      "masthead": {
+        "name": "Field Dossier Front",
+        "badge": "CASE REPORT",
+        "description": "Archival binder broadsheet built for single-entity Case Study deep investigations."
+      },
+      "monograph": {
+        "name": "Lens Monograph",
+        "badge": "SINGLE LENS",
+        "description": "High-contrast 3×3 matrix spotlighting one standout subject inside the wider field."
+      },
+      "blueprint": {
+        "name": "Specimen Plate",
+        "badge": "ANATOMY OF ONE",
+        "description": "Architectural specimen bracket pulling one concrete case into focus."
+      }
+    },
+    "profile": {
+      "masthead": {
+        "name": "Portrait Gazette",
+        "badge": "INSTITUTIONAL BIO",
+        "description": "Editorial magazine portrait layout centered on institutional or leader heritage."
+      },
+      "monograph": {
+        "name": "Lineage Monograph",
+        "badge": "ENTITY DOSSIER",
+        "description": "High-contrast civic shield monograph designed cleanly for Profiles."
+      },
+      "blueprint": {
+        "name": "Org-Chart Plate",
+        "badge": "STRUCTURE BRIEF",
+        "description": "Apex-to-pillar organizational diagram plate for institutional Profile decks."
+      }
+    },
+    "quote": {
+      "masthead": {
+        "name": "Statement Broadsheet",
+        "badge": "PRIMARY RECORD",
+        "description": "Primary-record pull-quote masthead with bold architectural rule anchoring attribution."
+      },
+      "monograph": {
+        "name": "Verbatim Monograph",
+        "badge": "ON THE RECORD",
+        "description": "Museum-framed typographic monograph centered purely on primary-source authority."
+      },
+      "blueprint": {
+        "name": "Citation Plate",
+        "badge": "SOURCE VERBATIM",
+        "description": "Speech-slab and official seal plate built specifically for Quote breakdowns."
+      }
+    },
+    "counterpoint": {
+      "masthead": {
+        "name": "Dissent Gazette",
+        "badge": "CONTRARY THESIS",
+        "description": "Rebuttal broadsheet breaking forward from muted consensus rows cleanly."
+      },
+      "monograph": {
+        "name": "Challenge Monograph",
+        "badge": "STRESS TEST",
+        "description": "High-contrast wedge confrontation layout testing a prevailing mainstream claim."
+      },
+      "blueprint": {
+        "name": "Rebuttal Plate",
+        "badge": "OBJECTION MAP",
+        "description": "Forking trajectory blueprint breaking sharply away from baseline consensus."
+      }
+    },
+    "deep-dive": {
+      "masthead": {
+        "name": "Longform Broadsheet",
+        "badge": "EXHAUSTIVE BRIEF",
+        "description": "Bathymetric sounding scale masthead inviting readers into comprehensive analysis."
+      },
+      "monograph": {
+        "name": "Abyssal Monograph",
+        "badge": "FULL ANALYSIS",
+        "description": "Nested telescoping depth-frame cover built for long-form analytical decks."
+      },
+      "blueprint": {
+        "name": "Strata Plate",
+        "badge": "STRATA SECTION",
+        "description": "Geological cross-section plate slicing through foundational layers."
+      }
+    },
+    "policy-primer": {
+      "masthead": {
+        "name": "Statute Gazette",
+        "badge": "LAW & SCHEME",
+        "description": "Official statutory scroll & seal masthead tailored for Policy Primer decks."
+      },
+      "monograph": {
+        "name": "Civic Monograph",
+        "badge": "POLICY FRAMEWORK",
+        "description": "High-contrast civic rotunda arch framing public schemes and regulatory briefs."
+      },
+      "blueprint": {
+        "name": "Compliance Plate",
+        "badge": "ELIGIBILITY GATE",
+        "description": "Three-pillar statutory architecture plate mapping scope, eligibility, and action."
+      }
+    },
+    "budget-breakdown": {
+      "masthead": {
+        "name": "Fiscal Broadsheet",
+        "badge": "ALLOCATION LEDGER",
+        "description": "Proportional compartment bar & ledger rules showing clean fiscal structure."
+      },
+      "monograph": {
+        "name": "Treasury Monograph",
+        "badge": "WHERE MONEY GOES",
+        "description": "High-contrast thick-ring treasury allocation emblem on rich contrast ground."
+      },
+      "blueprint": {
+        "name": "Outlay Plate",
+        "badge": "FISCAL SANKEY",
+        "description": "Stepped branching fiscal flow plate built for Budget Breakdowns."
+      }
+    },
+    "cost-of-x": {
+      "masthead": {
+        "name": "Ledger Gazette",
+        "badge": "TRUE PRICE TAG",
+        "description": "Perforated thermal-receipt masthead spotlighting cumulative headline cost."
+      },
+      "monograph": {
+        "name": "Valuation Monograph",
+        "badge": "HIDDEN COSTS",
+        "description": "High-contrast cost-iceberg cover contrasting sticker price vs hidden layers."
+      },
+      "blueprint": {
+        "name": "Breakdown Plate",
+        "badge": "UNIT ECONOMICS",
+        "description": "Stacked unit-cost equation sheet designed for Cost of X analyses."
+      }
+    },
+    "checklist": {
+      "masthead": {
+        "name": "Action Broadsheet",
+        "badge": "VERIFY BEFORE",
+        "description": "Actionable front-page queue anchored by progress and check status marks."
+      },
+      "monograph": {
+        "name": "Protocol Monograph",
+        "badge": "STEP VERIFY",
+        "description": "High-contrast 2×2 verification stamp grid built for step-by-step Checklists."
+      },
+      "blueprint": {
+        "name": "Sign-Off Plate",
+        "badge": "AUDIT PROTOCOL",
+        "description": "Vertical verification rail branching into clean audit sign-off checkpoints."
+      }
+    },
+    "map": {
+      "masthead": {
+        "name": "Atlas Front",
+        "badge": "GEOGRAPHY BRIEF",
+        "description": "Graticule meridian globe & pin masthead built specifically for geographic Map decks."
+      },
+      "monograph": {
+        "name": "Atlas Monograph",
+        "badge": "TERRITORY LENS",
+        "description": "High-contrast regional hex-tile cluster framing spatial patterns cleanly."
+      },
+      "blueprint": {
+        "name": "Corridor Plate",
+        "badge": "SPATIAL MATRIX",
+        "description": "Compass survey cross and connected corridor beacons for regional analysis."
+      }
+    },
+    "quiz": {
+      "masthead": {
+        "name": "Challenge Broadsheet",
+        "badge": "SELF TEST",
+        "description": "Stacked question flashcard front inviting interaction before answer reveal."
+      },
+      "monograph": {
+        "name": "Arena Monograph",
+        "badge": "SCORE CHECK",
+        "description": "High-contrast segmented wheel + bold '?' centerpiece for interactive Quizzes."
+      },
+      "blueprint": {
+        "name": "Answer-Key Plate",
+        "badge": "QUIZ SPECIMEN",
+        "description": "Precision OMR optical answer grid plate built specifically for Quiz decks."
+      }
+    }
+  },
   "aspectPresets": {
     "4:5": {
       "label": "Instagram Portrait (4:5)",
@@ -13010,6 +13656,99 @@
       }
     },
     {
+      "slug": "explainer--cover--masthead",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Field Gazette",
+      "styleKey": "masthead",
+      "description": "Front-page walkthrough edition with z-fold narrative brochure visual for Explainer decks.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ],
+        "editionBadge": "WALKTHROUGH EDITION",
+        "editionTitle": "Field Gazette"
+      }
+    },
+    {
+      "slug": "explainer--cover--monograph",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Reader's Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast nested overview cover communicating plain-language clarity at a glance.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ],
+        "editionBadge": "PLAIN BRIEF",
+        "editionTitle": "Reader's Monograph"
+      }
+    },
+    {
+      "slug": "explainer--cover--blueprint",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Concept Plate",
+      "styleKey": "blueprint",
+      "description": "Structured concept-block plate mapping core ideas cleanly for Explainer presentations.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ],
+        "editionBadge": "MECHANISM PLATE",
+        "editionTitle": "Concept Plate"
+      }
+    },
+    {
       "slug": "what-is-this--cover--hero",
       "keywordSlug": "what-is-this",
       "keywordName": "What Is This?",
@@ -13094,6 +13833,99 @@
             "label": "Collateral Paperwork"
           }
         ]
+      }
+    },
+    {
+      "slug": "what-is-this--cover--masthead",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Lexicon Front",
+      "styleKey": "masthead",
+      "description": "Dictionary headword masthead centered on defining the concept clearly before context.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ],
+        "editionBadge": "CORE DEFINITION",
+        "editionTitle": "Lexicon Front"
+      }
+    },
+    {
+      "slug": "what-is-this--cover--monograph",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Term Specimen",
+      "styleKey": "monograph",
+      "description": "High-contrast aperture cover spotlighting the core term inside an editorial frame.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ],
+        "editionBadge": "SPECIMEN BRIEF",
+        "editionTitle": "Term Specimen"
+      }
+    },
+    {
+      "slug": "what-is-this--cover--blueprint",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Boundary Plate",
+      "styleKey": "blueprint",
+      "description": "Structural boundary plate separating what the concept is from adjacent noise.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ],
+        "editionBadge": "TAXONOMY PLATE",
+        "editionTitle": "Boundary Plate"
       }
     },
     {
@@ -13184,6 +14016,99 @@
       }
     },
     {
+      "slug": "how-it-works--cover--masthead",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · System Broadsheet",
+      "styleKey": "masthead",
+      "description": "Process-oriented front page showing staged mechanism progression cleanly.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ],
+        "editionBadge": "FLOW ENGINE",
+        "editionTitle": "System Broadsheet"
+      }
+    },
+    {
+      "slug": "how-it-works--cover--monograph",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Circuit Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast mechanical emblem framing a step-by-step system presentation.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ],
+        "editionBadge": "PIPELINE SPEC",
+        "editionTitle": "Circuit Monograph"
+      }
+    },
+    {
+      "slug": "how-it-works--cover--blueprint",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Schematic Plate",
+      "styleKey": "blueprint",
+      "description": "Precision orthogonal node schematic tuned specifically for How It Works walkthroughs.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ],
+        "editionBadge": "SYSTEM BLUEPRINT",
+        "editionTitle": "Schematic Plate"
+      }
+    },
+    {
       "slug": "simplified--cover--hero",
       "keywordSlug": "simplified",
       "keywordName": "Simplified",
@@ -13268,6 +14193,99 @@
             "label": "CPI Comfort Band"
           }
         ]
+      }
+    },
+    {
+      "slug": "simplified--cover--masthead",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Plain-English Digest",
+      "styleKey": "masthead",
+      "description": "Tangled complexity unknotted into one clear arrow on a breathable digest cover.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ],
+        "editionBadge": "PLAIN ENGLISH",
+        "editionTitle": "Plain-English Digest"
+      }
+    },
+    {
+      "slug": "simplified--cover--monograph",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Distilled Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast clarity emblem distilling layered jargon down to one essence.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ],
+        "editionBadge": "DISTILLED VIEW",
+        "editionTitle": "Distilled Monograph"
+      }
+    },
+    {
+      "slug": "simplified--cover--blueprint",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Analogy Plate",
+      "styleKey": "blueprint",
+      "description": "Architectural bridge plate linking complex concepts to everyday intuition.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ],
+        "editionBadge": "EVERYDAY ANALOGY",
+        "editionTitle": "Analogy Plate"
       }
     },
     {
@@ -13358,6 +14376,99 @@
       }
     },
     {
+      "slug": "knowledge--cover--masthead",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Encyclopedia Front",
+      "styleKey": "masthead",
+      "description": "Foundational anthology cover pairing classical folio spines with crisp evergreen typography.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ],
+        "editionBadge": "ARCHIVE BRIEF",
+        "editionTitle": "Encyclopedia Front"
+      }
+    },
+    {
+      "slug": "knowledge--cover--monograph",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Canon Monograph",
+      "styleKey": "monograph",
+      "description": "Timeless high-contrast reference book aesthetic built for enduring Knowledge briefings.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ],
+        "editionBadge": "FOUNDATION",
+        "editionTitle": "Canon Monograph"
+      }
+    },
+    {
+      "slug": "knowledge--cover--blueprint",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Foundation Plate",
+      "styleKey": "blueprint",
+      "description": "Tri-pillar architectural keystone plate built for foundational explainer decks.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ],
+        "editionBadge": "CORE PILLARS",
+        "editionTitle": "Foundation Plate"
+      }
+    },
+    {
       "slug": "glossary--cover--hero",
       "keywordSlug": "glossary",
       "keywordName": "Glossary",
@@ -13442,6 +14553,99 @@
             "label": "Chip Mission Outlay"
           }
         ]
+      }
+    },
+    {
+      "slug": "glossary--cover--masthead",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Directory Broadsheet",
+      "styleKey": "masthead",
+      "description": "Stepped A–Z dictionary tab masthead tailored for multi-term glossary decks.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ],
+        "editionBadge": "A–Z DIRECTORY",
+        "editionTitle": "Directory Broadsheet"
+      }
+    },
+    {
+      "slug": "glossary--cover--monograph",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Lexicon Monograph",
+      "styleKey": "monograph",
+      "description": "Typographic specimen tiles spotlighting decoded terminology on high-contrast stock.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ],
+        "editionBadge": "TERM DECODER",
+        "editionTitle": "Lexicon Monograph"
+      }
+    },
+    {
+      "slug": "glossary--cover--blueprint",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Cross-Ref Plate",
+      "styleKey": "blueprint",
+      "description": "Connected vocabulary branch diagram framing structured term lookups.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ],
+        "editionBadge": "LEXICON GRID",
+        "editionTitle": "Cross-Ref Plate"
       }
     },
     {
@@ -13532,6 +14736,99 @@
       }
     },
     {
+      "slug": "faq--cover--masthead",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Reader Q&A Front",
+      "styleKey": "masthead",
+      "description": "Front-page Q&A queue highlighting real audience doubts and crisp answers.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ],
+        "editionBadge": "TOP QUESTIONS",
+        "editionTitle": "Reader Q&A Front"
+      }
+    },
+    {
+      "slug": "faq--cover--monograph",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Inquiry Monograph",
+      "styleKey": "monograph",
+      "description": "Bold high-contrast question-to-answer split cover with zero clutter.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ],
+        "editionBadge": "DIRECT ANSWERS",
+        "editionTitle": "Inquiry Monograph"
+      }
+    },
+    {
+      "slug": "faq--cover--blueprint",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Clarifier Plate",
+      "styleKey": "blueprint",
+      "description": "Structured branching plate resolving one core question into clear takeaways.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ],
+        "editionBadge": "DOUBT CLEARING",
+        "editionTitle": "Clarifier Plate"
+      }
+    },
+    {
       "slug": "cheat-sheet--cover--hero",
       "keywordSlug": "cheat-sheet",
       "keywordName": "Cheat Sheet",
@@ -13616,6 +14913,99 @@
             "label": "Above ₹24L"
           }
         ]
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--masthead",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Pocket Broadsheet",
+      "styleKey": "masthead",
+      "description": "Dog-eared quick-reference sheet styling made for high-retention Cheat Sheets.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ],
+        "editionBadge": "RAPID SUMMARY",
+        "editionTitle": "Pocket Broadsheet"
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--monograph",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Digest Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast modular tile block capturing full-topic compression cleanly.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ],
+        "editionBadge": "HIGH-DENSITY",
+        "editionTitle": "Digest Monograph"
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--blueprint",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Matrix Plate",
+      "styleKey": "blueprint",
+      "description": "Perforated pegboard index grid tailored specifically for rapid revision decks.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ],
+        "editionBadge": "MASTER MATRIX",
+        "editionTitle": "Matrix Plate"
       }
     },
     {
@@ -13706,6 +15096,99 @@
       }
     },
     {
+      "slug": "data--cover--masthead",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Chart Gazette",
+      "styleKey": "masthead",
+      "description": "Editorial data cover led by clean stepped trend geometry and crisp hierarchy.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ],
+        "editionBadge": "EVIDENCE REPORT",
+        "editionTitle": "Chart Gazette"
+      }
+    },
+    {
+      "slug": "data--cover--monograph",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Empirical Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast bilateral bar composition evoking quantitative rigor without clutter.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ],
+        "editionBadge": "CHART ARCHIVE",
+        "editionTitle": "Empirical Monograph"
+      }
+    },
+    {
+      "slug": "data--cover--blueprint",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Telemetry Plate",
+      "styleKey": "blueprint",
+      "description": "Precision XY scatter specimen frame built for metric-driven Data presentations.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ],
+        "editionBadge": "AXIS SPECIMEN",
+        "editionTitle": "Telemetry Plate"
+      }
+    },
+    {
       "slug": "statistics--cover--hero",
       "keywordSlug": "statistics",
       "keywordName": "Statistics",
@@ -13790,6 +15273,99 @@
             "label": "Urban Female WPR"
           }
         ]
+      }
+    },
+    {
+      "slug": "statistics--cover--masthead",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Census Broadsheet",
+      "styleKey": "masthead",
+      "description": "Clean segmented survey gauge masthead suited for official statistics reports.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ],
+        "editionBadge": "AGGREGATE STATS",
+        "editionTitle": "Census Broadsheet"
+      }
+    },
+    {
+      "slug": "statistics--cover--monograph",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Survey Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast distribution curve emblem highlighting population benchmarks.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ],
+        "editionBadge": "SAMPLE CENSUS",
+        "editionTitle": "Survey Monograph"
+      }
+    },
+    {
+      "slug": "statistics--cover--blueprint",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Distribution Plate",
+      "styleKey": "blueprint",
+      "description": "Grouped dot-matrix census plate signaling official survey figures cleanly.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ],
+        "editionBadge": "CENSUS GRID",
+        "editionTitle": "Distribution Plate"
       }
     },
     {
@@ -13880,6 +15456,99 @@
       }
     },
     {
+      "slug": "analytical--cover--masthead",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Causal Front",
+      "styleKey": "masthead",
+      "description": "Stepped bridge composition emphasizing causal drivers and net movement.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ],
+        "editionBadge": "FACTOR ANALYSIS",
+        "editionTitle": "Causal Front"
+      }
+    },
+    {
+      "slug": "analytical--cover--monograph",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Synthesis Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast analytical matrix spotlighting diagonal factor relationships.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ],
+        "editionBadge": "ROOT CAUSE",
+        "editionTitle": "Synthesis Monograph"
+      }
+    },
+    {
+      "slug": "analytical--cover--blueprint",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Driver Plate",
+      "styleKey": "blueprint",
+      "description": "Structured causal vector diagram designed specifically for Analytical breakdowns.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ],
+        "editionBadge": "DRIVER TREE",
+        "editionTitle": "Driver Plate"
+      }
+    },
+    {
       "slug": "facts--cover--hero",
       "keywordSlug": "facts",
       "keywordName": "Facts",
@@ -13964,6 +15633,99 @@
             "label": "Solar Added"
           }
         ]
+      }
+    },
+    {
+      "slug": "facts--cover--masthead",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Record Gazette",
+      "styleKey": "masthead",
+      "description": "Official ledger front stamped with verification checks for fact-first decks.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ],
+        "editionBadge": "VERIFIED RECORD",
+        "editionTitle": "Record Gazette"
+      }
+    },
+    {
+      "slug": "facts--cover--monograph",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Registry Monograph",
+      "styleKey": "monograph",
+      "description": "Stark high-contrast hexagonal seal framing verified claim presentations.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ],
+        "editionBadge": "ZERO OPINION",
+        "editionTitle": "Registry Monograph"
+      }
+    },
+    {
+      "slug": "facts--cover--blueprint",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Proof Plate",
+      "styleKey": "blueprint",
+      "description": "Structured claim verification plate signaling primary-record rigor.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ],
+        "editionBadge": "CLAIM LEDGER",
+        "editionTitle": "Proof Plate"
       }
     },
     {
@@ -14054,6 +15816,99 @@
       }
     },
     {
+      "slug": "myth-vs-fact--cover--masthead",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Debunk Broadsheet",
+      "styleKey": "masthead",
+      "description": "High-contrast cleave cover contrasting crossed misconception against verified reality.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ],
+        "editionBadge": "FACT OVER MYTH",
+        "editionTitle": "Debunk Broadsheet"
+      }
+    },
+    {
+      "slug": "myth-vs-fact--cover--monograph",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Rebuttal Monograph",
+      "styleKey": "monograph",
+      "description": "Dramatic stacked contrast cover putting misconception on notice and truth in front.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ],
+        "editionBadge": "MYTH BUSTED",
+        "editionTitle": "Rebuttal Monograph"
+      }
+    },
+    {
+      "slug": "myth-vs-fact--cover--blueprint",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Verdict Plate",
+      "styleKey": "blueprint",
+      "description": "Filter aperture plate passing verified fact cleanly past blocked noise.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ],
+        "editionBadge": "TRUTH AUDIT",
+        "editionTitle": "Verdict Plate"
+      }
+    },
+    {
       "slug": "fact-check--cover--hero",
       "keywordSlug": "fact-check",
       "keywordName": "Fact Check / Data Check",
@@ -14138,6 +15993,99 @@
             "label": "Upcycle Surge"
           }
         ]
+      }
+    },
+    {
+      "slug": "fact-check--cover--masthead",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Audit Gazette",
+      "styleKey": "masthead",
+      "description": "Front-page verdict gauge built specifically for viral claim verification decks.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ],
+        "editionBadge": "CLAIM VERDICT",
+        "editionTitle": "Audit Gazette"
+      }
+    },
+    {
+      "slug": "fact-check--cover--monograph",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Forensic Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast scanner beam cover inspecting headline assertions against evidence.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ],
+        "editionBadge": "PRIMARY DATA",
+        "editionTitle": "Forensic Monograph"
+      }
+    },
+    {
+      "slug": "fact-check--cover--blueprint",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Traceability Plate",
+      "styleKey": "blueprint",
+      "description": "Precision trace-back diagram linking an audited claim to grounded sources.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ],
+        "editionBadge": "SOURCE TRACE",
+        "editionTitle": "Traceability Plate"
       }
     },
     {
@@ -14228,6 +16176,99 @@
       }
     },
     {
+      "slug": "one-number-decoded--cover--masthead",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Spotlight Front",
+      "styleKey": "masthead",
+      "description": "Target bullseye masthead decomposing one headline figure into counts vs caveats.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ],
+        "editionBadge": "FIGURE UNPACKED",
+        "editionTitle": "Spotlight Front"
+      }
+    },
+    {
+      "slug": "one-number-decoded--cover--monograph",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Anatomy Monograph",
+      "styleKey": "monograph",
+      "description": "Exploded square-layer cover dissecting headline figures on high-contrast matte.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ],
+        "editionBadge": "DEEP DISSECT",
+        "editionTitle": "Anatomy Monograph"
+      }
+    },
+    {
+      "slug": "one-number-decoded--cover--blueprint",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Denominator Plate",
+      "styleKey": "blueprint",
+      "description": "Fraction-bar specimen plate built for unpacking what a single number hides.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ],
+        "editionBadge": "NUMERATOR / DENOM",
+        "editionTitle": "Denominator Plate"
+      }
+    },
+    {
       "slug": "paradox--cover--hero",
       "keywordSlug": "paradox",
       "keywordName": "Paradox",
@@ -14312,6 +16353,99 @@
             "label": "Planes on Order"
           }
         ]
+      }
+    },
+    {
+      "slug": "paradox--cover--masthead",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Friction Broadsheet",
+      "styleKey": "masthead",
+      "description": "Sharp angular infinity bands expressing two true contradictions cleanly.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ],
+        "editionBadge": "DUAL REALITY",
+        "editionTitle": "Friction Broadsheet"
+      }
+    },
+    {
+      "slug": "paradox--cover--monograph",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Divergence Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast crossing vector study framing counter-intuitive findings.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ],
+        "editionBadge": "TENSION STUDY",
+        "editionTitle": "Divergence Monograph"
+      }
+    },
+    {
+      "slug": "paradox--cover--blueprint",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Tension Plate",
+      "styleKey": "blueprint",
+      "description": "Symmetrical opposing peak diagram anchored around a sharp center fulcrum.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ],
+        "editionBadge": "OPPOSING VECTORS",
+        "editionTitle": "Tension Plate"
       }
     },
     {
@@ -14402,6 +16536,99 @@
       }
     },
     {
+      "slug": "ranking-top-n--cover--masthead",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Leaderboard Front",
+      "styleKey": "masthead",
+      "description": "Ordered league bar masthead crowned cleanly with an unmistakable #1 mark.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ],
+        "editionBadge": "ORDERED RANK",
+        "editionTitle": "Leaderboard Front"
+      }
+    },
+    {
+      "slug": "ranking-top-n--cover--monograph",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Apex Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast ascending terrace cover leading up to a top-rank crest.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ],
+        "editionBadge": "APEX TIER",
+        "editionTitle": "Apex Monograph"
+      }
+    },
+    {
+      "slug": "ranking-top-n--cover--blueprint",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Tier Plate",
+      "styleKey": "blueprint",
+      "description": "Tiered hierarchy pyramid plate tailored for Top-N ranked decks.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ],
+        "editionBadge": "TIER MATRIX",
+        "editionTitle": "Tier Plate"
+      }
+    },
+    {
       "slug": "comparison--cover--hero",
       "keywordSlug": "comparison",
       "keywordName": "Comparison",
@@ -14486,6 +16713,99 @@
             "label": "Card Reach"
           }
         ]
+      }
+    },
+    {
+      "slug": "comparison--cover--masthead",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Scorecard Gazette",
+      "styleKey": "masthead",
+      "description": "Side-by-side editorial scorecard masthead weighing multiple models cleanly.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ],
+        "editionBadge": "REGIME AUDIT",
+        "editionTitle": "Scorecard Gazette"
+      }
+    },
+    {
+      "slug": "comparison--cover--monograph",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Dialectic Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast paired horizontal benchmark cover built for structured comparisons.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ],
+        "editionBadge": "DUAL BENCHMARK",
+        "editionTitle": "Dialectic Monograph"
+      }
+    },
+    {
+      "slug": "comparison--cover--blueprint",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Matrix Plate",
+      "styleKey": "blueprint",
+      "description": "Crisp 3×3 benchmark matrix plate built for direct entity comparisons.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ],
+        "editionBadge": "FEATURE GRID",
+        "editionTitle": "Matrix Plate"
       }
     },
     {
@@ -14576,6 +16896,99 @@
       }
     },
     {
+      "slug": "timeline--cover--masthead",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Chronicle Front",
+      "styleKey": "masthead",
+      "description": "Vertical spine broadsheet alternating milestone flagstones across historical eras.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ],
+        "editionBadge": "ERA CHRONICLE",
+        "editionTitle": "Chronicle Front"
+      }
+    },
+    {
+      "slug": "timeline--cover--monograph",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Annals Monograph",
+      "styleKey": "monograph",
+      "description": "Museum-grade stepped cascade cover tracing key milestones from origin to now.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ],
+        "editionBadge": "DECADE ARCHIVE",
+        "editionTitle": "Annals Monograph"
+      }
+    },
+    {
+      "slug": "timeline--cover--blueprint",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Era Plate",
+      "styleKey": "blueprint",
+      "description": "Graduated ruler plate highlighting inflection dates along a chronological track.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ],
+        "editionBadge": "DATE SPINE PLATE",
+        "editionTitle": "Era Plate"
+      }
+    },
+    {
       "slug": "before-after--cover--hero",
       "keywordSlug": "before-after",
       "keywordName": "Before / After",
@@ -14660,6 +17073,99 @@
             "label": "Port Capacity"
           }
         ]
+      }
+    },
+    {
+      "slug": "before-after--cover--masthead",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Shift Broadsheet",
+      "styleKey": "masthead",
+      "description": "Clean vertical bisect comparing fractured old state against cohesive new state.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ],
+        "editionBadge": "TWO STATES",
+        "editionTitle": "Shift Broadsheet"
+      }
+    },
+    {
+      "slug": "before-after--cover--monograph",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Delta Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast two-band transformation cover moving from fragmented to unified.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ],
+        "editionBadge": "STATE CHANGE",
+        "editionTitle": "Delta Monograph"
+      }
+    },
+    {
+      "slug": "before-after--cover--blueprint",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Transition Plate",
+      "styleKey": "blueprint",
+      "description": "Diagonal architectural state-shift plate contrasting legacy vs upgraded geometry.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ],
+        "editionBadge": "DELTA SPEC",
+        "editionTitle": "Transition Plate"
       }
     },
     {
@@ -14750,6 +17256,99 @@
       }
     },
     {
+      "slug": "then-vs-now--cover--masthead",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Horizon Gazette",
+      "styleKey": "masthead",
+      "description": "Cross-trajectory masthead tracking long-run metric divergence from Then to Now.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ],
+        "editionBadge": "LONG HORIZON",
+        "editionTitle": "Horizon Gazette"
+      }
+    },
+    {
+      "slug": "then-vs-now--cover--monograph",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Epoch Monograph",
+      "styleKey": "monograph",
+      "description": "Nested concentric expansion squares capturing multi-decade transformation.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ],
+        "editionBadge": "EPOCH SHIFT",
+        "editionTitle": "Epoch Monograph"
+      }
+    },
+    {
+      "slug": "then-vs-now--cover--blueprint",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Slope Plate",
+      "styleKey": "blueprint",
+      "description": "Precision slopegraph plate comparing historical baseline to modern reality.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ],
+        "editionBadge": "LONG-TERM DELTA",
+        "editionTitle": "Slope Plate"
+      }
+    },
+    {
       "slug": "roadmap--cover--hero",
       "keywordSlug": "roadmap",
       "keywordName": "Roadmap / What's Next",
@@ -14834,6 +17433,99 @@
             "label": "5-Module Station"
           }
         ]
+      }
+    },
+    {
+      "slug": "roadmap--cover--masthead",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Horizon Front",
+      "styleKey": "masthead",
+      "description": "Multi-lane Gantt runway cover marching forward to upcoming target gates.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ],
+        "editionBadge": "FUTURE TARGETS",
+        "editionTitle": "Horizon Front"
+      }
+    },
+    {
+      "slug": "roadmap--cover--monograph",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Trajectory Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast ascending chevron path pointing decisively to a milestone beacon.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ],
+        "editionBadge": "2026+ OUTLOOK",
+        "editionTitle": "Trajectory Monograph"
+      }
+    },
+    {
+      "slug": "roadmap--cover--blueprint",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Milestone Plate",
+      "styleKey": "blueprint",
+      "description": "Dual-track checkpoint blueprint leading to an explicit target finish banner.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ],
+        "editionBadge": "TARGET GATES",
+        "editionTitle": "Milestone Plate"
       }
     },
     {
@@ -14924,6 +17616,99 @@
       }
     },
     {
+      "slug": "state-of-play--cover--masthead",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Dispatch Broadsheet",
+      "styleKey": "masthead",
+      "description": "Current-status dispatch cover led by a live beacon and status signal bars.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ],
+        "editionBadge": "LIVE BRIEFING",
+        "editionTitle": "Dispatch Broadsheet"
+      }
+    },
+    {
+      "slug": "state-of-play--cover--monograph",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Baseline Monograph",
+      "styleKey": "monograph",
+      "description": "Crisp present-day snapshot monograph bisecting current reality cleanly.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ],
+        "editionBadge": "TODAY'S REALITY",
+        "editionTitle": "Baseline Monograph"
+      }
+    },
+    {
+      "slug": "state-of-play--cover--blueprint",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Diagnostic Plate",
+      "styleKey": "blueprint",
+      "description": "Four-quadrant sector diagnostic plate highlighting where things stand right now.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ],
+        "editionBadge": "SYSTEM SNAPSHOT",
+        "editionTitle": "Diagnostic Plate"
+      }
+    },
+    {
       "slug": "insights--cover--hero",
       "keywordSlug": "insights",
       "keywordName": "Insights",
@@ -15008,6 +17793,99 @@
             "label": "New City Wave"
           }
         ]
+      }
+    },
+    {
+      "slug": "insights--cover--masthead",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Strategic Front",
+      "styleKey": "masthead",
+      "description": "Iceberg prism broadsheet revealing deep structural currents beneath surface news.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ],
+        "editionBadge": "SECOND-ORDER READ",
+        "editionTitle": "Strategic Front"
+      }
+    },
+    {
+      "slug": "insights--cover--monograph",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Thesis Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast converging lens rays focusing signal into strategic insight.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ],
+        "editionBadge": "STRATEGIC LENS",
+        "editionTitle": "Thesis Monograph"
+      }
+    },
+    {
+      "slug": "insights--cover--blueprint",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Cascade Plate",
+      "styleKey": "blueprint",
+      "description": "Stepped second-order ripple diagram tracing knock-on strategic effects.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ],
+        "editionBadge": "CAUSAL DEPTH",
+        "editionTitle": "Cascade Plate"
       }
     },
     {
@@ -15098,6 +17976,99 @@
       }
     },
     {
+      "slug": "why-it-matters--cover--masthead",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Impact Broadsheet",
+      "styleKey": "masthead",
+      "description": "Transmission wave front page connecting macro events directly to daily life.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ],
+        "editionBadge": "REAL-WORLD STAKES",
+        "editionTitle": "Impact Broadsheet"
+      }
+    },
+    {
+      "slug": "why-it-matters--cover--monograph",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Stakes Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast telescoping square zoom framing public policy through daily stakes.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ],
+        "editionBadge": "EVERYDAY LENS",
+        "editionTitle": "Stakes Monograph"
+      }
+    },
+    {
+      "slug": "why-it-matters--cover--blueprint",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Transmission Plate",
+      "styleKey": "blueprint",
+      "description": "Expanding fan-ray blueprint tracing real-world impact across everyday touchpoints.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ],
+        "editionBadge": "IMPACT PATH",
+        "editionTitle": "Transmission Plate"
+      }
+    },
+    {
       "slug": "winners-losers--cover--hero",
       "keywordSlug": "winners-losers",
       "keywordName": "Winners & Losers",
@@ -15182,6 +18153,99 @@
             "label": "Dispute Hurdles"
           }
         ]
+      }
+    },
+    {
+      "slug": "winners-losers--cover--masthead",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Payoff Gazette",
+      "styleKey": "masthead",
+      "description": "Tilted seesaw fulcrum cover highlighting stark upside vs downside divergence.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ],
+        "editionBadge": "WHO GAINS / PAYS",
+        "editionTitle": "Payoff Gazette"
+      }
+    },
+    {
+      "slug": "winners-losers--cover--monograph",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Asymmetry Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast zero-axis bar split showing positive gainers vs negative losers.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ],
+        "editionBadge": "ASYMMETRY",
+        "editionTitle": "Asymmetry Monograph"
+      }
+    },
+    {
+      "slug": "winners-losers--cover--blueprint",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Stakeholder Plate",
+      "styleKey": "blueprint",
+      "description": "Directional opposing diamond vectors tailored for Winners & Losers analysis.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ],
+        "editionBadge": "STAKEHOLDER MAP",
+        "editionTitle": "Stakeholder Plate"
       }
     },
     {
@@ -15272,6 +18336,99 @@
       }
     },
     {
+      "slug": "case-study--cover--masthead",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Field Dossier Front",
+      "styleKey": "masthead",
+      "description": "Archival binder broadsheet built for single-entity Case Study deep investigations.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ],
+        "editionBadge": "CASE REPORT",
+        "editionTitle": "Field Dossier Front"
+      }
+    },
+    {
+      "slug": "case-study--cover--monograph",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Lens Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast 3×3 matrix spotlighting one standout subject inside the wider field.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ],
+        "editionBadge": "SINGLE LENS",
+        "editionTitle": "Lens Monograph"
+      }
+    },
+    {
+      "slug": "case-study--cover--blueprint",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Specimen Plate",
+      "styleKey": "blueprint",
+      "description": "Architectural specimen bracket pulling one concrete case into focus.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ],
+        "editionBadge": "ANATOMY OF ONE",
+        "editionTitle": "Specimen Plate"
+      }
+    },
+    {
       "slug": "profile--cover--hero",
       "keywordSlug": "profile",
       "keywordName": "Profile",
@@ -15356,6 +18513,99 @@
             "label": "Mandate Model"
           }
         ]
+      }
+    },
+    {
+      "slug": "profile--cover--masthead",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Portrait Gazette",
+      "styleKey": "masthead",
+      "description": "Editorial magazine portrait layout centered on institutional or leader heritage.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ],
+        "editionBadge": "INSTITUTIONAL BIO",
+        "editionTitle": "Portrait Gazette"
+      }
+    },
+    {
+      "slug": "profile--cover--monograph",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Lineage Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast civic shield monograph designed cleanly for Profiles.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ],
+        "editionBadge": "ENTITY DOSSIER",
+        "editionTitle": "Lineage Monograph"
+      }
+    },
+    {
+      "slug": "profile--cover--blueprint",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Org-Chart Plate",
+      "styleKey": "blueprint",
+      "description": "Apex-to-pillar organizational diagram plate for institutional Profile decks.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ],
+        "editionBadge": "STRUCTURE BRIEF",
+        "editionTitle": "Org-Chart Plate"
       }
     },
     {
@@ -15446,6 +18696,99 @@
       }
     },
     {
+      "slug": "quote--cover--masthead",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Statement Broadsheet",
+      "styleKey": "masthead",
+      "description": "Primary-record pull-quote masthead with bold architectural rule anchoring attribution.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ],
+        "editionBadge": "PRIMARY RECORD",
+        "editionTitle": "Statement Broadsheet"
+      }
+    },
+    {
+      "slug": "quote--cover--monograph",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Verbatim Monograph",
+      "styleKey": "monograph",
+      "description": "Museum-framed typographic monograph centered purely on primary-source authority.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ],
+        "editionBadge": "ON THE RECORD",
+        "editionTitle": "Verbatim Monograph"
+      }
+    },
+    {
+      "slug": "quote--cover--blueprint",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Citation Plate",
+      "styleKey": "blueprint",
+      "description": "Speech-slab and official seal plate built specifically for Quote breakdowns.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ],
+        "editionBadge": "SOURCE VERBATIM",
+        "editionTitle": "Citation Plate"
+      }
+    },
+    {
       "slug": "counterpoint--cover--hero",
       "keywordSlug": "counterpoint",
       "keywordName": "Counterpoint",
@@ -15530,6 +18873,99 @@
             "label": "Incentive Twist"
           }
         ]
+      }
+    },
+    {
+      "slug": "counterpoint--cover--masthead",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Dissent Gazette",
+      "styleKey": "masthead",
+      "description": "Rebuttal broadsheet breaking forward from muted consensus rows cleanly.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ],
+        "editionBadge": "CONTRARY THESIS",
+        "editionTitle": "Dissent Gazette"
+      }
+    },
+    {
+      "slug": "counterpoint--cover--monograph",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Challenge Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast wedge confrontation layout testing a prevailing mainstream claim.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ],
+        "editionBadge": "STRESS TEST",
+        "editionTitle": "Challenge Monograph"
+      }
+    },
+    {
+      "slug": "counterpoint--cover--blueprint",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Rebuttal Plate",
+      "styleKey": "blueprint",
+      "description": "Forking trajectory blueprint breaking sharply away from baseline consensus.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ],
+        "editionBadge": "OBJECTION MAP",
+        "editionTitle": "Rebuttal Plate"
       }
     },
     {
@@ -15620,6 +19056,99 @@
       }
     },
     {
+      "slug": "deep-dive--cover--masthead",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Longform Broadsheet",
+      "styleKey": "masthead",
+      "description": "Bathymetric sounding scale masthead inviting readers into comprehensive analysis.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ],
+        "editionBadge": "EXHAUSTIVE BRIEF",
+        "editionTitle": "Longform Broadsheet"
+      }
+    },
+    {
+      "slug": "deep-dive--cover--monograph",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Abyssal Monograph",
+      "styleKey": "monograph",
+      "description": "Nested telescoping depth-frame cover built for long-form analytical decks.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ],
+        "editionBadge": "FULL ANALYSIS",
+        "editionTitle": "Abyssal Monograph"
+      }
+    },
+    {
+      "slug": "deep-dive--cover--blueprint",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Strata Plate",
+      "styleKey": "blueprint",
+      "description": "Geological cross-section plate slicing through foundational layers.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ],
+        "editionBadge": "STRATA SECTION",
+        "editionTitle": "Strata Plate"
+      }
+    },
+    {
       "slug": "policy-primer--cover--hero",
       "keywordSlug": "policy-primer",
       "keywordName": "Policy Primer",
@@ -15704,6 +19233,99 @@
             "label": "Parental Gate"
           }
         ]
+      }
+    },
+    {
+      "slug": "policy-primer--cover--masthead",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Statute Gazette",
+      "styleKey": "masthead",
+      "description": "Official statutory scroll & seal masthead tailored for Policy Primer decks.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ],
+        "editionBadge": "LAW & SCHEME",
+        "editionTitle": "Statute Gazette"
+      }
+    },
+    {
+      "slug": "policy-primer--cover--monograph",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Civic Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast civic rotunda arch framing public schemes and regulatory briefs.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ],
+        "editionBadge": "POLICY FRAMEWORK",
+        "editionTitle": "Civic Monograph"
+      }
+    },
+    {
+      "slug": "policy-primer--cover--blueprint",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Compliance Plate",
+      "styleKey": "blueprint",
+      "description": "Three-pillar statutory architecture plate mapping scope, eligibility, and action.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ],
+        "editionBadge": "ELIGIBILITY GATE",
+        "editionTitle": "Compliance Plate"
       }
     },
     {
@@ -15794,6 +19416,99 @@
       }
     },
     {
+      "slug": "budget-breakdown--cover--masthead",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Fiscal Broadsheet",
+      "styleKey": "masthead",
+      "description": "Proportional compartment bar & ledger rules showing clean fiscal structure.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ],
+        "editionBadge": "ALLOCATION LEDGER",
+        "editionTitle": "Fiscal Broadsheet"
+      }
+    },
+    {
+      "slug": "budget-breakdown--cover--monograph",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Treasury Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast thick-ring treasury allocation emblem on rich contrast ground.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ],
+        "editionBadge": "WHERE MONEY GOES",
+        "editionTitle": "Treasury Monograph"
+      }
+    },
+    {
+      "slug": "budget-breakdown--cover--blueprint",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Outlay Plate",
+      "styleKey": "blueprint",
+      "description": "Stepped branching fiscal flow plate built for Budget Breakdowns.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ],
+        "editionBadge": "FISCAL SANKEY",
+        "editionTitle": "Outlay Plate"
+      }
+    },
+    {
       "slug": "cost-of-x--cover--hero",
       "keywordSlug": "cost-of-x",
       "keywordName": "Cost of X",
@@ -15878,6 +19593,99 @@
             "label": "Break-Even Mark"
           }
         ]
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--masthead",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Ledger Gazette",
+      "styleKey": "masthead",
+      "description": "Perforated thermal-receipt masthead spotlighting cumulative headline cost.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ],
+        "editionBadge": "TRUE PRICE TAG",
+        "editionTitle": "Ledger Gazette"
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--monograph",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Valuation Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast cost-iceberg cover contrasting sticker price vs hidden layers.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ],
+        "editionBadge": "HIDDEN COSTS",
+        "editionTitle": "Valuation Monograph"
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--blueprint",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Breakdown Plate",
+      "styleKey": "blueprint",
+      "description": "Stacked unit-cost equation sheet designed for Cost of X analyses.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ],
+        "editionBadge": "UNIT ECONOMICS",
+        "editionTitle": "Breakdown Plate"
       }
     },
     {
@@ -15968,6 +19776,99 @@
       }
     },
     {
+      "slug": "checklist--cover--masthead",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Action Broadsheet",
+      "styleKey": "masthead",
+      "description": "Actionable front-page queue anchored by progress and check status marks.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ],
+        "editionBadge": "VERIFY BEFORE",
+        "editionTitle": "Action Broadsheet"
+      }
+    },
+    {
+      "slug": "checklist--cover--monograph",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Protocol Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast 2×2 verification stamp grid built for step-by-step Checklists.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ],
+        "editionBadge": "STEP VERIFY",
+        "editionTitle": "Protocol Monograph"
+      }
+    },
+    {
+      "slug": "checklist--cover--blueprint",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Sign-Off Plate",
+      "styleKey": "blueprint",
+      "description": "Vertical verification rail branching into clean audit sign-off checkpoints.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ],
+        "editionBadge": "AUDIT PROTOCOL",
+        "editionTitle": "Sign-Off Plate"
+      }
+    },
+    {
       "slug": "map--cover--hero",
       "keywordSlug": "map",
       "keywordName": "Map",
@@ -16055,6 +19956,99 @@
       }
     },
     {
+      "slug": "map--cover--masthead",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Atlas Front",
+      "styleKey": "masthead",
+      "description": "Graticule meridian globe & pin masthead built specifically for geographic Map decks.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ],
+        "editionBadge": "GEOGRAPHY BRIEF",
+        "editionTitle": "Atlas Front"
+      }
+    },
+    {
+      "slug": "map--cover--monograph",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Atlas Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast regional hex-tile cluster framing spatial patterns cleanly.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ],
+        "editionBadge": "TERRITORY LENS",
+        "editionTitle": "Atlas Monograph"
+      }
+    },
+    {
+      "slug": "map--cover--blueprint",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Corridor Plate",
+      "styleKey": "blueprint",
+      "description": "Compass survey cross and connected corridor beacons for regional analysis.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ],
+        "editionBadge": "SPATIAL MATRIX",
+        "editionTitle": "Corridor Plate"
+      }
+    },
+    {
       "slug": "quiz--cover--hero",
       "keywordSlug": "quiz",
       "keywordName": "Quiz",
@@ -16139,6 +20133,99 @@
             "label": "3 Tier Ranks"
           }
         ]
+      }
+    },
+    {
+      "slug": "quiz--cover--masthead",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Challenge Broadsheet",
+      "styleKey": "masthead",
+      "description": "Stacked question flashcard front inviting interaction before answer reveal.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ],
+        "editionBadge": "SELF TEST",
+        "editionTitle": "Challenge Broadsheet"
+      }
+    },
+    {
+      "slug": "quiz--cover--monograph",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Arena Monograph",
+      "styleKey": "monograph",
+      "description": "High-contrast segmented wheel + bold '?' centerpiece for interactive Quizzes.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ],
+        "editionBadge": "SCORE CHECK",
+        "editionTitle": "Arena Monograph"
+      }
+    },
+    {
+      "slug": "quiz--cover--blueprint",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Answer-Key Plate",
+      "styleKey": "blueprint",
+      "description": "Precision OMR optical answer grid plate built specifically for Quiz decks.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ],
+        "editionBadge": "QUIZ SPECIMEN",
+        "editionTitle": "Answer-Key Plate"
       }
     }
   ]

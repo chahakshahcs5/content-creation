@@ -9,7 +9,12 @@ import textwrap
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .aspect import AspectSpec
-from .cover_art import get_keyword_vibe, render_cover_abstract_art, render_cover_decor
+from .cover_art import (
+    get_keyword_edition_badge,
+    get_keyword_vibe,
+    render_cover_abstract_art,
+    render_cover_decor,
+)
 
 
 def _e(val: Any) -> str:
@@ -56,6 +61,13 @@ def _parse_hex_rgb(hex_str: str) -> Optional[Tuple[int, int, int]]:
     if len(clean) == 6 and all(c in "0123456789abcdefABCDEF" for c in clean):
         return (int(clean[0:2], 16), int(clean[2:4], 16), int(clean[4:6], 16))
     return None
+
+
+def _hex_luma_255(hex_str: str) -> float:
+    rgb = _parse_hex_rgb(hex_str)
+    if not rgb:
+        return 240.0
+    return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
 
 
 def _contrast_text_on(hex_str: str) -> str:
@@ -484,6 +496,7 @@ def render_cover_svg(
     slug = payload.get("keywordSlug", "explainer")
     vibe = get_keyword_vibe(slug)
     comp = vibe.get("composition", "hero-editorial")
+    badge_tag = get_keyword_edition_badge(slug, cover_style)
     title_font_attr = 'font-family="Georgia, \'Times New Roman\', serif"' if vibe["serifTitle"] else ""
 
     if custom_cover_uri and not custom_cover_overlay:
@@ -524,9 +537,9 @@ def render_cover_svg(
             body_parts.append(f'<image href="{_e(brand_logo_uri)}" x="{lx:.1f}" y="{top_y - 4*s:.1f}" width="{lsz:.1f}" height="{lsz:.1f}" preserveAspectRatio="xMidYMid meet"/>')
             lx += lsz + 10 * s
         body_parts.append(f'<text x="{lx:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(16, 20*s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" fill-opacity="0.86" font-family="Segoe UI, sans-serif">{_e(brand_handle or brand_name)}</text>')
-        pill_w = min(240.0 * s, max(156.0 * s, len(vibe["badgeTag"]) * 11.4 * s + 34.0 * s))
+        pill_w = min(310.0 * s, max(156.0 * s, len(badge_tag) * 11.4 * s + 34.0 * s))
         body_parts.append(f'<rect x="{w - pad_x - pill_w:.1f}" y="{top_y - 4*s:.1f}" width="{pill_w:.1f}" height="{28*s:.1f}" rx="{5 if is_centered else 14}" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.85" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.2"/>')
-        body_parts.append(f'<text x="{w - pad_x - pill_w/2:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(vibe["badgeTag"])}</text>')
+        body_parts.append(f'<text x="{w - pad_x - pill_w/2:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
 
     content_start_y = top_y + (54.0 * s if branding_enabled else 22.0 * s)
     avail_h = max(240.0, bot_y - content_start_y - 14.0 * s)
@@ -543,6 +556,9 @@ def render_cover_svg(
         if _contrast_text_on(end_stop) != on_slab_ink:
             end_stop = _mix_hex(base_stop, "#090D16" if on_slab_ink == "#FFFFFF" else "#FFFFFF", 0.18)
         g_id = f'covclip_{_short_svg_id(f"{base_stop}:{end_stop}:{w}x{h}")}'
+        use_custom_split_ink = bool(tokens.get("has_ink_override")) and abs(_hex_luma_255(pal["inkStrong"]) - _hex_luma_255(base_stop)) >= 42.0
+        split_title_ink = pal["inkStrong"] if use_custom_split_ink else on_slab_ink
+        split_sub_ink = _mix_hex(pal["inkStrong"], base_stop, 0.14) if use_custom_split_ink else on_slab_ink
         slab_pill_bg = "rgba(255,255,255,0.18)" if on_slab_ink == "#FFFFFF" else "rgba(15,23,42,0.12)"
         slab_pill_border = "rgba(255,255,255,0.42)" if on_slab_ink == "#FFFFFF" else "rgba(15,23,42,0.28)"
 
@@ -562,7 +578,7 @@ def render_cover_svg(
                 v_bias=0.48, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
                 title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
                 is_centered=False, is_track=is_track, s=s,
-                inks={"kicker": on_slab_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": on_slab_ink, "sub": on_slab_ink, "rule": on_slab_ink},
+                inks={"kicker": split_title_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": split_title_ink, "sub": split_sub_ink, "rule": split_title_ink},
             ))
             body_parts.append(render_cover_abstract_art(
                 slug=slug, composition=comp, x=right_x, y=content_start_y + 18 * s, w=right_w, h=slab_h - 80 * s, pal=pal, s=s, opacity=0.96
@@ -582,7 +598,7 @@ def render_cover_svg(
                 v_bias=0.48, align="middle" if is_centered else "start", kicker_text=kicker_text,
                 title_lines=t_lines, title_size=t_sz, title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
                 is_centered=is_centered, is_track=is_track, s=s,
-                inks={"kicker": on_slab_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": on_slab_ink, "sub": on_slab_ink, "rule": on_slab_ink},
+                inks={"kicker": split_title_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": split_title_ink, "sub": split_sub_ink, "rule": split_title_ink},
             ))
             below_y = content_start_y + slab_h + 18 * s
             below_h = max(80.0 * s, bot_y - below_y - 8.0 * s)
@@ -633,6 +649,180 @@ def render_cover_svg(
             body_parts.append(f'<line x1="{pad_x + in_pad:.1f}" y1="{bot_meta_y - 26*s:.1f}" x2="{w - pad_x - in_pad:.1f}" y2="{bot_meta_y - 26*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
             body_parts.append(f'<text x="{pad_x + in_pad:.1f}" y="{bot_meta_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
             body_parts.append(f'<text x="{w - pad_x - in_pad:.1f}" y="{bot_meta_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])}</text>')
+    elif cover_style == "masthead":
+        bar_col = pal["secondary"] if is_clash else pal["accent"]
+        on_bar_ink = _contrast_text_on(bar_col)
+        bar_h = 42 * s
+        body_parts.append(f'<rect x="{pad_x:.1f}" y="{content_start_y:.1f}" width="{usable_w:.1f}" height="{bar_h:.1f}" rx="8" fill="{_e(bar_col)}"/>')
+        body_parts.append(f'<text x="{pad_x + 18*s:.1f}" y="{content_start_y + bar_h*0.66:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="900" fill="{_e(on_bar_ink)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} EDITION</text>')
+        body_parts.append(f'<text x="{w - pad_x - 18*s:.1f}" y="{content_start_y + bar_h*0.66:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(on_bar_ink)}" fill-opacity="0.9" text-anchor="end" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["meta"]["issueCode"])}</text>')
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{content_start_y + bar_h + 8*s:.1f}" x2="{w - pad_x:.1f}" y2="{content_start_y + bar_h + 8*s:.1f}" stroke="{_e(pal["inkStrong"])}" stroke-width="2.2"/>')
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{content_start_y + bar_h + 14*s:.1f}" x2="{w - pad_x:.1f}" y2="{content_start_y + bar_h + 14*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1"/>')
+
+        body_top = content_start_y + bar_h + 26 * s
+        body_h = max(180 * s, bot_y - body_top - 16 * s)
+        if is_land:
+            text_w = usable_w * 0.52
+            right_x = pad_x + text_w + 28 * s
+            right_w = usable_w - text_w - 28 * s
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 56 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x, width=text_w, zone_top=body_top, zone_h=body_h - 12 * s,
+                v_bias=0.44, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["accent"]},
+            ))
+            body_parts.append(f'<rect x="{right_x:.1f}" y="{body_top:.1f}" width="{right_w:.1f}" height="{body_h - 18*s:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+            body_parts.append(f'<rect x="{right_x:.1f}" y="{body_top:.1f}" width="{right_w:.1f}" height="{8*s:.1f}" rx="4" fill="{_e(pal["secondary"])}"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="masthead", x=right_x + 16 * s, y=body_top + 22 * s, w=right_w - 32 * s, h=body_h - 54 * s, pal=pal, s=s, opacity=0.96
+            ))
+        else:
+            text_w = usable_w * 0.96
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 62 * s, 38 * s, 4)
+            s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x, width=text_w, zone_top=body_top, zone_h=body_h * 0.48,
+                v_bias=0.36, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["accent"]},
+            ))
+            plate_y = body_top + body_h * 0.51
+            plate_h = body_h * 0.39
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{plate_y:.1f}" width="{usable_w:.1f}" height="{plate_h:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.8"/>')
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{plate_y:.1f}" width="{10*s:.1f}" height="{plate_h:.1f}" rx="5" fill="{_e(bar_col)}"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="masthead", x=pad_x + 26 * s, y=plate_y + 14 * s, w=usable_w - 44 * s, h=plate_h - 28 * s, pal=pal, s=s, opacity=0.96
+            ))
+            sig_y = bot_y - 14 * s
+            body_parts.append(f'<line x1="{pad_x:.1f}" y1="{sig_y - 24*s:.1f}" x2="{w - pad_x:.1f}" y2="{sig_y - 24*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+            body_parts.append(f'<text x="{pad_x:.1f}" y="{sig_y:.1f}" font-size="{max(13, 15*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
+            body_parts.append(f'<text x="{w - pad_x:.1f}" y="{sig_y:.1f}" font-size="{max(13, 15*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
+    elif cover_style == "monograph":
+        is_dark_theme = tokens.get("is_dark", False)
+        slab_bg = _mix_hex(pal["accent"], "#090D16", 0.56) if is_dark_theme else _mix_hex(pal["inkStrong"], pal["accent"], 0.24)
+        on_mono = _contrast_text_on(slab_bg)
+        use_custom_mono_ink = bool(tokens.get("has_ink_override")) and abs(_hex_luma_255(pal["inkStrong"]) - _hex_luma_255(slab_bg)) >= 42.0
+        mono_text_ink = pal["inkStrong"] if use_custom_mono_ink else on_mono
+        mono_sub_ink = _mix_hex(pal["inkStrong"], slab_bg, 0.14) if use_custom_mono_ink else _mix_hex(on_mono, slab_bg, 0.16)
+
+        def _bump(col: str) -> str:
+            if on_mono == "#FFFFFF":
+                return _mix_hex(col, "#FFFFFF", 0.14 if _contrast_text_on(col) == "#0F172A" else 0.44)
+            return _mix_hex(col, "#0F172A", 0.25)
+
+        mono_gold = _bump(pal.get("gold", pal["accent"]))
+        mono_pal = {
+            **pal,
+            "canvasBg": slab_bg,
+            "canvasBgAlt": _mix_hex(slab_bg, on_mono, 0.08),
+            "surfaceBg": _mix_hex(slab_bg, on_mono, 0.10),
+            "surfaceBorder": _mix_hex(slab_bg, on_mono, 0.26),
+            "ink": mono_text_ink,
+            "inkStrong": mono_text_ink,
+            "body": mono_sub_ink,
+            "muted": _mix_hex(on_mono, slab_bg, 0.34),
+            "accent": _bump(pal["accent"]),
+            "secondary": _bump(pal["secondary"]),
+            "gold": mono_gold,
+            "hairline": _mix_hex(slab_bg, on_mono, 0.22),
+        }
+        card_h = avail_h - 8 * s
+        in_pad = 42 * s
+        body_parts.append(f'<rect x="{pad_x:.1f}" y="{content_start_y:.1f}" width="{usable_w:.1f}" height="{card_h:.1f}" rx="24" fill="{_e(slab_bg)}"/>')
+        body_parts.append(f'<rect x="{pad_x + 16*s:.1f}" y="{content_start_y + 16*s:.1f}" width="{usable_w - 32*s:.1f}" height="{card_h - 32*s:.1f}" rx="16" fill="none" stroke="{_e(mono_gold)}" stroke-opacity="0.45" stroke-width="1.5"/>')
+        pill_bg_m = _mix_hex(slab_bg, on_mono, 0.14)
+        pill_bd_m = _mix_hex(slab_bg, on_mono, 0.34)
+        if is_land:
+            text_w = usable_w * 0.52
+            right_x = pad_x + text_w + in_pad + 14 * s
+            right_w = usable_w - text_w - in_pad * 2 - 14 * s
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 56 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x + in_pad, width=text_w, zone_top=content_start_y + 26 * s, zone_h=card_h - 52 * s,
+                v_bias=0.48, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=False, s=s,
+                inks={"kicker": mono_text_ink, "pillBg": pill_bg_m, "pillBorder": pill_bd_m, "title": mono_text_ink, "sub": mono_pal["body"], "rule": mono_gold},
+            ))
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="monograph", x=right_x, y=content_start_y + 38 * s, w=right_w, h=card_h - 76 * s, pal=mono_pal, s=s, opacity=0.98
+            ))
+        else:
+            text_w = usable_w - 2 * in_pad
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 60 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x + in_pad, width=text_w, zone_top=content_start_y + 34 * s, zone_h=card_h * 0.48,
+                v_bias=0.40, align="middle", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=True, is_track=False, s=s,
+                inks={"kicker": mono_gold, "pillBg": pill_bg_m, "pillBorder": pill_bd_m, "title": mono_text_ink, "sub": mono_pal["body"], "rule": mono_gold},
+            ))
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="monograph", x=pad_x + in_pad, y=content_start_y + card_h * 0.52, w=text_w, h=card_h * 0.34, pal=mono_pal, s=s, opacity=0.98
+            ))
+            foot_y = content_start_y + card_h - 34 * s
+            body_parts.append(f'<text x="{w*0.5:.1f}" y="{foot_y:.1f}" font-size="{max(12, 15*s):.1f}" font-weight="800" fill="{_e(mono_gold)}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} MONOGRAPH · {_e(badge_tag)}</text>')
+    elif cover_style == "blueprint":
+        arm = 24 * s
+        bx0, by0, bx1, by1 = pad_x, content_start_y, w - pad_x, bot_y - 10 * s
+        bh_full = max(200 * s, by1 - by0)
+        bk_attr = f'fill="none" stroke="{_e(pal["accent"])}" stroke-width="{3*s:.1f}" stroke-linecap="square"'
+        body_parts.append(f'<polyline points="{bx0 + arm:.1f},{by0:.1f} {bx0:.1f},{by0:.1f} {bx0:.1f},{by0 + arm:.1f}" {bk_attr}/>')
+        body_parts.append(f'<polyline points="{bx1 - arm:.1f},{by0:.1f} {bx1:.1f},{by0:.1f} {bx1:.1f},{by0 + arm:.1f}" {bk_attr}/>')
+        body_parts.append(f'<polyline points="{bx0 + arm:.1f},{by1:.1f} {bx0:.1f},{by1:.1f} {bx0:.1f},{by1 - arm:.1f}" {bk_attr}/>')
+        body_parts.append(f'<polyline points="{bx1 - arm:.1f},{by1:.1f} {bx1:.1f},{by1:.1f} {bx1:.1f},{by1 - arm:.1f}" {bk_attr}/>')
+
+        spine_w = 44 * s
+        spine_mid_x = bx0 + 20 * s
+        spine_mid_y = by0 + bh_full * 0.5
+        body_parts.append(f'<line x1="{bx0 + spine_w:.1f}" y1="{by0 + 14*s:.1f}" x2="{bx0 + spine_w:.1f}" y2="{by1 - 14*s:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2.2"/>')
+        body_parts.append(f'<text x="{spine_mid_x:.1f}" y="{spine_mid_y:.1f}" transform="rotate(-90 {spine_mid_x:.1f} {spine_mid_y:.1f})" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["muted"])}" text-anchor="middle" letter-spacing="2" font-family="Segoe UI, sans-serif">PLATE · {_e(payload["meta"]["issueCode"])} · {_e(badge_tag)}</text>')
+
+        main_x = bx0 + spine_w + 24 * s
+        main_w = max(180 * s, usable_w - spine_w - 36 * s)
+        if is_land:
+            text_w = main_w * 0.50
+            plate_x = main_x + text_w + 24 * s
+            plate_w = main_w - text_w - 24 * s
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 54 * s, 34 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=main_x, width=text_w, zone_top=by0 + 16 * s, zone_h=bh_full - 32 * s,
+                v_bias=0.46, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=False, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["secondary"]},
+            ))
+            body_parts.append(f'<rect x="{plate_x:.1f}" y="{by0 + 18*s:.1f}" width="{plate_w:.1f}" height="{bh_full - 36*s:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="1.8" stroke-dasharray="7 4"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="blueprint", x=plate_x + 14 * s, y=by0 + 30 * s, w=plate_w - 28 * s, h=bh_full - 86 * s, pal=pal, s=s, opacity=0.96
+            ))
+            body_parts.append(f'<text x="{plate_x + 18*s:.1f}" y="{by1 - 30*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
+        else:
+            t_lines, t_sz = _fit_cover_headline(title_text, main_w, 60 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(20, int(main_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=main_x, width=main_w, zone_top=by0 + 16 * s, zone_h=bh_full * 0.48,
+                v_bias=0.42, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=False, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["secondary"]},
+            ))
+            spec_y = by0 + bh_full * 0.52
+            spec_h = bh_full * 0.40
+            body_parts.append(f'<rect x="{main_x:.1f}" y="{spec_y:.1f}" width="{main_w:.1f}" height="{spec_h:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="1.8" stroke-dasharray="8 5"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, variant="blueprint", x=main_x + 18 * s, y=spec_y + 14 * s, w=main_w - 36 * s, h=spec_h - 52 * s, pal=pal, s=s, opacity=0.96
+            ))
+            body_parts.append(f'<line x1="{main_x + 18*s:.1f}" y1="{spec_y + spec_h - 36*s:.1f}" x2="{main_x + main_w - 18*s:.1f}" y2="{spec_y + spec_h - 36*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+            body_parts.append(f'<text x="{main_x + 18*s:.1f}" y="{spec_y + spec_h - 14*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">SPECIMEN · {_e(badge_tag)}</text>')
+            body_parts.append(f'<text x="{main_x + main_w - 18*s:.1f}" y="{spec_y + spec_h - 14*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())}</text>')
     else:
         if is_land:
             text_w = usable_w * 0.54

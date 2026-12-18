@@ -8,9 +8,29 @@ import type {
 export interface ResolvedThemeTokens {
   brandKey: string;
   isDark: boolean;
+  hasInkOverride?: boolean;
   palette: ThemePalette;
   pattern: NonNullable<ThemeConfigSpec['pattern']>;
   scrimOpacity: number;
+}
+
+function parseHex(hex: string): [number, number, number] | null {
+  const clean = String(hex || '').replace('#', '').trim();
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return null;
+  return [
+    parseInt(full.slice(0, 2), 16),
+    parseInt(full.slice(2, 4), 16),
+    parseInt(full.slice(4, 6), 16),
+  ];
+}
+
+function mixPaletteHex(hexA: string, hexB: string, t: number): string {
+  const a = parseHex(hexA);
+  const b = parseHex(hexB);
+  if (!a || !b) return hexA;
+  const ch = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+  return `#${ch(a[0] + (b[0] - a[0]) * t)}${ch(a[1] + (b[1] - a[1]) * t)}${ch(a[2] + (b[2] - a[2]) * t)}`;
 }
 
 export function hexLuminance(hex: string): number {
@@ -95,6 +115,8 @@ export function resolveThemeTokens(options: {
   bgColorOverride?: string | null;
   hasCustomBgImage?: boolean;
   accentOverride?: string | null;
+  secondaryOverride?: string | null;
+  goldOverride?: string | null;
   inkOverride?: string | null;
   backgroundEnabled?: boolean;
   scrimOverride?: number;
@@ -105,6 +127,8 @@ export function resolveThemeTokens(options: {
     bgColorOverride,
     hasCustomBgImage = false,
     accentOverride,
+    secondaryOverride,
+    goldOverride,
     inkOverride,
     backgroundEnabled = true,
     scrimOverride,
@@ -112,12 +136,13 @@ export function resolveThemeTokens(options: {
 
   const pal: ThemePalette = { ...theme.palette };
   const cfg: ThemeConfigSpec = { ...(theme.theme_config || {}) };
+  const hasBgColorOverride = Boolean(bgColorOverride && /^#[0-9a-fA-F]{3,6}$/.test(bgColorOverride.trim()));
 
   let isDark = theme.polarity === 'dark';
-  if (bgColorOverride && bgColorOverride.startsWith('#')) {
+  if (hasBgColorOverride && bgColorOverride) {
     isDark = hexLuminance(bgColorOverride) < 140;
     pal.canvasBg = bgColorOverride;
-    pal.canvasBgAlt = bgColorOverride;
+    pal.canvasBgAlt = mixPaletteHex(bgColorOverride, isDark ? '#FFFFFF' : '#000000', 0.06);
   }
 
   if (polarityOverride === 'light') {
@@ -127,32 +152,35 @@ export function resolveThemeTokens(options: {
   }
 
   const presetWasDark = theme.polarity === 'dark';
-  if ((hasCustomBgImage || bgColorOverride) && isDark !== presetWasDark) {
+  if ((hasCustomBgImage || hasBgColorOverride || polarityOverride !== 'auto') && isDark !== presetWasDark) {
     if (isDark) {
-      pal.surfaceBg = 'rgba(12, 24, 42, 0.78)';
-      pal.surfaceBorder = 'rgba(255, 255, 255, 0.16)';
+      pal.surfaceBg = hasBgColorOverride && bgColorOverride ? mixPaletteHex(bgColorOverride, '#FFFFFF', 0.09) : '#111827';
+      pal.surfaceBorder = hasBgColorOverride && bgColorOverride ? mixPaletteHex(bgColorOverride, '#FFFFFF', 0.22) : '#334155';
       pal.ink = '#FFFFFF';
       pal.inkStrong = '#FFFFFF';
       pal.body = '#E2E8F0';
       pal.muted = '#94A3B8';
       pal.accent = hexLuminance(pal.accent) > 110 ? pal.accent : '#FF8547';
-      pal.secondary = '#34D399';
-      pal.hairline = 'rgba(255, 255, 255, 0.18)';
+      pal.secondary = hexLuminance(pal.secondary) > 110 ? pal.secondary : '#34D399';
+      pal.hairline = '#334155';
       pal.footerBg = '#070E1A';
       pal.footerInk = '#F8FAFC';
     } else {
-      pal.surfaceBg = 'rgba(255, 255, 255, 0.88)';
-      pal.surfaceBorder = 'rgba(15, 23, 42, 0.14)';
+      pal.surfaceBg = '#FFFFFF';
+      pal.surfaceBorder = '#CBD5E1';
       pal.ink = '#0F2342';
       pal.inkStrong = '#09172E';
       pal.body = '#243247';
       pal.muted = '#526277';
-      pal.accent = '#D9480F';
-      pal.secondary = '#116924';
-      pal.hairline = 'rgba(15, 35, 66, 0.16)';
+      pal.accent = hexLuminance(pal.accent) < 160 ? pal.accent : '#D9480F';
+      pal.secondary = hexLuminance(pal.secondary) < 160 ? pal.secondary : '#116924';
+      pal.hairline = '#CBD5E1';
       pal.footerBg = '#0F2342';
       pal.footerInk = '#FAF5EB';
     }
+  } else if (hasBgColorOverride && bgColorOverride && isDark && !hasCustomBgImage) {
+    pal.surfaceBg = mixPaletteHex(bgColorOverride, '#FFFFFF', 0.08);
+    pal.surfaceBorder = mixPaletteHex(bgColorOverride, '#FFFFFF', 0.2);
   }
 
   if (!backgroundEnabled) {
@@ -161,17 +189,27 @@ export function resolveThemeTokens(options: {
     cfg.pattern = 'none';
   }
 
-  if (accentOverride) {
+  if (accentOverride && accentOverride.startsWith('#')) {
     pal.accent = accentOverride;
   }
-  if (inkOverride) {
+  if (secondaryOverride && secondaryOverride.startsWith('#')) {
+    pal.secondary = secondaryOverride;
+  }
+  if (goldOverride && goldOverride.startsWith('#')) {
+    pal.gold = goldOverride;
+  }
+  const hasInkOverride = Boolean(inkOverride && inkOverride.startsWith('#'));
+  if (hasInkOverride && inkOverride) {
     pal.ink = inkOverride;
     pal.inkStrong = inkOverride;
+    pal.body = mixPaletteHex(inkOverride, pal.canvasBg, 0.14);
+    pal.muted = mixPaletteHex(inkOverride, pal.canvasBg, 0.36);
   }
 
   return {
     brandKey: theme.brand_key,
     isDark,
+    hasInkOverride,
     palette: pal,
     pattern: cfg.pattern || 'radial-swoosh',
     scrimOpacity: scrimOverride ?? cfg.scrimOpacity ?? 0.2,

@@ -51,7 +51,14 @@ export type PptVariantKey = 'editorial-signature' | 'data-visual-grid' | 'execut
 export type InfographicVariantKey = 'broadsheet' | 'bento' | 'split';
 export type VariantKey = PptVariantKey | InfographicVariantKey;
 
-export type CoverStyleKey = 'hero' | 'split' | 'spotlight' | 'custom';
+export type CoverStyleKey =
+  | 'hero'
+  | 'split'
+  | 'spotlight'
+  | 'masthead'
+  | 'monograph'
+  | 'blueprint'
+  | 'custom';
 export type CoverMode = 'dynamic' | 'custom' | 'none';
 
 export type AspectRatioPreset = '4:5' | '1:1' | '9:16' | '16:9' | '4:3' | 'a4' | 'custom';
@@ -342,7 +349,16 @@ export interface BrandingConfig {
   customBgColor?: string | null;
   polarity: ThemePolarity;
   accentOverride?: string | null;
+  secondaryOverride?: string | null;
+  goldOverride?: string | null;
   inkOverride?: string | null;
+  coverColors?: {
+    canvasBg?: string | null;
+    accent?: string | null;
+    secondary?: string | null;
+    gold?: string | null;
+    ink?: string | null;
+  } | null;
   scrimOpacity?: number;
 }
 

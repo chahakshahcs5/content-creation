@@ -106,6 +106,57 @@ export function getKeywordVibe(slug: KeywordSlug | string): KeywordVibeSpec {
   );
 }
 
+export const KEYWORD_EDITION_BADGES: Record<
+  KeywordSlug,
+  { masthead: string; monograph: string; blueprint: string }
+> = {
+  explainer: { masthead: 'WALKTHROUGH EDITION', monograph: 'PLAIN BRIEF', blueprint: 'MECHANISM PLATE' },
+  'what-is-this': { masthead: 'CORE DEFINITION', monograph: 'SPECIMEN BRIEF', blueprint: 'TAXONOMY PLATE' },
+  'how-it-works': { masthead: 'FLOW ENGINE', monograph: 'PIPELINE SPEC', blueprint: 'SYSTEM BLUEPRINT' },
+  simplified: { masthead: 'PLAIN ENGLISH', monograph: 'DISTILLED VIEW', blueprint: 'EVERYDAY ANALOGY' },
+  knowledge: { masthead: 'ARCHIVE BRIEF', monograph: 'FOUNDATION', blueprint: 'CORE PILLARS' },
+  glossary: { masthead: 'A–Z DIRECTORY', monograph: 'TERM DECODER', blueprint: 'LEXICON GRID' },
+  faq: { masthead: 'TOP QUESTIONS', monograph: 'DIRECT ANSWERS', blueprint: 'DOUBT CLEARING' },
+  'cheat-sheet': { masthead: 'RAPID SUMMARY', monograph: 'HIGH-DENSITY', blueprint: 'MASTER MATRIX' },
+  data: { masthead: 'EVIDENCE REPORT', monograph: 'CHART ARCHIVE', blueprint: 'AXIS SPECIMEN' },
+  statistics: { masthead: 'AGGREGATE STATS', monograph: 'SAMPLE CENSUS', blueprint: 'CENSUS GRID' },
+  analytical: { masthead: 'FACTOR ANALYSIS', monograph: 'ROOT CAUSE', blueprint: 'DRIVER TREE' },
+  facts: { masthead: 'VERIFIED RECORD', monograph: 'ZERO OPINION', blueprint: 'CLAIM LEDGER' },
+  'myth-vs-fact': { masthead: 'FACT OVER MYTH', monograph: 'MYTH BUSTED', blueprint: 'TRUTH AUDIT' },
+  'fact-check': { masthead: 'CLAIM VERDICT', monograph: 'PRIMARY DATA', blueprint: 'SOURCE TRACE' },
+  'one-number-decoded': { masthead: 'FIGURE UNPACKED', monograph: 'DEEP DISSECT', blueprint: 'NUMERATOR / DENOM' },
+  paradox: { masthead: 'DUAL REALITY', monograph: 'TENSION STUDY', blueprint: 'OPPOSING VECTORS' },
+  'ranking-top-n': { masthead: 'ORDERED RANK', monograph: 'APEX TIER', blueprint: 'TIER MATRIX' },
+  comparison: { masthead: 'REGIME AUDIT', monograph: 'DUAL BENCHMARK', blueprint: 'FEATURE GRID' },
+  timeline: { masthead: 'ERA CHRONICLE', monograph: 'DECADE ARCHIVE', blueprint: 'DATE SPINE PLATE' },
+  'before-after': { masthead: 'TWO STATES', monograph: 'STATE CHANGE', blueprint: 'DELTA SPEC' },
+  'then-vs-now': { masthead: 'LONG HORIZON', monograph: 'EPOCH SHIFT', blueprint: 'LONG-TERM DELTA' },
+  roadmap: { masthead: 'FUTURE TARGETS', monograph: '2026+ OUTLOOK', blueprint: 'TARGET GATES' },
+  'state-of-play': { masthead: 'LIVE BRIEFING', monograph: "TODAY'S REALITY", blueprint: 'SYSTEM SNAPSHOT' },
+  insights: { masthead: 'SECOND-ORDER READ', monograph: 'STRATEGIC LENS', blueprint: 'CAUSAL DEPTH' },
+  'why-it-matters': { masthead: 'REAL-WORLD STAKES', monograph: 'EVERYDAY LENS', blueprint: 'IMPACT PATH' },
+  'winners-losers': { masthead: 'WHO GAINS / PAYS', monograph: 'ASYMMETRY', blueprint: 'STAKEHOLDER MAP' },
+  'case-study': { masthead: 'CASE REPORT', monograph: 'SINGLE LENS', blueprint: 'ANATOMY OF ONE' },
+  profile: { masthead: 'INSTITUTIONAL BIO', monograph: 'ENTITY DOSSIER', blueprint: 'STRUCTURE BRIEF' },
+  quote: { masthead: 'PRIMARY RECORD', monograph: 'ON THE RECORD', blueprint: 'SOURCE VERBATIM' },
+  counterpoint: { masthead: 'CONTRARY THESIS', monograph: 'STRESS TEST', blueprint: 'OBJECTION MAP' },
+  'deep-dive': { masthead: 'EXHAUSTIVE BRIEF', monograph: 'FULL ANALYSIS', blueprint: 'STRATA SECTION' },
+  'policy-primer': { masthead: 'LAW & SCHEME', monograph: 'POLICY FRAMEWORK', blueprint: 'ELIGIBILITY GATE' },
+  'budget-breakdown': { masthead: 'ALLOCATION LEDGER', monograph: 'WHERE MONEY GOES', blueprint: 'FISCAL SANKEY' },
+  'cost-of-x': { masthead: 'TRUE PRICE TAG', monograph: 'HIDDEN COSTS', blueprint: 'UNIT ECONOMICS' },
+  checklist: { masthead: 'VERIFY BEFORE', monograph: 'STEP VERIFY', blueprint: 'AUDIT PROTOCOL' },
+  map: { masthead: 'GEOGRAPHY BRIEF', monograph: 'TERRITORY LENS', blueprint: 'SPATIAL MATRIX' },
+  quiz: { masthead: 'SELF TEST', monograph: 'SCORE CHECK', blueprint: 'QUIZ SPECIMEN' },
+};
+
+export function getKeywordEditionBadge(slug: KeywordSlug | string, styleKey: string): string {
+  const ed = KEYWORD_EDITION_BADGES[slug as KeywordSlug];
+  if (ed && (styleKey === 'masthead' || styleKey === 'monograph' || styleKey === 'blueprint')) {
+    return ed[styleKey];
+  }
+  return getKeywordVibe(slug).badgeTag;
+}
+
 function esc(val: unknown): string {
   return String(val ?? '')
     .replace(/&/g, '&amp;')
@@ -362,9 +413,1281 @@ export function renderCoverDecor(
   return parts.join('');
 }
 
+export type CoverArtVariant = 'classic' | 'masthead' | 'monograph' | 'blueprint';
+
+interface ArtCtx {
+  cx: number;
+  cy: number;
+  bw: number;
+  bh: number;
+  bx: number;
+  by: number;
+  u: number;
+  s: number;
+  pal: Pal;
+  gold: string;
+  rc: (rx: number, ry: number, rw: number, rh: number, fill?: string, stroke?: string, sw?: number, r?: number, op?: number) => string;
+  cr: (ccx: number, ccy: number, rad: number, fill?: string, stroke?: string, sw?: number, op?: number) => string;
+  ln: (x1: number, y1: number, x2: number, y2: number, stroke?: string, sw?: number, op?: number, dash?: string) => string;
+  gl: (txtStr: string, tx: number, ty: number, sz: number, fill?: string, op?: number, serif?: boolean) => string;
+  pg: (pts: Array<[number, number]>, fill?: string, stroke?: string, sw?: number, op?: number) => string;
+  pl: (pts: Array<[number, number]>, stroke?: string, sw?: number, op?: number, dash?: string) => string;
+}
+
+function renderMastheadKeywordArt(slug: string, c: ArtCtx): string[] {
+  const { cx, cy, bw, bh, bx, by, u, s, pal, gold, rc, cr, ln, gl, pg, pl } = c;
+  const shapes: string[] = [];
+  switch (slug) {
+    case 'explainer': {
+      // Accordion z-fold walkthrough panels + continuous flow ribbon
+      const pw = bw * 0.25;
+      const gap = bw * 0.04;
+      const ph = bh * 0.68;
+      [0, 1, 2].forEach((i) => {
+        const px = bx + bw * 0.1 + i * (pw + gap);
+        const py = by + bh * (0.14 + (i % 2 === 1 ? 0.08 : 0));
+        shapes.push(rc(px, py, pw, ph, i === 1 ? pal.accent : pal.surfaceBg, pal.accent, i === 1 ? 0 : 2, 12, 0.94));
+        shapes.push(rc(px + 12 * s, py + 18 * s, pw - 24 * s, 9 * s, i === 1 ? '#FFFFFF' : pal.accent, 'none', 0, 4, 0.85));
+        shapes.push(rc(px + 12 * s, py + 38 * s, (pw - 24 * s) * 0.72, 7 * s, i === 1 ? '#FFFFFF' : pal.hairline, 'none', 0, 3, 0.7));
+      });
+      shapes.push(ln(bx + bw * 0.16, by + bh * 0.88, bx + bw * 0.84, by + bh * 0.88, pal.secondary, 4 * s, 0.85));
+      break;
+    }
+    case 'what-is-this': {
+      // Editorial dictionary headword plaque with focus dot & phonetic rail
+      shapes.push(rc(bx + bw * 0.08, by + bh * 0.14, bw * 0.84, bh * 0.72, pal.surfaceBg, pal.accent, 2.4, 14, 0.95));
+      shapes.push(rc(bx + bw * 0.15, by + bh * 0.26, bw * 0.28, 16 * s, pal.accent, 'none', 0, 8, 0.92));
+      shapes.push(ln(bx + bw * 0.48, by + bh * 0.29, bx + bw * 0.82, by + bh * 0.29, pal.secondary, 4 * s, 0.75, '6 5'));
+      shapes.push(ln(bx + bw * 0.15, by + bh * 0.48, bx + bw * 0.85, by + bh * 0.48, pal.hairline, 1.8, 0.9));
+      shapes.push(cr(bx + bw * 0.22, by + bh * 0.66, 12 * s, gold, 'none', 0, 0.95));
+      shapes.push(rc(bx + bw * 0.32, by + bh * 0.62, bw * 0.5, 10 * s, pal.inkStrong, 'none', 0, 5, 0.75));
+      break;
+    }
+    case 'how-it-works': {
+      // Input gate -> central rotor turbine -> output chevron
+      const r = u * 0.24;
+      shapes.push(rc(bx + bw * 0.06, cy - 22 * s, bw * 0.2, 44 * s, pal.surfaceBg, pal.secondary, 2.4, 10, 0.95));
+      shapes.push(ln(bx + bw * 0.26, cy, cx - r, cy, pal.secondary, 4 * s, 0.85));
+      shapes.push(cr(cx, cy, r * 1.18, pal.secondary, 'none', 0, 0.14));
+      shapes.push(cr(cx, cy, r * 0.84, pal.accent, 'none', 0, 0.95));
+      shapes.push(cr(cx, cy, r * 0.34, '#FFFFFF', 'none', 0, 0.96));
+      shapes.push(ln(cx + r, cy, bx + bw * 0.88, cy, pal.accent, 5 * s, 0.95));
+      shapes.push(pl([[bx + bw * 0.81, cy - 14 * s], [bx + bw * 0.9, cy], [bx + bw * 0.81, cy + 14 * s]], pal.accent, 5 * s, 0.95));
+      break;
+    }
+    case 'simplified': {
+      // Tangled curve unraveling smoothly into 1 clean arrow
+      shapes.push(pl([[bx + bw * 0.08, cy + 20 * s], [bx + bw * 0.18, cy - 28 * s], [bx + bw * 0.28, cy + 28 * s], [bx + bw * 0.38, cy - 22 * s], [bx + bw * 0.48, cy]], pal.muted, 4.5 * s, 0.65));
+      shapes.push(ln(bx + bw * 0.52, cy, bx + bw * 0.9, cy, pal.accent, 7 * s, 0.96));
+      shapes.push(pl([[bx + bw * 0.8, cy - 16 * s], [bx + bw * 0.92, cy], [bx + bw * 0.8, cy + 16 * s]], pal.accent, 7 * s, 0.96));
+      break;
+    }
+    case 'knowledge': {
+      // Classical library book spines stack + rising sun dome
+      const sy = by + bh * 0.82;
+      shapes.push(`<path d="M${(cx - bw * 0.28).toFixed(1)} ${(sy - 56 * s).toFixed(1)} A${(bw * 0.28).toFixed(1)} ${(bh * 0.38).toFixed(1)} 0 0 1 ${(cx + bw * 0.28).toFixed(1)} ${(sy - 56 * s).toFixed(1)} Z" fill="${esc(gold)}" fill-opacity="0.26"/>`);
+      [0, 1, 2].forEach((i) => {
+        const w0 = bw * (0.76 - i * 0.1);
+        const ry = sy - (i + 1) * 24 * s;
+        shapes.push(rc(cx - w0 * 0.5, ry, w0, 18 * s, i === 2 ? pal.accent : i === 1 ? pal.secondary : pal.surfaceBg, pal.surfaceBorder, 1.5, 6, 0.94));
+      });
+      break;
+    }
+    case 'glossary': {
+      // Staggered rotary index cards A · B · C
+      ['A', 'B', 'C'].forEach((ltr, idx) => {
+        const w0 = bw * 0.64;
+        const h0 = bh * 0.54;
+        const px = bx + bw * 0.1 + idx * bw * 0.1;
+        const py = by + bh * 0.12 + idx * bh * 0.11;
+        const front = idx === 2;
+        shapes.push(rc(px, py, w0, h0, front ? pal.surfaceBg : pal.canvasBgAlt || pal.surfaceBg, front ? pal.accent : pal.surfaceBorder, front ? 2.5 : 1.5, 12, front ? 0.96 : 0.8));
+        shapes.push(gl(ltr, px + 28 * s, py + 34 * s, 24 * s, idx === 2 ? pal.accent : pal.secondary, 0.95));
+        shapes.push(ln(px + 54 * s, py + 26 * s, px + w0 - 20 * s, py + 26 * s, pal.ink, 4 * s, 0.35));
+      });
+      break;
+    }
+    case 'faq': {
+      // Staggered 3-row Q -> A dialogue stream
+      [
+        { x: bx + bw * 0.06, w0: bw * 0.64, col: pal.accent, fill: pal.surfaceBg, tag: '?' },
+        { x: bx + bw * 0.28, w0: bw * 0.66, col: pal.secondary, fill: pal.accent, tag: '✓' },
+        { x: bx + bw * 0.08, w0: bw * 0.58, col: gold, fill: pal.surfaceBg, tag: '?' },
+      ].forEach((b, idx) => {
+        const py = by + bh * (0.1 + idx * 0.29);
+        const isMid = idx === 1;
+        shapes.push(rc(b.x, py, b.w0, bh * 0.22, b.fill, b.col, 2.2, 14, 0.95));
+        shapes.push(cr(b.x + 24 * s, py + bh * 0.11, 13 * s, isMid ? '#FFFFFF' : b.col, 'none', 0, 0.92));
+        shapes.push(gl(b.tag, b.x + 24 * s, py + bh * 0.11 + 6 * s, 16 * s, isMid ? pal.accent : '#FFFFFF', 0.98));
+        shapes.push(ln(b.x + 48 * s, py + bh * 0.11, b.x + b.w0 - 20 * s, py + bh * 0.11, isMid ? '#FFFFFF' : pal.ink, 5 * s, isMid ? 0.85 : 0.35));
+      });
+      break;
+    }
+    case 'cheat-sheet': {
+      // Folded pocket sheet with dog-ear flap & compact horizontal rule grid
+      const cw = bw * 0.72;
+      const ch = bh * 0.78;
+      const fx = cx - cw * 0.5;
+      const fy = cy - ch * 0.5;
+      const fold = 34 * s;
+      shapes.push(pg([[fx, fy], [fx + cw - fold, fy], [fx + cw, fy + fold], [fx + cw, fy + ch], [fx, fy + ch]], pal.surfaceBg, pal.accent, 2.4, 0.95));
+      shapes.push(pg([[fx + cw - fold, fy], [fx + cw - fold, fy + fold], [fx + cw, fy + fold]], pal.accent, 'none', 0, 0.35));
+      [0.28, 0.48, 0.68].forEach((f, idx) => {
+        shapes.push(rc(fx + 20 * s, fy + ch * f, cw * (idx === 0 ? 0.45 : 0.7), 10 * s, idx === 0 ? pal.accent : pal.secondary, 'none', 0, 5, idx === 0 ? 0.9 : 0.38));
+      });
+      break;
+    }
+    case 'data': {
+      // Stepped area mountain curve with highlighted apex beacon
+      const base = by + bh * 0.82;
+      const x0 = bx + bw * 0.1;
+      const x3 = bx + bw * 0.9;
+      const p1y = by + bh * 0.62;
+      const p2y = by + bh * 0.44;
+      const p3y = by + bh * 0.22;
+      shapes.push(pg([[x0, base], [x0, p1y], [cx - bw * 0.12, p2y], [cx + bw * 0.14, by + bh * 0.52], [x3, p3y], [x3, base]], pal.accent, 'none', 0, 0.18));
+      shapes.push(pl([[x0, p1y], [cx - bw * 0.12, p2y], [cx + bw * 0.14, by + bh * 0.52], [x3, p3y]], pal.accent, 5 * s, 0.95));
+      shapes.push(cr(x3, p3y, 10 * s, gold, pal.surfaceBg, 3 * s, 1));
+      shapes.push(ln(x0, base, x3, base, pal.ink, 2.5 * s, 0.45));
+      break;
+    }
+    case 'statistics': {
+      // Segmented census multi-arc gauge
+      const rad = u * 0.36;
+      const circ = 2 * Math.PI * rad;
+      const sw = rad * 0.34;
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="${esc(pal.surfaceBorder)}" stroke-width="${sw.toFixed(1)}"/>`);
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${sw.toFixed(1)}" stroke-dasharray="${(circ * 0.46).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="${sw.toFixed(1)}" stroke-dasharray="${(circ * 0.28).toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-circ * 0.49).toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      shapes.push(cr(cx, cy, rad * 0.36, gold, 'none', 0, 0.85));
+      break;
+    }
+    case 'analytical': {
+      // Causal waterfall bridge steps (Start + Gain - Drag = Net)
+      const w0 = bw * 0.16;
+      const gap = bw * 0.05;
+      const sx = bx + bw * 0.1;
+      const blocks = [
+        { y: by + bh * 0.46, h0: bh * 0.36, col: pal.secondary },
+        { y: by + bh * 0.26, h0: bh * 0.2, col: '#059669' },
+        { y: by + bh * 0.26, h0: bh * 0.12, col: '#DC2626' },
+        { y: by + bh * 0.38, h0: bh * 0.44, col: pal.accent },
+      ];
+      blocks.forEach((b, i) => {
+        const rx = sx + i * (w0 + gap);
+        shapes.push(rc(rx, b.y, w0, b.h0, b.col, 'none', 0, 8, 0.92));
+        if (i < 3) {
+          shapes.push(ln(rx + w0, b.y, rx + w0 + gap, b.y, pal.hairline, 2, 0.8, '4 4'));
+        }
+      });
+      break;
+    }
+    case 'facts': {
+      // Stamped archival verification docket with 3 crisp green check bars
+      shapes.push(rc(bx + bw * 0.1, by + bh * 0.12, bw * 0.8, bh * 0.76, pal.surfaceBg, pal.secondary, 2.2, 14, 0.95));
+      [0.32, 0.52, 0.72].forEach((f) => {
+        const ry = by + bh * f;
+        shapes.push(cr(bx + bw * 0.22, ry, 11 * s, '#059669', 'none', 0, 0.95));
+        shapes.push(ln(bx + bw * 0.32, ry, bx + bw * 0.8, ry, pal.inkStrong, 5 * s, 0.55));
+      });
+      break;
+    }
+    case 'myth-vs-fact': {
+      // Bold diagonal cleave slicing crossed misconception vs intact truth
+      const cw = bw * 0.38;
+      const ch = bh * 0.6;
+      const ty = cy - ch * 0.5;
+      shapes.push(rc(bx + bw * 0.08, ty, cw, ch, '#DC2626', 'none', 0, 12, 0.18));
+      shapes.push(ln(bx + bw * 0.12, cy, bx + bw * 0.42, cy, '#DC2626', 6 * s, 0.88));
+      shapes.push(ln(cx - 10 * s, by + bh * 0.82, cx + 14 * s, by + bh * 0.18, pal.inkStrong, 5 * s, 0.75));
+      shapes.push(rc(bx + bw * 0.54, ty, cw, ch, '#059669', 'none', 0, 12, 0.92));
+      shapes.push(pl([[bx + bw * 0.64, cy], [bx + bw * 0.71, cy + 12 * s], [bx + bw * 0.83, cy - 14 * s]], '#FFFFFF', 6 * s, 0.98));
+      break;
+    }
+    case 'fact-check': {
+      // Semi-circular verdict dial pointing solidly into verified arc
+      const r = Math.min(bw * 0.36, bh * 0.56);
+      const vy = by + bh * 0.76;
+      shapes.push(`<path d="M${(cx - r).toFixed(1)} ${vy.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(cx + r).toFixed(1)} ${vy.toFixed(1)}" fill="none" stroke="${esc(pal.surfaceBorder)}" stroke-width="${(18 * s).toFixed(1)}" stroke-linecap="round"/>`);
+      shapes.push(`<path d="M${(cx + r * 0.28).toFixed(1)} ${(vy - r * 0.95).toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(cx + r).toFixed(1)} ${vy.toFixed(1)}" fill="none" stroke="#059669" stroke-width="${(18 * s).toFixed(1)}" stroke-linecap="round"/>`);
+      shapes.push(ln(cx, vy, cx + r * 0.66, vy - r * 0.62, pal.accent, 6 * s, 0.96));
+      shapes.push(cr(cx, vy, 12 * s, pal.inkStrong, pal.surfaceBg, 3 * s, 1));
+      break;
+    }
+    case 'one-number-decoded': {
+      // Concentric bullseye core splitting rightward into 2 breakdown rails
+      const rx = bx + bw * 0.28;
+      shapes.push(cr(rx, cy, u * 0.32, pal.accent, 'none', 0, 0.16));
+      shapes.push(cr(rx, cy, u * 0.18, pal.accent, 'none', 0, 0.95));
+      shapes.push(pl([[rx + u * 0.18, cy], [cx + bw * 0.04, cy - bh * 0.2], [bx + bw * 0.88, cy - bh * 0.2]], '#059669', 4.5 * s, 0.85));
+      shapes.push(pl([[rx + u * 0.18, cy], [cx + bw * 0.04, cy + bh * 0.2], [bx + bw * 0.88, cy + bh * 0.2]], '#DC2626', 4.5 * s, 0.85));
+      shapes.push(rc(cx + bw * 0.14, cy - bh * 0.2 - 14 * s, bw * 0.28, 28 * s, pal.surfaceBg, '#059669', 2, 8, 0.95));
+      shapes.push(rc(cx + bw * 0.14, cy + bh * 0.2 - 14 * s, bw * 0.28, 28 * s, pal.surfaceBg, '#DC2626', 2, 8, 0.95));
+      break;
+    }
+    case 'paradox': {
+      // Angular infinity diamond loop tension (sharp geometric, zero soft rings)
+      const dx = bw * 0.34;
+      const dy = bh * 0.28;
+      shapes.push(pg([[cx, cy], [cx - dx, cy - dy], [cx - dx, cy + dy]], pal.accent, 'none', 0, 0.85));
+      shapes.push(pg([[cx, cy], [cx + dx, cy - dy], [cx + dx, cy + dy]], pal.secondary, 'none', 0, 0.85));
+      shapes.push(cr(cx, cy, 12 * s, pal.surfaceBg, pal.inkStrong, 3 * s, 1));
+      break;
+    }
+    case 'ranking-top-n': {
+      // Horizontal Top-4 leaderboard taper bars + gold crown dot
+      [0.82, 0.66, 0.5, 0.34].forEach((wf, idx) => {
+        const py = by + bh * (0.14 + idx * 0.2);
+        const rw = bw * 0.74 * wf;
+        shapes.push(rc(bx + bw * 0.18, py, rw, 18 * s, idx === 0 ? pal.accent : idx === 1 ? pal.secondary : pal.surfaceBorder, 'none', 0, 9, idx === 0 ? 0.96 : 0.82));
+        shapes.push(cr(bx + bw * 0.11, py + 9 * s, 8 * s, idx === 0 ? gold : pal.muted, 'none', 0, idx === 0 ? 1 : 0.5));
+      });
+      break;
+    }
+    case 'comparison': {
+      // Triple vertical scorecard columns with winner highlight bars
+      const cw = bw * 0.24;
+      const gap = bw * 0.05;
+      const sx = cx - (cw * 3 + gap * 2) * 0.5;
+      [0, 1, 2].forEach((i) => {
+        const px = sx + i * (cw + gap);
+        const win = i === 1;
+        shapes.push(rc(px, by + bh * 0.14, cw, bh * 0.72, win ? pal.accent : pal.surfaceBg, win ? pal.accent : pal.surfaceBorder, 2, 12, 0.95));
+        shapes.push(rc(px + 12 * s, by + bh * 0.24, cw - 24 * s, 10 * s, win ? '#FFFFFF' : pal.secondary, 'none', 0, 5, 0.85));
+        shapes.push(rc(px + 12 * s, by + bh * 0.44, cw - 24 * s, 8 * s, win ? '#FFFFFF' : pal.hairline, 'none', 0, 4, 0.7));
+      });
+      break;
+    }
+    case 'timeline': {
+      // Vertical architectural spine alternating left/right date flagstones
+      shapes.push(ln(cx, by + bh * 0.1, cx, by + bh * 0.9, pal.accent, 4 * s, 0.85));
+      [0.2, 0.45, 0.7].forEach((yf, idx) => {
+        const ny = by + bh * yf;
+        const left = idx % 2 === 0;
+        const rw = bw * 0.34;
+        const rx = left ? cx - rw - 16 * s : cx + 16 * s;
+        shapes.push(ln(cx, ny, left ? cx - 16 * s : cx + 16 * s, ny, pal.secondary, 2.5 * s, 0.7));
+        shapes.push(rc(rx, ny - 14 * s, rw, 28 * s, idx === 2 ? pal.accent : pal.surfaceBg, pal.surfaceBorder, 1.5, 8, 0.95));
+        shapes.push(cr(cx, ny, 9 * s, idx === 2 ? gold : pal.accent, pal.surfaceBg, 2.5 * s, 1));
+      });
+      break;
+    }
+    case 'before-after': {
+      // Vertical wipe bisecting fractured legacy shards -> solid cohesive monolith
+      const cw = bw * 0.34;
+      [0, 1, 2].forEach((i) => {
+        shapes.push(rc(bx + bw * 0.08, by + bh * (0.18 + i * 0.22), cw * (0.7 + (i % 2) * 0.25), 18 * s, 'none', pal.muted, 2, 6, 0.8));
+      });
+      shapes.push(ln(cx, by + bh * 0.1, cx, by + bh * 0.9, pal.inkStrong, 3 * s, 0.45, '6 6'));
+      shapes.push(rc(bx + bw * 0.58, by + bh * 0.18, cw, bh * 0.64, pal.accent, 'none', 0, 14, 0.94));
+      break;
+    }
+    case 'then-vs-now': {
+      // Crossing trajectories anchored between Then & Now vertical bounds
+      const x1 = bx + bw * 0.16;
+      const x2 = bx + bw * 0.84;
+      shapes.push(ln(x1, by + bh * 0.16, x1, by + bh * 0.84, pal.hairline, 2.5, 0.9));
+      shapes.push(ln(x2, by + bh * 0.16, x2, by + bh * 0.84, pal.accent, 3, 0.85));
+      shapes.push(ln(x1, by + bh * 0.7, x2, by + bh * 0.26, pal.accent, 5.5 * s, 0.96));
+      shapes.push(ln(x1, by + bh * 0.32, x2, by + bh * 0.66, pal.secondary, 4 * s, 0.7, '7 5'));
+      shapes.push(cr(x2, by + bh * 0.26, 10 * s, gold, '#FFFFFF', 2, 1));
+      break;
+    }
+    case 'roadmap': {
+      // 3-lane staggered Gantt bars marching up to target gate line
+      const finishX = bx + bw * 0.84;
+      shapes.push(ln(finishX, by + bh * 0.12, finishX, by + bh * 0.88, gold, 3 * s, 0.9, '5 5'));
+      [
+        { x: 0.1, w0: 0.32, col: pal.secondary },
+        { x: 0.28, w0: 0.36, col: pal.accent },
+        { x: 0.46, w0: 0.38, col: gold },
+      ].forEach((b, i) => {
+        shapes.push(rc(bx + bw * b.x, by + bh * (0.2 + i * 0.24), bw * b.w0, 22 * s, b.col, 'none', 0, 11, 0.92));
+      });
+      break;
+    }
+    case 'state-of-play': {
+      // Telemetry status card with live pulse badge & 3 gauge sliders
+      shapes.push(rc(bx + bw * 0.1, by + bh * 0.14, bw * 0.8, bh * 0.72, pal.surfaceBg, pal.secondary, 2.2, 14, 0.95));
+      shapes.push(cr(bx + bw * 0.2, by + bh * 0.28, 9 * s, '#059669', 'none', 0, 1));
+      shapes.push(rc(bx + bw * 0.28, by + bh * 0.23, bw * 0.26, 10 * s, pal.accent, 'none', 0, 5, 0.9));
+      [0.46, 0.62, 0.76].forEach((f, idx) => {
+        const fw = bw * (0.58 - idx * 0.14);
+        shapes.push(rc(bx + bw * 0.18, by + bh * f, bw * 0.62, 10 * s, pal.surfaceBorder, 'none', 0, 5, 0.8));
+        shapes.push(rc(bx + bw * 0.18, by + bh * f, fw, 10 * s, idx === 0 ? pal.accent : pal.secondary, 'none', 0, 5, 0.92));
+      });
+      break;
+    }
+    case 'insights': {
+      // Iceberg depth wedge: small surface peak + deep subsurface triangle
+      const waterY = by + bh * 0.38;
+      shapes.push(ln(bx + bw * 0.08, waterY, bx + bw * 0.92, waterY, pal.secondary, 2.5 * s, 0.65, '7 5'));
+      shapes.push(pg([[cx, by + bh * 0.14], [cx + bw * 0.12, waterY], [cx - bw * 0.12, waterY]], pal.secondary, 'none', 0, 0.88));
+      shapes.push(pg([[cx - bw * 0.16, waterY + 6 * s], [cx + bw * 0.16, waterY + 6 * s], [cx + bw * 0.3, by + bh * 0.86], [cx - bw * 0.3, by + bh * 0.86]], pal.accent, 'none', 0, 0.9));
+      break;
+    }
+    case 'why-it-matters': {
+      // Central policy core broadcasting impact waves rightward to 3 household circles
+      const lx = bx + bw * 0.2;
+      shapes.push(rc(lx - 20 * s, cy - 20 * s, 40 * s, 40 * s, pal.accent, 'none', 0, 10, 0.95));
+      [0.24, 0.5, 0.76].forEach((yf, idx) => {
+        const ty = by + bh * yf;
+        shapes.push(ln(lx + 24 * s, cy, bx + bw * 0.76, ty, pal.secondary, 3.5 * s, 0.7));
+        shapes.push(cr(bx + bw * 0.8, ty, 13 * s, idx === 1 ? gold : pal.secondary, pal.surfaceBg, 2, 0.96));
+      });
+      break;
+    }
+    case 'winners-losers': {
+      // Tilted seesaw beam + green upward lift left vs red dip right
+      const yL = cy - 24 * s;
+      const yR = cy + 24 * s;
+      shapes.push(pg([[cx, cy + 4 * s], [cx - 22 * s, cy + 40 * s], [cx + 22 * s, cy + 40 * s]], pal.inkStrong, 'none', 0, 0.65));
+      shapes.push(ln(bx + bw * 0.14, yL, bx + bw * 0.86, yR, pal.inkStrong, 5 * s, 0.85));
+      shapes.push(rc(bx + bw * 0.14, yL - 44 * s, bw * 0.2, 34 * s, '#059669', 'none', 0, 8, 0.94));
+      shapes.push(rc(bx + bw * 0.66, yR - 36 * s, bw * 0.2, 26 * s, '#DC2626', 'none', 0, 8, 0.82));
+      break;
+    }
+    case 'case-study': {
+      // Ringed field binder dossier folio + redaction spotlight rules
+      const fx = cx - bw * 0.34;
+      const fy = cy - bh * 0.38;
+      const fw = bw * 0.68;
+      const fh = bh * 0.76;
+      shapes.push(rc(fx, fy, fw, fh, pal.surfaceBg, pal.accent, 2.5, 14, 0.95));
+      shapes.push(rc(fx + fw - 38 * s, fy - 6 * s, 22 * s, 44 * s, pal.accent, 'none', 0, 5, 0.95));
+      [0.3, 0.5, 0.7].forEach((f) => {
+        shapes.push(cr(fx - 4 * s, fy + fh * f, 7 * s, pal.surfaceBg, pal.accent, 2.5, 1));
+      });
+      shapes.push(ln(fx + 26 * s, fy + fh * 0.36, fx + fw * 0.76, fy + fh * 0.36, pal.inkStrong, 5 * s, 0.7));
+      shapes.push(ln(fx + 26 * s, fy + fh * 0.58, fx + fw * 0.62, fy + fh * 0.58, pal.ink, 4 * s, 0.35));
+      break;
+    }
+    case 'profile': {
+      // Editorial institutional portrait emblem + flanking bio lines
+      const lw = bw * 0.32;
+      const lh = bh * 0.72;
+      const px = bx + bw * 0.1;
+      const py = cy - lh * 0.5;
+      shapes.push(rc(px, py, lw, lh, pal.accent, 'none', 0, 14, 0.92));
+      shapes.push(cr(px + lw * 0.5, py + lh * 0.36, u * 0.12, '#FFFFFF', 'none', 0, 0.95));
+      shapes.push(`<path d="M${(px + lw * 0.22).toFixed(1)} ${(py + lh * 0.78).toFixed(1)} A${(lw * 0.28).toFixed(1)} ${(lh * 0.22).toFixed(1)} 0 0 1 ${(px + lw * 0.78).toFixed(1)} ${(py + lh * 0.78).toFixed(1)} Z" fill="#FFFFFF" fill-opacity="0.88"/>`);
+      [0.34, 0.5, 0.66].forEach((f, i) => {
+        shapes.push(ln(bx + bw * 0.48, by + bh * f, bx + bw * (i === 0 ? 0.88 : 0.76), by + bh * f, i === 0 ? pal.inkStrong : pal.hairline, i === 0 ? 6 * s : 4 * s, i === 0 ? 0.8 : 0.9));
+      });
+      break;
+    }
+    case 'quote': {
+      // Vertical architectural quote bar + clean stacked pull lines + closing mark
+      shapes.push(rc(bx + bw * 0.12, by + bh * 0.16, 10 * s, bh * 0.68, pal.accent, 'none', 0, 5, 0.95));
+      [0.32, 0.48, 0.64].forEach((f, idx) => {
+        shapes.push(ln(bx + bw * 0.2, by + bh * f, bx + bw * (0.86 - idx * 0.14), by + bh * f, idx === 2 ? gold : pal.inkStrong, idx === 2 ? 4 * s : 6 * s, idx === 2 ? 0.9 : 0.72));
+      });
+      shapes.push(gl('”', bx + bw * 0.84, by + bh * 0.84, u * 0.44, pal.accent, 0.75, true));
+      break;
+    }
+    case 'counterpoint': {
+      // Stacked muted consensus bars challenged by bright offset foreground wedge bar
+      [0.2, 0.4, 0.76].forEach((f) => {
+        shapes.push(rc(bx + bw * 0.1, by + bh * f, bw * 0.68, 16 * s, pal.surfaceBg, pal.surfaceBorder, 1.5, 8, 0.8));
+      });
+      shapes.push(rc(bx + bw * 0.22, by + bh * 0.52, bw * 0.7, 26 * s, pal.accent, 'none', 0, 12, 0.96));
+      break;
+    }
+    case 'deep-dive': {
+      // Bathymetric depth gauge descending down past 4 progressively deeper ocean slabs
+      const gx = bx + bw * 0.16;
+      shapes.push(ln(gx, by + bh * 0.12, gx, by + bh * 0.88, pal.accent, 3 * s, 0.85));
+      [0.18, 0.38, 0.58, 0.78].forEach((f, i) => {
+        const y0 = by + bh * f;
+        shapes.push(ln(gx - 8 * s, y0, gx + 8 * s, y0, pal.accent, 2.5 * s, 0.9));
+        shapes.push(rc(gx + 22 * s, y0 - 11 * s, bw * (0.64 - i * 0.08), 22 * s, pal.accent, 'none', 0, 8, 0.24 + i * 0.24));
+      });
+      break;
+    }
+    case 'policy-primer': {
+      // Official gazetted statutory folio with circular wax seal & lines
+      const cw = bw * 0.66;
+      const ch = bh * 0.78;
+      const fx = cx - cw * 0.5;
+      const fy = cy - ch * 0.5;
+      shapes.push(rc(fx, fy, cw, ch, pal.surfaceBg, pal.accent, 2.2, 12, 0.96));
+      [0.28, 0.44].forEach((f) => {
+        shapes.push(ln(fx + 22 * s, fy + ch * f, fx + cw - 22 * s, fy + ch * f, pal.inkStrong, 4 * s, 0.55));
+      });
+      shapes.push(cr(fx + cw * 0.72, fy + ch * 0.72, 22 * s, gold, pal.surfaceBg, 2.5, 0.95));
+      shapes.push(ln(fx + 22 * s, fy + ch * 0.74, fx + cw * 0.48, fy + ch * 0.74, pal.secondary, 4 * s, 0.8));
+      break;
+    }
+    case 'budget-breakdown': {
+      // Continuous segmented budget ribbon split across 4 fiscal tranches + ledger rules
+      const rx = bx + bw * 0.08;
+      const rw = bw * 0.84;
+      const sws = [0.42, 0.26, 0.18, 0.14];
+      const cols = [pal.accent, pal.secondary, gold, pal.muted];
+      let cur = rx;
+      sws.forEach((f, idx) => {
+        const seg = rw * f - 4 * s;
+        shapes.push(rc(cur, by + bh * 0.24, Math.max(8, seg), 34 * s, cols[idx], 'none', 0, 8, 0.94));
+        cur += rw * f;
+      });
+      [0.58, 0.74].forEach((f) => {
+        shapes.push(ln(rx, by + bh * f, rx + rw, by + bh * f, pal.hairline, 2, 0.9));
+      });
+      break;
+    }
+    case 'cost-of-x': {
+      // Thermal itemized receipt strip with zig-zag top/bottom edge effect & emphasized total bar
+      const cw = bw * 0.56;
+      const ch = bh * 0.78;
+      const fx = cx - cw * 0.5;
+      const fy = cy - ch * 0.5;
+      shapes.push(rc(fx, fy, cw, ch, pal.surfaceBg, pal.accent, 2.2, 10, 0.96));
+      [0.26, 0.44].forEach((f) => {
+        shapes.push(ln(fx + 18 * s, fy + ch * f, fx + cw * 0.56, fy + ch * f, pal.ink, 3.5 * s, 0.4));
+        shapes.push(ln(fx + cw * 0.68, fy + ch * f, fx + cw - 18 * s, fy + ch * f, pal.secondary, 4 * s, 0.7));
+      });
+      shapes.push(ln(fx + 18 * s, fy + ch * 0.62, fx + cw - 18 * s, fy + ch * 0.62, pal.hairline, 1.5, 0.9, '5 4'));
+      shapes.push(rc(fx + 18 * s, fy + ch * 0.72, cw - 36 * s, 16 * s, pal.accent, 'none', 0, 6, 0.94));
+      break;
+    }
+    case 'checklist': {
+      // Staggered active verification queue ending with bright progress track
+      [0.18, 0.44, 0.7].forEach((f, idx) => {
+        const py = by + bh * f;
+        shapes.push(rc(bx + bw * 0.12, py, bw * 0.76, bh * 0.18, pal.surfaceBg, idx < 2 ? pal.secondary : pal.surfaceBorder, 2, 10, 0.95));
+        shapes.push(cr(bx + bw * 0.2, py + bh * 0.09, 10 * s, idx < 2 ? pal.secondary : 'none', pal.secondary, 2, idx < 2 ? 0.95 : 1));
+        shapes.push(ln(bx + bw * 0.28, py + bh * 0.09, bx + bw * 0.8, py + bh * 0.09, pal.inkStrong, 4 * s, idx < 2 ? 0.65 : 0.28));
+      });
+      break;
+    }
+    case 'map': {
+      // Latitude / Longitude graticule globe with highlighted pin cluster
+      const gr = u * 0.36;
+      shapes.push(cr(cx, cy, gr, pal.surfaceBg, pal.secondary, 2.5, 0.95));
+      shapes.push(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(gr * 0.48).toFixed(1)}" ry="${gr.toFixed(1)}" fill="none" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+      shapes.push(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${gr.toFixed(1)}" ry="${(gr * 0.42).toFixed(1)}" fill="none" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+      shapes.push(cr(cx + gr * 0.32, cy - gr * 0.22, 14 * s, pal.accent, 'none', 0, 0.22));
+      shapes.push(cr(cx + gr * 0.32, cy - gr * 0.22, 8 * s, pal.accent, '#FFFFFF', 2, 1));
+      break;
+    }
+    case 'quiz': {
+      // Stacked Q-flashcard fanning behind active '?' prompt card
+      shapes.push(rc(bx + bw * 0.2, by + bh * 0.14, bw * 0.64, bh * 0.66, pal.secondary, 'none', 0, 14, 0.28));
+      shapes.push(rc(bx + bw * 0.14, by + bh * 0.2, bw * 0.64, bh * 0.66, pal.accent, 'none', 0, 14, 0.96));
+      shapes.push(gl('?', bx + bw * 0.46, cy + 28 * s, u * 0.46, '#FFFFFF', 0.96));
+      break;
+    }
+    default: {
+      shapes.push(rc(bx + bw * 0.16, by + bh * 0.2, bw * 0.68, bh * 0.6, pal.surfaceBg, pal.accent, 2.4, 14, 0.94));
+      shapes.push(cr(cx, cy, u * 0.2, pal.accent, 'none', 0, 0.88));
+      break;
+    }
+  }
+  return shapes;
+}
+
+function renderMonographKeywordArt(slug: string, c: ArtCtx): string[] {
+  const { cx, cy, bw, bh, bx, by, u, s, pal, gold, rc, cr, ln, gl, pg, pl } = c;
+  const shapes: string[] = [];
+  switch (slug) {
+    case 'explainer': {
+      // Three nested concentric conceptual frames (Core -> Context -> Synthesis)
+      [0.86, 0.58, 0.32].forEach((f, i) => {
+        const w0 = bw * f;
+        const h0 = bh * f;
+        shapes.push(rc(cx - w0 * 0.5, cy - h0 * 0.5, w0, h0, i === 2 ? pal.accent : 'none', i === 0 ? pal.secondary : pal.accent, 2.5, 16 - i * 4, i === 2 ? 0.95 : 0.45 + i * 0.22));
+      });
+      break;
+    }
+    case 'what-is-this': {
+      // Aperture crosshair isolating bright central diamond specimen
+      const d = u * 0.24;
+      shapes.push(cr(cx, cy, u * 0.38, 'none', pal.secondary, 2, 0.5));
+      shapes.push(ln(cx - u * 0.45, cy, cx + u * 0.45, cy, pal.secondary, 1.5, 0.55));
+      shapes.push(ln(cx, cy - u * 0.45, cx, cy + u * 0.45, pal.secondary, 1.5, 0.55));
+      shapes.push(pg([[cx, cy - d], [cx + d, cy], [cx, cy + d], [cx - d, cy]], pal.accent, '#FFFFFF', 2, 0.96));
+      break;
+    }
+    case 'how-it-works': {
+      // Interlocking dual geometric cog circles + stepped horizontal pulse
+      const r1 = u * 0.24;
+      const r2 = u * 0.18;
+      shapes.push(cr(cx - r1 * 0.72, cy, r1, 'none', pal.accent, 8 * s, 0.92));
+      shapes.push(cr(cx - r1 * 0.72, cy, r1 * 0.32, pal.accent, 'none', 0, 0.95));
+      shapes.push(cr(cx + r1 * 0.86, cy + 8 * s, r2, 'none', gold, 7 * s, 0.9));
+      shapes.push(cr(cx + r1 * 0.86, cy + 8 * s, r2 * 0.32, gold, 'none', 0, 0.95));
+      break;
+    }
+    case 'simplified': {
+      // Complex outer faceted octagon collapsing to a single calm glowing circle
+      const r = u * 0.38;
+      const pts: Array<[number, number]> = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      shapes.push(pg(pts, 'none', pal.secondary, 2.5, 0.55));
+      shapes.push(cr(cx, cy, u * 0.16, pal.accent, 'none', 0, 0.96));
+      break;
+    }
+    case 'knowledge': {
+      // Archival museum seal + vertical tome triad spine bars
+      shapes.push(cr(cx, cy - u * 0.1, u * 0.24, pal.accent, gold, 3, 0.92));
+      [0, 1, 2].forEach((i) => {
+        shapes.push(rc(cx - bw * 0.24 + i * bw * 0.19, cy + u * 0.18, bw * 0.1, 28 * s, i === 1 ? gold : pal.secondary, 'none', 0, 4, 0.9));
+      });
+      break;
+    }
+    case 'glossary': {
+      // Typographic 'Aa' specimen tile + secondary glyph grid blocks
+      shapes.push(rc(bx + bw * 0.14, by + bh * 0.14, bw * 0.38, bh * 0.72, pal.accent, 'none', 0, 12, 0.95));
+      shapes.push(gl('Aa', bx + bw * 0.33, cy + 14 * s, u * 0.34, '#FFFFFF', 0.98, true));
+      [0, 1, 2].forEach((i) => {
+        shapes.push(rc(bx + bw * 0.58, by + bh * (0.18 + i * 0.24), bw * 0.28, 16 * s, i === 0 ? gold : pal.secondary, 'none', 0, 6, 0.85));
+      });
+      break;
+    }
+    case 'faq': {
+      // Split left '?' ring mirrored cleanly against solid '✓' answer square right
+      const s0 = u * 0.48;
+      shapes.push(rc(cx - s0 - 12 * s, cy - s0 * 0.5, s0, s0, 'none', pal.secondary, 3, 14, 0.88));
+      shapes.push(gl('?', cx - s0 * 0.5 - 12 * s, cy + s0 * 0.22, s0 * 0.62, gold, 0.98));
+      shapes.push(rc(cx + 12 * s, cy - s0 * 0.5, s0, s0, pal.accent, 'none', 0, 14, 0.95));
+      shapes.push(pl([[cx + s0 * 0.32, cy], [cx + s0 * 0.52, cy + 14 * s], [cx + s0 * 0.82, cy - 16 * s]], '#FFFFFF', 6 * s, 0.98));
+      break;
+    }
+    case 'cheat-sheet': {
+      // High-density asymmetric Swiss tile mosaic (pure geometry)
+      const g = 8 * s;
+      const w0 = bw * 0.76;
+      const h0 = bh * 0.76;
+      const sx = cx - w0 * 0.5;
+      const sy = cy - h0 * 0.5;
+      shapes.push(rc(sx, sy, w0 * 0.56 - g, h0 * 0.52 - g, pal.accent, 'none', 0, 10, 0.95));
+      shapes.push(rc(sx + w0 * 0.56, sy, w0 * 0.44, h0 * 0.52 - g, gold, 'none', 0, 10, 0.88));
+      shapes.push(rc(sx, sy + h0 * 0.52, w0 * 0.36 - g, h0 * 0.48, pal.secondary, 'none', 0, 10, 0.88));
+      shapes.push(rc(sx + w0 * 0.36, sy + h0 * 0.52, w0 * 0.64, h0 * 0.48, pal.surfaceBg, pal.surfaceBorder, 2, 10, 0.92));
+      break;
+    }
+    case 'data': {
+      // Bilateral butterfly horizontal chart anchored on bright central vertical spine
+      shapes.push(ln(cx, by + bh * 0.12, cx, by + bh * 0.88, pal.hairline, 2, 0.8));
+      [0.24, 0.44, 0.64, 0.82].forEach((f, idx) => {
+        const py = by + bh * f - 8 * s;
+        const lw = bw * (0.28 + (idx % 2) * 0.1);
+        const rw = bw * (0.36 - idx * 0.05);
+        shapes.push(rc(cx - lw - 6 * s, py, lw, 14 * s, pal.secondary, 'none', 0, 7, 0.86));
+        shapes.push(rc(cx + 6 * s, py, rw, 14 * s, pal.accent, 'none', 0, 7, 0.94));
+      });
+      break;
+    }
+    case 'statistics': {
+      // Bell-curve arch path + glowing central median axis line
+      const yBase = by + bh * 0.78;
+      shapes.push(`<path d="M${(bx + bw * 0.1).toFixed(1)} ${yBase.toFixed(1)} C${(bx + bw * 0.3).toFixed(1)} ${yBase.toFixed(1)} ${(cx - bw * 0.14).toFixed(1)} ${(by + bh * 0.18).toFixed(1)} ${cx.toFixed(1)} ${(by + bh * 0.18).toFixed(1)} C${(cx + bw * 0.14).toFixed(1)} ${(by + bh * 0.18).toFixed(1)} ${(bx + bw * 0.7).toFixed(1)} ${yBase.toFixed(1)} ${(bx + bw * 0.9).toFixed(1)} ${yBase.toFixed(1)} Z" fill="${esc(pal.accent)}" fill-opacity="0.28" stroke="${esc(pal.accent)}" stroke-width="4"/>`);
+      shapes.push(ln(cx, by + bh * 0.14, cx, yBase, gold, 3 * s, 0.95, '6 5'));
+      shapes.push(ln(bx + bw * 0.08, yBase, bx + bw * 0.92, yBase, pal.secondary, 2.5 * s, 0.8));
+      break;
+    }
+    case 'analytical': {
+      // 3x3 correlation synthesis matrix with highlighted glowing diagonal
+      const cell = u * 0.23;
+      const g = cell * 0.22;
+      const sx = cx - (cell * 3 + g * 2) * 0.5;
+      const sy = cy - (cell * 3 + g * 2) * 0.5;
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 3; col++) {
+          const diag = r === col;
+          shapes.push(rc(sx + col * (cell + g), sy + r * (cell + g), cell, cell, diag ? pal.accent : pal.secondary, 'none', 0, 8, diag ? 0.96 : 0.28));
+        }
+      }
+      break;
+    }
+    case 'facts': {
+      // Stark hexagonal seal crest centered between twin horizontal baseline rules
+      const r = u * 0.34;
+      const pts: Array<[number, number]> = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      shapes.push(ln(bx + bw * 0.06, cy, cx - r * 1.15, cy, gold, 3, 0.7));
+      shapes.push(ln(cx + r * 1.15, cy, bx + bw * 0.94, cy, gold, 3, 0.7));
+      shapes.push(pg(pts, pal.secondary, '#FFFFFF', 2.5, 0.95));
+      shapes.push(pl([[cx - r * 0.36, cy], [cx - r * 0.06, cy + r * 0.28], [cx + r * 0.4, cy - r * 0.28]], '#FFFFFF', 6 * s, 0.98));
+      break;
+    }
+    case 'myth-vs-fact': {
+      // Stacked misconception block crushed/superseded below by solid glowing fact foundation
+      shapes.push(rc(cx - bw * 0.34, by + bh * 0.16, bw * 0.68, bh * 0.24, '#DC2626', 'none', 0, 10, 0.32));
+      shapes.push(ln(cx - bw * 0.28, by + bh * 0.28, cx + bw * 0.28, by + bh * 0.28, '#DC2626', 6 * s, 0.9));
+      shapes.push(rc(cx - bw * 0.38, by + bh * 0.52, bw * 0.76, bh * 0.32, '#059669', 'none', 0, 12, 0.95));
+      shapes.push(pl([[cx - 22 * s, by + bh * 0.68], [cx - 4 * s, by + bh * 0.76], [cx + 26 * s, by + bh * 0.6]], '#FFFFFF', 6 * s, 0.98));
+      break;
+    }
+    case 'fact-check': {
+      // Scanner beam cone illuminating bright verified claim segment
+      shapes.push(pg([[cx - bw * 0.08, by + bh * 0.14], [cx + bw * 0.08, by + bh * 0.14], [cx + bw * 0.36, by + bh * 0.78], [cx - bw * 0.36, by + bh * 0.78]], gold, 'none', 0, 0.22));
+      shapes.push(rc(bx + bw * 0.14, by + bh * 0.64, bw * 0.72, 24 * s, pal.accent, 'none', 0, 12, 0.95));
+      shapes.push(cr(cx, by + bh * 0.16, 12 * s, gold, 'none', 0, 1));
+      break;
+    }
+    case 'one-number-decoded': {
+      // Isometric-style exploded 3-layer stack dissecting top figure
+      [0, 1, 2].forEach((i) => {
+        const w0 = bw * 0.58;
+        const py = by + bh * (0.16 + i * 0.24);
+        shapes.push(rc(cx - w0 * 0.5 + (i - 1) * 14 * s, py, w0, bh * 0.18, i === 0 ? pal.accent : i === 1 ? pal.secondary : gold, 'none', 0, 10, 0.94));
+      });
+      break;
+    }
+    case 'paradox': {
+      // Sharp X-divergence intersecting at highlighted diamond core
+      shapes.push(ln(bx + bw * 0.18, by + bh * 0.18, bx + bw * 0.82, by + bh * 0.82, pal.accent, 8 * s, 0.92));
+      shapes.push(ln(bx + bw * 0.18, by + bh * 0.82, bx + bw * 0.82, by + bh * 0.18, pal.secondary, 8 * s, 0.92));
+      const d = 18 * s;
+      shapes.push(pg([[cx, cy - d], [cx + d, cy], [cx, cy + d], [cx - d, cy]], gold, '#FFFFFF', 2.5, 1));
+      break;
+    }
+    case 'ranking-top-n': {
+      // Ascending staircase terraces crowned with bold top diamond crest
+      [0.24, 0.44, 0.64, 0.84].forEach((f, idx) => {
+        const rx = bx + bw * (0.1 + idx * 0.19);
+        const ry = by + bh * (0.86 - f * 0.72);
+        const rh = by + bh * 0.86 - ry;
+        shapes.push(rc(rx, ry, bw * 0.16, rh, idx === 3 ? pal.accent : pal.secondary, 'none', 0, 8, idx === 3 ? 0.98 : 0.45 + idx * 0.15));
+      });
+      const ax = bx + bw * 0.75;
+      const ay = by + bh * 0.16;
+      shapes.push(cr(ax, ay, 11 * s, gold, 'none', 0, 1));
+      break;
+    }
+    case 'comparison': {
+      // Paired horizontal A vs B dual-benchmark bars
+      [0.24, 0.5, 0.76].forEach((f, i) => {
+        const py = by + bh * f;
+        shapes.push(rc(bx + bw * 0.12, py - 14 * s, bw * (0.68 - i * 0.14), 11 * s, pal.accent, 'none', 0, 5, 0.94));
+        shapes.push(rc(bx + bw * 0.12, py + 2 * s, bw * (0.42 + i * 0.14), 11 * s, pal.secondary, 'none', 0, 5, 0.88));
+      });
+      break;
+    }
+    case 'timeline': {
+      // Stepped descending chronological cascade blocks joined orthogonally
+      [0, 1, 2, 3].forEach((i) => {
+        const px = bx + bw * (0.1 + i * 0.21);
+        const py = by + bh * (0.14 + i * 0.18);
+        shapes.push(rc(px, py, bw * 0.22, 24 * s, i === 3 ? gold : i === 0 ? pal.secondary : pal.accent, 'none', 0, 8, 0.95));
+        if (i < 3) {
+          shapes.push(ln(px + bw * 0.11, py + 24 * s, px + bw * 0.11, py + bh * 0.18 + 12 * s, pal.hairline, 2.5, 0.85));
+        }
+      });
+      break;
+    }
+    case 'before-after': {
+      // Dual stacked bands: 3 fractured segments above -> 1 unified continuous beam below
+      const yTop = by + bh * 0.26;
+      const yBot = by + bh * 0.62;
+      [0, 1, 2].forEach((i) => {
+        shapes.push(rc(bx + bw * (0.12 + i * 0.27), yTop, bw * 0.21, 24 * s, 'none', pal.secondary, 2.5, 8, 0.78));
+      });
+      shapes.push(rc(bx + bw * 0.12, yBot, bw * 0.76, 30 * s, pal.accent, 'none', 0, 12, 0.96));
+      break;
+    }
+    case 'then-vs-now': {
+      // Concentric expanding decade squares (small historical square inside bold present frame)
+      shapes.push(rc(cx - u * 0.4, cy - u * 0.4, u * 0.8, u * 0.8, 'none', pal.accent, 4, 18, 0.92));
+      shapes.push(rc(cx - u * 0.26, cy - u * 0.26, u * 0.52, u * 0.52, 'none', pal.secondary, 3, 12, 0.68));
+      shapes.push(rc(cx - u * 0.12, cy - u * 0.12, u * 0.24, u * 0.24, gold, 'none', 0, 8, 0.96));
+      break;
+    }
+    case 'roadmap': {
+      // Ascending upward-right stepped chevron trajectory toward bright north-star dot
+      [0, 1, 2].forEach((i) => {
+        const px = bx + bw * (0.2 + i * 0.22);
+        const py = by + bh * (0.68 - i * 0.2);
+        shapes.push(pl([[px - 18 * s, py - 14 * s], [px + 12 * s, py], [px - 18 * s, py + 14 * s]], i === 2 ? gold : pal.accent, 6 * s, 0.55 + i * 0.2));
+      });
+      shapes.push(cr(bx + bw * 0.82, by + bh * 0.22, 16 * s, gold, '#FFFFFF', 2.5, 1));
+      break;
+    }
+    case 'state-of-play': {
+      // Wide horizon baseline bisected cleanly by bold vertical NOW pin
+      shapes.push(ln(bx + bw * 0.08, cy, bx + bw * 0.92, cy, pal.secondary, 4 * s, 0.55));
+      shapes.push(rc(bx + bw * 0.12, cy - 12 * s, bw * 0.36, 24 * s, pal.accent, 'none', 0, 8, 0.94));
+      shapes.push(ln(cx + bw * 0.06, by + bh * 0.14, cx + bw * 0.06, by + bh * 0.86, gold, 5 * s, 0.96));
+      shapes.push(cr(cx + bw * 0.06, cy, 14 * s, gold, '#FFFFFF', 3 * s, 1));
+      break;
+    }
+    case 'insights': {
+      // Three converging rays entering optical lens circle -> concentrated bright focal beam
+      const lx = cx - bw * 0.06;
+      [0.22, 0.5, 0.78].forEach((yf) => {
+        shapes.push(ln(bx + bw * 0.1, by + bh * yf, lx, cy, pal.secondary, 3.5 * s, 0.7));
+      });
+      shapes.push(cr(lx, cy, u * 0.2, pal.accent, gold, 3, 0.92));
+      shapes.push(ln(lx + u * 0.2, cy, bx + bw * 0.9, cy, gold, 6 * s, 0.98));
+      break;
+    }
+    case 'why-it-matters': {
+      // Telescoping nested zoom squares converging on central everyday circle
+      [0.82, 0.54].forEach((f, idx) => {
+        shapes.push(rc(cx - u * f * 0.45, cy - u * f * 0.45, u * f * 0.9, u * f * 0.9, 'none', idx === 0 ? pal.secondary : pal.accent, 3, 14, 0.55 + idx * 0.3));
+      });
+      shapes.push(cr(cx, cy, u * 0.16, gold, 'none', 0, 0.98));
+      break;
+    }
+    case 'winners-losers': {
+      // Crisp horizontal zero-axis with positive emerald bars above & crimson bars below
+      shapes.push(ln(bx + bw * 0.1, cy, bx + bw * 0.9, cy, pal.hairline, 2.5, 0.85));
+      [0.22, 0.38].forEach((xf, i) => {
+        const h0 = bh * (0.36 - i * 0.1);
+        shapes.push(rc(bx + bw * xf, cy - h0, bw * 0.11, h0, '#059669', 'none', 0, 6, 0.94));
+      });
+      [0.54, 0.7].forEach((xf, i) => {
+        const h0 = bh * (0.24 + i * 0.12);
+        shapes.push(rc(bx + bw * xf, cy, bw * 0.11, h0, '#DC2626', 'none', 0, 6, 0.88));
+      });
+      break;
+    }
+    case 'case-study': {
+      // 3x3 field grid spotlighting one highlighted hero subject center tile
+      const cell = u * 0.24;
+      const g = cell * 0.24;
+      const sx = cx - (cell * 3 + g * 2) * 0.5;
+      const sy = cy - (cell * 3 + g * 2) * 0.5;
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 3; col++) {
+          const hit = r === 1 && col === 1;
+          shapes.push(rc(sx + col * (cell + g), sy + r * (cell + g), cell, cell, hit ? gold : pal.surfaceBg, hit ? gold : pal.secondary, 2, 8, hit ? 1 : 0.35));
+        }
+      }
+      break;
+    }
+    case 'profile': {
+      // Shield monogram emblem with geometric star/crown inside
+      const r = u * 0.34;
+      shapes.push(`<path d="M${(cx - r).toFixed(1)} ${(cy - r * 0.8).toFixed(1)} L${(cx + r).toFixed(1)} ${(cy - r * 0.8).toFixed(1)} L${(cx + r).toFixed(1)} ${(cy + r * 0.12).toFixed(1)} Q${cx.toFixed(1)} ${(cy + r * 1.05).toFixed(1)} ${(cx - r).toFixed(1)} ${(cy + r * 0.12).toFixed(1)} Z" fill="${esc(pal.accent)}" fill-opacity="0.92" stroke="${esc(gold)}" stroke-width="2.5"/>`);
+      shapes.push(cr(cx, cy - r * 0.12, r * 0.32, gold, 'none', 0, 0.96));
+      break;
+    }
+    case 'quote': {
+      // Framed museum plaque with twin top & bottom brass quotation rules
+      const w0 = bw * 0.72;
+      const h0 = bh * 0.72;
+      shapes.push(rc(cx - w0 * 0.5, cy - h0 * 0.5, w0, h0, 'none', gold, 2.5, 10, 0.78));
+      shapes.push(gl('“', cx - w0 * 0.28, cy + u * 0.08, u * 0.6, gold, 0.96, true));
+      shapes.push(ln(cx - w0 * 0.1, cy - 8 * s, cx + w0 * 0.32, cy - 8 * s, '#FFFFFF', 5 * s, 0.85));
+      shapes.push(ln(cx - w0 * 0.1, cy + 16 * s, cx + w0 * 0.22, cy + 16 * s, pal.accent, 5 * s, 0.95));
+      break;
+    }
+    case 'counterpoint': {
+      // Broad consensus arc challenged sharply by penetrating accent wedge
+      shapes.push(rc(bx + bw * 0.12, cy - bh * 0.26, bw * 0.36, bh * 0.52, pal.secondary, 'none', 0, 12, 0.45));
+      shapes.push(pg([[bx + bw * 0.86, cy - bh * 0.3], [bx + bw * 0.86, cy + bh * 0.3], [bx + bw * 0.36, cy]], pal.accent, gold, 2.5, 0.96));
+      break;
+    }
+    case 'deep-dive': {
+      // Telescoping descending square arch layers plunging downward cleanly
+      [0, 1, 2, 3].forEach((i) => {
+        const w0 = bw * (0.8 - i * 0.16);
+        const h0 = bh * 0.16;
+        shapes.push(rc(cx - w0 * 0.5, by + bh * (0.14 + i * 0.2), w0, h0, pal.accent, 'none', 0, 10, 0.32 + i * 0.22));
+      });
+      break;
+    }
+    case 'policy-primer': {
+      // Classical civic rotunda dome arch spanning 4 vertical rule columns
+      const cw = bw * 0.72;
+      const fx = cx - cw * 0.5;
+      shapes.push(`<path d="M${fx.toFixed(1)} ${(by + bh * 0.38).toFixed(1)} A${(cw * 0.5).toFixed(1)} ${(bh * 0.28).toFixed(1)} 0 0 1 ${(fx + cw).toFixed(1)} ${(by + bh * 0.38).toFixed(1)} Z" fill="${esc(gold)}" fill-opacity="0.88"/>`);
+      [0.1, 0.34, 0.58, 0.82].forEach((xf) => {
+        shapes.push(rc(fx + cw * xf, by + bh * 0.42, cw * 0.09, bh * 0.36, pal.accent, 'none', 0, 4, 0.92));
+      });
+      shapes.push(rc(fx, by + bh * 0.8, cw, 14 * s, pal.secondary, 'none', 0, 5, 0.9));
+      break;
+    }
+    case 'budget-breakdown': {
+      // Thick-ring multi-tranche treasury allocation wheel
+      const r = u * 0.36;
+      const circ = 2 * Math.PI * r;
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${(r * 0.42).toFixed(1)}" stroke-dasharray="${(circ * 0.44).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="${(r * 0.42).toFixed(1)}" stroke-dasharray="${(circ * 0.28).toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-circ * 0.45).toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(gold)}" stroke-width="${(r * 0.42).toFixed(1)}" stroke-dasharray="${(circ * 0.24).toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-circ * 0.74).toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      break;
+    }
+    case 'cost-of-x': {
+      // Iceberg sticker price above vs 3 stacked hidden-cost blocks below dashed waterline
+      const wLine = by + bh * 0.42;
+      shapes.push(rc(cx - bw * 0.16, by + bh * 0.14, bw * 0.32, bh * 0.22, gold, 'none', 0, 8, 0.96));
+      shapes.push(ln(bx + bw * 0.1, wLine, bx + bw * 0.9, wLine, pal.secondary, 2.5 * s, 0.75, '7 5'));
+      [0.48, 0.68].forEach((yf, i) => {
+        const w0 = bw * (0.56 + i * 0.14);
+        shapes.push(rc(cx - w0 * 0.5, by + bh * yf, w0, bh * 0.15, pal.accent, 'none', 0, 8, 0.72 + i * 0.2));
+      });
+      break;
+    }
+    case 'checklist': {
+      // 2x2 rounded verification stamp squares (3 checked bright + 1 pending outline)
+      const sz = u * 0.34;
+      const g = 14 * s;
+      const sx = cx - (sz * 2 + g) * 0.5;
+      const sy = cy - (sz * 2 + g) * 0.5;
+      [0, 1, 2, 3].forEach((i) => {
+        const px = sx + (i % 2) * (sz + g);
+        const py = sy + Math.floor(i / 2) * (sz + g);
+        const done = i < 3;
+        shapes.push(rc(px, py, sz, sz, done ? pal.accent : 'none', done ? pal.accent : pal.secondary, 3, 12, done ? 0.94 : 0.85));
+        if (done) {
+          shapes.push(pl([[px + sz * 0.28, py + sz * 0.52], [px + sz * 0.44, py + sz * 0.68], [px + sz * 0.74, py + sz * 0.32]], '#FFFFFF', 4.5 * s, 0.98));
+        }
+      });
+      break;
+    }
+    case 'map': {
+      // Regional hexagonal tessellation grid highlighting active cluster
+      const hr = u * 0.15;
+      const centers = [
+        [cx - hr * 1.8, cy],
+        [cx, cy - hr * 1.05],
+        [cx, cy + hr * 1.05],
+        [cx + hr * 1.8, cy],
+      ];
+      centers.forEach(([hx, hy], idx) => {
+        const pts: Array<[number, number]> = [];
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i;
+          pts.push([hx + Math.cos(a) * hr, hy + Math.sin(a) * hr]);
+        }
+        shapes.push(pg(pts, idx === 1 ? pal.accent : idx === 3 ? gold : pal.secondary, '#FFFFFF', 2, idx === 1 ? 0.98 : 0.42));
+      });
+      break;
+    }
+    case 'quiz': {
+      // High-contrast segmented arcade wheel surrounding central '?' disk
+      const r = u * 0.38;
+      const circ = 2 * Math.PI * r;
+      [0, 1, 2, 3].forEach((i) => {
+        const col = i === 0 ? gold : i % 2 === 1 ? pal.accent : pal.secondary;
+        shapes.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(col)}" stroke-width="${(16 * s).toFixed(1)}" stroke-dasharray="${(circ * 0.21).toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-circ * i * 0.25).toFixed(1)}" transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`);
+      });
+      shapes.push(cr(cx, cy, r * 0.46, pal.accent, 'none', 0, 0.95));
+      shapes.push(gl('?', cx, cy + r * 0.18, r * 0.56, '#FFFFFF', 0.98));
+      break;
+    }
+    default: {
+      shapes.push(cr(cx, cy, u * 0.34, 'none', gold, 3, 0.8));
+      shapes.push(cr(cx, cy, u * 0.18, pal.accent, 'none', 0, 0.95));
+      break;
+    }
+  }
+  return shapes;
+}
+
+function renderBlueprintKeywordArt(slug: string, c: ArtCtx): string[] {
+  const { cx, cy, bw, bh, bx, by, u, s, pal, gold, rc, cr, ln, gl, pg, pl } = c;
+  const shapes: string[] = [];
+  switch (slug) {
+    case 'explainer': {
+      // 3 interlocking structural concept nodes with orthogonal callout rules
+      [0, 1, 2].forEach((i) => {
+        const rx = bx + bw * (0.08 + i * 0.3);
+        const ry = by + bh * (i === 1 ? 0.2 : 0.48);
+        shapes.push(rc(rx, ry, bw * 0.24, bh * 0.32, i === 1 ? pal.accent : pal.surfaceBg, pal.accent, 2.2, 10, 0.95));
+        if (i < 2) {
+          shapes.push(ln(rx + bw * 0.24, ry + bh * 0.16, rx + bw * 0.3, by + bh * (i === 0 ? 0.36 : 0.64), pal.secondary, 3 * s, 0.85));
+        }
+      });
+      break;
+    }
+    case 'what-is-this': {
+      // Venn boundary plate separating What It Is (solid circle) vs Adjacent Noise (dashed circle)
+      const r = u * 0.32;
+      shapes.push(cr(cx - r * 0.48, cy, r, pal.accent, pal.accent, 2.5, 0.22));
+      shapes.push(cr(cx - r * 0.48, cy, r * 0.52, pal.accent, 'none', 0, 0.92));
+      shapes.push(`<circle cx="${(cx + r * 0.52).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="2.5" stroke-dasharray="8 6"/>`);
+      break;
+    }
+    case 'how-it-works': {
+      // Orthogonal 2x2 routed circuit nodes connected by crisp PCB traces
+      const cw = bw * 0.24;
+      const ch = bh * 0.26;
+      const pts: Array<[number, number]> = [
+        [bx + bw * 0.14, by + bh * 0.18],
+        [bx + bw * 0.62, by + bh * 0.18],
+        [bx + bw * 0.62, by + bh * 0.56],
+        [bx + bw * 0.14, by + bh * 0.56],
+      ];
+      shapes.push(pl([[pts[0][0] + cw, pts[0][1] + ch * 0.5], [pts[1][0], pts[1][1] + ch * 0.5], [pts[1][0] + cw * 0.5, pts[1][1] + ch], [pts[2][0] + cw * 0.5, pts[2][1]], [pts[3][0] + cw, pts[3][1] + ch * 0.5]], pal.accent, 3.5 * s, 0.85));
+      pts.forEach(([px, py], i) => {
+        shapes.push(rc(px, py, cw, ch, i === 2 ? pal.accent : pal.surfaceBg, pal.secondary, 2, 8, 0.96));
+      });
+      break;
+    }
+    case 'simplified': {
+      // Arch bridge linking dense lattice box left to single pure orb right
+      shapes.push(rc(bx + bw * 0.08, cy - 26 * s, bw * 0.26, 52 * s, pal.surfaceBg, pal.muted, 2, 8, 0.9));
+      shapes.push(`<path d="M${(bx + bw * 0.34).toFixed(1)} ${cy.toFixed(1)} Q${cx.toFixed(1)} ${(by + bh * 0.14).toFixed(1)} ${(bx + bw * 0.78).toFixed(1)} ${cy.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${(4.5 * s).toFixed(1)}"/>`);
+      shapes.push(cr(bx + bw * 0.82, cy, 22 * s, pal.accent, 'none', 0, 0.96));
+      break;
+    }
+    case 'knowledge': {
+      // Architectural 3-pillar foundation holding unified keystone arch above
+      shapes.push(rc(bx + bw * 0.14, by + bh * 0.16, bw * 0.72, 24 * s, gold, 'none', 0, 8, 0.92));
+      [0.18, 0.44, 0.7].forEach((xf, i) => {
+        shapes.push(rc(bx + bw * xf, by + bh * 0.34, bw * 0.12, bh * 0.44, i === 1 ? pal.accent : pal.surfaceBg, pal.secondary, 2, 6, 0.95));
+      });
+      shapes.push(rc(bx + bw * 0.12, by + bh * 0.8, bw * 0.76, 12 * s, pal.secondary, 'none', 0, 4, 0.88));
+      break;
+    }
+    case 'glossary': {
+      // Cross-reference taxonomy tree branching from 1 parent headword node to 3 terms
+      const lx = bx + bw * 0.14;
+      [0.24, 0.5, 0.76].forEach((yf, i) => {
+        const ty = by + bh * yf;
+        shapes.push(ln(lx + 42 * s, cy, bx + bw * 0.54, ty, pal.secondary, 2.5 * s, 0.75));
+        shapes.push(rc(bx + bw * 0.54, ty - 14 * s, bw * 0.34, 28 * s, pal.surfaceBg, i === 0 ? pal.accent : pal.surfaceBorder, 2, 8, 0.95));
+      });
+      shapes.push(rc(lx - 14 * s, cy - 22 * s, 68 * s, 44 * s, pal.accent, 'none', 0, 10, 0.96));
+      break;
+    }
+    case 'faq': {
+      // '?' origin diamond branching right to 3 clean resolved checklist dots
+      const lx = bx + bw * 0.2;
+      [0.24, 0.5, 0.76].forEach((yf) => {
+        const ty = by + bh * yf;
+        shapes.push(ln(lx + 24 * s, cy, bx + bw * 0.54, ty, pal.accent, 2.5 * s, 0.7));
+        shapes.push(rc(bx + bw * 0.54, ty - 12 * s, bw * 0.34, 24 * s, pal.surfaceBg, pal.secondary, 2, 10, 0.95));
+      });
+      shapes.push(cr(lx, cy, 24 * s, pal.accent, 'none', 0, 0.96));
+      shapes.push(gl('?', lx, cy + 10 * s, 26 * s, '#FFFFFF', 0.98));
+      break;
+    }
+    case 'cheat-sheet': {
+      // Perforated 3x2 index pegboard matrix with top punch holes
+      const cols = 3;
+      const rows = 2;
+      const cw = (bw * 0.8 - 20 * s) / cols;
+      const ch = (bh * 0.72 - 12 * s) / rows;
+      const sx = bx + bw * 0.1;
+      const sy = by + bh * 0.18;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const hit = r === 0 && col === 0;
+          shapes.push(rc(sx + col * (cw + 10 * s), sy + r * (ch + 12 * s), cw, ch, hit ? pal.accent : pal.surfaceBg, pal.surfaceBorder, 1.8, 10, 0.95));
+        }
+      }
+      break;
+    }
+    case 'data': {
+      // Precision XY quadrant axis with proportional scatter bubbles
+      const axX = bx + bw * 0.16;
+      const axY = by + bh * 0.82;
+      shapes.push(ln(axX, by + bh * 0.14, axX, axY, pal.inkStrong, 2.5, 0.6));
+      shapes.push(ln(axX, axY, bx + bw * 0.88, axY, pal.inkStrong, 2.5, 0.6));
+      [
+        [0.32, 0.64, 12, pal.secondary],
+        [0.48, 0.44, 16, pal.accent],
+        [0.64, 0.56, 10, gold],
+        [0.78, 0.28, 22, pal.accent],
+      ].forEach(([xf, yf, rad, col]) => {
+        shapes.push(cr(bx + bw * Number(xf), by + bh * Number(yf), Number(rad) * s, String(col), pal.surfaceBg, 2, 0.9));
+      });
+      break;
+    }
+    case 'statistics': {
+      // Grouped survey dot-plot rows (4 horizontal metric rows with bead ratings)
+      [0.24, 0.42, 0.6, 0.78].forEach((yf, r) => {
+        const py = by + bh * yf;
+        shapes.push(ln(bx + bw * 0.12, py, bx + bw * 0.88, py, pal.hairline, 2, 0.7));
+        const active = 5 - (r % 3);
+        for (let i = 0; i < 6; i++) {
+          shapes.push(cr(bx + bw * (0.22 + i * 0.11), py, 8 * s, i < active ? (r === 0 ? pal.accent : pal.secondary) : pal.surfaceBorder, 'none', 0, 0.94));
+        }
+      });
+      break;
+    }
+    case 'analytical': {
+      // Ishikawa causal bone diagram converging rightward to outcome octagon
+      const spineX1 = bx + bw * 0.1;
+      const spineX2 = bx + bw * 0.74;
+      shapes.push(ln(spineX1, cy, spineX2, cy, pal.accent, 4 * s, 0.9));
+      [0.26, 0.5].forEach((xf) => {
+        const sx = bx + bw * xf;
+        shapes.push(ln(sx - 28 * s, by + bh * 0.2, sx, cy, pal.secondary, 3 * s, 0.85));
+        shapes.push(ln(sx - 28 * s, by + bh * 0.8, sx, cy, gold, 3 * s, 0.85));
+      });
+      shapes.push(rc(spineX2, cy - 22 * s, 44 * s, 44 * s, pal.accent, 'none', 0, 10, 0.96));
+      break;
+    }
+    case 'facts': {
+      // Indexed numbered claim rows each anchored with verified shield dot
+      [0.24, 0.5, 0.76].forEach((yf) => {
+        const py = by + bh * yf;
+        shapes.push(rc(bx + bw * 0.1, py - 14 * s, bw * 0.8, 28 * s, pal.surfaceBg, pal.secondary, 1.8, 8, 0.95));
+        shapes.push(cr(bx + bw * 0.18, py, 8 * s, '#059669', 'none', 0, 1));
+        shapes.push(ln(bx + bw * 0.26, py, bx + bw * 0.82, py, pal.ink, 4 * s, 0.45));
+      });
+      break;
+    }
+    case 'myth-vs-fact': {
+      // Filter aperture gate: false circles blocked on left, truth passes straight through center gate
+      shapes.push(ln(cx, by + bh * 0.12, cx, by + bh * 0.36, pal.inkStrong, 4 * s, 0.7));
+      shapes.push(ln(cx, by + bh * 0.64, cx, by + bh * 0.88, pal.inkStrong, 4 * s, 0.7));
+      shapes.push(cr(bx + bw * 0.24, by + bh * 0.26, 12 * s, '#DC2626', 'none', 0, 0.85));
+      shapes.push(ln(bx + bw * 0.18, cy, bx + bw * 0.82, cy, '#059669', 6 * s, 0.96));
+      shapes.push(pl([[bx + bw * 0.74, cy - 12 * s], [bx + bw * 0.84, cy], [bx + bw * 0.74, cy + 12 * s]], '#059669', 6 * s, 0.96));
+      break;
+    }
+    case 'fact-check': {
+      // One highlighted assertion block linked back via dotted trace lines to 3 source squares
+      shapes.push(rc(bx + bw * 0.08, cy - 22 * s, bw * 0.34, 44 * s, pal.accent, 'none', 0, 10, 0.96));
+      [0.24, 0.5, 0.76].forEach((yf) => {
+        const py = by + bh * yf;
+        shapes.push(ln(bx + bw * 0.42, cy, bx + bw * 0.68, py, pal.secondary, 2.5 * s, 0.75, '5 4'));
+        shapes.push(rc(bx + bw * 0.68, py - 12 * s, bw * 0.2, 24 * s, pal.surfaceBg, '#059669', 2, 6, 0.95));
+      });
+      break;
+    }
+    case 'one-number-decoded': {
+      // Precision Fraction / Denominator Specimen: Bold numerator bar over fraction line & 2 split denominator bars
+      shapes.push(rc(bx + bw * 0.22, by + bh * 0.18, bw * 0.56, 30 * s, pal.accent, 'none', 0, 10, 0.96));
+      shapes.push(ln(bx + bw * 0.12, cy, bx + bw * 0.88, cy, pal.inkStrong, 4 * s, 0.85));
+      shapes.push(rc(bx + bw * 0.18, cy + bh * 0.16, bw * 0.3, 24 * s, '#059669', 'none', 0, 8, 0.88));
+      shapes.push(rc(bx + bw * 0.52, cy + bh * 0.16, bw * 0.3, 24 * s, pal.secondary, 'none', 0, 8, 0.88));
+      break;
+    }
+    case 'paradox': {
+      // Symmetrical opposing triangular peaks rising above and falling below flat fulcrum rail
+      shapes.push(ln(bx + bw * 0.1, cy, bx + bw * 0.9, cy, pal.inkStrong, 3, 0.75));
+      shapes.push(pg([[bx + bw * 0.2, cy], [bx + bw * 0.36, by + bh * 0.16], [bx + bw * 0.52, cy]], pal.accent, 'none', 0, 0.92));
+      shapes.push(pg([[bx + bw * 0.48, cy], [bx + bw * 0.64, by + bh * 0.84], [bx + bw * 0.8, cy]], pal.secondary, 'none', 0, 0.92));
+      break;
+    }
+    case 'ranking-top-n': {
+      // Clean 4-slice stepped hierarchy pyramid plate
+      [0.24, 0.44, 0.64, 0.84].forEach((wf, i) => {
+        const py = by + bh * (0.14 + i * 0.19);
+        const rw = bw * 0.78 * wf;
+        shapes.push(rc(cx - rw * 0.5, py, rw, 20 * s, i === 0 ? gold : i === 1 ? pal.accent : pal.secondary, 'none', 0, 8, i < 2 ? 0.96 : 0.72 - i * 0.1));
+      });
+      break;
+    }
+    case 'comparison': {
+      // 3x3 comparative matrix grid highlighting column winners
+      const cw = bw * 0.22;
+      const g = 10 * s;
+      const sx = cx - (cw * 3 + g * 2) * 0.5;
+      [0, 1, 2].forEach((r) => {
+        [0, 1, 2].forEach((col) => {
+          const py = by + bh * (0.18 + r * 0.24);
+          const hit = (r + col) % 2 === 0;
+          shapes.push(rc(sx + col * (cw + g), py, cw, 20 * s, hit ? (col === 0 ? pal.accent : pal.secondary) : pal.surfaceBg, pal.surfaceBorder, 1.5, 6, 0.94));
+        });
+      });
+      break;
+    }
+    case 'timeline': {
+      // Graduated precision ruler rail with 4 vertical inflection ticks and capped marker dot
+      const yR = by + bh * 0.66;
+      shapes.push(ln(bx + bw * 0.1, yR, bx + bw * 0.9, yR, pal.inkStrong, 3 * s, 0.85));
+      [0.2, 0.4, 0.62, 0.84].forEach((xf, idx) => {
+        const tx = bx + bw * xf;
+        const h0 = bh * (0.18 + (idx % 2 === 1 ? 0.26 : 0.12) + (idx === 3 ? 0.14 : 0));
+        shapes.push(ln(tx, yR, tx, yR - h0, idx === 3 ? pal.accent : pal.secondary, 4 * s, 0.92));
+        shapes.push(cr(tx, yR - h0, idx === 3 ? 11 * s : 7 * s, idx === 3 ? gold : pal.accent, pal.surfaceBg, 2, 1));
+      });
+      break;
+    }
+    case 'before-after': {
+      // Diagonal transition frame morphing wireframe corner to solid accent polygon
+      shapes.push(rc(bx + bw * 0.12, by + bh * 0.16, bw * 0.76, bh * 0.68, pal.surfaceBg, pal.surfaceBorder, 2, 14, 0.92));
+      shapes.push(pg([[bx + bw * 0.12, by + bh * 0.84], [bx + bw * 0.88, by + bh * 0.16], [bx + bw * 0.88, by + bh * 0.84]], pal.accent, 'none', 0, 0.9));
+      break;
+    }
+    case 'then-vs-now': {
+      // Twin-axis precision slopegraph showing 3 clean metric trajectories
+      const lx = bx + bw * 0.2;
+      const rx = bx + bw * 0.8;
+      shapes.push(ln(lx, by + bh * 0.14, lx, by + bh * 0.86, pal.hairline, 2.5, 0.9));
+      shapes.push(ln(rx, by + bh * 0.14, rx, by + bh * 0.86, pal.accent, 3, 0.9));
+      [
+        [0.68, 0.22, pal.accent],
+        [0.44, 0.42, gold],
+        [0.26, 0.72, pal.secondary],
+      ].forEach(([y1f, y2f, col]) => {
+        shapes.push(ln(lx, by + bh * Number(y1f), rx, by + bh * Number(y2f), String(col), 4.5 * s, 0.9));
+        shapes.push(cr(lx, by + bh * Number(y1f), 6 * s, String(col), 'none', 0, 1));
+        shapes.push(cr(rx, by + bh * Number(y2f), 8 * s, String(col), '#FFFFFF', 2, 1));
+      });
+      break;
+    }
+    case 'roadmap': {
+      // Dual-track checkpoint gates converging on finish flag banner
+      [0.34, 0.66].forEach((yf, row) => {
+        const py = by + bh * yf;
+        shapes.push(ln(bx + bw * 0.12, py, bx + bw * 0.86, py, row === 0 ? pal.accent : pal.secondary, 3.5 * s, 0.85));
+        [0.24, 0.52, 0.8].forEach((xf, idx) => {
+          shapes.push(cr(bx + bw * xf, py, idx === 2 ? 11 * s : 8 * s, idx === 2 ? gold : pal.surfaceBg, row === 0 ? pal.accent : pal.secondary, 3, 1));
+        });
+      });
+      break;
+    }
+    case 'state-of-play': {
+      // Quad-sector diagnostic dial with highlighted live active quadrant
+      const r = u * 0.36;
+      shapes.push(cr(cx, cy, r, pal.surfaceBg, pal.surfaceBorder, 2.2, 0.95));
+      shapes.push(`<path d="M${cx.toFixed(1)} ${cy.toFixed(1)} L${cx.toFixed(1)} ${(cy - r).toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(cx + r).toFixed(1)} ${cy.toFixed(1)} Z" fill="${esc(pal.accent)}" fill-opacity="0.92"/>`);
+      shapes.push(ln(cx - r, cy, cx + r, cy, pal.hairline, 1.8, 0.9));
+      shapes.push(ln(cx, cy - r, cx, cy + r, pal.hairline, 1.8, 0.9));
+      break;
+    }
+    case 'insights': {
+      // 3-domino causal step chain reaction (Order 1 -> 2 -> 3)
+      [0, 1, 2].forEach((i) => {
+        const rx = bx + bw * (0.14 + i * 0.28);
+        const rw = bw * 0.16;
+        shapes.push(rc(rx, by + bh * (0.28 - i * 0.06), rw, bh * (0.48 + i * 0.08), i === 2 ? pal.accent : i === 1 ? pal.secondary : pal.surfaceBg, pal.accent, 2, 10, 0.95));
+      });
+      break;
+    }
+    case 'why-it-matters': {
+      // Dual expanding beam arcs linking origin block to daily horizon strip
+      shapes.push(pg([[bx + bw * 0.14, cy], [bx + bw * 0.84, by + bh * 0.18], [bx + bw * 0.84, by + bh * 0.82]], pal.accent, 'none', 0, 0.18));
+      shapes.push(cr(bx + bw * 0.14, cy, 16 * s, pal.accent, 'none', 0, 0.96));
+      [0.24, 0.5, 0.76].forEach((yf) => {
+        shapes.push(cr(bx + bw * 0.84, by + bh * yf, 9 * s, gold, 'none', 0, 0.95));
+      });
+      break;
+    }
+    case 'winners-losers': {
+      // Opposing bold green UP triangle & crimson DOWN wedge
+      shapes.push(pg([[cx - bw * 0.22, by + bh * 0.18], [cx - bw * 0.04, by + bh * 0.74], [cx - bw * 0.4, by + bh * 0.74]], '#059669', 'none', 0, 0.9));
+      shapes.push(pg([[cx + bw * 0.04, by + bh * 0.26], [cx + bw * 0.4, by + bh * 0.26], [cx + bw * 0.22, by + bh * 0.82]], '#DC2626', 'none', 0, 0.82));
+      break;
+    }
+    case 'case-study': {
+      // Architectural corner caliper extracting 1 focal specimen block cleanly out of roster
+      shapes.push(rc(bx + bw * 0.14, by + bh * 0.16, bw * 0.72, bh * 0.68, pal.surfaceBg, pal.surfaceBorder, 2, 12, 0.9));
+      const sw = bw * 0.36;
+      const sh = bh * 0.34;
+      shapes.push(rc(cx - sw * 0.5, cy - sh * 0.5, sw, sh, pal.accent, 'none', 0, 10, 0.96));
+      shapes.push(rc(cx - sw * 0.5 + 12 * s, cy - 4 * s, sw - 24 * s, 8 * s, '#FFFFFF', 'none', 0, 4, 0.9));
+      break;
+    }
+    case 'profile': {
+      // Executive org-chart hierarchy: apex seal branching cleanly to 3 pillar nodes
+      shapes.push(rc(cx - bw * 0.14, by + bh * 0.14, bw * 0.28, 28 * s, pal.accent, 'none', 0, 8, 0.96));
+      [0.2, 0.5, 0.8].forEach((xf, i) => {
+        const px = bx + bw * xf;
+        shapes.push(ln(cx, by + bh * 0.28, px, by + bh * 0.6, pal.secondary, 2.5 * s, 0.8));
+        shapes.push(rc(px - bw * 0.11, by + bh * 0.6, bw * 0.22, bh * 0.24, pal.surfaceBg, i === 1 ? pal.accent : pal.secondary, 2, 8, 0.95));
+      });
+      break;
+    }
+    case 'quote': {
+      // Bold primary quotation slab anchored by official circular attribution seal underneath
+      shapes.push(rc(bx + bw * 0.1, by + bh * 0.16, bw * 0.8, bh * 0.44, pal.surfaceBg, pal.accent, 2.2, 12, 0.96));
+      shapes.push(ln(bx + bw * 0.18, by + bh * 0.32, bx + bw * 0.82, by + bh * 0.32, pal.inkStrong, 5 * s, 0.7));
+      shapes.push(ln(bx + bw * 0.18, by + bh * 0.46, bx + bw * 0.64, by + bh * 0.46, pal.ink, 4 * s, 0.35));
+      shapes.push(cr(bx + bw * 0.2, by + bh * 0.76, 16 * s, gold, 'none', 0, 0.95));
+      shapes.push(ln(bx + bw * 0.28, by + bh * 0.76, bx + bw * 0.68, by + bh * 0.76, pal.accent, 4 * s, 0.85));
+      break;
+    }
+    case 'counterpoint': {
+      // Straight flat consensus trajectory interrupted by sharply diverging rebuttal fork
+      shapes.push(ln(bx + bw * 0.1, by + bh * 0.72, bx + bw * 0.88, by + bh * 0.72, pal.muted, 4 * s, 0.65, '8 6'));
+      shapes.push(pl([[bx + bw * 0.1, by + bh * 0.72], [cx, by + bh * 0.72], [bx + bw * 0.86, by + bh * 0.2]], pal.accent, 6 * s, 0.96));
+      shapes.push(cr(bx + bw * 0.86, by + bh * 0.2, 10 * s, gold, 'none', 0, 1));
+      break;
+    }
+    case 'deep-dive': {
+      // Cross-section strata blocks sliced diagonally by clear fault axis
+      [0.18, 0.4, 0.62].forEach((yf, i) => {
+        shapes.push(rc(bx + bw * 0.12, by + bh * yf, bw * 0.76, 20 * s, i === 2 ? pal.accent : i === 1 ? pal.secondary : pal.surfaceBg, pal.surfaceBorder, 1.5, 6, 0.9));
+      });
+      shapes.push(ln(bx + bw * 0.36, by + bh * 0.12, bx + bw * 0.64, by + bh * 0.88, gold, 4.5 * s, 0.95));
+      break;
+    }
+    case 'policy-primer': {
+      // Three-pillar statutory gate frame (Scope | Eligibility | Process)
+      [0, 1, 2].forEach((i) => {
+        const rx = bx + bw * (0.1 + i * 0.28);
+        shapes.push(rc(rx, by + bh * 0.24, bw * 0.24, bh * 0.58, i === 1 ? pal.accent : pal.surfaceBg, pal.accent, 2, 10, 0.95));
+        shapes.push(rc(rx + 12 * s, by + bh * 0.34, bw * 0.24 - 24 * s, 10 * s, i === 1 ? '#FFFFFF' : gold, 'none', 0, 5, 0.9));
+      });
+      shapes.push(ln(bx + bw * 0.1, by + bh * 0.14, bx + bw * 0.9, by + bh * 0.14, pal.inkStrong, 4 * s, 0.7));
+      break;
+    }
+    case 'budget-breakdown': {
+      // Stepped Sankey fiscal allocation split: 1 left trunk fanning out to 3 distinct right allocations
+      shapes.push(rc(bx + bw * 0.08, by + bh * 0.28, bw * 0.2, bh * 0.44, pal.accent, 'none', 0, 10, 0.95));
+      [0.24, 0.5, 0.76].forEach((yf, i) => {
+        const ty = by + bh * yf;
+        shapes.push(ln(bx + bw * 0.28, cy, bx + bw * 0.58, ty, i === 0 ? pal.accent : i === 1 ? pal.secondary : gold, (6 - i) * s, 0.88));
+        shapes.push(rc(bx + bw * 0.58, ty - 14 * s, bw * (0.3 - i * 0.04), 28 * s, i === 0 ? pal.accent : i === 1 ? pal.secondary : gold, 'none', 0, 8, 0.94));
+      });
+      break;
+    }
+    case 'cost-of-x': {
+      // Unit economics compound cost stack (Base + Overhead + Hidden = Headline Price)
+      const cols = [pal.secondary, gold, pal.accent];
+      [0.54, 0.36, 0.18].forEach((yf, i) => {
+        shapes.push(rc(bx + bw * 0.16, by + bh * yf, bw * 0.34, 22 * s, cols[i], 'none', 0, 6, 0.92));
+      });
+      shapes.push(ln(bx + bw * 0.54, cy, bx + bw * 0.62, cy, pal.inkStrong, 4 * s, 0.8));
+      shapes.push(rc(bx + bw * 0.66, by + bh * 0.18, bw * 0.22, bh * 0.64, pal.accent, 'none', 0, 10, 0.96));
+      break;
+    }
+    case 'checklist': {
+      // Vertical verification spine with branching horizontal audit sign-off bars
+      const vx = bx + bw * 0.2;
+      shapes.push(ln(vx, by + bh * 0.16, vx, by + bh * 0.84, pal.secondary, 3.5 * s, 0.85));
+      [0.24, 0.5, 0.76].forEach((yf, i) => {
+        const py = by + bh * yf;
+        shapes.push(cr(vx, py, 11 * s, i < 2 ? '#059669' : pal.surfaceBg, pal.secondary, 2.5, 1));
+        shapes.push(rc(vx + 22 * s, py - 12 * s, bw * (0.64 - i * 0.1), 24 * s, pal.surfaceBg, pal.surfaceBorder, 1.8, 8, 0.95));
+      });
+      break;
+    }
+    case 'map': {
+      // Survey sector N/E/S/W compass cross linking 3 spatial hub beacons
+      shapes.push(ln(cx, by + bh * 0.12, cx, by + bh * 0.88, pal.hairline, 2, 0.85));
+      shapes.push(ln(bx + bw * 0.12, cy, bx + bw * 0.88, cy, pal.hairline, 2, 0.85));
+      const p1: [number, number] = [bx + bw * 0.28, by + bh * 0.34];
+      const p2: [number, number] = [bx + bw * 0.66, by + bh * 0.28];
+      const p3: [number, number] = [bx + bw * 0.62, by + bh * 0.68];
+      shapes.push(pl([p1, p2, p3], pal.accent, 3 * s, 0.85, '6 4'));
+      [p1, p2, p3].forEach(([px, py], i) => {
+        shapes.push(cr(px, py, 14 * s, i === 1 ? pal.accent : pal.secondary, 'none', 0, 0.22));
+        shapes.push(cr(px, py, 8 * s, i === 1 ? pal.accent : pal.secondary, '#FFFFFF', 2, 1));
+      });
+      break;
+    }
+    case 'quiz': {
+      // Precision OMR Optical Answer Bubble Sheet Grid (4 rows x 4 bubbles with filled selection)
+      [0.24, 0.42, 0.6, 0.78].forEach((yf, r) => {
+        const py = by + bh * yf;
+        const pick = (r + 1) % 4;
+        for (let c0 = 0; c0 < 4; c0++) {
+          const hit = c0 === pick;
+          shapes.push(cr(bx + bw * (0.24 + c0 * 0.17), py, 11 * s, hit ? pal.accent : pal.surfaceBg, hit ? pal.accent : pal.surfaceBorder, 2.2, 0.96));
+        }
+      });
+      break;
+    }
+    default: {
+      shapes.push(rc(bx + bw * 0.16, by + bh * 0.2, bw * 0.68, bh * 0.6, pal.surfaceBg, pal.accent, 2, 12, 0.95));
+      shapes.push(cr(cx, cy, u * 0.16, pal.accent, 'none', 0, 0.95));
+      break;
+    }
+  }
+  return shapes;
+}
+
 export function renderCoverAbstractArt(opts: {
   slug?: KeywordSlug | string;
   composition: CoverComposition;
+  variant?: CoverArtVariant;
   x: number;
   y: number;
   w: number;
@@ -373,11 +1696,11 @@ export function renderCoverAbstractArt(opts: {
   s: number;
   opacity?: number;
 }): string {
-  const { slug = 'explainer', x, y, w, h, pal, s, opacity = 1 } = opts;
+  const { slug = 'explainer', variant = 'classic', x, y, w, h, pal, s, opacity = 1 } = opts;
   const cx = x + w * 0.5;
   const cy = y + h * 0.5;
-  const bw = Math.min(w * 0.88, 520 * s);
-  const bh = Math.min(h * 0.88, 340 * s);
+  const bw = Math.max(60, Math.min(w * 0.88, 520 * s));
+  const bh = Math.max(60, Math.min(h * 0.88, 340 * s));
   const bx = cx - bw * 0.5;
   const by = cy - bh * 0.5;
   const u = Math.min(bw, bh);
@@ -385,13 +1708,29 @@ export function renderCoverAbstractArt(opts: {
   const shapes: string[] = [];
 
   const rc = (rx: number, ry: number, rw: number, rh: number, fill = pal.surfaceBg, stroke = pal.surfaceBorder, sw = 2, r = 12, op = 1) =>
-    `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${r}" fill="${esc(fill)}" fill-opacity="${op}" stroke="${stroke === 'none' ? 'none' : esc(stroke)}" stroke-width="${stroke === 'none' ? 0 : sw}"/>`;
+    `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${Math.max(1, rw).toFixed(1)}" height="${Math.max(1, rh).toFixed(1)}" rx="${r}" fill="${esc(fill)}" fill-opacity="${op}" stroke="${stroke === 'none' ? 'none' : esc(stroke)}" stroke-width="${stroke === 'none' ? 0 : sw}"/>`;
   const cr = (ccx: number, ccy: number, rad: number, fill = pal.accent, stroke = 'none', sw = 0, op = 1) =>
-    `<circle cx="${ccx.toFixed(1)}" cy="${ccy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${fill === 'none' ? 'none' : esc(fill)}" fill-opacity="${fill === 'none' ? 1 : op}" stroke="${stroke === 'none' ? 'none' : esc(stroke)}" stroke-width="${sw}"/>`;
+    `<circle cx="${ccx.toFixed(1)}" cy="${ccy.toFixed(1)}" r="${Math.max(1, rad).toFixed(1)}" fill="${fill === 'none' ? 'none' : esc(fill)}" fill-opacity="${fill === 'none' ? 1 : op}" stroke="${stroke === 'none' ? 'none' : esc(stroke)}" stroke-width="${sw}"/>`;
   const ln = (x1: number, y1: number, x2: number, y2: number, stroke = pal.accent, sw = 4, op = 1, dash = '') =>
     `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${esc(stroke)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
   const gl = (txtStr: string, tx: number, ty: number, sz: number, fill = pal.accent, op = 1, serif = false) =>
     `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${sz.toFixed(1)}" font-weight="900" fill="${esc(fill)}" fill-opacity="${op}" text-anchor="middle" font-family="${serif ? 'Georgia, serif' : 'Segoe UI, sans-serif'}">${esc(txtStr)}</text>`;
+  const pg = (pts: Array<[number, number]>, fill = pal.accent, stroke = 'none', sw = 0, op = 1) =>
+    `<polygon points="${pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ')}" fill="${fill === 'none' ? 'none' : esc(fill)}" fill-opacity="${op}" stroke="${stroke === 'none' ? 'none' : esc(stroke)}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const pl = (pts: Array<[number, number]>, stroke = pal.accent, sw = 4, op = 1, dash = '') =>
+    `<polyline points="${pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ')}" fill="none" stroke="${esc(stroke)}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+
+  if (variant !== 'classic') {
+    const ctx: ArtCtx = { cx, cy, bw, bh, bx, by, u, s, pal, gold, rc, cr, ln, gl, pg, pl };
+    const altShapes =
+      variant === 'masthead'
+        ? renderMastheadKeywordArt(slug, ctx)
+        : variant === 'monograph'
+        ? renderMonographKeywordArt(slug, ctx)
+        : renderBlueprintKeywordArt(slug, ctx);
+    const out = altShapes.join('');
+    return opacity < 1 ? `<g opacity="${opacity.toFixed(2)}">${out}</g>` : out;
+  }
 
   switch (slug) {
     case 'explainer': {
