@@ -12,6 +12,17 @@ export interface PaletteColorOverrides {
   ink?: string;
 }
 
+export function buildColorQueryString(overrides?: PaletteColorOverrides): string {
+  if (!overrides) return '';
+  const p = new URLSearchParams();
+  if (overrides.canvasBg) p.set('bgColor', overrides.canvasBg);
+  if (overrides.accent) p.set('accent', overrides.accent);
+  if (overrides.secondary) p.set('secondary', overrides.secondary);
+  if (overrides.gold) p.set('gold', overrides.gold);
+  if (overrides.ink) p.set('fontColor', overrides.ink);
+  return p.toString();
+}
+
 export type EditableColorRole = keyof PaletteColorOverrides;
 
 const COLOR_SLOTS: Array<{

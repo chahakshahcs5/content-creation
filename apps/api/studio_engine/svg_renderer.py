@@ -1221,10 +1221,15 @@ def render_infographic_svg(
 
         left_w = usable_w * 0.48
         right_w = usable_w - left_w - gap
+        bento_ink = (
+            pal["inkStrong"]
+            if tokens.get("has_ink_override") and abs(_hex_luma_255(pal["inkStrong"]) - _hex_luma_255(pal["accent"])) >= 42
+            else _contrast_text_on(pal["accent"])
+        )
         parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{left_w:.1f}" height="{top_h:.1f}" rx="16" fill="{_e(pal["accent"])}"/>')
-        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + top_h*0.46:.1f}" font-size="{max(32, 50*s):.1f}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">{_e(hero.get("value",""))}</text>')
+        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + top_h*0.46:.1f}" font-size="{max(32, 50*s):.1f}" font-weight="900" fill="{_e(bento_ink)}" font-family="Segoe UI, sans-serif">{_e(hero.get("value",""))}</text>')
         hl = _wrap(hero.get("label", ""), max(14, int((left_w - 40*s) / (21*s*0.52))), 2)
-        parts.append(_tspans(hl, pad_x + 20*s, cur_y + top_h*0.72, 25*s, max(16, 21*s), "#FFFFFF", weight=600))
+        parts.append(_tspans(hl, pad_x + 20*s, cur_y + top_h*0.72, 25*s, max(16, 21*s), bento_ink, weight=600))
 
         parts.append(f'<rect x="{pad_x + left_w + gap:.1f}" y="{cur_y:.1f}" width="{right_w:.1f}" height="{top_h:.1f}" rx="16" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
         parts.append(_motif_diagram(info.get("visualType", "flow"), pad_x + left_w + gap + 10*s, cur_y + 10*s, right_w - 20*s, top_h - 20*s, pal))

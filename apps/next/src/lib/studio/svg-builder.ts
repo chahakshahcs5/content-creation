@@ -1605,10 +1605,14 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     const leftW = usableW * 0.48;
     const rightW = usableW - leftW - gap;
 
+    const bentoInk =
+      tokens.hasInkOverride && Math.abs(hexLuma255(pal.inkStrong) - hexLuma255(pal.accent)) >= 42
+        ? pal.inkStrong
+        : contrastTextOn(pal.accent);
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.accent)}"/>`);
-    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(30, 46 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(30, 46 * s).toFixed(1)}" font-weight="900" fill="${esc(bentoInk)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
     const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (19 * s * 0.53), 2);
-    parts.push(tspans(hl, padX + 20 * s, curY + topH * 0.72, 23 * s, Math.max(15, 19 * s), '#FFFFFF', 600));
+    parts.push(tspans(hl, padX + 20 * s, curY + topH * 0.72, 23 * s, Math.max(15, 19 * s), bentoInk, 600));
 
     parts.push(`<rect x="${(padX + leftW + gap).toFixed(1)}" y="${curY.toFixed(1)}" width="${rightW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
     parts.push(renderMotifDiagram(info.visualType, padX + leftW + gap + 10 * s, curY + 10 * s, rightW - 20 * s, topH - 20 * s, pal));

@@ -28,6 +28,11 @@ import { fetchStudioTemplates, fetchStudioThemes } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
+import {
+  PaletteSwatchEditor,
+  buildColorQueryString,
+  type PaletteColorOverrides,
+} from '@/components/studio/PaletteSwatchEditor';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -49,7 +54,16 @@ export default function GalleryPage() {
   const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
   const [previewThemeKey, setPreviewThemeKey] = useState<string>('auto');
   const [showControls, setShowControls] = useState(false);
-  const [activeTemplate, setActiveTemplate] = useState<TemplateRecord | null>(null);
+  const [showColorBar, setShowColorBar] = useState(false);
+  const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
+  const [cardColorOverrides, setCardColorOverrides] = useState<
+    Record<string, PaletteColorOverrides>
+  >({});
+  const [activeModalState, setActiveModalState] = useState<{
+    template: TemplateRecord;
+    themeKey: string;
+    colors: PaletteColorOverrides;
+  } | null>(null);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -106,16 +120,27 @@ export default function GalleryPage() {
     return themes.find((t) => t.brand_key === recKey) || themes[0] || BUILTIN_THEMES[0];
   };
 
+  const getMergedColors = (slug: string): PaletteColorOverrides => ({
+    ...globalColors,
+    ...(cardColorOverrides[slug] || {}),
+  });
+
   const renderCardThumbnail = (tpl: TemplateRecord) => {
     const cardTheme = resolveTemplateTheme(tpl);
+    const mergedColors = getMergedColors(tpl.slug);
     const cardTokens = resolveThemeTokens({
       theme: cardTheme,
       hasCustomBgImage: Boolean(cardTheme.slide_bg_url),
+      bgColorOverride: mergedColors.canvasBg || null,
+      accentOverride: mergedColors.accent || null,
+      secondaryOverride: mergedColors.secondary || null,
+      goldOverride: mergedColors.gold || null,
+      inkOverride: mergedColors.ink || null,
       backgroundEnabled: true,
     });
     const payload = buildTopicPayload({
       keywordSlug: tpl.keyword_slug,
-      slideCount: tpl.kind === 'ppt' ? 10 : 10,
+      slideCount: 10,
       includeCover: true,
       variantKey: tpl.variant_key,
     });
@@ -126,6 +151,11 @@ export default function GalleryPage() {
       brandName: cardTheme.brand_name || 'Content Studio',
       brandLogoUrl: cardTheme.logo_url || null,
       polarity: cardTheme.polarity,
+      customBgColor: mergedColors.canvasBg || null,
+      accentOverride: mergedColors.accent || null,
+      secondaryOverride: mergedColors.secondary || null,
+      goldOverride: mergedColors.gold || null,
+      inkOverride: mergedColors.ink || null,
     };
 
     if (tpl.kind === 'infographic') {
@@ -139,6 +169,7 @@ export default function GalleryPage() {
           bgDataUri: cardTheme.slide_bg_url || null,
         }),
         cardTheme,
+        mergedColors,
       };
     }
 
@@ -160,6 +191,7 @@ export default function GalleryPage() {
         totalSlides: 10,
       }),
       cardTheme,
+      mergedColors,
     };
   };
 
@@ -227,7 +259,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Kind Switcher */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10 shrink-0">
               {([
                 { value: 'all', label: 'All' },
                 { value: 'ppt', label: 'PPT Decks (10–20)' },
@@ -250,16 +282,90 @@ export default function GalleryPage() {
                 </button>
               ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowControls((s) => !s)}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Preview Ratio &amp; Theme</span>
-            </button>
           </div>
+
+          {/* Category & Keyword Dropdowns + Color & Ratio controls */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={categoryFilter}
+                aria-label="Filter by category"
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value as 'all' | CategorySlug);
+                  setKeywordFilter('all');
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">All 5 Categories</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={keywordFilter}
+                aria-label="Filter by keyword"
+                onChange={(e) => {
+                  setKeywordFilter(e.target.value as 'all' | KeywordSlug);
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">
+                  {categoryFilter === 'all'
+                    ? `All ${KEYWORDS.length} Keywords`
+                    : `All Keywords (${visibleKeywords.length})`}
+                </option>
+                {visibleKeywords.map((kw) => (
+                  <option key={kw.slug} value={kw.slug}>
+                    {kw.num}. {kw.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowColorBar((c) => !c)}
+                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  showColorBar || Object.values(globalColors).some(Boolean)
+                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
+                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
+                }`}
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>Customize Colors &amp; Font</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowControls((s) => !s)}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Ratio &amp; Theme</span>
+              </button>
+            </div>
+          </div>
+
+          {showColorBar && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
+              <PaletteSwatchEditor
+                basePalette={
+                  (themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0])
+                    .palette
+                }
+                overrides={globalColors}
+                onChange={setGlobalColors}
+                mode="panel"
+                title="Override Infographic & PPT Palette Colors & Font (Synced to Studio)"
+              />
+            </div>
+          )}
 
           {detectedKeyword && search.trim().length > 2 && (
             <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-xs">
@@ -411,7 +517,15 @@ export default function GalleryPage() {
         {/* Template Grid */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {pageItems.map((tpl) => {
-            const { svg: thumbSvg, cardTheme } = renderCardThumbnail(tpl);
+            const { svg: thumbSvg, cardTheme, mergedColors } = renderCardThumbnail(tpl);
+            const colorQs = buildColorQueryString(mergedColors);
+            const openModal = () =>
+              setActiveModalState({
+                template: tpl,
+                themeKey: cardTheme.brand_key,
+                colors: mergedColors,
+              });
+
             return (
               <div
                 key={tpl.slug}
@@ -427,12 +541,12 @@ export default function GalleryPage() {
                   >
                     {tpl.kind === 'ppt' ? 'PPT · 10–20 Slides' : 'Infographic'}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500 dark:text-zinc-400">
-                    {previewAspect.width}×{previewAspect.height}
+                  <span className="text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[140px]">
+                    {cardTheme.name} · {previewAspect.width}×{previewAspect.height}
                   </span>
                 </div>
                 <div
-                  onClick={() => setActiveTemplate(tpl)}
+                  onClick={openModal}
                   className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 cursor-pointer flex items-center justify-center"
                 >
                   <div className={previewAspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
@@ -441,23 +555,43 @@ export default function GalleryPage() {
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-                      <span>{tpl.keyword_name}</span>
-                      <span className="text-slate-400 dark:text-zinc-500">{tpl.variant_key}</span>
+                  <div className="space-y-2">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
+                        <span>{tpl.keyword_name}</span>
+                        <span className="text-slate-400 dark:text-zinc-500">{tpl.variant_key}</span>
+                      </div>
+                      <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug mt-0.5">
+                        {tpl.name}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2 mt-0.5">
+                        {tpl.description}
+                      </p>
                     </div>
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
-                      {tpl.name}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2">
-                      {tpl.description}
-                    </p>
+
+                    {/* Colors Used (like Themes & Covers; click any swatch incl. A Font to customize live) */}
+                    <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
+                        Colors Used
+                      </span>
+                      <PaletteSwatchEditor
+                        basePalette={cardTheme.palette}
+                        overrides={mergedColors}
+                        mode="compact"
+                        onChange={(next) => {
+                          setCardColorOverrides((prev) => ({
+                            ...prev,
+                            [tpl.slug]: next,
+                          }));
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => setActiveTemplate(tpl)}
+                      onClick={openModal}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-200"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -465,7 +599,7 @@ export default function GalleryPage() {
                     </button>
 
                     <Link
-                      href={`/studio?kind=${tpl.kind}&keyword=${tpl.keyword_slug}&variant=${tpl.variant_key}&theme=${cardTheme.brand_key}&aspect=${previewAspect.key}`}
+                      href={`/studio?kind=${tpl.kind}&keyword=${tpl.keyword_slug}&variant=${tpl.variant_key}&theme=${cardTheme.brand_key}&aspect=${previewAspect.key}${colorQs ? `&${colorQs}` : ''}`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
                     >
                       <Layers className="w-3.5 h-3.5" />
@@ -505,9 +639,12 @@ export default function GalleryPage() {
       </div>
 
       <TemplatePreviewModal
-        template={activeTemplate}
+        template={activeModalState?.template || null}
         themes={themes}
-        onClose={() => setActiveTemplate(null)}
+        initialThemeKey={activeModalState?.themeKey}
+        initialAspect={previewAspect}
+        initialColorOverrides={activeModalState?.colors}
+        onClose={() => setActiveModalState(null)}
       />
     </>
   );

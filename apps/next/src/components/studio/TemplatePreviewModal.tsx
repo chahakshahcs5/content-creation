@@ -16,6 +16,11 @@ import {
 import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
+import {
+  PaletteSwatchEditor,
+  buildColorQueryString,
+  type PaletteColorOverrides,
+} from './PaletteSwatchEditor';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { buildTopicPayload, BUILTIN_THEMES } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
@@ -30,12 +35,18 @@ import type {
 interface TemplatePreviewModalProps {
   template: TemplateRecord | null;
   themes?: BrandThemeRecord[];
+  initialThemeKey?: string;
+  initialAspect?: AspectSpec;
+  initialColorOverrides?: PaletteColorOverrides;
   onClose: () => void;
 }
 
 export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   template,
   themes = BUILTIN_THEMES,
+  initialThemeKey,
+  initialAspect,
+  initialColorOverrides,
   onClose,
 }) => {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -44,13 +55,18 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   const [selectedThemeKey, setSelectedThemeKey] = useState<string>('warm-parchment');
   const [coverMode, setCoverMode] = useState<CoverMode>('dynamic');
   const [brandingEnabled, setBrandingEnabled] = useState(true);
+  const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
 
   useEffect(() => {
     if (template) {
-      setSelectedThemeKey(template.recommended_themes?.[0] || 'warm-parchment');
+      setSelectedThemeKey(
+        initialThemeKey || template.recommended_themes?.[0] || 'warm-parchment'
+      );
+      if (initialAspect) setAspect(initialAspect);
+      setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
       setSlideIdx(0);
     }
-  }, [template]);
+  }, [template, initialThemeKey, initialAspect, initialColorOverrides]);
 
   const activeTheme = useMemo(
     () => themes.find((t) => t.brand_key === selectedThemeKey) || themes[0] || BUILTIN_THEMES[0],
@@ -68,6 +84,11 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
     const tokens = resolveThemeTokens({
       theme: activeTheme,
       hasCustomBgImage: Boolean(activeTheme.slide_bg_url),
+      bgColorOverride: colorOverrides.canvasBg || null,
+      accentOverride: colorOverrides.accent || null,
+      secondaryOverride: colorOverrides.secondary || null,
+      goldOverride: colorOverrides.gold || null,
+      inkOverride: colorOverrides.ink || null,
       backgroundEnabled: true,
     });
     const branding = {
@@ -77,6 +98,11 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
       brandName: activeTheme.brand_name || 'Content Studio',
       brandLogoUrl: activeTheme.logo_url || null,
       polarity: activeTheme.polarity,
+      customBgColor: colorOverrides.canvasBg || null,
+      accentOverride: colorOverrides.accent || null,
+      secondaryOverride: colorOverrides.secondary || null,
+      goldOverride: colorOverrides.gold || null,
+      inkOverride: colorOverrides.ink || null,
     };
     const rendered =
       template.kind === 'infographic'
@@ -102,7 +128,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             coverBgDataUri: activeTheme.cover_bg_url || activeTheme.slide_bg_url || null,
           });
     return { payload: p, svgs: rendered };
-  }, [template, slideCount, coverMode, activeTheme, aspect, brandingEnabled]);
+  }, [template, slideCount, coverMode, activeTheme, aspect, brandingEnabled, colorOverrides]);
 
   if (!template || !payload) return null;
   const safeIdx = Math.min(slideIdx, Math.max(0, svgs.length - 1));
@@ -112,7 +138,8 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
     template.schema_spec.pptxPublicUrl.startsWith('http')
       ? template.schema_spec.pptxPublicUrl
       : null;
-  const studioHref = `/studio?kind=${template.kind}&keyword=${template.keyword_slug}&variant=${template.variant_key}&theme=${activeTheme.brand_key}&aspect=${aspect.key}`;
+  const colorQs = buildColorQueryString(colorOverrides);
+  const studioHref = `/studio?kind=${template.kind}&keyword=${template.keyword_slug}&variant=${template.variant_key}&theme=${activeTheme.brand_key}&aspect=${aspect.key}${colorQs ? `&${colorQs}` : ''}`;
 
   return createPortal(
     <div
@@ -273,13 +300,16 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                 <Palette className="w-3.5 h-3.5" /> Preview With Any Theme / Background
               </label>
               <div className="flex gap-1.5 overflow-x-auto pb-1">
-                {themes.slice(0, 12).map((th) => {
+                {themes.map((th) => {
                   const active = th.brand_key === activeTheme.brand_key;
                   return (
                     <button
                       key={th.brand_key}
                       type="button"
-                      onClick={() => setSelectedThemeKey(th.brand_key)}
+                      onClick={() => {
+                        setSelectedThemeKey(th.brand_key);
+                        setColorOverrides({});
+                      }}
                       className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold shrink-0 flex items-center gap-1.5 transition-all ${
                         active
                           ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-pink-500/15 dark:text-pink-300'
@@ -295,6 +325,17 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
                   );
                 })}
               </div>
+            </div>
+
+            {/* Active Colors Used & Live Override Editor */}
+            <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10">
+              <PaletteSwatchEditor
+                basePalette={activeTheme.palette}
+                overrides={colorOverrides}
+                onChange={setColorOverrides}
+                mode="panel"
+                title="Colors Used & Font Color (Applies Across PPT / Infographic)"
+              />
             </div>
 
             {/* Export Template */}
