@@ -167,7 +167,7 @@ export default function TemplatesPage() {
           payload,
           aspect: previewAspect,
           tokens: cardTokens,
-          variantKey: tpl.variant_key as 'broadsheet' | 'bento' | 'split',
+          variantKey: tpl.variant_key,
           branding,
           bgDataUri: cardTheme.slide_bg_url || null,
         }),

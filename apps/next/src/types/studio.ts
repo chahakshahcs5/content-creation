@@ -48,7 +48,7 @@ export type TemplateKind = 'ppt' | 'infographic';
 export type ProjectKind = 'ppt' | 'infographic' | 'cover';
 
 export type PptVariantKey = 'editorial-signature' | 'data-visual-grid' | 'executive-brief';
-export type InfographicVariantKey = 'broadsheet' | 'bento' | 'split';
+export type InfographicVariantKey = 'broadsheet' | 'bento' | 'split' | 'dashboard' | 'matrix';
 export type VariantKey = PptVariantKey | InfographicVariantKey;
 
 export type CoverStyleKey =
@@ -62,6 +62,7 @@ export type CoverStyleKey =
   | 'masthead'
   | 'monograph'
   | 'blueprint'
+  | 'dashboard'
   | 'custom';
 export type CoverMode = 'dynamic' | 'custom' | 'none';
 

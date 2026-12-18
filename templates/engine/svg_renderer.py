@@ -973,6 +973,66 @@ def render_cover_svg(
             body_parts.append(f'<line x1="{pad_x + in_pad:.1f}" y1="{bot_meta_y - 26*s:.1f}" x2="{w - pad_x - in_pad:.1f}" y2="{bot_meta_y - 26*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
             body_parts.append(f'<text x="{pad_x + in_pad:.1f}" y="{bot_meta_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
             body_parts.append(f'<text x="{w - pad_x - in_pad:.1f}" y="{bot_meta_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])}</text>')
+    elif cover_style == "dashboard":
+        in_pad = 38 * s
+        card_x = pad_x
+        card_w = usable_w
+        card_y = content_start_y
+        card_h = avail_h - 8 * s
+        gold_col = pal.get("gold", pal["secondary"])
+        body_parts.append(f'<rect x="{card_x:.1f}" y="{card_y:.1f}" width="{card_w:.1f}" height="{card_h:.1f}" rx="22" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+        for di, dot_c in enumerate((pal["accent"], gold_col, pal["secondary"])):
+            body_parts.append(f'<circle cx="{card_x + in_pad + di*16*s:.1f}" cy="{card_y + 26*s:.1f}" r="{5*s:.1f}" fill="{_e(dot_c)}"/>')
+        body_parts.append(f'<text x="{card_x + card_w - in_pad:.1f}" y="{card_y + 30*s:.1f}" text-anchor="end" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.3" font-family="Segoe UI, sans-serif">DATA SHEET · {_e(badge_tag)}</text>')
+        body_parts.append(f'<line x1="{card_x + in_pad:.1f}" y1="{card_y + 44*s:.1f}" x2="{card_x + card_w - in_pad:.1f}" y2="{card_y + 44*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+
+        inner_top = card_y + 58 * s
+        inner_w = card_w - 2 * in_pad
+        text_w = inner_w * 0.5 if is_land else inner_w
+        t_lines, t_sz = _fit_cover_headline(title_text, text_w, (50 if is_land else 60) * s, 34 * s, 4)
+        s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=2)
+        stack_zone_h = card_h * (0.5 if is_land else 0.36)
+        body_parts.append(_render_cover_typography_stack(
+            x=card_x + in_pad, width=text_w, zone_top=inner_top, zone_h=stack_zone_h,
+            v_bias=0.42, align="middle" if (is_centered and not is_land) else "start",
+            kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+            title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+            is_centered=is_centered and not is_land, is_track=is_track, s=s,
+            inks={"kicker": pal["accent"], "pillBg": pal["canvasBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": gold_col},
+        ))
+
+        chips = list((cov.get("metrics") or [])[:3])
+        while len(chips) < 3:
+            chips.append({"value": f"{len(chips)+1}0{len(chips)+1}", "label": payload["keywordName"]})
+        chip_y = inner_top + stack_zone_h + 18 * s
+        chip_h = max(58 * s, min(96 * s, card_h * 0.18))
+        chip_gap = 12 * s
+        chip_w = (inner_w - chip_gap * 2) / 3
+        for i, m in enumerate(chips):
+            cx = card_x + in_pad + i * (chip_w + chip_gap)
+            chip_col = pal["accent"] if i == 0 else (pal["secondary"] if i == 1 else gold_col)
+            body_parts.append(f'<rect x="{cx:.1f}" y="{chip_y:.1f}" width="{chip_w:.1f}" height="{chip_h:.1f}" rx="14" fill="{_e(pal["canvasBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.2"/>')
+            body_parts.append(f'<text x="{cx + 14*s:.1f}" y="{chip_y + chip_h*0.48:.1f}" font-size="{max(19, 27*s):.1f}" font-weight="900" fill="{_e(chip_col)}" font-family="{_font_family("title", tokens)}">{_e(m.get("value", ""))}</text>')
+            lbl = m.get("label", "")
+            lbl = lbl[:21] + "…" if len(lbl) > 22 else lbl
+            body_parts.append(f'<text x="{cx + 14*s:.1f}" y="{chip_y + chip_h*0.78:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(lbl)}</text>')
+
+        chart_y = chip_y + chip_h + 18 * s
+        chart_h = max(40 * s, card_y + card_h - chart_y - 52 * s)
+        if chart_h > 30 * s:
+            bar_n = 7
+            bar_gap = 10 * s
+            bar_w = (inner_w - bar_gap * (bar_n - 1)) / bar_n
+            for i, f in enumerate([0.36, 0.52, 0.44, 0.7, 0.58, 0.86, 0.96]):
+                bh = chart_h * f
+                bx = card_x + in_pad + i * (bar_w + bar_gap)
+                bar_col = pal["accent"] if i >= 5 else (pal["secondary"] if i % 2 == 0 else gold_col)
+                body_parts.append(f'<rect x="{bx:.1f}" y="{chart_y + chart_h - bh:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="{min(6, bar_w/3):.1f}" fill="{_e(bar_col)}" fill-opacity="{0.95 if i >= 5 else 0.55}"/>')
+            body_parts.append(f'<line x1="{card_x + in_pad:.1f}" y1="{chart_y + chart_h:.1f}" x2="{card_x + in_pad + inner_w:.1f}" y2="{chart_y + chart_h:.1f}" stroke="{_e(pal["ink"])}" stroke-opacity="0.35" stroke-width="1.5"/>')
+
+        foot_y = card_y + card_h - 18 * s
+        body_parts.append(f'<text x="{card_x + in_pad:.1f}" y="{foot_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
+        body_parts.append(f'<text x="{card_x + card_w - in_pad:.1f}" y="{foot_y:.1f}" text-anchor="end" font-size="{max(14, 17*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} · {_e(aspect.ratio_text)}</text>')
     elif cover_style == "masthead":
         bar_col = pal["secondary"] if is_clash else pal["accent"]
         on_bar_ink = _contrast_text_on(bar_col)
@@ -1768,6 +1828,97 @@ def render_infographic_svg(
             parts.append(f'<text x="{bx:.1f}" y="{low_y + low_h*0.42:.1f}" font-size="{max(19, 26*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(b.get("display",""))}</text>')
             bl = _wrap(b.get("label", ""), max(12, int((bw - 24*s) / (18*s*0.54))), 2)
             parts.append(_tspans(bl, bx, low_y + low_h*0.68, 21*s, max(14, 18*s), pal["muted"], weight=600))
+    elif variant_key == "dashboard":
+        # KPI tile row + motif panel + pillar rail + metric bar strip
+        top_h = body_h * 0.30
+        mid_h = body_h * 0.42
+        low_h = body_h - top_h - mid_h - gap * 2
+        hero_w = usable_w * 0.40
+        tile_w = (usable_w - hero_w - gap * 2) / 2
+        kpi_ink = (
+            pal["inkStrong"]
+            if tokens.get("has_ink_override") and abs(_hex_luma_255(pal["inkStrong"]) - _hex_luma_255(pal["accent"])) >= 42
+            else _contrast_text_on(pal["accent"])
+        )
+
+        parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{hero_w:.1f}" height="{top_h:.1f}" rx="16" fill="{_e(pal["accent"])}"/>')
+        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + top_h*0.5:.1f}" font-size="{max(30, 46*s):.1f}" font-weight="900" fill="{_e(kpi_ink)}" font-family="{t_font}">{_e(hero.get("value",""))}</text>')
+        dash_hero_label = _wrap(hero.get("label", ""), max(12, int((hero_w - 40*s) / (19*s*0.52))), 2)
+        parts.append(_tspans(dash_hero_label, pad_x + 20*s, cur_y + top_h*0.74, 25*s, max(15, 19*s), kpi_ink, weight=600))
+
+        for idx in range(2):
+            metric = bars[idx] if idx < len(bars) else (pillars[idx] if idx < len(pillars) else None)
+            if not metric:
+                continue
+            tx = pad_x + hero_w + gap + idx * (tile_w + gap)
+            parts.append(_render_styled_card(x=tx, y=cur_y, w=tile_w, h=top_h, rx=16, stroke_color=pal["surfaceBorder"], stroke_width=1.5, accent_bar_color=pal["secondary"] if idx == 0 else pal["gold"], pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{tx + 16*s:.1f}" y="{cur_y + top_h*0.46:.1f}" font-size="{max(22, 32*s):.1f}" font-weight="900" fill="{_e(pal["secondary"] if idx == 0 else pal["gold"])}" font-family="{t_font}">{_e(metric.get("display") or metric.get("title") or "")}</text>')
+            ml = _wrap(metric.get("label") or metric.get("body") or "", max(12, int((tile_w - 32*s) / (17*s*0.52))), 2)
+            parts.append(_tspans(ml, tx + 16*s, cur_y + top_h*0.7, 23*s, max(14, 17*s), pal["body"], weight=600))
+
+        dash_mid_y = cur_y + top_h + gap
+        motif_w = usable_w * 0.52
+        parts.append(_render_styled_card(x=pad_x, y=dash_mid_y, w=motif_w, h=mid_h, rx=16, stroke_color=pal["surfaceBorder"], stroke_width=1.5, pal=pal, tokens=tokens, s=s))
+        parts.append(_motif_diagram(info.get("visualType", "flow"), pad_x + 12*s, dash_mid_y + 12*s, motif_w - 24*s, mid_h - 24*s, pal))
+
+        dash_rx = pad_x + motif_w + gap
+        dash_right_w = usable_w - motif_w - gap
+        dash_row_h = (mid_h - gap) / 2
+        for idx, p in enumerate(pillars[:2]):
+            ry = dash_mid_y + idx * (dash_row_h + gap)
+            parts.append(_render_styled_card(x=dash_rx, y=ry, w=dash_right_w, h=dash_row_h, rx=14, stroke_color=pal["surfaceBorder"], stroke_width=1.5, accent_bar_color=pal["accent"] if idx % 2 == 0 else pal["secondary"], pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{dash_rx + 16*s:.1f}" y="{ry + 32*s:.1f}" font-size="{max(16, 22*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{t_font}">{_e(p.get("title", ""))}</text>')
+            pl = _wrap(p.get("body", ""), max(14, int((dash_right_w - 32*s) / (18*s*0.52))), 2)
+            parts.append(_tspans(pl, dash_rx + 16*s, ry + 60*s, 24*s, max(14, 18*s), pal["body"], weight=500))
+
+        dash_low_y = dash_mid_y + mid_h + gap
+        parts.append(_render_styled_card(x=pad_x, y=dash_low_y, w=usable_w, h=low_h, rx=14, stroke_color=pal["surfaceBorder"], stroke_width=1.5, pal=pal, tokens=tokens, s=s))
+        dash_rows = bars[: 3 if low_h >= 170*s else (2 if low_h >= 100*s else 1)]
+        dash_bar_row_h = low_h / max(1, len(dash_rows))
+        for idx, b in enumerate(dash_rows):
+            by = dash_low_y + idx * dash_bar_row_h + 12*s
+            pct = max(8, min(100, int(b.get("pct", 50))))
+            parts.append(f'<text x="{pad_x + 14*s:.1f}" y="{by + 16*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" font-family="{l_font}">{_e(b.get("label", ""))}</text>')
+            parts.append(f'<text x="{pad_x + usable_w - 14*s:.1f}" y="{by + 16*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" font-family="{t_font}">{_e(b.get("display", ""))}</text>')
+            parts.append(f'<rect x="{pad_x + 14*s:.1f}" y="{by + 24*s:.1f}" width="{usable_w - 28*s:.1f}" height="{max(9, 11*s):.1f}" rx="5" fill="{_e(pal["surfaceBorder"])}"/>')
+            parts.append(f'<rect x="{pad_x + 14*s:.1f}" y="{by + 24*s:.1f}" width="{(usable_w - 28*s) * (pct / 100.0):.1f}" height="{max(9, 11*s):.1f}" rx="5" fill="{_e(pal["accent"] if idx % 2 == 0 else pal["secondary"])}"/>')
+    elif variant_key == "matrix":
+        # Indexed spec matrix: hero band, columned idea table, metric chips
+        hero_h = body_h * 0.16
+        parts.append(_render_styled_card(x=pad_x, y=cur_y, w=usable_w, h=hero_h, rx=14, stroke_color=pal["accent"], stroke_width=2, accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
+        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + hero_h*0.56:.1f}" font-size="{max(24, 34*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{t_font}">{_e(hero.get("value", ""))}</text>')
+        mx_hero = _wrap(hero.get("label", ""), max(18, int((usable_w * 0.6) / (17*s*0.52))), 1)
+        parts.append(_tspans(mx_hero, pad_x + 20*s, cur_y + hero_h*0.82, 22*s, max(13, 16*s), pal["body"], weight=600))
+        parts.append(f'<text x="{w - pad_x - 16*s:.1f}" y="{cur_y + hero_h*0.56:.1f}" text-anchor="end" font-size="{max(13, 17*s):.1f}" font-weight="900" fill="{_e(pal["muted"])}" font-family="{l_font}">INDEX · {len(pillars):02d} ENTRIES</text>')
+
+        table_y = cur_y + hero_h + gap
+        table_h = body_h * 0.5
+        mx_cols = max(2, min(4, len(pillars) or 2))
+        col_w = usable_w / mx_cols
+        for idx, p in enumerate(pillars[:mx_cols]):
+            cx = pad_x + idx * col_w
+            if idx > 0:
+                parts.append(f'<line x1="{cx:.1f}" y1="{table_y:.1f}" x2="{cx:.1f}" y2="{table_y + table_h:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+            parts.append(f'<text x="{cx + 14*s:.1f}" y="{table_y + 32*s:.1f}" font-size="{max(19, 27*s):.1f}" font-weight="900" fill="{_e(pal["accent"] if idx % 2 == 0 else pal["secondary"])}" font-family="{t_font}">{_e(p.get("code") or f"0{idx+1}")}</text>')
+            tl = _wrap(p.get("title", ""), max(10, int((col_w - 28*s) / (17*s*0.52))), 2)
+            parts.append(_tspans(tl, cx + 14*s, table_y + 64*s, 24*s, max(15, 18*s), pal["inkStrong"], weight=800))
+            bl = _wrap(p.get("body", ""), max(10, int((col_w - 28*s) / (16*s*0.52))), 3)
+            parts.append(_tspans(bl, cx + 14*s, table_y + 64*s + len(tl) * 24*s + 12*s, 23*s, max(13, 16*s), pal["body"], weight=500))
+        parts.append(f'<line x1="{pad_x:.1f}" y1="{table_y + table_h:.1f}" x2="{w - pad_x:.1f}" y2="{table_y + table_h:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2" stroke-opacity="0.35"/>')
+
+        chip_y = table_y + table_h + gap
+        chip_h = body_h - hero_h - table_h - gap * 2
+        chip_w = (usable_w - gap) / 2
+        chip_hh = (chip_h - gap) / 2
+        mx_chips = bars[:4] if chip_hh >= 56*s else bars[:2]
+        for idx, b in enumerate(mx_chips):
+            bx = pad_x + (idx % 2) * (chip_w + gap)
+            by = chip_y + (idx // 2) * (chip_hh + gap) if chip_hh >= 56*s else chip_y
+            ch_h = chip_hh if chip_hh >= 56*s else chip_h
+            parts.append(_render_styled_card(x=bx, y=by, w=chip_w, h=ch_h, rx=12, stroke_color=pal["surfaceBorder"], stroke_width=1.5, pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{bx + 14*s:.1f}" y="{by + ch_h*0.5:.1f}" font-size="{max(19, 27*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(b.get("display", ""))}</text>')
+            bl = _wrap(b.get("label", ""), max(10, int((chip_w - 28*s) / (15*s*0.52))), 1)
+            parts.append(_tspans(bl, bx + 14*s, by + ch_h*0.78, 21*s, max(12, 15*s), pal["muted"], weight=600))
     else:
         # Broadsheet or Split responsive layout
         if is_land or variant_key == "split":

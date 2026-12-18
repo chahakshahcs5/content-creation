@@ -28,6 +28,8 @@ INFOGRAPHIC_VARIANTS: List[Dict[str, str]] = [
     {"key": "broadsheet", "name": "Broadsheet Poster", "description": "Editorial masthead with focal diagram, insight column, and verified source strip."},
     {"key": "bento", "name": "Modular Bento Grid", "description": "Structured multi-tile grid displaying key numbers, steps, and takeaways cleanly."},
     {"key": "split", "name": "Split Spotlight", "description": "Two-zone asymmetric visual layout that adapts between vertical and widescreen ratios."},
+    {"key": "dashboard", "name": "KPI Dashboard", "description": "Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip."},
+    {"key": "matrix", "name": "Spec Matrix", "description": "Columned reference matrix indexing every core idea beside key figures for fast scanning."},
 ]
 
 COVER_STYLES: List[Dict[str, str]] = [
@@ -41,6 +43,7 @@ COVER_STYLES: List[Dict[str, str]] = [
     {"key": "masthead", "name": "Editorial Masthead", "description": "Front-page magazine masthead paired with a dedicated keyword-specific feature emblem plate."},
     {"key": "monograph", "name": "Bold Monograph", "description": "High-contrast monograph cover with crisp structural framing and luminous keyword centerpiece."},
     {"key": "blueprint", "name": "Keyword Plate", "description": "Precision exhibition plate with corner registration brackets, spine index, and secondary keyword artwork."},
+    {"key": "dashboard", "name": "Metric Dashboard", "description": "Data-room cover with KPI chips, a mini chart strip, and a clean telemetry header."},
 ]
 
 KEYWORD_COVER_EDITIONS: Dict[str, Dict[str, Dict[str, str]]] = {
@@ -1487,6 +1490,7 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
             "sidebar": f"Editorial left-rail spine {kw['name']} cover pairing a vertical metadata dock with crisp focal art.",
             "journal": f"Broadsheet front-page {kw['name']} cover with ruled masthead, abstract column, and figure box.",
             "badge": f"Modern keynote showcase {kw['name']} cover with centered typography above a framed visual stage.",
+            "dashboard": f"Telemetry-style {kw['name']} cover with KPI chips, mini chart strip, and a data-room header.",
         }
         kw_editions = KEYWORD_COVER_EDITIONS.get(kw["slug"], {})
         for cs in COVER_STYLES:

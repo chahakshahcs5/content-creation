@@ -5566,6 +5566,16 @@
       "key": "split",
       "name": "Split Spotlight",
       "description": "Two-zone asymmetric visual layout that adapts between vertical and widescreen ratios."
+    },
+    {
+      "key": "dashboard",
+      "name": "KPI Dashboard",
+      "description": "Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip."
+    },
+    {
+      "key": "matrix",
+      "name": "Spec Matrix",
+      "description": "Columned reference matrix indexing every core idea beside key figures for fast scanning."
     }
   ],
   "coverStyles": [
@@ -5618,6 +5628,11 @@
       "key": "blueprint",
       "name": "Keyword Plate",
       "description": "Precision exhibition plate with corner registration brackets, spine index, and secondary keyword artwork."
+    },
+    {
+      "key": "dashboard",
+      "name": "Metric Dashboard",
+      "description": "Data-room cover with KPI chips, a mini chart strip, and a clean telemetry header."
     }
   ],
   "keywordCoverEditions": {
@@ -8456,6 +8471,931 @@
         "fontStyle": "editorial-serif",
         "scrimOpacity": 0.1
       }
+    },
+    {
+      "brand_key": "civic-data-room",
+      "name": "Civic Data Room",
+      "description": "Clean public-sector white with emerald signals and cool teal annotations, built for statistics and budget briefings.",
+      "style_family": "civic",
+      "polarity": "light",
+      "recommended_keywords": [
+        "statistics",
+        "budget-breakdown",
+        "policy-primer",
+        "comparison",
+        "data"
+      ],
+      "palette": {
+        "canvasBg": "#F3F7F4",
+        "canvasBgAlt": "#E3EDE7",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#C8D9D0",
+        "ink": "#0E241B",
+        "inkStrong": "#061710",
+        "body": "#294137",
+        "muted": "#5A7167",
+        "accent": "#047857",
+        "secondary": "#B45309",
+        "gold": "#0E7490",
+        "hairline": "rgba(14, 36, 27, 0.14)",
+        "footerBg": "#0E241B",
+        "footerInk": "#ECFDF5"
+      },
+      "theme_config": {
+        "pattern": "swiss-dots",
+        "chromeStyle": "pill-float",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "market-terminal-amber",
+      "name": "Market Terminal Amber",
+      "description": "Trading-desk black with phosphor amber readouts and sky-blue deltas for dense market and metric screens.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "data",
+        "analytical",
+        "state-of-play",
+        "winners-losers",
+        "one-number-decoded"
+      ],
+      "palette": {
+        "canvasBg": "#0A0B0D",
+        "canvasBgAlt": "#121417",
+        "surfaceBg": "#14171B",
+        "surfaceBorder": "rgba(251, 191, 36, 0.28)",
+        "ink": "#F8FAFC",
+        "inkStrong": "#FFFFFF",
+        "body": "#D6DCE4",
+        "muted": "#97A3B0",
+        "accent": "#F59E0B",
+        "secondary": "#38BDF8",
+        "gold": "#FBBF24",
+        "hairline": "rgba(245, 158, 11, 0.25)",
+        "footerBg": "#050607",
+        "footerInk": "#FBBF24"
+      },
+      "theme_config": {
+        "pattern": "terminal-scan",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.4
+      }
+    },
+    {
+      "brand_key": "lab-report-cyan",
+      "name": "Lab Report Cyan",
+      "description": "Clinical specimen sheet with cyan drafting rules and a magenta audit mark for evidence-heavy decks.",
+      "style_family": "blueprint",
+      "polarity": "light",
+      "recommended_keywords": [
+        "statistics",
+        "fact-check",
+        "one-number-decoded",
+        "deep-dive",
+        "analytical"
+      ],
+      "palette": {
+        "canvasBg": "#F5FAFC",
+        "canvasBgAlt": "#E4F1F6",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#C4DDE7",
+        "ink": "#0B2A38",
+        "inkStrong": "#041B26",
+        "body": "#24424F",
+        "muted": "#557483",
+        "accent": "#0E7490",
+        "secondary": "#DB2777",
+        "gold": "#B45309",
+        "hairline": "rgba(11, 42, 56, 0.14)",
+        "footerBg": "#0B2A38",
+        "footerInk": "#ECFEFF"
+      },
+      "theme_config": {
+        "pattern": "blueprint-grid",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "double-frame",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "museum-placard",
+      "name": "Museum Placard",
+      "description": "Gallery-wall linen with rust and ultramarine accents, a quiet frame, and serif captions for knowledge briefs.",
+      "style_family": "editorial",
+      "polarity": "light",
+      "recommended_keywords": [
+        "knowledge",
+        "profile",
+        "quote",
+        "timeline",
+        "glossary"
+      ],
+      "palette": {
+        "canvasBg": "#F7F4EE",
+        "canvasBgAlt": "#ECE6DA",
+        "surfaceBg": "#FFFDF8",
+        "surfaceBorder": "#D8D0C0",
+        "ink": "#1C1A16",
+        "inkStrong": "#0B0A08",
+        "body": "#3A362F",
+        "muted": "#6E675B",
+        "accent": "#9A3412",
+        "secondary": "#1D4ED8",
+        "gold": "#A16207",
+        "hairline": "rgba(28, 26, 22, 0.15)",
+        "footerBg": "#1C1A16",
+        "footerInk": "#F7F4EE"
+      },
+      "theme_config": {
+        "pattern": "editorial-frame",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "field-notes-olive",
+      "name": "Field Notes Olive",
+      "description": "Expedition notebook paper with olive ink, ruled lines, and a rust pencil accent for maps and checklists.",
+      "style_family": "notebook",
+      "polarity": "light",
+      "recommended_keywords": [
+        "map",
+        "checklist",
+        "case-study",
+        "facts",
+        "how-it-works"
+      ],
+      "palette": {
+        "canvasBg": "#F7F5E8",
+        "canvasBgAlt": "#ECE8CF",
+        "surfaceBg": "#FEFDF6",
+        "surfaceBorder": "#D6D2AF",
+        "ink": "#2B2E14",
+        "inkStrong": "#1A1D08",
+        "body": "#424727",
+        "muted": "#6D7350",
+        "accent": "#4D7C0F",
+        "secondary": "#B45309",
+        "gold": "#A16207",
+        "hairline": "rgba(43, 46, 20, 0.16)",
+        "footerBg": "#2B2E14",
+        "footerInk": "#F7F5E8"
+      },
+      "theme_config": {
+        "pattern": "notebook-grid",
+        "chromeStyle": "classic",
+        "cardStyle": "notebook-ruled",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "campus-lecture-hall",
+      "name": "Campus Lecture Hall",
+      "description": "Deep lecture-theatre green with warm chalk highlights and podium serif typography for teaching decks.",
+      "style_family": "civic",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "explainer",
+        "glossary",
+        "faq",
+        "simplified",
+        "what-is-this"
+      ],
+      "palette": {
+        "canvasBg": "#10231D",
+        "canvasBgAlt": "#163128",
+        "surfaceBg": "#18362C",
+        "surfaceBorder": "rgba(167, 243, 208, 0.26)",
+        "ink": "#F0FDF4",
+        "inkStrong": "#FFFFFF",
+        "body": "#CFE9DA",
+        "muted": "#8FB8A5",
+        "accent": "#34D399",
+        "secondary": "#FBBF24",
+        "gold": "#F59E0B",
+        "hairline": "rgba(52, 211, 153, 0.2)",
+        "footerBg": "#07130F",
+        "footerInk": "#A7F3D0"
+      },
+      "theme_config": {
+        "pattern": "soft-arcs",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.38
+      }
+    },
+    {
+      "brand_key": "fintech-ledger-mint",
+      "name": "Fintech Ledger Mint",
+      "description": "Fresh mint ledger surface with crisp emerald totals, cobalt links, and rounded cards for money explainers.",
+      "style_family": "modern",
+      "polarity": "light",
+      "recommended_keywords": [
+        "budget-breakdown",
+        "cost-of-x",
+        "data",
+        "statistics",
+        "roadmap"
+      ],
+      "palette": {
+        "canvasBg": "#F2FBF7",
+        "canvasBgAlt": "#DDF3E8",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#BFE3D2",
+        "ink": "#06281F",
+        "inkStrong": "#021A12",
+        "body": "#1F4538",
+        "muted": "#4E7467",
+        "accent": "#059669",
+        "secondary": "#1D4ED8",
+        "gold": "#D97706",
+        "hairline": "rgba(6, 40, 31, 0.13)",
+        "footerBg": "#06281F",
+        "footerInk": "#ECFDF5"
+      },
+      "theme_config": {
+        "pattern": "iso-diamonds",
+        "chromeStyle": "pill-float",
+        "cardStyle": "rounded",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "newsroom-redline",
+      "name": "Newsroom Redline",
+      "description": "Proof-sheet paper with editor's red marks, ink-black rules, and condensed headlines for verification stories.",
+      "style_family": "editorial",
+      "polarity": "light",
+      "recommended_keywords": [
+        "fact-check",
+        "myth-vs-fact",
+        "counterpoint",
+        "analytical",
+        "insights"
+      ],
+      "palette": {
+        "canvasBg": "#FAF7F2",
+        "canvasBgAlt": "#EFE9E0",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#DAD2C6",
+        "ink": "#16130E",
+        "inkStrong": "#000000",
+        "body": "#322E28",
+        "muted": "#665F55",
+        "accent": "#DC2626",
+        "secondary": "#1F2937",
+        "gold": "#B45309",
+        "hairline": "rgba(22, 19, 14, 0.16)",
+        "footerBg": "#16130E",
+        "footerInk": "#FAF7F2"
+      },
+      "theme_config": {
+        "pattern": "newspaper-columns",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.07
+      }
+    },
+    {
+      "brand_key": "archive-folder-manila",
+      "name": "Archive Folder Manila",
+      "description": "Manila dossier paper with tabbed folder edges, forest stamps, and warm ink for case files and profiles.",
+      "style_family": "notebook",
+      "polarity": "light",
+      "recommended_keywords": [
+        "case-study",
+        "profile",
+        "deep-dive",
+        "policy-primer",
+        "timeline"
+      ],
+      "palette": {
+        "canvasBg": "#F6EFDC",
+        "canvasBgAlt": "#EBDDBB",
+        "surfaceBg": "#FFFBF0",
+        "surfaceBorder": "#D9C79B",
+        "ink": "#2E2410",
+        "inkStrong": "#1C1505",
+        "body": "#4A3D22",
+        "muted": "#78683F",
+        "accent": "#B45309",
+        "secondary": "#166534",
+        "gold": "#A16207",
+        "hairline": "rgba(46, 36, 16, 0.15)",
+        "footerBg": "#2E2410",
+        "footerInk": "#F6EFDC"
+      },
+      "theme_config": {
+        "pattern": "ticket-stub",
+        "chromeStyle": "classic",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "signal-radar-green",
+      "name": "Signal Radar Green",
+      "description": "Operations-room black with radar green sweeps and alert-yellow pips for live state and analysis.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "map",
+        "state-of-play",
+        "insights",
+        "analytical",
+        "why-it-matters"
+      ],
+      "palette": {
+        "canvasBg": "#050D08",
+        "canvasBgAlt": "#0A1810",
+        "surfaceBg": "#0C1E14",
+        "surfaceBorder": "rgba(74, 222, 128, 0.28)",
+        "ink": "#ECFDF5",
+        "inkStrong": "#FFFFFF",
+        "body": "#CBEBD8",
+        "muted": "#86B79C",
+        "accent": "#4ADE80",
+        "secondary": "#FACC15",
+        "gold": "#22D3EE",
+        "hairline": "rgba(74, 222, 128, 0.22)",
+        "footerBg": "#020804",
+        "footerInk": "#86EFAC"
+      },
+      "theme_config": {
+        "pattern": "cyber-grid",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "glass-frost",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.42
+      }
+    },
+    {
+      "brand_key": "journal-ruled-ink",
+      "name": "Journal Ruled Ink",
+      "description": "Crisp ruled notebook white with fountain-pen blue, red margin lines, and a teal seal for long reads.",
+      "style_family": "notebook",
+      "polarity": "light",
+      "recommended_keywords": [
+        "quote",
+        "deep-dive",
+        "faq",
+        "glossary",
+        "knowledge"
+      ],
+      "palette": {
+        "canvasBg": "#F8F9FB",
+        "canvasBgAlt": "#EBEFF5",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#CBD5E1",
+        "ink": "#0F172A",
+        "inkStrong": "#020617",
+        "body": "#273449",
+        "muted": "#566274",
+        "accent": "#1D4ED8",
+        "secondary": "#B91C1C",
+        "gold": "#0F766E",
+        "hairline": "#CBD5E1",
+        "footerBg": "#0F172A",
+        "footerInk": "#F8FAFC"
+      },
+      "theme_config": {
+        "pattern": "notebook-grid",
+        "chromeStyle": "classic",
+        "cardStyle": "notebook-ruled",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "blackboard-formula",
+      "name": "Blackboard Formula",
+      "description": "Chalkboard green with dusty chalk-yellow formulas and coral corrections for mechanisms and paradoxes.",
+      "style_family": "notebook",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "how-it-works",
+        "one-number-decoded",
+        "paradox",
+        "quiz",
+        "comparison"
+      ],
+      "palette": {
+        "canvasBg": "#0E1F1A",
+        "canvasBgAlt": "#142B24",
+        "surfaceBg": "#173329",
+        "surfaceBorder": "rgba(253, 230, 138, 0.24)",
+        "ink": "#F8FAF4",
+        "inkStrong": "#FFFFFF",
+        "body": "#DDEFE2",
+        "muted": "#9BBFA8",
+        "accent": "#FDE68A",
+        "secondary": "#FCA5A5",
+        "gold": "#FCD34D",
+        "hairline": "rgba(253, 230, 138, 0.18)",
+        "footerBg": "#071410",
+        "footerInk": "#FDE68A"
+      },
+      "theme_config": {
+        "pattern": "notebook-grid",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.35
+      }
+    },
+    {
+      "brand_key": "magazine-fashion-mono",
+      "name": "Fashion Magazine Mono",
+      "polarity": "light",
+      "description": "High-fashion black-and-white spread with a crimson flash and oversized condensed headlines for profiles.",
+      "style_family": "editorial",
+      "recommended_keywords": [
+        "profile",
+        "quote",
+        "ranking-top-n",
+        "insights",
+        "why-it-matters"
+      ],
+      "palette": {
+        "canvasBg": "#FAFAF9",
+        "canvasBgAlt": "#EDEDEA",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#D6D3D1",
+        "ink": "#0C0A09",
+        "inkStrong": "#000000",
+        "body": "#292524",
+        "muted": "#57534E",
+        "accent": "#E11D48",
+        "secondary": "#0F172A",
+        "gold": "#A8A29E",
+        "hairline": "rgba(12, 10, 9, 0.16)",
+        "footerBg": "#0C0A09",
+        "footerInk": "#FAFAF9"
+      },
+      "theme_config": {
+        "pattern": "editorial-frame",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "startup-pitch-violet",
+      "name": "Startup Pitch Violet",
+      "description": "Deep pitch-room violet with aurora mesh glow and cyan traction lines for roadmaps and market stories.",
+      "style_family": "modern",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "roadmap",
+        "state-of-play",
+        "why-it-matters",
+        "comparison",
+        "winners-losers"
+      ],
+      "palette": {
+        "canvasBg": "#0D0A1F",
+        "canvasBgAlt": "#171238",
+        "surfaceBg": "#1A1440",
+        "surfaceBorder": "rgba(196, 181, 253, 0.28)",
+        "ink": "#F5F3FF",
+        "inkStrong": "#FFFFFF",
+        "body": "#DDD6FE",
+        "muted": "#A79BD6",
+        "accent": "#8B5CF6",
+        "secondary": "#22D3EE",
+        "gold": "#F472B6",
+        "hairline": "rgba(139, 92, 246, 0.24)",
+        "footerBg": "#060316",
+        "footerInk": "#EDE9FE"
+      },
+      "theme_config": {
+        "pattern": "aurora-mesh",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.4
+      }
+    },
+    {
+      "brand_key": "government-gazette-cream",
+      "name": "Government Gazette Cream",
+      "description": "Official cream gazette with ox-blood rules, forest-green seals, and stately serif hierarchy.",
+      "style_family": "civic",
+      "polarity": "light",
+      "recommended_keywords": [
+        "policy-primer",
+        "budget-breakdown",
+        "facts",
+        "timeline",
+        "state-of-play"
+      ],
+      "palette": {
+        "canvasBg": "#FBF8EF",
+        "canvasBgAlt": "#F1EAD7",
+        "surfaceBg": "#FFFEF8",
+        "surfaceBorder": "#DDD3B8",
+        "ink": "#26221A",
+        "inkStrong": "#12100B",
+        "body": "#3E392D",
+        "muted": "#6E6653",
+        "accent": "#7C2D12",
+        "secondary": "#14532D",
+        "gold": "#92400E",
+        "hairline": "rgba(38, 34, 26, 0.15)",
+        "footerBg": "#26221A",
+        "footerInk": "#FBF8EF"
+      },
+      "theme_config": {
+        "pattern": "masthead-lines",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "podcast-waveform",
+      "name": "Podcast Waveform",
+      "description": "Late-night studio plum with hot-pink waveform energy and sky-blue captions for conversation-led decks.",
+      "style_family": "bold",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "quote",
+        "faq",
+        "glossary",
+        "insights",
+        "profile"
+      ],
+      "palette": {
+        "canvasBg": "#121014",
+        "canvasBgAlt": "#1D1922",
+        "surfaceBg": "#201B27",
+        "surfaceBorder": "rgba(244, 114, 182, 0.28)",
+        "ink": "#FDF2F8",
+        "inkStrong": "#FFFFFF",
+        "body": "#F0D9E7",
+        "muted": "#B79AB0",
+        "accent": "#F472B6",
+        "secondary": "#38BDF8",
+        "gold": "#FACC15",
+        "hairline": "rgba(244, 114, 182, 0.22)",
+        "footerBg": "#09070C",
+        "footerInk": "#F9A8D4"
+      },
+      "theme_config": {
+        "pattern": "kinetic-stripe",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "rounded",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.36
+      }
+    },
+    {
+      "brand_key": "comic-strip-newsprint",
+      "name": "Comic Strip Newsprint",
+      "description": "Sunday-funnies newsprint with bold black outlines, primary pops, and halftone shading for myth-busting.",
+      "style_family": "brutalist",
+      "polarity": "light",
+      "recommended_keywords": [
+        "myth-vs-fact",
+        "before-after",
+        "quiz",
+        "winners-losers",
+        "paradox"
+      ],
+      "palette": {
+        "canvasBg": "#F4F1E8",
+        "canvasBgAlt": "#E8E3D4",
+        "surfaceBg": "#FFFDF5",
+        "surfaceBorder": "#CFC7B2",
+        "ink": "#14120D",
+        "inkStrong": "#000000",
+        "body": "#322E25",
+        "muted": "#6B6557",
+        "accent": "#DC2626",
+        "secondary": "#1D4ED8",
+        "gold": "#FACC15",
+        "hairline": "rgba(20, 18, 13, 0.2)",
+        "footerBg": "#14120D",
+        "footerInk": "#F4F1E8"
+      },
+      "theme_config": {
+        "pattern": "comic-halftone",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "botanical-field-guide",
+      "name": "Botanical Field Guide",
+      "description": "Herbarium paper with moss-green specimens, rust labels, and elegant arches for naturalist knowledge decks.",
+      "style_family": "warm",
+      "polarity": "light",
+      "recommended_keywords": [
+        "knowledge",
+        "map",
+        "timeline",
+        "facts",
+        "glossary"
+      ],
+      "palette": {
+        "canvasBg": "#F5F3E9",
+        "canvasBgAlt": "#E9E5D2",
+        "surfaceBg": "#FDFCF5",
+        "surfaceBorder": "#D2CCB4",
+        "ink": "#1F2A16",
+        "inkStrong": "#101A08",
+        "body": "#35422A",
+        "muted": "#66735A",
+        "accent": "#3F6212",
+        "secondary": "#9A3412",
+        "gold": "#A16207",
+        "hairline": "rgba(31, 42, 22, 0.15)",
+        "footerBg": "#1F2A16",
+        "footerInk": "#F5F3E9"
+      },
+      "theme_config": {
+        "pattern": "botanical-arches",
+        "chromeStyle": "classic",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "cyberpunk-night-market",
+      "name": "Cyberpunk Night Market",
+      "description": "Neon-soaked midnight bazaar with electric cyan signage and magenta glow for bold ranking and paradox decks.",
+      "style_family": "bold",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "ranking-top-n",
+        "winners-losers",
+        "quiz",
+        "paradox",
+        "insights"
+      ],
+      "palette": {
+        "canvasBg": "#0B0714",
+        "canvasBgAlt": "#150B26",
+        "surfaceBg": "#170D2B",
+        "surfaceBorder": "rgba(34, 211, 238, 0.28)",
+        "ink": "#F0FDFA",
+        "inkStrong": "#FFFFFF",
+        "body": "#D8E9F0",
+        "muted": "#8FA6B8",
+        "accent": "#22D3EE",
+        "secondary": "#F0ABFC",
+        "gold": "#FDE047",
+        "hairline": "rgba(34, 211, 238, 0.22)",
+        "footerBg": "#04030A",
+        "footerInk": "#67E8F9"
+      },
+      "theme_config": {
+        "pattern": "cyber-grid",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "glass-frost",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.45
+      }
+    },
+    {
+      "brand_key": "scandinavian-cookbook",
+      "name": "Scandinavian Cookbook",
+      "description": "Warm oatmeal paper, soft arches, and a lingonberry accent for friendly step-by-step how-tos.",
+      "style_family": "warm",
+      "polarity": "light",
+      "recommended_keywords": [
+        "simplified",
+        "checklist",
+        "how-it-works",
+        "glossary",
+        "faq"
+      ],
+      "palette": {
+        "canvasBg": "#FBF8F3",
+        "canvasBgAlt": "#F0EAE0",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#DCD3C6",
+        "ink": "#23201B",
+        "inkStrong": "#0F0D0A",
+        "body": "#3D3831",
+        "muted": "#6E675D",
+        "accent": "#C2410C",
+        "secondary": "#0F766E",
+        "gold": "#A16207",
+        "hairline": "rgba(35, 32, 27, 0.14)",
+        "footerBg": "#23201B",
+        "footerInk": "#FBF8F3"
+      },
+      "theme_config": {
+        "pattern": "soft-arcs",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "rounded",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "space-mission-control",
+      "name": "Mission Control",
+      "description": "NASA-style control-room navy with telemetry blue, burn-orange alerts, and mono readouts for roadmaps.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "roadmap",
+        "how-it-works",
+        "state-of-play",
+        "map",
+        "timeline"
+      ],
+      "palette": {
+        "canvasBg": "#070B14",
+        "canvasBgAlt": "#0D1424",
+        "surfaceBg": "#101A30",
+        "surfaceBorder": "rgba(96, 165, 250, 0.28)",
+        "ink": "#EFF6FF",
+        "inkStrong": "#FFFFFF",
+        "body": "#D2E0F5",
+        "muted": "#8AA0BE",
+        "accent": "#60A5FA",
+        "secondary": "#F59E0B",
+        "gold": "#FACC15",
+        "hairline": "rgba(96, 165, 250, 0.2)",
+        "footerBg": "#03050B",
+        "footerInk": "#93C5FD"
+      },
+      "theme_config": {
+        "pattern": "terminal-scan",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.4
+      }
+    },
+    {
+      "brand_key": "kids-workbook-primary",
+      "name": "Kids Workbook Primary",
+      "description": "Playful butter-yellow workbook with crayon red, marker blue, and chunky outlines for friendly teaching.",
+      "style_family": "craft",
+      "polarity": "light",
+      "recommended_keywords": [
+        "simplified",
+        "quiz",
+        "glossary",
+        "checklist",
+        "what-is-this"
+      ],
+      "palette": {
+        "canvasBg": "#FFF9E8",
+        "canvasBgAlt": "#FFF0C4",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#F2C94C",
+        "ink": "#1E1B4B",
+        "inkStrong": "#111033",
+        "body": "#37336B",
+        "muted": "#6F6A96",
+        "accent": "#EF4444",
+        "secondary": "#2563EB",
+        "gold": "#F59E0B",
+        "hairline": "rgba(30, 27, 75, 0.15)",
+        "footerBg": "#1E1B4B",
+        "footerInk": "#FFF9E8"
+      },
+      "theme_config": {
+        "pattern": "memphis-play",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "luxury-menu-gold",
+      "name": "Maison Menu Gold",
+      "description": "Fine-dining menu card in warm ivory with antique gold rules and a deep bottle-green seal.",
+      "style_family": "luxury",
+      "polarity": "light",
+      "recommended_keywords": [
+        "ranking-top-n",
+        "profile",
+        "quote",
+        "budget-breakdown",
+        "winners-losers"
+      ],
+      "palette": {
+        "canvasBg": "#FCF9F1",
+        "canvasBgAlt": "#F3ECDC",
+        "surfaceBg": "#FFFEFA",
+        "surfaceBorder": "#E3D6B8",
+        "ink": "#1C1608",
+        "inkStrong": "#0C0902",
+        "body": "#3B321A",
+        "muted": "#776A48",
+        "accent": "#92702A",
+        "secondary": "#0F3D2E",
+        "gold": "#B08A3E",
+        "hairline": "rgba(28, 22, 8, 0.16)",
+        "footerBg": "#1C1608",
+        "footerInk": "#FCF9F1"
+      },
+      "theme_config": {
+        "pattern": "iso-diamonds",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "data-science-notebook",
+      "name": "Data Science Notebook",
+      "description": "Research notebook white with violet cells, emerald outputs, and mono figures for chart-heavy derivations.",
+      "style_family": "tech",
+      "polarity": "light",
+      "recommended_keywords": [
+        "data",
+        "statistics",
+        "analytical",
+        "one-number-decoded",
+        "deep-dive"
+      ],
+      "palette": {
+        "canvasBg": "#FAFAF8",
+        "canvasBgAlt": "#EEEFF2",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#D7DAE0",
+        "ink": "#16181D",
+        "inkStrong": "#05070B",
+        "body": "#2C3038",
+        "muted": "#5C626D",
+        "accent": "#7C3AED",
+        "secondary": "#059669",
+        "gold": "#D97706",
+        "hairline": "rgba(22, 24, 29, 0.14)",
+        "footerBg": "#16181D",
+        "footerInk": "#FAFAF8"
+      },
+      "theme_config": {
+        "pattern": "swiss-dots",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "rounded",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "poster-swiss-rail",
+      "name": "Swiss Rail Poster",
+      "description": "Transit-signage white with a signal-red accent, navy route lines, and yellow platform markers.",
+      "style_family": "minimal",
+      "polarity": "light",
+      "recommended_keywords": [
+        "map",
+        "roadmap",
+        "timeline",
+        "comparison",
+        "how-it-works"
+      ],
+      "palette": {
+        "canvasBg": "#F7F7F4",
+        "canvasBgAlt": "#ECECE7",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#D4D4CE",
+        "ink": "#111111",
+        "inkStrong": "#000000",
+        "body": "#2B2B2B",
+        "muted": "#616161",
+        "accent": "#E5000F",
+        "secondary": "#0A2463",
+        "gold": "#F2C300",
+        "hairline": "rgba(17, 17, 17, 0.18)",
+        "footerBg": "#111111",
+        "footerInk": "#F7F7F4"
+      },
+      "theme_config": {
+        "pattern": "split-duotone",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.05
+      }
     }
   ],
   "templates": [
@@ -8623,6 +9563,60 @@
         "understanding",
         "explainer",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_01_explainer.py"
+    },
+    {
+      "slug": "explainer--infographic--dashboard",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Explainer — KPI Dashboard Infographic",
+      "description": "Plain-language walkthrough of a policy, mechanism or term. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "sunset-gradient",
+        "cobalt-civic"
+      ],
+      "tags": [
+        "understanding",
+        "explainer",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_01_explainer.py"
+    },
+    {
+      "slug": "explainer--infographic--matrix",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Explainer — Spec Matrix Infographic",
+      "description": "Plain-language walkthrough of a policy, mechanism or term. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "sunset-gradient",
+        "cobalt-civic"
+      ],
+      "tags": [
+        "understanding",
+        "explainer",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_01_explainer.py"
@@ -8796,6 +9790,60 @@
       "modeScript": "mode_02_what_is_this.py"
     },
     {
+      "slug": "what-is-this--infographic--dashboard",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "What Is This? — KPI Dashboard Infographic",
+      "description": "Define the thing first, context second. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "electric-cobalt-poster",
+        "warm-parchment",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "what-is-this",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_02_what_is_this.py"
+    },
+    {
+      "slug": "what-is-this--infographic--matrix",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "What Is This? — Spec Matrix Infographic",
+      "description": "Define the thing first, context second. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "electric-cobalt-poster",
+        "warm-parchment",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "what-is-this",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_02_what_is_this.py"
+    },
+    {
       "slug": "how-it-works--ppt--editorial-signature",
       "keywordSlug": "how-it-works",
       "keywordName": "How It Works",
@@ -8959,6 +10007,60 @@
         "understanding",
         "how-it-works",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_03_how_it_works.py"
+    },
+    {
+      "slug": "how-it-works--infographic--dashboard",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "How It Works — KPI Dashboard Infographic",
+      "description": "Step-by-step mechanism with a visual flow. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "blueprint-grid",
+        "cobalt-civic",
+        "warm-parchment"
+      ],
+      "tags": [
+        "understanding",
+        "how-it-works",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_03_how_it_works.py"
+    },
+    {
+      "slug": "how-it-works--infographic--matrix",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "How It Works — Spec Matrix Infographic",
+      "description": "Step-by-step mechanism with a visual flow. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "blueprint-grid",
+        "cobalt-civic",
+        "warm-parchment"
+      ],
+      "tags": [
+        "understanding",
+        "how-it-works",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_03_how_it_works.py"
@@ -9132,6 +10234,60 @@
       "modeScript": "mode_04_simplified.py"
     },
     {
+      "slug": "simplified--infographic--dashboard",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Simplified — KPI Dashboard Infographic",
+      "description": "Zero jargon, everyday analogy, one idea per slide. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "cobalt-civic",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "simplified",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_04_simplified.py"
+    },
+    {
+      "slug": "simplified--infographic--matrix",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Simplified — Spec Matrix Infographic",
+      "description": "Zero jargon, everyday analogy, one idea per slide. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "cobalt-civic",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "simplified",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_04_simplified.py"
+    },
+    {
       "slug": "knowledge--ppt--editorial-signature",
       "keywordSlug": "knowledge",
       "keywordName": "Knowledge",
@@ -9295,6 +10451,60 @@
         "understanding",
         "knowledge",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_05_knowledge.py"
+    },
+    {
+      "slug": "knowledge--infographic--dashboard",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Knowledge — KPI Dashboard Infographic",
+      "description": "Evergreen background that makes the news make sense. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ivory-classic",
+        "warm-parchment",
+        "royal-indigo"
+      ],
+      "tags": [
+        "understanding",
+        "knowledge",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_05_knowledge.py"
+    },
+    {
+      "slug": "knowledge--infographic--matrix",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Knowledge — Spec Matrix Infographic",
+      "description": "Evergreen background that makes the news make sense. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ivory-classic",
+        "warm-parchment",
+        "royal-indigo"
+      ],
+      "tags": [
+        "understanding",
+        "knowledge",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_05_knowledge.py"
@@ -9468,6 +10678,60 @@
       "modeScript": "mode_06_glossary.py"
     },
     {
+      "slug": "glossary--infographic--dashboard",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Glossary — KPI Dashboard Infographic",
+      "description": "5-8 terms decoded in one place. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "sage-botanical",
+        "clean-plain-neutral"
+      ],
+      "tags": [
+        "understanding",
+        "glossary",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_06_glossary.py"
+    },
+    {
+      "slug": "glossary--infographic--matrix",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Glossary — Spec Matrix Infographic",
+      "description": "5-8 terms decoded in one place. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "sage-botanical",
+        "clean-plain-neutral"
+      ],
+      "tags": [
+        "understanding",
+        "glossary",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_06_glossary.py"
+    },
+    {
       "slug": "faq--ppt--editorial-signature",
       "keywordSlug": "faq",
       "keywordName": "FAQ",
@@ -9631,6 +10895,60 @@
         "understanding",
         "faq",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_07_faq.py"
+    },
+    {
+      "slug": "faq--infographic--dashboard",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "FAQ — KPI Dashboard Infographic",
+      "description": "The questions people actually ask, answered briefly. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "cobalt-civic",
+        "warm-parchment",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "faq",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_07_faq.py"
+    },
+    {
+      "slug": "faq--infographic--matrix",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "FAQ — Spec Matrix Infographic",
+      "description": "The questions people actually ask, answered briefly. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "cobalt-civic",
+        "warm-parchment",
+        "minimal-studio-white"
+      ],
+      "tags": [
+        "understanding",
+        "faq",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_07_faq.py"
@@ -9804,6 +11122,60 @@
       "modeScript": "mode_08_cheat_sheet.py"
     },
     {
+      "slug": "cheat-sheet--infographic--dashboard",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Cheat Sheet — KPI Dashboard Infographic",
+      "description": "The whole topic compressed onto one page. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "amber-ledger",
+        "nordic-slate"
+      ],
+      "tags": [
+        "understanding",
+        "cheat-sheet",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_08_cheat_sheet.py"
+    },
+    {
+      "slug": "cheat-sheet--infographic--matrix",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "categoryName": "Understanding a topic",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Cheat Sheet — Spec Matrix Infographic",
+      "description": "The whole topic compressed onto one page. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "amber-ledger",
+        "nordic-slate"
+      ],
+      "tags": [
+        "understanding",
+        "cheat-sheet",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_08_cheat_sheet.py"
+    },
+    {
       "slug": "data--ppt--editorial-signature",
       "keywordSlug": "data",
       "keywordName": "Data",
@@ -9967,6 +11339,60 @@
         "data-evidence",
         "data",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_09_data.py"
+    },
+    {
+      "slug": "data--infographic--dashboard",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Data — KPI Dashboard Infographic",
+      "description": "Numbers as the argument, usually charted. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "cyber-synth-grid",
+        "carbon-emerald",
+        "broadsheet-newsprint"
+      ],
+      "tags": [
+        "data-evidence",
+        "data",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_09_data.py"
+    },
+    {
+      "slug": "data--infographic--matrix",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Data — Spec Matrix Infographic",
+      "description": "Numbers as the argument, usually charted. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "cyber-synth-grid",
+        "carbon-emerald",
+        "broadsheet-newsprint"
+      ],
+      "tags": [
+        "data-evidence",
+        "data",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_09_data.py"
@@ -10140,6 +11566,60 @@
       "modeScript": "mode_10_statistics.py"
     },
     {
+      "slug": "statistics--infographic--dashboard",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Statistics — KPI Dashboard Infographic",
+      "description": "Official aggregates and survey figures. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "broadsheet-newsprint",
+        "nordic-slate",
+        "carbon-emerald"
+      ],
+      "tags": [
+        "data-evidence",
+        "statistics",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_10_statistics.py"
+    },
+    {
+      "slug": "statistics--infographic--matrix",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Statistics — Spec Matrix Infographic",
+      "description": "Official aggregates and survey figures. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "broadsheet-newsprint",
+        "nordic-slate",
+        "carbon-emerald"
+      ],
+      "tags": [
+        "data-evidence",
+        "statistics",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_10_statistics.py"
+    },
+    {
       "slug": "analytical--ppt--editorial-signature",
       "keywordSlug": "analytical",
       "keywordName": "Analytical",
@@ -10303,6 +11783,60 @@
         "data-evidence",
         "analytical",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_11_analytical.py"
+    },
+    {
+      "slug": "analytical--infographic--dashboard",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Analytical — KPI Dashboard Infographic",
+      "description": "Causal reasoning: what moved, why, and by how much. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "royal-indigo",
+        "broadsheet-newsprint",
+        "graphite-pro"
+      ],
+      "tags": [
+        "data-evidence",
+        "analytical",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_11_analytical.py"
+    },
+    {
+      "slug": "analytical--infographic--matrix",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Analytical — Spec Matrix Infographic",
+      "description": "Causal reasoning: what moved, why, and by how much. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "royal-indigo",
+        "broadsheet-newsprint",
+        "graphite-pro"
+      ],
+      "tags": [
+        "data-evidence",
+        "analytical",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_11_analytical.py"
@@ -10476,6 +12010,60 @@
       "modeScript": "mode_12_facts.py"
     },
     {
+      "slug": "facts--infographic--dashboard",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Facts — KPI Dashboard Infographic",
+      "description": "Discrete verified claims, no opinion. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "deep-forest-brass",
+        "emerald-civic",
+        "monochrome-brutalist"
+      ],
+      "tags": [
+        "data-evidence",
+        "facts",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_12_facts.py"
+    },
+    {
+      "slug": "facts--infographic--matrix",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Facts — Spec Matrix Infographic",
+      "description": "Discrete verified claims, no opinion. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "deep-forest-brass",
+        "emerald-civic",
+        "monochrome-brutalist"
+      ],
+      "tags": [
+        "data-evidence",
+        "facts",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_12_facts.py"
+    },
+    {
       "slug": "myth-vs-fact--ppt--editorial-signature",
       "keywordSlug": "myth-vs-fact",
       "keywordName": "Myth vs Fact",
@@ -10639,6 +12227,60 @@
         "data-evidence",
         "myth-vs-fact",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_13_myth_vs_fact.py"
+    },
+    {
+      "slug": "myth-vs-fact--infographic--dashboard",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Myth vs Fact — KPI Dashboard Infographic",
+      "description": "Misconception first, correction second. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "charcoal-signal",
+        "crimson-crimson-dark",
+        "warm-parchment"
+      ],
+      "tags": [
+        "data-evidence",
+        "myth-vs-fact",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_13_myth_vs_fact.py"
+    },
+    {
+      "slug": "myth-vs-fact--infographic--matrix",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Myth vs Fact — Spec Matrix Infographic",
+      "description": "Misconception first, correction second. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "charcoal-signal",
+        "crimson-crimson-dark",
+        "warm-parchment"
+      ],
+      "tags": [
+        "data-evidence",
+        "myth-vs-fact",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_13_myth_vs_fact.py"
@@ -10812,6 +12454,60 @@
       "modeScript": "mode_14_fact_check.py"
     },
     {
+      "slug": "fact-check--infographic--dashboard",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Fact Check / Data Check — KPI Dashboard Infographic",
+      "description": "Verify a viral claim against primary data. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "swiss-vermilion",
+        "monochrome-brutalist",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "data-evidence",
+        "fact-check",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_14_fact_check.py"
+    },
+    {
+      "slug": "fact-check--infographic--matrix",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Fact Check / Data Check — Spec Matrix Infographic",
+      "description": "Verify a viral claim against primary data. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "swiss-vermilion",
+        "monochrome-brutalist",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "data-evidence",
+        "fact-check",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_14_fact_check.py"
+    },
+    {
       "slug": "one-number-decoded--ppt--editorial-signature",
       "keywordSlug": "one-number-decoded",
       "keywordName": "One Number Decoded",
@@ -10975,6 +12671,60 @@
         "data-evidence",
         "one-number-decoded",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_15_one_number_decoded.py"
+    },
+    {
+      "slug": "one-number-decoded--infographic--dashboard",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "One Number Decoded — KPI Dashboard Infographic",
+      "description": "One figure fully unpacked (what it counts, what it hides). (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "golden-hour-editorial",
+        "carbon-emerald",
+        "amber-ledger"
+      ],
+      "tags": [
+        "data-evidence",
+        "one-number-decoded",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_15_one_number_decoded.py"
+    },
+    {
+      "slug": "one-number-decoded--infographic--matrix",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "One Number Decoded — Spec Matrix Infographic",
+      "description": "One figure fully unpacked (what it counts, what it hides). (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "golden-hour-editorial",
+        "carbon-emerald",
+        "amber-ledger"
+      ],
+      "tags": [
+        "data-evidence",
+        "one-number-decoded",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_15_one_number_decoded.py"
@@ -11148,6 +12898,60 @@
       "modeScript": "mode_16_paradox.py"
     },
     {
+      "slug": "paradox--infographic--dashboard",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Paradox — KPI Dashboard Infographic",
+      "description": "Two true numbers that seem to contradict. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "plum-noir",
+        "crimson-crimson-dark"
+      ],
+      "tags": [
+        "data-evidence",
+        "paradox",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_16_paradox.py"
+    },
+    {
+      "slug": "paradox--infographic--matrix",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Paradox — Spec Matrix Infographic",
+      "description": "Two true numbers that seem to contradict. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "plum-noir",
+        "crimson-crimson-dark"
+      ],
+      "tags": [
+        "data-evidence",
+        "paradox",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_16_paradox.py"
+    },
+    {
       "slug": "ranking-top-n--ppt--editorial-signature",
       "keywordSlug": "ranking-top-n",
       "keywordName": "Ranking / Top N",
@@ -11311,6 +13115,60 @@
         "data-evidence",
         "ranking-top-n",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_17_ranking_top_n.py"
+    },
+    {
+      "slug": "ranking-top-n--infographic--dashboard",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Ranking / Top N — KPI Dashboard Infographic",
+      "description": "An ordered list with values. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "plum-noir",
+        "carbon-emerald",
+        "amber-ledger"
+      ],
+      "tags": [
+        "data-evidence",
+        "ranking-top-n",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_17_ranking_top_n.py"
+    },
+    {
+      "slug": "ranking-top-n--infographic--matrix",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Ranking / Top N — Spec Matrix Infographic",
+      "description": "An ordered list with values. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "plum-noir",
+        "carbon-emerald",
+        "amber-ledger"
+      ],
+      "tags": [
+        "data-evidence",
+        "ranking-top-n",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_17_ranking_top_n.py"
@@ -11484,6 +13342,60 @@
       "modeScript": "mode_18_comparison.py"
     },
     {
+      "slug": "comparison--infographic--dashboard",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Comparison — KPI Dashboard Infographic",
+      "description": "2-4 entities or regimes side by side. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "nordic-slate",
+        "minimal-studio-white",
+        "blueprint-grid"
+      ],
+      "tags": [
+        "data-evidence",
+        "comparison",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_18_comparison.py"
+    },
+    {
+      "slug": "comparison--infographic--matrix",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "categoryName": "Data & evidence",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Comparison — Spec Matrix Infographic",
+      "description": "2-4 entities or regimes side by side. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "nordic-slate",
+        "minimal-studio-white",
+        "blueprint-grid"
+      ],
+      "tags": [
+        "data-evidence",
+        "comparison",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_18_comparison.py"
+    },
+    {
       "slug": "timeline--ppt--editorial-signature",
       "keywordSlug": "timeline",
       "keywordName": "Timeline",
@@ -11647,6 +13559,60 @@
         "change-over-time",
         "timeline",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_19_timeline.py"
+    },
+    {
+      "slug": "timeline--infographic--dashboard",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Timeline — KPI Dashboard Infographic",
+      "description": "Dated spine from origin to now. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ivory-classic",
+        "terracotta-warmth",
+        "sage-botanical"
+      ],
+      "tags": [
+        "change-over-time",
+        "timeline",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_19_timeline.py"
+    },
+    {
+      "slug": "timeline--infographic--matrix",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Timeline — Spec Matrix Infographic",
+      "description": "Dated spine from origin to now. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ivory-classic",
+        "terracotta-warmth",
+        "sage-botanical"
+      ],
+      "tags": [
+        "change-over-time",
+        "timeline",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_19_timeline.py"
@@ -11820,6 +13786,60 @@
       "modeScript": "mode_20_before_after.py"
     },
     {
+      "slug": "before-after--infographic--dashboard",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Before / After — KPI Dashboard Infographic",
+      "description": "Exactly two states, contrasted. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "swiss-vermilion",
+        "ocean-teal-deep",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "change-over-time",
+        "before-after",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_20_before_after.py"
+    },
+    {
+      "slug": "before-after--infographic--matrix",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Before / After — Spec Matrix Infographic",
+      "description": "Exactly two states, contrasted. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "swiss-vermilion",
+        "ocean-teal-deep",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "change-over-time",
+        "before-after",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_20_before_after.py"
+    },
+    {
       "slug": "then-vs-now--ppt--editorial-signature",
       "keywordSlug": "then-vs-now",
       "keywordName": "Then vs Now",
@@ -11983,6 +14003,60 @@
         "change-over-time",
         "then-vs-now",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_21_then_vs_now.py"
+    },
+    {
+      "slug": "then-vs-now--infographic--dashboard",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Then vs Now — KPI Dashboard Infographic",
+      "description": "Long-horizon change on the same metric. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "terracotta-warmth",
+        "ocean-teal-deep",
+        "ivory-classic"
+      ],
+      "tags": [
+        "change-over-time",
+        "then-vs-now",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_21_then_vs_now.py"
+    },
+    {
+      "slug": "then-vs-now--infographic--matrix",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Then vs Now — Spec Matrix Infographic",
+      "description": "Long-horizon change on the same metric. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "terracotta-warmth",
+        "ocean-teal-deep",
+        "ivory-classic"
+      ],
+      "tags": [
+        "change-over-time",
+        "then-vs-now",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_21_then_vs_now.py"
@@ -12156,6 +14230,60 @@
       "modeScript": "mode_22_roadmap.py"
     },
     {
+      "slug": "roadmap--infographic--dashboard",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Roadmap / What's Next — KPI Dashboard Infographic",
+      "description": "Announced targets and their dates. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "aurora-prism",
+        "blueprint-grid",
+        "royal-indigo"
+      ],
+      "tags": [
+        "change-over-time",
+        "roadmap",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_22_roadmap.py"
+    },
+    {
+      "slug": "roadmap--infographic--matrix",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Roadmap / What's Next — Spec Matrix Infographic",
+      "description": "Announced targets and their dates. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "aurora-prism",
+        "blueprint-grid",
+        "royal-indigo"
+      ],
+      "tags": [
+        "change-over-time",
+        "roadmap",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_22_roadmap.py"
+    },
+    {
       "slug": "state-of-play--ppt--editorial-signature",
       "keywordSlug": "state-of-play",
       "keywordName": "State of Play",
@@ -12319,6 +14447,60 @@
         "change-over-time",
         "state-of-play",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_23_state_of_play.py"
+    },
+    {
+      "slug": "state-of-play--infographic--dashboard",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "State of Play — KPI Dashboard Infographic",
+      "description": "Where things stand today, no history. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ocean-teal-deep",
+        "emerald-civic",
+        "nordic-slate"
+      ],
+      "tags": [
+        "change-over-time",
+        "state-of-play",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_23_state_of_play.py"
+    },
+    {
+      "slug": "state-of-play--infographic--matrix",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "categoryName": "Change over time",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "State of Play — Spec Matrix Infographic",
+      "description": "Where things stand today, no history. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ocean-teal-deep",
+        "emerald-civic",
+        "nordic-slate"
+      ],
+      "tags": [
+        "change-over-time",
+        "state-of-play",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_23_state_of_play.py"
@@ -12492,6 +14674,60 @@
       "modeScript": "mode_24_insights.py"
     },
     {
+      "slug": "insights--infographic--dashboard",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Insights — KPI Dashboard Infographic",
+      "description": "Second-order effects and strategic reading. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "royal-indigo",
+        "midnight-navy-gold",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "insights",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_24_insights.py"
+    },
+    {
+      "slug": "insights--infographic--matrix",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Insights — Spec Matrix Infographic",
+      "description": "Second-order effects and strategic reading. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "royal-indigo",
+        "midnight-navy-gold",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "insights",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_24_insights.py"
+    },
+    {
       "slug": "why-it-matters--ppt--editorial-signature",
       "keywordSlug": "why-it-matters",
       "keywordName": "Why It Matters",
@@ -12655,6 +14891,60 @@
         "people-interpretation",
         "why-it-matters",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_25_why_it_matters.py"
+    },
+    {
+      "slug": "why-it-matters--infographic--dashboard",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Why It Matters — KPI Dashboard Infographic",
+      "description": "Connect the event to daily life. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "emerald-civic",
+        "sunset-gradient",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "why-it-matters",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_25_why_it_matters.py"
+    },
+    {
+      "slug": "why-it-matters--infographic--matrix",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Why It Matters — Spec Matrix Infographic",
+      "description": "Connect the event to daily life. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "emerald-civic",
+        "sunset-gradient",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "why-it-matters",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_25_why_it_matters.py"
@@ -12828,6 +15118,60 @@
       "modeScript": "mode_26_winners_losers.py"
     },
     {
+      "slug": "winners-losers--infographic--dashboard",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Winners & Losers — KPI Dashboard Infographic",
+      "description": "Who gains, who pays. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "crimson-crimson-dark",
+        "charcoal-signal",
+        "ocean-teal-deep"
+      ],
+      "tags": [
+        "people-interpretation",
+        "winners-losers",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_26_winners_losers.py"
+    },
+    {
+      "slug": "winners-losers--infographic--matrix",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Winners & Losers — Spec Matrix Infographic",
+      "description": "Who gains, who pays. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "crimson-crimson-dark",
+        "charcoal-signal",
+        "ocean-teal-deep"
+      ],
+      "tags": [
+        "people-interpretation",
+        "winners-losers",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_26_winners_losers.py"
+    },
+    {
       "slug": "case-study--ppt--editorial-signature",
       "keywordSlug": "case-study",
       "keywordName": "Case Study",
@@ -12991,6 +15335,60 @@
         "people-interpretation",
         "case-study",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_27_case_study.py"
+    },
+    {
+      "slug": "case-study--infographic--dashboard",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Case Study — KPI Dashboard Infographic",
+      "description": "One state/company/person as the lens. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "deep-forest-brass",
+        "graphite-pro",
+        "ivory-classic"
+      ],
+      "tags": [
+        "people-interpretation",
+        "case-study",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_27_case_study.py"
+    },
+    {
+      "slug": "case-study--infographic--matrix",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Case Study — Spec Matrix Infographic",
+      "description": "One state/company/person as the lens. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "deep-forest-brass",
+        "graphite-pro",
+        "ivory-classic"
+      ],
+      "tags": [
+        "people-interpretation",
+        "case-study",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_27_case_study.py"
@@ -13164,6 +15562,60 @@
       "modeScript": "mode_28_profile.py"
     },
     {
+      "slug": "profile--infographic--dashboard",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Profile — KPI Dashboard Infographic",
+      "description": "The person or institution behind the policy. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "ivory-classic",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "profile",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_28_profile.py"
+    },
+    {
+      "slug": "profile--infographic--matrix",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Profile — Spec Matrix Infographic",
+      "description": "The person or institution behind the policy. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "ivory-classic",
+        "golden-hour-editorial"
+      ],
+      "tags": [
+        "people-interpretation",
+        "profile",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_28_profile.py"
+    },
+    {
       "slug": "quote--ppt--editorial-signature",
       "keywordSlug": "quote",
       "keywordName": "Quote",
@@ -13327,6 +15779,60 @@
         "people-interpretation",
         "quote",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_29_quote.py"
+    },
+    {
+      "slug": "quote--infographic--dashboard",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Quote — KPI Dashboard Infographic",
+      "description": "A striking primary-source line, unpacked. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "ivory-classic",
+        "crimson-crimson-dark"
+      ],
+      "tags": [
+        "people-interpretation",
+        "quote",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_29_quote.py"
+    },
+    {
+      "slug": "quote--infographic--matrix",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Quote — Spec Matrix Infographic",
+      "description": "A striking primary-source line, unpacked. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "midnight-navy-gold",
+        "ivory-classic",
+        "crimson-crimson-dark"
+      ],
+      "tags": [
+        "people-interpretation",
+        "quote",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_29_quote.py"
@@ -13500,6 +16006,60 @@
       "modeScript": "mode_30_counterpoint.py"
     },
     {
+      "slug": "counterpoint--infographic--dashboard",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Counterpoint — KPI Dashboard Infographic",
+      "description": "The strongest objection to the main claim. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "monochrome-brutalist",
+        "crimson-crimson-dark",
+        "plum-noir"
+      ],
+      "tags": [
+        "people-interpretation",
+        "counterpoint",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_30_counterpoint.py"
+    },
+    {
+      "slug": "counterpoint--infographic--matrix",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Counterpoint — Spec Matrix Infographic",
+      "description": "The strongest objection to the main claim. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "monochrome-brutalist",
+        "crimson-crimson-dark",
+        "plum-noir"
+      ],
+      "tags": [
+        "people-interpretation",
+        "counterpoint",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_30_counterpoint.py"
+    },
+    {
       "slug": "deep-dive--ppt--editorial-signature",
       "keywordSlug": "deep-dive",
       "keywordName": "Deep Dive",
@@ -13663,6 +16223,60 @@
         "people-interpretation",
         "deep-dive",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_31_deep_dive.py"
+    },
+    {
+      "slug": "deep-dive--infographic--dashboard",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Deep Dive — KPI Dashboard Infographic",
+      "description": "The long analytical version when the topic earns it. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "graphite-pro",
+        "midnight-navy-gold",
+        "plum-noir"
+      ],
+      "tags": [
+        "people-interpretation",
+        "deep-dive",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_31_deep_dive.py"
+    },
+    {
+      "slug": "deep-dive--infographic--matrix",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "categoryName": "People, institutions & interpretation",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Deep Dive — Spec Matrix Infographic",
+      "description": "The long analytical version when the topic earns it. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "graphite-pro",
+        "midnight-navy-gold",
+        "plum-noir"
+      ],
+      "tags": [
+        "people-interpretation",
+        "deep-dive",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_31_deep_dive.py"
@@ -13836,6 +16450,60 @@
       "modeScript": "mode_32_policy_primer.py"
     },
     {
+      "slug": "policy-primer--infographic--dashboard",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Policy Primer — KPI Dashboard Infographic",
+      "description": "What the law/scheme says, who it covers, how to use it. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "nordic-slate",
+        "warm-parchment",
+        "emerald-civic"
+      ],
+      "tags": [
+        "practical",
+        "policy-primer",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_32_policy_primer.py"
+    },
+    {
+      "slug": "policy-primer--infographic--matrix",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Policy Primer — Spec Matrix Infographic",
+      "description": "What the law/scheme says, who it covers, how to use it. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "nordic-slate",
+        "warm-parchment",
+        "emerald-civic"
+      ],
+      "tags": [
+        "practical",
+        "policy-primer",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_32_policy_primer.py"
+    },
+    {
       "slug": "budget-breakdown--ppt--editorial-signature",
       "keywordSlug": "budget-breakdown",
       "keywordName": "Budget Breakdown",
@@ -13999,6 +16667,60 @@
         "practical",
         "budget-breakdown",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_33_budget_breakdown.py"
+    },
+    {
+      "slug": "budget-breakdown--infographic--dashboard",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Budget Breakdown — KPI Dashboard Infographic",
+      "description": "Where the money goes. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "amber-ledger",
+        "broadsheet-newsprint",
+        "carbon-emerald"
+      ],
+      "tags": [
+        "practical",
+        "budget-breakdown",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_33_budget_breakdown.py"
+    },
+    {
+      "slug": "budget-breakdown--infographic--matrix",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Budget Breakdown — Spec Matrix Infographic",
+      "description": "Where the money goes. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "amber-ledger",
+        "broadsheet-newsprint",
+        "carbon-emerald"
+      ],
+      "tags": [
+        "practical",
+        "budget-breakdown",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_33_budget_breakdown.py"
@@ -14172,6 +16894,60 @@
       "modeScript": "mode_34_cost_of_x.py"
     },
     {
+      "slug": "cost-of-x--infographic--dashboard",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Cost of X — KPI Dashboard Infographic",
+      "description": "The price tag behind a headline number. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "amber-ledger",
+        "broadsheet-newsprint"
+      ],
+      "tags": [
+        "practical",
+        "cost-of-x",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_34_cost_of_x.py"
+    },
+    {
+      "slug": "cost-of-x--infographic--matrix",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Cost of X — Spec Matrix Infographic",
+      "description": "The price tag behind a headline number. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "warm-parchment",
+        "amber-ledger",
+        "broadsheet-newsprint"
+      ],
+      "tags": [
+        "practical",
+        "cost-of-x",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_34_cost_of_x.py"
+    },
+    {
       "slug": "checklist--ppt--editorial-signature",
       "keywordSlug": "checklist",
       "keywordName": "Checklist",
@@ -14335,6 +17111,60 @@
         "practical",
         "checklist",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_35_checklist.py"
+    },
+    {
+      "slug": "checklist--infographic--dashboard",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Checklist — KPI Dashboard Infographic",
+      "description": "What to do or what to verify. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "sage-botanical",
+        "emerald-civic"
+      ],
+      "tags": [
+        "practical",
+        "checklist",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_35_checklist.py"
+    },
+    {
+      "slug": "checklist--infographic--matrix",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Checklist — Spec Matrix Infographic",
+      "description": "What to do or what to verify. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "matcha-editorial",
+        "sage-botanical",
+        "emerald-civic"
+      ],
+      "tags": [
+        "practical",
+        "checklist",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_35_checklist.py"
@@ -14508,6 +17338,60 @@
       "modeScript": "mode_36_map.py"
     },
     {
+      "slug": "map--infographic--dashboard",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Map — KPI Dashboard Infographic",
+      "description": "Geography as the organizing device. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ocean-teal-deep",
+        "nordic-slate",
+        "blueprint-grid"
+      ],
+      "tags": [
+        "practical",
+        "map",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_36_map.py"
+    },
+    {
+      "slug": "map--infographic--matrix",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Map — Spec Matrix Infographic",
+      "description": "Geography as the organizing device. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "ocean-teal-deep",
+        "nordic-slate",
+        "blueprint-grid"
+      ],
+      "tags": [
+        "practical",
+        "map",
+        "matrix",
+        "infographic"
+      ],
+      "modeScript": "mode_36_map.py"
+    },
+    {
       "slug": "quiz--ppt--editorial-signature",
       "keywordSlug": "quiz",
       "keywordName": "Quiz",
@@ -14671,6 +17555,60 @@
         "practical",
         "quiz",
         "split",
+        "infographic"
+      ],
+      "modeScript": "mode_37_quiz.py"
+    },
+    {
+      "slug": "quiz--infographic--dashboard",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "dashboard",
+      "variantName": "KPI Dashboard",
+      "name": "Quiz — KPI Dashboard Infographic",
+      "description": "Question slides with answers revealed at the end. (Metric-first control panel pairing hero numbers, motif diagram, and a scored bar strip.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "electric-cobalt-poster",
+        "swiss-vermilion",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "practical",
+        "quiz",
+        "dashboard",
+        "infographic"
+      ],
+      "modeScript": "mode_37_quiz.py"
+    },
+    {
+      "slug": "quiz--infographic--matrix",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "categoryName": "Practical",
+      "kind": "infographic",
+      "variantKey": "matrix",
+      "variantName": "Spec Matrix",
+      "name": "Quiz — Spec Matrix Infographic",
+      "description": "Question slides with answers revealed at the end. (Columned reference matrix indexing every core idea beside key figures for fast scanning.)",
+      "defaultSlideCount": 1,
+      "minSlides": 1,
+      "maxSlides": 1,
+      "recommendedThemes": [
+        "electric-cobalt-poster",
+        "swiss-vermilion",
+        "charcoal-signal"
+      ],
+      "tags": [
+        "practical",
+        "quiz",
+        "matrix",
         "infographic"
       ],
       "modeScript": "mode_37_quiz.py"
@@ -14974,6 +17912,35 @@
       }
     },
     {
+      "slug": "explainer--cover--dashboard",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Explainer cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ]
+      }
+    },
+    {
       "slug": "what-is-this--cover--hero",
       "keywordSlug": "what-is-this",
       "keywordName": "What Is This?",
@@ -15267,6 +18234,35 @@
         ],
         "editionBadge": "TAXONOMY PLATE",
         "editionTitle": "Boundary Plate"
+      }
+    },
+    {
+      "slug": "what-is-this--cover--dashboard",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style What Is This? cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ]
       }
     },
     {
@@ -15566,6 +18562,35 @@
       }
     },
     {
+      "slug": "how-it-works--cover--dashboard",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style How It Works cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ]
+      }
+    },
+    {
       "slug": "simplified--cover--hero",
       "keywordSlug": "simplified",
       "keywordName": "Simplified",
@@ -15859,6 +18884,35 @@
         ],
         "editionBadge": "EVERYDAY ANALOGY",
         "editionTitle": "Analogy Plate"
+      }
+    },
+    {
+      "slug": "simplified--cover--dashboard",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Simplified cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ]
       }
     },
     {
@@ -16158,6 +19212,35 @@
       }
     },
     {
+      "slug": "knowledge--cover--dashboard",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Knowledge cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ]
+      }
+    },
+    {
       "slug": "glossary--cover--hero",
       "keywordSlug": "glossary",
       "keywordName": "Glossary",
@@ -16451,6 +19534,35 @@
         ],
         "editionBadge": "LEXICON GRID",
         "editionTitle": "Cross-Ref Plate"
+      }
+    },
+    {
+      "slug": "glossary--cover--dashboard",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Glossary cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ]
       }
     },
     {
@@ -16750,6 +19862,35 @@
       }
     },
     {
+      "slug": "faq--cover--dashboard",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style FAQ cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ]
+      }
+    },
+    {
       "slug": "cheat-sheet--cover--hero",
       "keywordSlug": "cheat-sheet",
       "keywordName": "Cheat Sheet",
@@ -17043,6 +20184,35 @@
         ],
         "editionBadge": "MASTER MATRIX",
         "editionTitle": "Matrix Plate"
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--dashboard",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Cheat Sheet cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ]
       }
     },
     {
@@ -17342,6 +20512,35 @@
       }
     },
     {
+      "slug": "data--cover--dashboard",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Data cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ]
+      }
+    },
+    {
       "slug": "statistics--cover--hero",
       "keywordSlug": "statistics",
       "keywordName": "Statistics",
@@ -17635,6 +20834,35 @@
         ],
         "editionBadge": "CENSUS GRID",
         "editionTitle": "Distribution Plate"
+      }
+    },
+    {
+      "slug": "statistics--cover--dashboard",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Statistics cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ]
       }
     },
     {
@@ -17934,6 +21162,35 @@
       }
     },
     {
+      "slug": "analytical--cover--dashboard",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Analytical cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ]
+      }
+    },
+    {
       "slug": "facts--cover--hero",
       "keywordSlug": "facts",
       "keywordName": "Facts",
@@ -18227,6 +21484,35 @@
         ],
         "editionBadge": "CLAIM LEDGER",
         "editionTitle": "Proof Plate"
+      }
+    },
+    {
+      "slug": "facts--cover--dashboard",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Facts cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ]
       }
     },
     {
@@ -18526,6 +21812,35 @@
       }
     },
     {
+      "slug": "myth-vs-fact--cover--dashboard",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Myth vs Fact cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ]
+      }
+    },
+    {
       "slug": "fact-check--cover--hero",
       "keywordSlug": "fact-check",
       "keywordName": "Fact Check / Data Check",
@@ -18819,6 +22134,35 @@
         ],
         "editionBadge": "SOURCE TRACE",
         "editionTitle": "Traceability Plate"
+      }
+    },
+    {
+      "slug": "fact-check--cover--dashboard",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Fact Check / Data Check cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ]
       }
     },
     {
@@ -19118,6 +22462,35 @@
       }
     },
     {
+      "slug": "one-number-decoded--cover--dashboard",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style One Number Decoded cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ]
+      }
+    },
+    {
       "slug": "paradox--cover--hero",
       "keywordSlug": "paradox",
       "keywordName": "Paradox",
@@ -19411,6 +22784,35 @@
         ],
         "editionBadge": "OPPOSING VECTORS",
         "editionTitle": "Tension Plate"
+      }
+    },
+    {
+      "slug": "paradox--cover--dashboard",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Paradox cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ]
       }
     },
     {
@@ -19710,6 +23112,35 @@
       }
     },
     {
+      "slug": "ranking-top-n--cover--dashboard",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Ranking / Top N cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ]
+      }
+    },
+    {
       "slug": "comparison--cover--hero",
       "keywordSlug": "comparison",
       "keywordName": "Comparison",
@@ -20003,6 +23434,35 @@
         ],
         "editionBadge": "FEATURE GRID",
         "editionTitle": "Matrix Plate"
+      }
+    },
+    {
+      "slug": "comparison--cover--dashboard",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Comparison cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ]
       }
     },
     {
@@ -20302,6 +23762,35 @@
       }
     },
     {
+      "slug": "timeline--cover--dashboard",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Timeline cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ]
+      }
+    },
+    {
       "slug": "before-after--cover--hero",
       "keywordSlug": "before-after",
       "keywordName": "Before / After",
@@ -20595,6 +24084,35 @@
         ],
         "editionBadge": "DELTA SPEC",
         "editionTitle": "Transition Plate"
+      }
+    },
+    {
+      "slug": "before-after--cover--dashboard",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Before / After cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ]
       }
     },
     {
@@ -20894,6 +24412,35 @@
       }
     },
     {
+      "slug": "then-vs-now--cover--dashboard",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Then vs Now cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ]
+      }
+    },
+    {
       "slug": "roadmap--cover--hero",
       "keywordSlug": "roadmap",
       "keywordName": "Roadmap / What's Next",
@@ -21187,6 +24734,35 @@
         ],
         "editionBadge": "TARGET GATES",
         "editionTitle": "Milestone Plate"
+      }
+    },
+    {
+      "slug": "roadmap--cover--dashboard",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Roadmap / What's Next cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ]
       }
     },
     {
@@ -21486,6 +25062,35 @@
       }
     },
     {
+      "slug": "state-of-play--cover--dashboard",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style State of Play cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ]
+      }
+    },
+    {
       "slug": "insights--cover--hero",
       "keywordSlug": "insights",
       "keywordName": "Insights",
@@ -21779,6 +25384,35 @@
         ],
         "editionBadge": "CAUSAL DEPTH",
         "editionTitle": "Cascade Plate"
+      }
+    },
+    {
+      "slug": "insights--cover--dashboard",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Insights cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ]
       }
     },
     {
@@ -22078,6 +25712,35 @@
       }
     },
     {
+      "slug": "why-it-matters--cover--dashboard",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Why It Matters cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ]
+      }
+    },
+    {
       "slug": "winners-losers--cover--hero",
       "keywordSlug": "winners-losers",
       "keywordName": "Winners & Losers",
@@ -22371,6 +26034,35 @@
         ],
         "editionBadge": "STAKEHOLDER MAP",
         "editionTitle": "Stakeholder Plate"
+      }
+    },
+    {
+      "slug": "winners-losers--cover--dashboard",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Winners & Losers cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ]
       }
     },
     {
@@ -22670,6 +26362,35 @@
       }
     },
     {
+      "slug": "case-study--cover--dashboard",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Case Study cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ]
+      }
+    },
+    {
       "slug": "profile--cover--hero",
       "keywordSlug": "profile",
       "keywordName": "Profile",
@@ -22963,6 +26684,35 @@
         ],
         "editionBadge": "STRUCTURE BRIEF",
         "editionTitle": "Org-Chart Plate"
+      }
+    },
+    {
+      "slug": "profile--cover--dashboard",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Profile cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ]
       }
     },
     {
@@ -23262,6 +27012,35 @@
       }
     },
     {
+      "slug": "quote--cover--dashboard",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Quote cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ]
+      }
+    },
+    {
       "slug": "counterpoint--cover--hero",
       "keywordSlug": "counterpoint",
       "keywordName": "Counterpoint",
@@ -23555,6 +27334,35 @@
         ],
         "editionBadge": "OBJECTION MAP",
         "editionTitle": "Rebuttal Plate"
+      }
+    },
+    {
+      "slug": "counterpoint--cover--dashboard",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Counterpoint cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ]
       }
     },
     {
@@ -23854,6 +27662,35 @@
       }
     },
     {
+      "slug": "deep-dive--cover--dashboard",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Deep Dive cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ]
+      }
+    },
+    {
       "slug": "policy-primer--cover--hero",
       "keywordSlug": "policy-primer",
       "keywordName": "Policy Primer",
@@ -24147,6 +27984,35 @@
         ],
         "editionBadge": "ELIGIBILITY GATE",
         "editionTitle": "Compliance Plate"
+      }
+    },
+    {
+      "slug": "policy-primer--cover--dashboard",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Policy Primer cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ]
       }
     },
     {
@@ -24446,6 +28312,35 @@
       }
     },
     {
+      "slug": "budget-breakdown--cover--dashboard",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Budget Breakdown cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ]
+      }
+    },
+    {
       "slug": "cost-of-x--cover--hero",
       "keywordSlug": "cost-of-x",
       "keywordName": "Cost of X",
@@ -24739,6 +28634,35 @@
         ],
         "editionBadge": "UNIT ECONOMICS",
         "editionTitle": "Breakdown Plate"
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--dashboard",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Cost of X cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ]
       }
     },
     {
@@ -25038,6 +28962,35 @@
       }
     },
     {
+      "slug": "checklist--cover--dashboard",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Checklist cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ]
+      }
+    },
+    {
       "slug": "map--cover--hero",
       "keywordSlug": "map",
       "keywordName": "Map",
@@ -25334,6 +29287,35 @@
       }
     },
     {
+      "slug": "map--cover--dashboard",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Map cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ]
+      }
+    },
+    {
       "slug": "quiz--cover--hero",
       "keywordSlug": "quiz",
       "keywordName": "Quiz",
@@ -25627,6 +29609,35 @@
         ],
         "editionBadge": "QUIZ SPECIMEN",
         "editionTitle": "Answer-Key Plate"
+      }
+    },
+    {
+      "slug": "quiz--cover--dashboard",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Metric Dashboard",
+      "styleKey": "dashboard",
+      "description": "Telemetry-style Quiz cover with KPI chips, mini chart strip, and a data-room header.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ]
       }
     }
   ]

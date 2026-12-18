@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import {
   BUILTIN_THEMES,
+  COVER_STYLES,
   INFOGRAPHIC_VARIANTS,
   KEYWORDS,
   PPT_VARIANTS,
@@ -148,21 +149,7 @@ function parseStudioQueryParams(sp: { get: (k: string) => string | null }): Pars
   const customCoverUrl = sp.get('customCover') || '';
   const rawCoverStyle = sp.get('coverStyle') as CoverStyleKey | null;
   const coverStyle: CoverStyleKey =
-    rawCoverStyle &&
-    [
-      'hero',
-      'split',
-      'spotlight',
-      'diagonal',
-      'sidebar',
-      'journal',
-      'badge',
-      'masthead',
-      'monograph',
-      'blueprint',
-    ].includes(rawCoverStyle)
-      ? rawCoverStyle
-      : 'hero';
+    rawCoverStyle && COVER_STYLES.some((cs) => cs.key === rawCoverStyle) ? rawCoverStyle : 'hero';
 
   const rawCoverMode = sp.get('coverMode');
   const coverMode: CoverMode =

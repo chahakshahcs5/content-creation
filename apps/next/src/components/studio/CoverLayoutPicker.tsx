@@ -17,6 +17,7 @@ export const CORE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverSt
   'sidebar',
   'journal',
   'badge',
+  'dashboard',
 ]);
 
 export const SIGNATURE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverStyleKey>([
@@ -24,6 +25,17 @@ export const SIGNATURE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<Co
   'monograph',
   'blueprint',
 ]);
+
+const STYLE_HINTS: Partial<Record<CoverStyleKey, string>> = {
+  hero: 'Minimal',
+  split: 'Top slab',
+  spotlight: 'Framed',
+  diagonal: 'Angled slash',
+  sidebar: 'Left rail',
+  journal: 'Broadsheet',
+  badge: 'Keynote card',
+  dashboard: 'Data sheet',
+};
 
 interface CoverLayoutPickerProps {
   value: CoverStyleKey;
@@ -108,6 +120,24 @@ function CoverMiniWireframe({
           <rect x="3.5" y="14.5" width="21" height="14.5" rx="3" fill={accent} opacity="0.16" stroke={accent} strokeWidth="1.1" />
           <circle cx="6.5" cy="17.5" r="0.9" fill={accent} />
           <circle cx="9.2" cy="17.5" r="0.9" fill={muted} />
+        </>
+      )}
+      {styleKey === 'dashboard' && (
+        <>
+          <rect x="2.5" y="3" width="23" height="28" rx="2.5" fill="none" stroke={accent} strokeWidth="1.2" opacity="0.85" />
+          <circle cx="5.5" cy="6.5" r="0.9" fill={accent} />
+          <circle cx="8.5" cy="6.5" r="0.9" fill={muted} />
+          <rect x="12" y="5.5" width="10" height="1.6" rx="0.8" fill={muted} opacity="0.6" />
+          <line x1="4.5" y1="9" x2="23.5" y2="9" stroke={muted} strokeWidth="0.7" opacity="0.5" />
+          <rect x="4.5" y="11.5" width="9" height="2.6" rx="1" fill={muted} opacity="0.85" />
+          <rect x="4.5" y="15.5" width="6" height="1.6" rx="0.8" fill={muted} opacity="0.45" />
+          <rect x="4.5" y="19" width="5.5" height="4" rx="1" fill={accent} opacity="0.25" stroke={accent} strokeWidth="0.7" />
+          <rect x="11" y="19" width="5.5" height="4" rx="1" fill={accent} opacity="0.25" stroke={accent} strokeWidth="0.7" />
+          <rect x="17.5" y="19" width="5.5" height="4" rx="1" fill={accent} opacity="0.25" stroke={accent} strokeWidth="0.7" />
+          <rect x="4.5" y="25.5" width="3" height="3" rx="0.5" fill={muted} opacity="0.5" />
+          <rect x="9" y="24.5" width="3" height="4" rx="0.5" fill={accent} opacity="0.7" />
+          <rect x="13.5" y="25.5" width="3" height="3" rx="0.5" fill={muted} opacity="0.5" />
+          <rect x="18" y="23.5" width="3" height="5" rx="0.5" fill={accent} opacity="0.85" />
         </>
       )}
       {styleKey === 'masthead' && (
@@ -203,19 +233,7 @@ export function CoverLayoutPicker({
                   </div>
                   {!compact && (
                     <div className="text-[10px] opacity-70 truncate mt-0.5 leading-tight">
-                      {cs.key === 'hero'
-                        ? 'Minimal'
-                        : cs.key === 'split'
-                        ? 'Top slab'
-                        : cs.key === 'spotlight'
-                        ? 'Framed'
-                        : cs.key === 'diagonal'
-                        ? 'Angled slash'
-                        : cs.key === 'sidebar'
-                        ? 'Left rail'
-                        : cs.key === 'journal'
-                        ? 'Broadsheet'
-                        : 'Keynote card'}
+                      {STYLE_HINTS[cs.key] || 'Layout'}
                     </div>
                   )}
                 </div>
