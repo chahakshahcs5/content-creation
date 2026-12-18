@@ -29,19 +29,19 @@ import {
   renderCoverSvg,
   renderInfographicSvg,
   renderInnerSlideSvg,
-} from '@/lib/studio/svg-builder';
+} from '@/lib/studio/svg';
 import {
   fetchStudioCovers,
   fetchStudioTemplates,
   fetchStudioThemes,
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
-import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
-import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
-import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
-import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
+import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
+import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
+import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
+import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModal';
 import { ModernSelect } from '@/components/ModernSelect';
-import { PaletteSwatchEditor } from '@/components/studio/PaletteSwatchEditor';
+import { PaletteSwatchEditor } from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,

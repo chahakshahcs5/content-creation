@@ -1,0 +1,734 @@
+import type { KeywordSlug, StudioPayload } from '@/types/studio';
+import type { ResolvedThemeTokens } from '../themes';
+
+import type { Pal } from './vibe';
+import { esc, trunc } from './shared';
+
+export function renderKeywordCoverArt(opts: {
+  payload: StudioPayload;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  pal: Pal;
+  s: number;
+}): string {
+  const { payload, x, y, w, h, pal, s } = opts;
+  const slug = payload.keywordSlug;
+  const info = payload.infographic;
+  const pillars = info?.pillars || [];
+  const steps = info?.steps || [];
+  const bars = info?.bars || [];
+  const leftCol = info?.leftColumn || { heading: 'Legacy', points: [] };
+  const rightCol = info?.rightColumn || { heading: 'Target', points: [] };
+  const heroM = info?.heroMetric || { value: payload.cover?.metrics?.[0]?.value || '100%', label: payload.topic };
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const gap = Math.max(8, 12 * s);
+  const f1 = Math.max(14, 19 * s);
+  const f2 = Math.max(16, 23 * s);
+  const f0 = Math.max(13, 17 * s);
+
+  const card = (
+    rx: number,
+    ry: number,
+    rw: number,
+    rh: number,
+    fill = pal.surfaceBg,
+    stroke = pal.surfaceBorder,
+    sw = 1.8,
+    radius = 14
+  ) =>
+    `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="${radius}" fill="${esc(fill)}" stroke="${esc(stroke)}" stroke-width="${sw}"/>`;
+
+  const txt = (
+    content: string,
+    tx: number,
+    ty: number,
+    sz: number,
+    fill = pal.ink,
+    wt = 700,
+    anchor: 'start' | 'middle' | 'end' = 'start',
+    serif = false
+  ) =>
+    `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${sz.toFixed(1)}" font-weight="${wt}" fill="${esc(fill)}" text-anchor="${anchor}" font-family="${
+      serif ? "Georgia, 'Times New Roman', serif" : 'Segoe UI, system-ui, sans-serif'
+    }">${esc(content)}</text>`;
+
+  switch (slug) {
+    case 'explainer': {
+      const items = (steps.length ? steps : pillars).slice(0, 3);
+      const rh = (h - gap * 2) / 3;
+      return items
+        .map((it, i) => {
+          const ry = y + i * (rh + gap);
+          const ox = x + i * (14 * s);
+          const rw = w - i * (14 * s);
+          const isMid = i === 1;
+          return [
+            i > 0
+              ? `<line x1="${(x + 30 * s).toFixed(1)}" y1="${(ry - gap).toFixed(1)}" x2="${(ox + 30 * s).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`
+              : '',
+            card(ox, ry, rw, rh, isMid ? pal.accent : pal.surfaceBg, isMid ? pal.accent : pal.surfaceBorder),
+            `<circle cx="${(ox + 30 * s).toFixed(1)}" cy="${(ry + rh / 2).toFixed(1)}" r="${(17 * s).toFixed(1)}" fill="${esc(isMid ? '#FFFFFF' : pal.accent)}"/>`,
+            txt(it.code || `0${i + 1}`, ox + 30 * s, ry + rh / 2 + 6 * s, f1, isMid ? pal.accent : '#FFFFFF', 900, 'middle'),
+            txt(trunc(it.title, Math.floor((rw - 72 * s) / (f2 * 0.56))), ox + 58 * s, ry + rh * 0.44, f2, isMid ? '#FFFFFF' : pal.inkStrong, 800),
+            txt(trunc(it.body, Math.floor((rw - 72 * s) / (f0 * 0.52))), ox + 58 * s, ry + rh * 0.77, f0, isMid ? '#FFFFFF' : pal.muted, 500),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'what-is-this': {
+      const items = pillars.slice(0, 3);
+      const out: string[] = [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 18),
+        `<rect x="${(x + 18 * s).toFixed(1)}" y="${(y + 14 * s).toFixed(1)}" width="${(182 * s).toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="15" fill="${esc(pal.accent)}"/>`,
+        txt('NOUN / CONCEPT', x + 109 * s, y + 34 * s, f0, '#FFFFFF', 900, 'middle'),
+        txt(trunc(`/${payload.keywordName.toLowerCase()}/`, 22), x + w - 18 * s, y + 36 * s, f1, pal.muted, 600, 'end', true),
+        `<line x1="${(x + 18 * s).toFixed(1)}" y1="${(y + 56 * s).toFixed(1)}" x2="${(x + w - 18 * s).toFixed(1)}" y2="${(y + 56 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`,
+      ];
+      const rowH = (h - 70 * s) / Math.max(1, items.length);
+      items.forEach((p, idx) => {
+        const ry = y + 62 * s + idx * rowH;
+        out.push(`<circle cx="${(x + 28 * s).toFixed(1)}" cy="${(ry + rowH * 0.45).toFixed(1)}" r="${(6 * s).toFixed(1)}" fill="${esc(pal.secondary)}"/>`);
+        out.push(txt(trunc(`${p.title}: ${p.body}`, Math.floor((w - 58 * s) / (f1 * 0.52))), x + 46 * s, ry + rowH * 0.52, f1, pal.ink, 600));
+      });
+      return out.join('');
+    }
+
+    case 'how-it-works': {
+      const items = (steps.length ? steps : pillars).slice(0, 4);
+      const cw = (w - gap * 3) / 4;
+      const nh = Math.min(h * 0.72, 165 * s);
+      const ny = cy - nh / 2;
+      return items
+        .map((st, idx) => {
+          const nx = x + idx * (cw + gap);
+          const isFinal = idx === items.length - 1;
+          const arrow =
+            idx < items.length - 1
+              ? `<line x1="${(nx + cw).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(nx + cw + gap).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="3"/>`
+              : '';
+          return [
+            arrow,
+            card(nx, ny, cw, nh, isFinal ? pal.accent : pal.surfaceBg, isFinal ? pal.accent : pal.secondary, 2, 14),
+            `<circle cx="${(nx + cw / 2).toFixed(1)}" cy="${(ny + 28 * s).toFixed(1)}" r="${(14 * s).toFixed(1)}" fill="${esc(isFinal ? '#FFFFFF' : pal.accent)}"/>`,
+            txt(String(idx + 1), nx + cw / 2, ny + 33 * s, f1 * 0.9, isFinal ? pal.accent : '#FFFFFF', 900, 'middle'),
+            txt(trunc(st.title, Math.max(8, Math.floor(cw / (f1 * 0.6)))), nx + cw / 2, ny + nh * 0.62, f1 * 0.95, isFinal ? '#FFFFFF' : pal.inkStrong, 800, 'middle'),
+            txt(trunc(st.tag || 'STEP', 9), nx + cw / 2, ny + nh * 0.84, f0, isFinal ? '#FFFFFF' : pal.muted, 700, 'middle'),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'simplified': {
+      const items = pillars.slice(0, 3);
+      return [
+        `<rect x="${(x + 14 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(w - 28 * s).toFixed(1)}" height="${(h - 24 * s).toFixed(1)}" rx="24" fill="${esc(pal.secondary)}" fill-opacity="0.16" transform="rotate(-1.8 ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`,
+        card(x + 10 * s, y + 6 * s, w - 20 * s, h - 12 * s, pal.surfaceBg, pal.accent, 2.2, 22),
+        txt('EXPLAINED WITH ZERO JARGON', cx, y + 34 * s, f1 * 0.85, pal.accent, 900, 'middle'),
+        ...items.map((p, idx) => {
+          const bw = (w - 56 * s - gap * 2) / 3;
+          const bx = x + 28 * s + idx * (bw + gap);
+          const by = y + 48 * s;
+          const bh = h - 68 * s;
+          return [
+            card(bx, by, bw, bh, pal.canvasBgAlt || pal.canvasBg, pal.surfaceBorder, 1.5, 16),
+            txt(`0${idx + 1}`, bx + bw / 2, by + bh * 0.36, f2 * 1.4, pal.accent, 900, 'middle'),
+            txt(trunc(p.title, Math.max(10, Math.floor(bw / (f1 * 0.56)))), bx + bw / 2, by + bh * 0.72, f1 * 0.9, pal.inkStrong, 700, 'middle'),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'knowledge': {
+      const items = pillars.slice(0, 2);
+      const cw = (w - gap) / 2;
+      const initial = (payload.topic || 'K').trim().charAt(0).toUpperCase() || 'K';
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.ink, 2, 10),
+        `<rect x="${(x + 16 * s).toFixed(1)}" y="${(y + 16 * s).toFixed(1)}" width="${(48 * s).toFixed(1)}" height="${(48 * s).toFixed(1)}" rx="6" fill="${esc(pal.accent)}"/>`,
+        txt(initial, x + 40 * s, y + 50 * s, 30 * s, '#FFFFFF', 900, 'middle', true),
+        txt('EVERGREEN FOUNDATION BRIEF', x + 78 * s, y + 36 * s, f1 * 0.9, pal.accent, 900),
+        txt(trunc(heroM.label, 38), x + 78 * s, y + 56 * s, f1 * 0.9, pal.muted, 600, 'start', true),
+        ...items.map((p, idx) => {
+          const bx = x + 16 * s + idx * ((w - 40 * s) / 2 + 8 * s);
+          const bw = (w - 40 * s) / 2;
+          const by = y + 76 * s;
+          return [
+            card(bx, by, bw, h - 92 * s, pal.canvasBg, pal.hairline, 1.2, 8),
+            txt(trunc(p.title, Math.floor(bw / (f1 * 0.55))), bx + 12 * s, by + 26 * s, f1, pal.inkStrong, 800, 'start', true),
+            txt(trunc(p.body, Math.floor(bw / (f1 * 0.45))), bx + 12 * s, by + 50 * s, f1 * 0.86, pal.body, 500),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'glossary': {
+      const items = pillars.slice(0, 4);
+      const cw = (w - gap) / 2;
+      const ch = (h - gap) / 2;
+      const letters = ['A', 'B', 'C', 'D'];
+      return items
+        .map((p, idx) => {
+          const bx = x + (idx % 2) * (cw + gap);
+          const by = y + Math.floor(idx / 2) * (ch + gap);
+          return [
+            card(bx, by, cw, ch, pal.surfaceBg, pal.surfaceBorder, 1.8, 14),
+            `<rect x="${(bx + 12 * s).toFixed(1)}" y="${(by + 12 * s).toFixed(1)}" width="${(26 * s).toFixed(1)}" height="${(26 * s).toFixed(1)}" rx="6" fill="${esc(idx % 2 === 0 ? pal.accent : pal.secondary)}"/>`,
+            txt(letters[idx] || 'G', bx + 25 * s, by + 30 * s, f1 * 0.95, '#FFFFFF', 900, 'middle'),
+            txt(trunc(p.title, Math.floor((cw - 56 * s) / (f1 * 0.54))), bx + 46 * s, by + 30 * s, f1, pal.inkStrong, 800),
+            txt(trunc(p.body, Math.floor((cw - 24 * s) / (f1 * 0.46))), bx + 12 * s, by + ch * 0.72, f1 * 0.84, pal.muted, 500),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'faq': {
+      const q1 = pillars[0]?.title || 'How does this actually work?';
+      const a1 = pillars[0]?.body || heroM.label;
+      const q2 = pillars[1]?.title || 'What should I verify first?';
+      const bH = (h - gap * 2) / 3;
+      return [
+        card(x, y, w * 0.82, bH, pal.surfaceBg, pal.accent, 2, 18),
+        txt('Q1:', x + 16 * s, y + bH * 0.58, f2, pal.accent, 900),
+        txt(trunc(q1.endsWith('?') ? q1 : `${q1}?`, Math.floor((w * 0.74) / (f1 * 0.52))), x + 52 * s, y + bH * 0.58, f1, pal.inkStrong, 700),
+        card(x + w * 0.14, y + bH + gap, w * 0.86, bH, pal.accent, pal.accent, 2, 18),
+        txt('A:', x + w * 0.14 + 16 * s, y + bH + gap + bH * 0.58, f2, '#FFFFFF', 900),
+        txt(trunc(a1, Math.floor((w * 0.74) / (f1 * 0.5))), x + w * 0.14 + 44 * s, y + bH + gap + bH * 0.58, f1, '#FFFFFF', 600),
+        card(x, y + (bH + gap) * 2, w * 0.76, bH, pal.surfaceBg, pal.surfaceBorder, 1.5, 18),
+        txt('Q2:', x + 16 * s, y + (bH + gap) * 2 + bH * 0.58, f2, pal.secondary, 900),
+        txt(trunc(q2.endsWith('?') ? q2 : `${q2}?`, Math.floor((w * 0.66) / (f1 * 0.52))), x + 52 * s, y + (bH + gap) * 2 + bH * 0.58, f1, pal.ink, 700),
+      ].join('');
+    }
+
+    case 'cheat-sheet': {
+      const items = pillars.slice(0, 4);
+      const cw = (w - 28 * s - gap) / 2;
+      const ch = (h - 46 * s - gap) / 2;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2, 14),
+        `<polygon points="${(x + w - 34 * s).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + 34 * s).toFixed(1)} ${(x + w - 34 * s).toFixed(1)},${(y + 34 * s).toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.3"/>`,
+        txt('ONE-PAGE REFERENCE MATRIX', x + 16 * s, y + 26 * s, f1 * 0.85, pal.accent, 900),
+        ...items.map((p, idx) => {
+          const bx = x + 14 * s + (idx % 2) * (cw + gap);
+          const by = y + 38 * s + Math.floor(idx / 2) * (ch + gap);
+          return [
+            card(bx, by, cw, ch, pal.canvasBg, pal.hairline, 1.2, 8),
+            txt(trunc(p.title, Math.floor((cw - 18 * s) / (f1 * 0.52))), bx + 10 * s, by + ch * 0.44, f1 * 0.92, pal.inkStrong, 800),
+            txt(trunc(p.body, Math.floor((cw - 18 * s) / (f1 * 0.46))), bx + 10 * s, by + ch * 0.78, f1 * 0.8, pal.muted, 500),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'data': {
+      const vals = (bars.length ? bars : [{ label: 'Q1', pct: 38, display: '38%' }, { label: 'Q2', pct: 56, display: '56%' }, { label: 'Q3', pct: 74, display: '74%' }, { label: 'Q4', pct: 95, display: '95%' }]).slice(0, 4);
+      const baseY = y + h * 0.82;
+      const maxH = h * 0.58;
+      const colW = (w - 40 * s) / vals.length;
+      const pts: string[] = [];
+      const barParts = vals.map((b, i) => {
+        const bw = Math.min(54 * s, colW * 0.58);
+        const bx = x + 20 * s + i * colW + (colW - bw) / 2;
+        const pct = Math.max(15, Math.min(100, b.pct || 50)) / 100;
+        const bh = maxH * pct;
+        pts.push(`${(bx + bw / 2).toFixed(1)},${(baseY - bh - 10 * s).toFixed(1)}`);
+        return [
+          `<rect x="${bx.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="7" fill="${esc(i === vals.length - 1 ? pal.accent : pal.secondary)}" fill-opacity="${i === vals.length - 1 ? 1 : 0.65}"/>`,
+          txt(trunc(b.display, 10), bx + bw / 2, baseY - bh - 16 * s, f1 * 0.88, pal.inkStrong, 900, 'middle'),
+          txt(trunc(b.label, 11), bx + bw / 2, baseY + 20 * s, f0, pal.muted, 600, 'middle'),
+        ].join('');
+      });
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 16),
+        `<line x1="${(x + 18 * s).toFixed(1)}" y1="${baseY.toFixed(1)}" x2="${(x + w - 18 * s).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="2"/>`,
+        barParts.join(''),
+        `<polyline points="${pts.join(' ')}" fill="none" stroke="${esc(pal.inkStrong)}" stroke-width="2.5" stroke-dasharray="5 4"/>`,
+      ].join('');
+    }
+
+    case 'statistics': {
+      const pct = Math.max(12, Math.min(96, bars[0]?.pct || 72));
+      const filled = Math.round((pct / 100) * 40);
+      const dots: string[] = [];
+      const gw = w * 0.52;
+      const cellX = gw / 10;
+      const cellY = (h - 32 * s) / 4;
+      for (let i = 0; i < 40; i++) {
+        const dx = x + 18 * s + (i % 10) * cellX + cellX * 0.4;
+        const dy = y + 18 * s + Math.floor(i / 10) * cellY + cellY * 0.45;
+        dots.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${(Math.min(cellX, cellY) * 0.32).toFixed(1)}" fill="${esc(i < filled ? pal.accent : pal.surfaceBorder)}"/>`);
+      }
+      const rx = x + w * 0.76;
+      const rr = Math.min(w * 0.16, h * 0.32);
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 16),
+        dots.join(''),
+        `<circle cx="${rx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${esc(pal.surfaceBorder)}" stroke-width="${(12 * s).toFixed(1)}"/>`,
+        `<circle cx="${rx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="${(12 * s).toFixed(1)}" stroke-dasharray="${((2 * Math.PI * rr * pct) / 100).toFixed(1)} ${(2 * Math.PI * rr).toFixed(1)}" transform="rotate(-90 ${rx.toFixed(1)} ${cy.toFixed(1)})"/>`,
+        txt(trunc(heroM.value, 9), rx, cy + 6 * s, f2 * 1.15, pal.inkStrong, 900, 'middle'),
+      ].join('');
+    }
+
+    case 'analytical': {
+      const s1 = steps[0]?.title || 'Primary Driver';
+      const s2 = steps[1]?.title || 'Structural Shift';
+      const lx = x;
+      const lw = w * 0.42;
+      const rx = x + w * 0.58;
+      const rw = w * 0.42;
+      return [
+        `<path d="M${(lx + lw).toFixed(1)} ${(y + h * 0.25).toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)} L${rx.toFixed(1)} ${cy.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="3"/>`,
+        `<path d="M${(lx + lw).toFixed(1)} ${(y + h * 0.75).toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="3"/>`,
+        card(lx, y + 6 * s, lw, h * 0.4, pal.surfaceBg, pal.accent, 1.8, 12),
+        txt('DRIVER A', lx + 12 * s, y + 26 * s, f1 * 0.78, pal.accent, 900),
+        txt(trunc(s1, Math.floor(lw / (f1 * 0.55))), lx + 12 * s, y + h * 0.29, f1 * 0.92, pal.inkStrong, 700),
+        card(lx, y + h * 0.54, lw, h * 0.4, pal.surfaceBg, pal.secondary, 1.8, 12),
+        txt('DRIVER B', lx + 12 * s, y + h * 0.54 + 20 * s, f1 * 0.78, pal.secondary, 900),
+        txt(trunc(s2, Math.floor(lw / (f1 * 0.55))), lx + 12 * s, y + h * 0.83, f1 * 0.92, pal.inkStrong, 700),
+        card(rx, y + h * 0.18, rw, h * 0.64, pal.accent, pal.accent, 2, 16),
+        txt('NET OUTCOME', rx + rw / 2, y + h * 0.38, f1 * 0.8, '#FFFFFF', 800, 'middle'),
+        txt(trunc(heroM.value, 12), rx + rw / 2, y + h * 0.62, f2 * 1.4, '#FFFFFF', 900, 'middle'),
+      ].join('');
+    }
+
+    case 'facts': {
+      const items = pillars.slice(0, 3);
+      const rh = (h - gap * 2) / 3;
+      return items
+        .map((it, i) => {
+          const ry = y + i * (rh + gap);
+          return [
+            card(x, ry, w, rh, pal.surfaceBg, pal.secondary, 1.6, 12),
+            `<circle cx="${(x + 26 * s).toFixed(1)}" cy="${(ry + rh / 2).toFixed(1)}" r="${(13 * s).toFixed(1)}" fill="#059669"/>`,
+            txt('✓', x + 26 * s, ry + rh / 2 + 5 * s, f1, '#FFFFFF', 900, 'middle'),
+            txt(trunc(it.title, Math.floor((w - 60 * s) / (f1 * 0.55))), x + 48 * s, ry + rh * 0.46, f1, pal.inkStrong, 800),
+            txt(trunc(it.body, Math.floor((w - 60 * s) / (f1 * 0.48))), x + 48 * s, ry + rh * 0.78, f1 * 0.86, pal.muted, 500),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'myth-vs-fact': {
+      const myth = leftCol.points[0] || pillars[0]?.title || 'Common misconception';
+      const fact = rightCol.points[0] || pillars[1]?.title || 'Verified reality';
+      const bw = (w - gap) / 2;
+      return [
+        card(x, y, bw, h, pal.surfaceBg, '#EF4444', 2.4, 16),
+        `<rect x="${(x + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(96 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="#EF4444"/>`,
+        txt('✗ MYTH', x + 60 * s, y + 31 * s, f0, '#FFFFFF', 900, 'middle'),
+        txt(trunc(myth, Math.floor((bw - 24 * s) / (f1 * 0.54))), x + 14 * s, y + h * 0.56, f1, pal.inkStrong, 700),
+        `<line x1="${(x + 14 * s).toFixed(1)}" y1="${(y + h * 0.54).toFixed(1)}" x2="${(x + bw - 14 * s).toFixed(1)}" y2="${(y + h * 0.54).toFixed(1)}" stroke="#EF4444" stroke-opacity="0.55" stroke-width="2"/>`,
+        card(x + bw + gap, y, bw, h, pal.surfaceBg, '#10B981', 2.4, 16),
+        `<rect x="${(x + bw + gap + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(96 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="#059669"/>`,
+        txt('✓ FACT', x + bw + gap + 60 * s, y + 31 * s, f0, '#FFFFFF', 900, 'middle'),
+        txt(trunc(fact, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.56, f1, pal.inkStrong, 800),
+      ].join('');
+    }
+
+    case 'fact-check': {
+      const r = Math.min(w * 0.36, h * 0.62);
+      const gx = cx;
+      const gy = y + h * 0.72;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2, 16),
+        `<path d="M${(gx - r).toFixed(1)} ${gy.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(gx + r).toFixed(1)} ${gy.toFixed(1)}" fill="none" stroke="${esc(pal.surfaceBorder)}" stroke-width="${(18 * s).toFixed(1)}" stroke-linecap="round"/>`,
+        `<path d="M${(gx + r * 0.3).toFixed(1)} ${(gy - r * 0.94).toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(gx + r).toFixed(1)} ${gy.toFixed(1)}" fill="none" stroke="#10B981" stroke-width="${(18 * s).toFixed(1)}" stroke-linecap="round"/>`,
+        `<line x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(gx + r * 0.62).toFixed(1)}" y2="${(gy - r * 0.58).toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="5" stroke-linecap="round"/>`,
+        `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${(9 * s).toFixed(1)}" fill="${esc(pal.inkStrong)}"/>`,
+        txt('CLAIM AUDIT: VERIFIED', gx, y + h * 0.9, f1, '#059669', 900, 'middle'),
+      ].join('');
+    }
+
+    case 'one-number-decoded': {
+      const topH = h * 0.54;
+      const lowH = h - topH - gap;
+      const cw = (w - gap) / 2;
+      return [
+        card(x, y, w, topH, pal.accent, pal.accent, 2, 16),
+        txt(trunc(heroM.value, 14), cx, y + topH * 0.62, Math.max(30, 52 * s), '#FFFFFF', 900, 'middle'),
+        txt(trunc(heroM.label, 42), cx, y + topH * 0.86, f1 * 0.85, '#FFFFFF', 600, 'middle'),
+        card(x, y + topH + gap, cw, lowH, pal.surfaceBg, '#10B981', 1.8, 12),
+        txt('WHAT IT COUNTS', x + 12 * s, y + topH + gap + 22 * s, f1 * 0.78, '#059669', 900),
+        txt(trunc(leftCol.points[0] || 'Official base figure', Math.floor((cw - 24 * s) / (f1 * 0.5))), x + 12 * s, y + topH + gap + lowH * 0.72, f1 * 0.9, pal.ink, 600),
+        card(x + cw + gap, y + topH + gap, cw, lowH, pal.surfaceBg, '#EF4444', 1.8, 12),
+        txt('WHAT IT HIDES', x + cw + gap + 12 * s, y + topH + gap + 22 * s, f1 * 0.78, '#EF4444', 900),
+        txt(trunc(rightCol.points[0] || 'Unmeasured caveats', Math.floor((cw - 24 * s) / (f1 * 0.5))), x + cw + gap + 12 * s, y + topH + gap + lowH * 0.72, f1 * 0.9, pal.ink, 600),
+      ].join('');
+    }
+
+    case 'paradox': {
+      const b1 = bars[0] || { label: 'Metric A', display: '92%' };
+      const b2 = bars[1] || { label: 'Metric B', display: '18%' };
+      const cw = w * 0.42;
+      return [
+        card(x, y + 10 * s, cw, h - 20 * s, pal.surfaceBg, pal.secondary, 2.2, 16),
+        txt(trunc(b1.display, 10), x + cw / 2, y + h * 0.48, f2 * 1.6, pal.secondary, 900, 'middle'),
+        txt(trunc(b1.label, 18), x + cw / 2, y + h * 0.74, f1 * 0.85, pal.body, 700, 'middle'),
+        `<polygon points="${cx.toFixed(1)},${(cy - 26 * s).toFixed(1)} ${(cx + 26 * s).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + 26 * s).toFixed(1)} ${(cx - 26 * s).toFixed(1)},${cy.toFixed(1)}" fill="${esc(pal.accent)}"/>`,
+        txt('VS', cx, cy + 5 * s, f1 * 0.88, '#FFFFFF', 900, 'middle'),
+        card(x + w - cw, y + 10 * s, cw, h - 20 * s, pal.surfaceBg, pal.accent, 2.2, 16),
+        txt(trunc(b2.display, 10), x + w - cw / 2, y + h * 0.48, f2 * 1.6, pal.accent, 900, 'middle'),
+        txt(trunc(b2.label, 18), x + w - cw / 2, y + h * 0.74, f1 * 0.85, pal.body, 700, 'middle'),
+      ].join('');
+    }
+
+    case 'ranking-top-n': {
+      const items = (bars.length ? bars : pillars.map((p, i) => ({ label: p.title, display: `#${i + 1}`, pct: 90 - i * 18 }))).slice(0, 3);
+      const order = [1, 0, 2]; // #2 left, #1 tall center, #3 right
+      const pw = (w - gap * 2) / 3;
+      const base = y + h * 0.9;
+      return order
+        .map((rankIdx, slot) => {
+          const item = items[rankIdx] || items[0];
+          const px = x + slot * (pw + gap);
+          const ph = h * (rankIdx === 0 ? 0.72 : rankIdx === 1 ? 0.54 : 0.4);
+          const isWin = rankIdx === 0;
+          return [
+            `<rect x="${px.toFixed(1)}" y="${(base - ph).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="12" fill="${esc(isWin ? pal.accent : pal.surfaceBg)}" stroke="${esc(isWin ? pal.accent : pal.surfaceBorder)}" stroke-width="2"/>`,
+            txt(`#${rankIdx + 1}`, px + pw / 2, base - ph + 28 * s, f2 * 1.25, isWin ? '#FFFFFF' : pal.accent, 900, 'middle'),
+            txt(trunc(item?.label || '', Math.floor(pw / (f1 * 0.56))), px + pw / 2, base - 16 * s, f1 * 0.82, isWin ? '#FFFFFF' : pal.inkStrong, 700, 'middle'),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'comparison': {
+      const bw = (w - gap) / 2;
+      return [
+        card(x, y, bw, h, pal.surfaceBg, pal.accent, 2, 16),
+        txt(trunc(leftCol.heading, 18), x + 14 * s, y + 30 * s, f1, pal.accent, 900),
+        txt(trunc(leftCol.points[0] || pillars[0]?.title, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 14 * s, y + h * 0.58, f1 * 0.9, pal.ink, 600),
+        txt(trunc(leftCol.points[1] || '', Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 14 * s, y + h * 0.8, f1 * 0.86, pal.muted, 500),
+        card(x + bw + gap, y, bw, h, pal.surfaceBg, pal.secondary, 2, 16),
+        txt(trunc(rightCol.heading, 18), x + bw + gap + 14 * s, y + 30 * s, f1, pal.secondary, 900),
+        txt(trunc(rightCol.points[0] || pillars[1]?.title, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.58, f1 * 0.9, pal.ink, 600),
+        txt(trunc(rightCol.points[1] || '', Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.8, f1 * 0.86, pal.muted, 500),
+        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(17 * s).toFixed(1)}" fill="${esc(pal.inkStrong)}"/>`,
+        txt('VS', cx, cy + 5 * s, f1 * 0.85, '#FFFFFF', 900, 'middle'),
+      ].join('');
+    }
+
+    case 'timeline': {
+      const items = (steps.length ? steps : pillars).slice(0, 4);
+      const x1 = x + 28 * s;
+      const x2 = x + w - 28 * s;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 16),
+        `<line x1="${x1.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="3.5" stroke-dasharray="6 5"/>`,
+        ...items.map((st, idx) => {
+          const px = x1 + (x2 - x1) * (idx / Math.max(1, items.length - 1));
+          const above = idx % 2 === 0;
+          return [
+            `<circle cx="${px.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(12 * s).toFixed(1)}" fill="${esc(idx === items.length - 1 ? pal.secondary : pal.accent)}" stroke="${esc(pal.surfaceBg)}" stroke-width="3"/>`,
+            txt(trunc(st.code || `T${idx + 1}`, 8), px, above ? cy - 22 * s : cy + 32 * s, f1 * 0.82, pal.accent, 900, 'middle'),
+            txt(trunc(st.title, 13), px, above ? cy - 40 * s : cy + 50 * s, f1 * 0.8, pal.inkStrong, 700, 'middle'),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'before-after': {
+      const bw = w * 0.43;
+      return [
+        card(x, y + 6 * s, bw, h - 12 * s, pal.canvasBg, pal.muted, 1.8, 14),
+        txt('BEFORE', x + 14 * s, y + 32 * s, f1 * 0.85, pal.muted, 900),
+        txt(trunc(leftCol.points[0] || leftCol.heading, Math.floor((bw - 24 * s) / (f1 * 0.5))), x + 14 * s, cy + 12 * s, f1 * 0.92, pal.body, 600),
+        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(18 * s).toFixed(1)}" fill="${esc(pal.accent)}"/>`,
+        txt('→', cx, cy + 6 * s, f2 * 1.1, '#FFFFFF', 900, 'middle'),
+        card(x + w - bw, y + 6 * s, bw, h - 12 * s, pal.surfaceBg, pal.accent, 2.5, 14),
+        txt('AFTER', x + w - bw + 14 * s, y + 32 * s, f1 * 0.85, pal.accent, 900),
+        txt(trunc(rightCol.points[0] || rightCol.heading, Math.floor((bw - 24 * s) / (f1 * 0.5))), x + w - bw + 14 * s, cy + 12 * s, f1 * 0.92, pal.inkStrong, 800),
+      ].join('');
+    }
+
+    case 'then-vs-now': {
+      const xL = x + w * 0.16;
+      const xR = x + w * 0.84;
+      const b0 = bars[0] || { label: 'Metric', display: heroM.value };
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 16),
+        `<line x1="${xL.toFixed(1)}" y1="${(y + 34 * s).toFixed(1)}" x2="${xL.toFixed(1)}" y2="${(y + h - 18 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="2"/>`,
+        `<line x1="${xR.toFixed(1)}" y1="${(y + 34 * s).toFixed(1)}" x2="${xR.toFixed(1)}" y2="${(y + h - 18 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="2"/>`,
+        txt('THEN', xL, y + 24 * s, f1 * 0.85, pal.muted, 900, 'middle'),
+        txt('NOW', xR, y + 24 * s, f1 * 0.85, pal.accent, 900, 'middle'),
+        `<line x1="${xL.toFixed(1)}" y1="${(y + h * 0.72).toFixed(1)}" x2="${xR.toFixed(1)}" y2="${(y + h * 0.36).toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="4"/>`,
+        `<line x1="${xL.toFixed(1)}" y1="${(y + h * 0.44).toFixed(1)}" x2="${xR.toFixed(1)}" y2="${(y + h * 0.64).toFixed(1)}" stroke="${esc(pal.secondary)}" stroke-width="3" stroke-dasharray="6 4"/>`,
+        `<circle cx="${xL.toFixed(1)}" cy="${(y + h * 0.72).toFixed(1)}" r="${(7 * s).toFixed(1)}" fill="${esc(pal.muted)}"/>`,
+        `<circle cx="${xR.toFixed(1)}" cy="${(y + h * 0.36).toFixed(1)}" r="${(9 * s).toFixed(1)}" fill="${esc(pal.accent)}"/>`,
+        txt(trunc(b0.display, 14), cx, y + h * 0.25, f2, pal.inkStrong, 900, 'middle'),
+      ].join('');
+    }
+
+    case 'roadmap': {
+      const items = (steps.length ? steps : pillars).slice(0, 3);
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 16),
+        `<path d="M${(x + 28 * s).toFixed(1)} ${(y + h * 0.78).toFixed(1)} Q${cx.toFixed(1)} ${(y + h * 0.65).toFixed(1)} ${(x + w - 28 * s).toFixed(1)} ${(y + h * 0.24).toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="4" stroke-linecap="round"/>`,
+        ...items.map((st, idx) => {
+          const t = idx / Math.max(1, items.length - 1);
+          const px = x + 36 * s + (w - 72 * s) * t;
+          const py = y + h * (0.76 - t * 0.5);
+          return [
+            `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(10 * s).toFixed(1)}" fill="${esc(idx === items.length - 1 ? pal.secondary : pal.accent)}" stroke="${esc(pal.surfaceBg)}" stroke-width="3"/>`,
+            txt(trunc(st.title, 15), px, py - 18 * s, f1 * 0.85, pal.inkStrong, 800, idx === 0 ? 'start' : idx === 2 ? 'end' : 'middle'),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'state-of-play': {
+      const items = (bars.length ? bars : pillars).slice(0, 3);
+      const rc = Math.min(w * 0.16, h * 0.34);
+      const rx = x + rc + 24 * s;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.secondary, 2, 16),
+        `<circle cx="${rx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rc.toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.35" stroke-width="2"/>`,
+        `<circle cx="${rx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rc * 0.58).toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.55" stroke-width="2"/>`,
+        `<circle cx="${rx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(8 * s).toFixed(1)}" fill="${esc(pal.secondary)}"/>`,
+        txt('LIVE STATUS', rx, y + h - 14 * s, f1 * 0.72, pal.secondary, 900, 'middle'),
+        ...items.map((it, idx) => {
+          const bx = rx + rc + 22 * s;
+          const bw = w - (bx - x) - 16 * s;
+          const rh = (h - 28 * s) / 3;
+          const ry = y + 14 * s + idx * rh;
+          return txt(`• ${trunc(('label' in it ? it.label : it.title) || '', Math.floor(bw / (f1 * 0.55)))}`, bx, ry + rh * 0.6, f1 * 0.9, pal.inkStrong, 700);
+        }),
+      ].join('');
+    }
+
+    case 'insights': {
+      const items = pillars.slice(0, 3);
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 1.8, 16),
+        [0.42, 0.28, 0.14].map((mul, idx) => `<circle cx="${(x + w * 0.22).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(Math.min(w, h) * mul).toFixed(1)}" fill="${esc(idx === 2 ? pal.accent : 'none')}" fill-opacity="${idx === 2 ? 0.9 : 0}" stroke="${esc(pal.gold || pal.accent)}" stroke-opacity="0.55" stroke-width="2"/>`).join(''),
+        ...items.map((p, idx) => {
+          const ry = y + 22 * s + idx * ((h - 32 * s) / 3);
+          return txt(`${idx + 1}st Order · ${trunc(p.title, Math.floor((w * 0.52) / (f1 * 0.55)))}`, x + w * 0.44, ry + 16 * s, f1 * 0.9, pal.inkStrong, 700);
+        }),
+      ].join('');
+    }
+
+    case 'why-it-matters': {
+      const tr = Math.min(w * 0.18, h * 0.36);
+      const tx = x + tr + 24 * s;
+      const items = pillars.slice(0, 3);
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2, 16),
+        `<circle cx="${tx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${tr.toFixed(1)}" fill="none" stroke="${esc(pal.hairline)}" stroke-width="3"/>`,
+        `<circle cx="${tx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(tr * 0.66).toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-width="4"/>`,
+        `<circle cx="${tx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(tr * 0.3).toFixed(1)}" fill="${esc(pal.accent)}"/>`,
+        ...items.map((p, idx) => {
+          const ry = y + 20 * s + idx * ((h - 28 * s) / 3);
+          return txt(`→ ${trunc(p.title, Math.floor((w - tr * 2 - 64 * s) / (f1 * 0.55)))}`, tx + tr + 20 * s, ry + 18 * s, f1 * 0.92, pal.inkStrong, 700);
+        }),
+      ].join('');
+    }
+
+    case 'winners-losers': {
+      const bw = (w - gap) / 2;
+      return [
+        card(x, y, bw, h, pal.surfaceBg, '#059669', 2.2, 16),
+        txt('▲ WINNERS', x + 14 * s, y + 28 * s, f1 * 0.88, '#059669', 900),
+        txt(trunc(leftCol.points[0] || pillars[0]?.title, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 14 * s, y + h * 0.56, f1 * 0.92, pal.inkStrong, 700),
+        txt(trunc(leftCol.points[1] || '', Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 14 * s, y + h * 0.78, f1 * 0.84, pal.muted, 500),
+        card(x + bw + gap, y, bw, h, pal.surfaceBg, '#DC2626', 2.2, 16),
+        txt('▼ LOSERS', x + bw + gap + 14 * s, y + 28 * s, f1 * 0.88, '#DC2626', 900),
+        txt(trunc(rightCol.points[0] || pillars[1]?.title, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.56, f1 * 0.92, pal.inkStrong, 700),
+        txt(trunc(rightCol.points[1] || '', Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.78, f1 * 0.84, pal.muted, 500),
+      ].join('');
+    }
+
+    case 'case-study': {
+      const items = pillars.slice(0, 3);
+      return [
+        `<path d="M${x.toFixed(1)} ${y.toFixed(1)} L${(x + 130 * s).toFixed(1)} ${y.toFixed(1)} L${(x + 150 * s).toFixed(1)} ${(y + 20 * s).toFixed(1)} L${(x + w).toFixed(1)} ${(y + 20 * s).toFixed(1)} L${(x + w).toFixed(1)} ${(y + h).toFixed(1)} L${x.toFixed(1)} ${(y + h).toFixed(1)} Z" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2.2"/>`,
+        txt('CASE #01', x + 14 * s, y + 15 * s, f1 * 0.78, pal.accent, 900),
+        ...items.map((p, idx) => {
+          const ry = y + 36 * s + idx * ((h - 46 * s) / 3);
+          return txt(`• ${trunc(p.title, Math.floor((w - 32 * s) / (f1 * 0.52)))}`, x + 16 * s, ry + 16 * s, f1 * 0.92, pal.inkStrong, 700, 'start', true);
+        }),
+      ].join('');
+    }
+
+    case 'profile': {
+      const words = (payload.cover?.title || payload.topic || 'PR').split(' ').filter(Boolean);
+      const initials = words.slice(0, 2).map((w0) => w0[0]?.toUpperCase() || '').join('') || 'PR';
+      const r = Math.min(w * 0.16, h * 0.34);
+      const px = x + r + 24 * s;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 10),
+        `<circle cx="${px.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.14" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`,
+        txt(initials, px, cy + 10 * s, f2 * 1.6, pal.accent, 900, 'middle', true),
+        txt(trunc(heroM.value, 22), px + r + 20 * s, cy - 10 * s, f2 * 1.15, pal.inkStrong, 900, 'start', true),
+        txt(trunc(heroM.label, 34), px + r + 20 * s, cy + 18 * s, f1 * 0.9, pal.body, 500, 'start', true),
+      ].join('');
+    }
+
+    case 'quote': {
+      const qTitle = payload.cover?.title || payload.topic;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 14),
+        `<rect x="${(x + 16 * s).toFixed(1)}" y="${(y + 18 * s).toFixed(1)}" width="5" height="${(h - 36 * s).toFixed(1)}" rx="2.5" fill="${esc(pal.accent)}"/>`,
+        txt(`“${trunc(qTitle, Math.floor((w - 58 * s) / (f1 * 0.54)))}”`, x + 36 * s, cy - 4 * s, f2 * 0.96, pal.inkStrong, 700, 'start', true),
+        txt(`— ${trunc(heroM.value || payload.topic, 34)}`, x + 36 * s, cy + 28 * s, f1 * 0.88, pal.accent, 700),
+      ].join('');
+    }
+
+    case 'counterpoint': {
+      const bw = (w - gap) / 2;
+      return [
+        card(x, y, bw, h, pal.surfaceBg, pal.hairline, 1.8, 14),
+        txt('MAINSTREAM CLAIM', x + 12 * s, y + 28 * s, f1 * 0.78, pal.muted, 900),
+        txt(trunc(leftCol.points[0] || leftCol.heading, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 12 * s, cy + 10 * s, f1 * 0.92, pal.ink, 600, 'start', true),
+        card(x + bw + gap, y, bw, h, pal.accent, pal.accent, 2, 14),
+        txt('COUNTERPOINT', x + bw + gap + 12 * s, y + 28 * s, f1 * 0.78, '#FFFFFF', 900),
+        txt(trunc(rightCol.points[0] || rightCol.heading, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 12 * s, cy + 10 * s, f1 * 0.92, '#FFFFFF', 800, 'start', true),
+      ].join('');
+    }
+
+    case 'deep-dive': {
+      const layers = (steps.length ? steps : pillars).slice(0, 3);
+      const rh = (h - gap * 2) / 3;
+      const depthLabels = ['SURFACE', 'MECHANISM', 'BEDROCK'];
+      return layers
+        .map((it, idx) => {
+          const ry = y + idx * (rh + gap);
+          const inset = idx * 14 * s;
+          return [
+            card(x + inset, ry, w - inset * 2, rh, idx === 2 ? pal.accent : pal.surfaceBg, pal.accent, 1.8, 12),
+            txt(depthLabels[idx] || `L${idx + 1}`, x + inset + 14 * s, ry + rh * 0.6, f1 * 0.8, idx === 2 ? '#FFFFFF' : pal.accent, 900),
+            txt(trunc(it.title, Math.floor((w - inset * 2 - 110 * s) / (f1 * 0.54))), x + inset + 98 * s, ry + rh * 0.6, f1 * 0.92, idx === 2 ? '#FFFFFF' : pal.inkStrong, 700),
+          ].join('');
+        })
+        .join('');
+    }
+
+    case 'policy-primer': {
+      const items = (steps.length ? steps : pillars).slice(0, 3);
+      const cw = (w - gap * 2) / 3;
+      const pedH = 26 * s;
+      return [
+        `<polygon points="${cx.toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + pedH).toFixed(1)} ${x.toFixed(1)},${(y + pedH).toFixed(1)}" fill="${esc(pal.accent)}"/>`,
+        ...items.map((p, idx) => {
+          const bx = x + idx * (cw + gap);
+          const by = y + pedH + 8 * s;
+          return [
+            card(bx, by, cw, h - pedH - 8 * s, pal.surfaceBg, pal.accent, 1.8, 8),
+            txt(trunc(p.tag || `0${idx + 1}`, 12), bx + cw / 2, by + 26 * s, f1 * 0.78, pal.accent, 900, 'middle'),
+            txt(trunc(p.title, Math.floor((cw - 14 * s) / (f1 * 0.54))), bx + cw / 2, by + (h - pedH) * 0.58, f1 * 0.88, pal.inkStrong, 700, 'middle', true),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'budget-breakdown': {
+      const items = bars.slice(0, 4);
+      const colors = [pal.accent, pal.secondary, pal.gold || pal.ink, pal.muted];
+      const totalPct = Math.max(1, items.reduce((acc, b) => acc + Math.max(10, b.pct || 25), 0));
+      let curX = x;
+      const strip = items.map((b, idx) => {
+        const segW = (w * Math.max(10, b.pct || 25)) / totalPct;
+        const r = `<rect x="${curX.toFixed(1)}" y="${(y + 8 * s).toFixed(1)}" width="${Math.max(4, segW - 3).toFixed(1)}" height="${(24 * s).toFixed(1)}" rx="6" fill="${esc(colors[idx % colors.length])}"/>`;
+        curX += segW;
+        return r;
+      });
+      const rows = items.slice(0, 3).map((b, idx) => {
+        const ry = y + 48 * s + idx * ((h - 54 * s) / 3);
+        return [
+          `<circle cx="${(x + 14 * s).toFixed(1)}" cy="${(ry + 12 * s).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${esc(colors[idx % colors.length])}"/>`,
+          txt(trunc(b.label, 24), x + 28 * s, ry + 16 * s, f1 * 0.9, pal.ink, 600),
+          txt(trunc(b.display, 12), x + w - 12 * s, ry + 16 * s, f1 * 0.9, pal.inkStrong, 900, 'end'),
+        ].join('');
+      });
+      return [card(x, y, w, h, pal.surfaceBg, pal.surfaceBorder, 1.8, 14), strip.join(''), rows.join('')].join('');
+    }
+
+    case 'cost-of-x': {
+      const items = bars.slice(0, 3);
+      return [
+        card(x + w * 0.08, y, w * 0.84, h, pal.surfaceBg, pal.accent, 2, 10),
+        txt('ITEMIZED COST RECEIPT', cx, y + 26 * s, f1 * 0.8, pal.accent, 900, 'middle'),
+        `<line x1="${(x + w * 0.14).toFixed(1)}" y1="${(y + 36 * s).toFixed(1)}" x2="${(x + w * 0.86).toFixed(1)}" y2="${(y + 36 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-dasharray="4 4"/>`,
+        ...items.map((b, idx) => {
+          const ry = y + 58 * s + idx * ((h - 70 * s) / 3);
+          return [
+            txt(trunc(b.label, 22), x + w * 0.14, ry, f1 * 0.88, pal.body, 600),
+            txt(trunc(b.display, 10), x + w * 0.86, ry, f1 * 0.9, pal.inkStrong, 900, 'end'),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'checklist': {
+      const items = (steps.length ? steps : pillars).slice(0, 3);
+      const rh = (h - 24 * s) / 3;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2, 14),
+        ...items.map((st, idx) => {
+          const ry = y + 14 * s + idx * rh;
+          return [
+            `<rect x="${(x + 16 * s).toFixed(1)}" y="${(ry + 6 * s).toFixed(1)}" width="${(22 * s).toFixed(1)}" height="${(22 * s).toFixed(1)}" rx="6" fill="${esc(idx < 2 ? pal.secondary : 'none')}" stroke="${esc(pal.secondary)}" stroke-width="2"/>`,
+            idx < 2 ? txt('✓', x + 27 * s, ry + 22 * s, f1 * 0.9, '#FFFFFF', 900, 'middle') : '',
+            txt(trunc(st.title, Math.floor((w - 56 * s) / (f1 * 0.54))), x + 48 * s, ry + 22 * s, f1 * 0.94, pal.inkStrong, 700),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    case 'map': {
+      const items = pillars.slice(0, 3);
+      const p1x = x + w * 0.22;
+      const p1y = y + h * 0.34;
+      const p2x = x + w * 0.54;
+      const p2y = y + h * 0.62;
+      const p3x = x + w * 0.78;
+      const p3y = y + h * 0.32;
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.secondary, 1.8, 16),
+        `<polygon points="${(x + w * 0.12).toFixed(1)},${(y + h * 0.45).toFixed(1)} ${(x + w * 0.36).toFixed(1)},${(y + h * 0.16).toFixed(1)} ${(x + w * 0.84).toFixed(1)},${(y + h * 0.22).toFixed(1)} ${(x + w * 0.9).toFixed(1)},${(y + h * 0.72).toFixed(1)} ${(x + w * 0.48).toFixed(1)},${(y + h * 0.84).toFixed(1)} ${(x + w * 0.18).toFixed(1)},${(y + h * 0.74).toFixed(1)}" fill="${esc(pal.canvasBgAlt || pal.canvasBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`,
+        `<path d="M${p1x.toFixed(1)} ${p1y.toFixed(1)} Q${cx.toFixed(1)} ${(y + 18 * s).toFixed(1)} ${p3x.toFixed(1)} ${p3y.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="2.5" stroke-dasharray="6 4"/>`,
+        `<line x1="${p1x.toFixed(1)}" y1="${p1y.toFixed(1)}" x2="${p2x.toFixed(1)}" y2="${p2y.toFixed(1)}" stroke="${esc(pal.secondary)}" stroke-width="2.5"/>`,
+        ...[
+          [p1x, p1y, items[0]?.title || 'Hub A'],
+          [p2x, p2y, items[1]?.title || 'Hub B'],
+          [p3x, p3y, items[2]?.title || 'Hub C'],
+        ].map(([px0, py0, lbl]) => {
+          const px = Number(px0);
+          const py = Number(py0);
+          return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(8 * s).toFixed(1)}" fill="${esc(pal.accent)}" stroke="#FFFFFF" stroke-width="2.5"/>${txt(trunc(lbl, 12), px, py + 22 * s, f1 * 0.78, pal.inkStrong, 800, 'middle')}`;
+        }),
+      ].join('');
+    }
+
+    case 'quiz': {
+      const items = pillars.slice(0, 4);
+      const optW = (w - 28 * s - gap) / 2;
+      const optH = (h - 46 * s - gap) / 2;
+      const tags = ['A', 'B', 'C', 'D'];
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 16),
+        txt('TEST YOUR KNOWLEDGE', x + 16 * s, y + 28 * s, f0, pal.accent, 900),
+        ...items.map((p, idx) => {
+          const bx = x + 14 * s + (idx % 2) * (optW + gap);
+          const by = y + 38 * s + Math.floor(idx / 2) * (optH + gap);
+          const hit = idx === 1;
+          return [
+            card(bx, by, optW, optH, hit ? pal.accent : pal.canvasBg, hit ? pal.accent : pal.surfaceBorder, 1.5, 10),
+            txt(`${tags[idx]}. ${trunc(p.title, Math.floor((optW - 36 * s) / (f1 * 0.54)))}`, bx + 12 * s, by + optH * 0.62, f1 * 0.88, hit ? '#FFFFFF' : pal.inkStrong, 800),
+          ].join('');
+        }),
+      ].join('');
+    }
+
+    default: {
+      return [
+        card(x, y, w, h, pal.surfaceBg, pal.accent, 2, 16),
+        txt(trunc(heroM.value, 16), cx, cy, f2 * 1.6, pal.accent, 900, 'middle'),
+        txt(trunc(heroM.label, 38), cx, cy + 28 * s, f1, pal.body, 600, 'middle'),
+      ].join('');
+    }
+  }
+}

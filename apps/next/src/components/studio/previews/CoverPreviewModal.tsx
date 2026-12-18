@@ -4,15 +4,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { RotateCcw, Sparkles, Type, X } from 'lucide-react';
-import { SvgCanvas } from './SvgCanvas';
-import { AspectRatioPicker } from './AspectRatioPicker';
-import { ExportMenu } from './ExportMenu';
-import { ThemePicker } from './ThemePicker';
-import { CoverLayoutPicker } from './CoverLayoutPicker';
+import { SvgCanvas } from '../SvgCanvas';
+import { AspectRatioPicker } from '../pickers/AspectRatioPicker';
+import { ExportMenu } from '../ExportMenu';
+import { ThemePicker } from '../pickers/ThemePicker';
+import { CoverLayoutPicker } from '../pickers/CoverLayoutPicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
-} from './PaletteSwatchEditor';
+} from '../palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import {
   BUILTIN_THEMES,
@@ -20,7 +20,7 @@ import {
   buildTopicPayload,
 } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg } from '@/lib/studio/svg-builder';
+import { renderCoverSvg } from '@/lib/studio/svg';
 import { getKeywordEditionBadge } from '@/lib/studio/cover-art';
 import type {
   AspectSpec,

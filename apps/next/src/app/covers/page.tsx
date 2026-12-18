@@ -23,7 +23,7 @@ import {
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg } from '@/lib/studio/svg-builder';
+import { renderCoverSvg } from '@/lib/studio/svg';
 import { getKeywordEditionBadge } from '@/lib/studio/cover-art';
 import { generateExportBlob, triggerBlobDownload } from '@/lib/studio/exporter';
 import {
@@ -32,16 +32,16 @@ import {
   fetchStudioThemes,
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
-import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
-import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
-import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
-import { ThemePicker } from '@/components/studio/ThemePicker';
-import { SIGNATURE_COVER_STYLE_KEYS } from '@/components/studio/CoverLayoutPicker';
+import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
+import { CoverUploadModal } from '@/components/studio/uploads/CoverUploadModal';
+import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModal';
+import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
+import { SIGNATURE_COVER_STYLE_KEYS } from '@/components/studio/pickers/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
-} from '@/components/studio/PaletteSwatchEditor';
+} from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,

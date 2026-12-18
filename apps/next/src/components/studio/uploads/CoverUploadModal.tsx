@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { UploadCloud, X, Loader2, CheckCircle2, Image as ImageIcon } from 'lucide-react';
 import { KEYWORDS } from '@/lib/studio/catalog';
 import { createCustomCover, uploadStudioAsset } from '@/lib/studio/api';
-import { ModernSelect } from '../ModernSelect';
+import { ModernSelect } from '../../ModernSelect';
 import type { CoverTemplateRecord, KeywordSlug } from '@/types/studio';
 
 interface CoverUploadModalProps {

@@ -18,22 +18,22 @@ import {
 import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg, renderInfographicSvg, renderInnerSlideSvg } from '@/lib/studio/svg-builder';
+import { renderCoverSvg, renderInfographicSvg, renderInnerSlideSvg } from '@/lib/studio/svg';
 import {
   deleteCustomTheme,
   fetchStudioThemes,
   updateThemeRecord,
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
-import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
-import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
-import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
-import { CoverLayoutPicker } from '@/components/studio/CoverLayoutPicker';
+import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
+import { ThemeUploadModal } from '@/components/studio/uploads/ThemeUploadModal';
+import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
+import { CoverLayoutPicker } from '@/components/studio/pickers/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
-} from '@/components/studio/PaletteSwatchEditor';
+} from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type { AspectSpec, BrandThemeRecord, CoverStyleKey, KeywordSlug } from '@/types/studio';
 

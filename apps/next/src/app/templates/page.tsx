@@ -23,18 +23,18 @@ import {
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg, renderInfographicSvg } from '@/lib/studio/svg-builder';
+import { renderCoverSvg, renderInfographicSvg } from '@/lib/studio/svg';
 import { fetchStudioTemplates, fetchStudioThemes } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
-import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
-import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
-import { ThemePicker } from '@/components/studio/ThemePicker';
+import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
+import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
+import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   buildColorQueryString,
   type PaletteColorOverrides,
-} from '@/components/studio/PaletteSwatchEditor';
+} from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,

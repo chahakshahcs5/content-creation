@@ -13,19 +13,19 @@ import {
   Type,
   X,
 } from 'lucide-react';
-import { SvgCanvas } from './SvgCanvas';
-import { AspectRatioPicker } from './AspectRatioPicker';
-import { ExportMenu } from './ExportMenu';
-import { ModernSelect } from '../ModernSelect';
-import { SIGNATURE_COVER_STYLE_KEYS } from './CoverLayoutPicker';
+import { SvgCanvas } from '../SvgCanvas';
+import { AspectRatioPicker } from '../pickers/AspectRatioPicker';
+import { ExportMenu } from '../ExportMenu';
+import { ModernSelect } from '../../ModernSelect';
+import { SIGNATURE_COVER_STYLE_KEYS } from '../pickers/CoverLayoutPicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
-} from './PaletteSwatchEditor';
+} from '../palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import { COVER_STYLES, KEYWORDS, buildTopicPayload, getKeywordCoverEdition } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg-builder';
+import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg';
 import type {
   AspectSpec,
   BrandThemeRecord,

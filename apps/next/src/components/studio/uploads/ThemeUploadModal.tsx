@@ -7,9 +7,9 @@ import { createCustomTheme, uploadStudioAsset } from '@/lib/studio/api';
 import { analyzeImageColors, resolveThemeTokens } from '@/lib/studio/themes';
 import { BUILTIN_THEMES, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
-import { renderInnerSlideSvg } from '@/lib/studio/svg-builder';
-import { SvgCanvas } from './SvgCanvas';
-import { ModernSelect } from '../ModernSelect';
+import { renderInnerSlideSvg } from '@/lib/studio/svg';
+import { SvgCanvas } from '../SvgCanvas';
+import { ModernSelect } from '../../ModernSelect';
 import type {
   BrandThemeRecord,
   ThemeCardStyle,

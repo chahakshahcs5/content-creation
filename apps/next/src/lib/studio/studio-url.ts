@@ -1,4 +1,4 @@
-import type { PaletteColorOverrides } from '@/components/studio/PaletteSwatchEditor';
+import type { PaletteColorOverrides } from '@/components/studio/palette/PaletteSwatchEditor';
 import type {
   AspectSpec,
   CoverMode,
