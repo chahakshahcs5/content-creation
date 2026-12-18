@@ -1147,6 +1147,184 @@ def render_cover_svg(
             body_parts.append(f'<line x1="{main_x + 18*s:.1f}" y1="{spec_y + spec_h - 36*s:.1f}" x2="{main_x + main_w - 18*s:.1f}" y2="{spec_y + spec_h - 36*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
             body_parts.append(f'<text x="{main_x + 18*s:.1f}" y="{spec_y + spec_h - 14*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">SPECIMEN · {_e(badge_tag)}</text>')
             body_parts.append(f'<text x="{main_x + main_w - 18*s:.1f}" y="{spec_y + spec_h - 14*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())}</text>')
+    elif cover_style == "diagonal":
+        sash_fill = _mix_hex(pal["accent"], pal["secondary"], 0.25)
+        gold_bar = pal.get("gold", pal["secondary"])
+        if is_land:
+            x_top, x_bot = w * 0.56, w * 0.44
+            body_parts.insert(0, f'<polygon points="{x_top:.1f},0 {w},0 {w},{bot_y:.1f} {x_bot:.1f},{bot_y:.1f}" fill="{_e(sash_fill)}" fill-opacity="0.93"/>')
+            body_parts.insert(1, f'<line x1="{x_top - 10*s:.1f}" y1="0" x2="{x_bot - 10*s:.1f}" y2="{bot_y:.1f}" stroke="{_e(gold_bar)}" stroke-width="{5*s:.1f}"/>')
+            text_w = usable_w * 0.46
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 56 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x, width=text_w, zone_top=content_start_y, zone_h=avail_h - 20 * s,
+                v_bias=0.46, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": gold_bar},
+            ))
+            card_x, card_w, card_y, card_h = w * 0.58, w - pad_x - w * 0.58, content_start_y + 26 * s, avail_h - 52 * s
+            body_parts.append(f'<rect x="{card_x:.1f}" y="{card_y:.1f}" width="{card_w:.1f}" height="{card_h:.1f}" rx="24" fill="{_e(pal["surfaceBg"])}" stroke="{_e(gold_bar)}" stroke-width="2.2" fill-opacity="0.96"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=card_x + 20 * s, y=card_y + 20 * s, w=card_w - 40 * s, h=card_h - 40 * s, pal=pal, s=s, opacity=0.96
+            ))
+        else:
+            y_left, y_right = content_start_y + avail_h * 0.54, content_start_y + avail_h * 0.42
+            body_parts.append(f'<polygon points="0,{y_left:.1f} {w},{y_right:.1f} {w},{bot_y:.1f} 0,{bot_y:.1f}" fill="{_e(sash_fill)}" fill-opacity="0.93"/>')
+            body_parts.append(f'<line x1="0" y1="{y_left - 10*s:.1f}" x2="{w}" y2="{y_right - 10*s:.1f}" stroke="{_e(gold_bar)}" stroke-width="{5*s:.1f}"/>')
+            text_w = usable_w * 0.94
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 62 * s, 38 * s, 4)
+            s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x, width=text_w, zone_top=content_start_y + 4 * s, zone_h=avail_h * 0.46,
+                v_bias=0.36, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": gold_bar},
+            ))
+            card_y, card_h = content_start_y + avail_h * 0.53, avail_h * 0.41
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{card_y:.1f}" width="{usable_w:.1f}" height="{card_h:.1f}" rx="24" fill="{_e(pal["surfaceBg"])}" stroke="{_e(gold_bar)}" stroke-width="2.2" fill-opacity="0.97"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=pad_x + 24 * s, y=card_y + 18 * s, w=usable_w - 48 * s, h=card_h - 48 * s, pal=pal, s=s, opacity=0.95
+            ))
+            body_parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{card_y + card_h - 16*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
+            body_parts.append(f'<text x="{w - pad_x - 24*s:.1f}" y="{card_y + card_h - 16*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])}</text>')
+    elif cover_style == "sidebar":
+        is_dark_theme = tokens.get("is_dark", False)
+        rail_bg = _mix_hex(pal["accent"], "#090D16", 0.42) if is_dark_theme else _mix_hex(pal["inkStrong"], pal["accent"], 0.22)
+        on_rail = _contrast_text_on(rail_bg)
+        rail_gold = pal.get("gold", pal["secondary"])
+        rail_w = max(96 * s, usable_w * (0.17 if is_land else 0.21))
+        rail_h = avail_h - 8 * s
+        body_parts.append(f'<rect x="{pad_x:.1f}" y="{content_start_y:.1f}" width="{rail_w:.1f}" height="{rail_h:.1f}" rx="18" fill="{_e(rail_bg)}"/>')
+        body_parts.append(f'<rect x="{pad_x + rail_w - 6*s:.1f}" y="{content_start_y + 18*s:.1f}" width="{6*s:.1f}" height="{rail_h - 36*s:.1f}" rx="3" fill="{_e(rail_gold)}"/>')
+        rail_cx = pad_x + (rail_w - 6 * s) / 2
+        rail_cy = content_start_y + rail_h * 0.5
+        body_parts.append(f'<text x="{rail_cx:.1f}" y="{content_start_y + 38*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="900" fill="{_e(rail_gold)}" text-anchor="middle" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(payload["meta"]["issueCode"])}</text>')
+        body_parts.append(f'<text x="{rail_cx:.1f}" y="{rail_cy:.1f}" transform="rotate(-90 {rail_cx:.1f} {rail_cy:.1f})" font-size="{max(14, 18*s):.1f}" font-weight="900" fill="{_e(on_rail)}" text-anchor="middle" letter-spacing="2.2" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} · {_e(badge_tag)}</text>')
+        body_parts.append(f'<text x="{rail_cx:.1f}" y="{content_start_y + rail_h - 22*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(on_rail)}" fill-opacity="0.78" text-anchor="middle" font-family="Segoe UI, sans-serif">{total_slides} SLIDES</text>')
+        main_x = pad_x + rail_w + 24 * s
+        main_w = usable_w - rail_w - 24 * s
+        if is_land:
+            col_w = main_w * 0.54
+            art_x, art_w = main_x + col_w + 20 * s, main_w - col_w - 20 * s
+            t_lines, t_sz = _fit_cover_headline(title_text, col_w, 54 * s, 34 * s, 4)
+            s_lines = _wrap(sub_text, max(16, int(col_w / (sub_size * 0.54))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=main_x, width=col_w, zone_top=content_start_y, zone_h=rail_h,
+                v_bias=0.48, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": rail_gold},
+            ))
+            body_parts.append(f'<rect x="{art_x:.1f}" y="{content_start_y:.1f}" width="{art_w:.1f}" height="{rail_h:.1f}" rx="20" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.8"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=art_x + 14 * s, y=content_start_y + 18 * s, w=art_w - 28 * s, h=rail_h - 36 * s, pal=pal, s=s, opacity=0.96
+            ))
+        else:
+            t_lines, t_sz = _fit_cover_headline(title_text, main_w, 58 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(main_w / (sub_size * 0.54))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=main_x, width=main_w, zone_top=content_start_y, zone_h=rail_h * 0.53,
+                v_bias=0.4, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=is_track, s=s,
+                inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": rail_gold},
+            ))
+            box_y, box_h = content_start_y + rail_h * 0.57, rail_h * 0.43
+            body_parts.append(f'<rect x="{main_x:.1f}" y="{box_y:.1f}" width="{main_w:.1f}" height="{box_h:.1f}" rx="20" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.8"/>')
+            body_parts.append(f'<rect x="{main_x:.1f}" y="{box_y:.1f}" width="{main_w:.1f}" height="{6*s:.1f}" rx="3" fill="{_e(pal["accent"])}"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=main_x + 16 * s, y=box_y + 20 * s, w=main_w - 32 * s, h=box_h - 36 * s, pal=pal, s=s, opacity=0.95
+            ))
+    elif cover_style == "journal":
+        j_serif = "Georgia, 'Times New Roman', serif"
+        gold_col = pal.get("gold", pal["secondary"])
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{content_start_y:.1f}" x2="{w - pad_x:.1f}" y2="{content_start_y:.1f}" stroke="{_e(pal["inkStrong"])}" stroke-width="3"/>')
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{content_start_y + 6*s:.1f}" x2="{w - pad_x:.1f}" y2="{content_start_y + 6*s:.1f}" stroke="{_e(pal["accent"])}" stroke-width="1.2"/>')
+        meta_y = content_start_y + 30 * s
+        body_parts.append(f'<text x="{pad_x:.1f}" y="{meta_y:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
+        body_parts.append(f'<text x="{w*0.5:.1f}" y="{meta_y:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} REPORT</text>')
+        body_parts.append(f'<text x="{w - pad_x:.1f}" y="{meta_y:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["meta"]["issueCode"])}</text>')
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{meta_y + 12*s:.1f}" x2="{w - pad_x:.1f}" y2="{meta_y + 12*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+
+        head_y = meta_y + 26 * s
+        head_max_h = avail_h * (0.34 if is_land else 0.38)
+        t_lines, t_sz = _fit_cover_headline(title_text, usable_w, (54 if is_land else 62) * s, 34 * s, 3)
+        lh = t_sz * 1.12
+        body_parts.append(_tspans(t_lines, pad_x, head_y + t_sz * 0.9, lh, t_sz, pal["inkStrong"], weight=900, extra_attrs=f'font-family="{j_serif}"'))
+        div_y = min(head_y + head_max_h, head_y + len(t_lines) * lh + 18 * s)
+        body_parts.append(f'<rect x="{pad_x:.1f}" y="{div_y:.1f}" width="{96*s:.1f}" height="{5*s:.1f}" rx="2.5" fill="{_e(pal["accent"])}"/>')
+        body_parts.append(f'<rect x="{pad_x + 104*s:.1f}" y="{div_y:.1f}" width="{48*s:.1f}" height="{5*s:.1f}" rx="2.5" fill="{_e(gold_col)}"/>')
+        body_parts.append(f'<line x1="{pad_x:.1f}" y1="{div_y + 14*s:.1f}" x2="{w - pad_x:.1f}" y2="{div_y + 14*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.4"/>')
+
+        cols_y = div_y + 28 * s
+        cols_h = max(160 * s, bot_y - cols_y - 18 * s)
+        left_w = usable_w * 0.44
+        right_x, right_w = pad_x + left_w + 24 * s, usable_w - left_w - 24 * s
+        body_parts.append(f'<line x1="{pad_x + left_w + 12*s:.1f}" y1="{cols_y:.1f}" x2="{pad_x + left_w + 12*s:.1f}" y2="{cols_y + cols_h:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+        body_parts.append(f'<text x="{pad_x:.1f}" y="{cols_y + 18*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["secondary"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(kicker_text.upper())}</text>')
+        abs_lines = _wrap(sub_text, max(16, int(left_w / (sub_size * 0.54))), max_lines=6)
+        body_parts.append(_tspans(abs_lines, pad_x, cols_y + 52 * s, sub_size * 1.32, sub_size, pal["body"], weight=500))
+        metrics = cov.get("metrics") or []
+        if metrics and cols_h > 220 * s:
+            m0 = metrics[0]
+            m_y = cols_y + cols_h - 72 * s
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{m_y:.1f}" width="{left_w:.1f}" height="{68*s:.1f}" rx="12" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
+            body_parts.append(f'<text x="{pad_x + 16*s:.1f}" y="{m_y + 32*s:.1f}" font-size="{max(20, 26*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(m0.get("value",""))}</text>')
+            body_parts.append(f'<text x="{pad_x + 16*s:.1f}" y="{m_y + 54*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="600" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(str(m0.get("label",""))[:32])}</text>')
+
+        body_parts.append(f'<rect x="{right_x:.1f}" y="{cols_y:.1f}" width="{right_w:.1f}" height="{cols_h:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.6"/>')
+        body_parts.append(f'<rect x="{right_x:.1f}" y="{cols_y:.1f}" width="{right_w:.1f}" height="{30*s:.1f}" rx="6" fill="{_e(pal["secondary"])}" fill-opacity="0.14"/>')
+        body_parts.append(f'<text x="{right_x + 14*s:.1f}" y="{cols_y + 20*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(pal["secondary"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">FIGURE 01 · {_e(badge_tag)}</text>')
+        body_parts.append(render_cover_abstract_art(
+            slug=slug, composition=comp, variant="masthead", x=right_x + 14 * s, y=cols_y + 42 * s, w=right_w - 28 * s, h=cols_h - 56 * s, pal=pal, s=s, opacity=0.96
+        ))
+    elif cover_style == "badge":
+        gold_col = pal.get("gold", pal["secondary"])
+        if is_land:
+            text_w = usable_w * 0.48
+            right_x, right_w = pad_x + text_w + 26 * s, usable_w - text_w - 26 * s
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 56 * s, 36 * s, 4)
+            s_lines = _wrap(sub_text, max(18, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=pad_x, width=text_w, zone_top=content_start_y, zone_h=avail_h - 18 * s,
+                v_bias=0.48, align="start", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=False, is_track=False, s=s,
+                inks={"kicker": pal["accent"], "pillBg": _mix_hex(pal["accent"], pal["canvasBg"], 0.86), "pillBorder": pal["accent"], "title": pal["inkStrong"], "sub": pal["body"], "rule": gold_col},
+            ))
+            body_parts.append(f'<rect x="{right_x + 8*s:.1f}" y="{content_start_y + 18*s:.1f}" width="{right_w:.1f}" height="{avail_h - 28*s:.1f}" rx="28" fill="{_e(pal["secondary"])}" fill-opacity="0.14"/>')
+            body_parts.append(f'<rect x="{right_x:.1f}" y="{content_start_y + 10*s:.1f}" width="{right_w:.1f}" height="{avail_h - 28*s:.1f}" rx="28" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+            for di, dot_c in enumerate((pal["accent"], gold_col, pal["secondary"])):
+                body_parts.append(f'<circle cx="{right_x + 24*s + di*16*s:.1f}" cy="{content_start_y + 32*s:.1f}" r="{5*s:.1f}" fill="{_e(dot_c)}"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=right_x + 20 * s, y=content_start_y + 48 * s, w=right_w - 40 * s, h=avail_h - 80 * s, pal=pal, s=s, opacity=0.96
+            ))
+        else:
+            text_w = usable_w * 0.92
+            block_x = pad_x + (usable_w - text_w) / 2
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 64 * s, 38 * s, 4)
+            s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
+            body_parts.append(_render_cover_typography_stack(
+                x=block_x, width=text_w, zone_top=content_start_y + 4 * s, zone_h=avail_h * 0.48,
+                v_bias=0.44, align="middle", kicker_text=kicker_text, title_lines=t_lines, title_size=t_sz,
+                title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
+                is_centered=True, is_track=False, s=s,
+                inks={"kicker": pal["accent"], "pillBg": _mix_hex(pal["accent"], pal["canvasBg"], 0.86), "pillBorder": pal["accent"], "title": pal["inkStrong"], "sub": pal["body"], "rule": gold_col},
+            ))
+            box_w = usable_w * 0.86
+            box_x = pad_x + (usable_w - box_w) / 2
+            box_y, box_h = content_start_y + avail_h * 0.52, avail_h * 0.40
+            body_parts.append(f'<rect x="{box_x + 10*s:.1f}" y="{box_y + 10*s:.1f}" width="{box_w:.1f}" height="{box_h:.1f}" rx="28" fill="{_e(pal["secondary"])}" fill-opacity="0.14"/>')
+            body_parts.append(f'<rect x="{box_x:.1f}" y="{box_y:.1f}" width="{box_w:.1f}" height="{box_h:.1f}" rx="28" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+            for di, dot_c in enumerate((pal["accent"], gold_col, pal["secondary"])):
+                body_parts.append(f'<circle cx="{box_x + 26*s + di*16*s:.1f}" cy="{box_y + 24*s:.1f}" r="{5*s:.1f}" fill="{_e(dot_c)}"/>')
+            body_parts.append(f'<text x="{box_x + box_w - 24*s:.1f}" y="{box_y + 28*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=box_x + 22 * s, y=box_y + 42 * s, w=box_w - 44 * s, h=box_h - 58 * s, pal=pal, s=s, opacity=0.96
+            ))
     else:
         if is_land:
             text_w = usable_w * 0.54

@@ -5585,6 +5585,26 @@
       "description": "Gallery-matte poster frame with focused headline, crisp subtitle, and subtle abstract motif."
     },
     {
+      "key": "diagonal",
+      "name": "Diagonal Slash",
+      "description": "Dynamic angled color band across the lower canvas framing crisp upper typography and showcase motif."
+    },
+    {
+      "key": "sidebar",
+      "name": "Editorial Rail",
+      "description": "Structural left spine dock carrying vertical category metadata beside a wide typographic stage."
+    },
+    {
+      "key": "journal",
+      "name": "Broadsheet Front",
+      "description": "Double-ruled front-page masthead layout with split summary brief and bordered schematic figure."
+    },
+    {
+      "key": "badge",
+      "name": "Keynote Card",
+      "description": "Centered keynote typography paired with an elevated showcase medallion and subtle triad chrome."
+    },
+    {
       "key": "masthead",
       "name": "Editorial Masthead",
       "description": "Front-page magazine masthead paired with a dedicated keyword-specific feature emblem plate."
@@ -14745,6 +14765,122 @@
       }
     },
     {
+      "slug": "explainer--cover--diagonal",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Explainer cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "explainer--cover--sidebar",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Explainer cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "explainer--cover--journal",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Explainer cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "explainer--cover--badge",
+      "keywordSlug": "explainer",
+      "keywordName": "Explainer",
+      "categorySlug": "understanding",
+      "name": "Explainer · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Explainer cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "An Illustrated Field Guide to",
+        "title": "How India's Account Aggregator Framework Works",
+        "subtitle": "Move verified financial records in 60 seconds with one tap — zero passwords, zero tampered PDFs.",
+        "badge": "EXPLAINER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "28.4 Cr+",
+            "label": "Accounts Linked"
+          },
+          {
+            "value": "60 sec",
+            "label": "Consent Flow"
+          },
+          {
+            "value": "0 Bytes",
+            "label": "Readable by AA"
+          }
+        ]
+      }
+    },
+    {
       "slug": "explainer--cover--masthead",
       "keywordSlug": "explainer",
       "keywordName": "Explainer",
@@ -14903,6 +15039,122 @@
       "name": "What Is This? · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your What Is This? deck is about.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "what-is-this--cover--diagonal",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash What Is This? cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "what-is-this--cover--sidebar",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine What Is This? cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "what-is-this--cover--journal",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page What Is This? cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Concept Specimen · 10-Second Definition",
+        "title": "What Is India's Unified Lending Interface (ULI)?",
+        "subtitle": "An open credit API highway uniting land, dairy, identity, and bureau registries so small borrowers get instant loans.",
+        "badge": "WHAT IS THIS? · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Bureaus",
+            "label": "Single API Fetch"
+          },
+          {
+            "value": "Minutes",
+            "label": "Approval Window"
+          },
+          {
+            "value": "Zero",
+            "label": "Collateral Paperwork"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "what-is-this--cover--badge",
+      "keywordSlug": "what-is-this",
+      "keywordName": "What Is This?",
+      "categorySlug": "understanding",
+      "name": "What Is This? · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase What Is This? cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Concept Specimen · 10-Second Definition",
         "title": "What Is India's Unified Lending Interface (ULI)?",
@@ -15105,6 +15357,122 @@
       }
     },
     {
+      "slug": "how-it-works--cover--diagonal",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash How It Works cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "how-it-works--cover--sidebar",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine How It Works cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "how-it-works--cover--journal",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page How It Works cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "how-it-works--cover--badge",
+      "keywordSlug": "how-it-works",
+      "keywordName": "How It Works",
+      "categorySlug": "understanding",
+      "name": "How It Works · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase How It Works cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Technical Schematic · Step-by-Step Signal",
+        "title": "How Barrier-Free FASTag & Satellite Tolling Work",
+        "subtitle": "From a passive windshield RFID sticker to 80 km/h overhead gantries and GNSS orbital geo-fencing.",
+        "badge": "HOW IT WORKS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "98%+",
+            "label": "Toll Share via FASTag"
+          },
+          {
+            "value": "80 km/h",
+            "label": "Free-Flow Gantry"
+          },
+          {
+            "value": "2× Fee",
+            "label": "Cash Lane Penalty"
+          }
+        ]
+      }
+    },
+    {
       "slug": "how-it-works--cover--masthead",
       "keywordSlug": "how-it-works",
       "keywordName": "How It Works",
@@ -15263,6 +15631,122 @@
       "name": "Simplified · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Simplified deck is about.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "simplified--cover--diagonal",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Simplified cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "simplified--cover--sidebar",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Simplified cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "simplified--cover--journal",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Simplified cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Zero Jargon · Everyday Analogy",
+        "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
+        "subtitle": "Why central bank interest rate decisions quietly change your home EMI, FD return, and grocery budget.",
+        "badge": "SIMPLIFIED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "High Flame",
+            "label": "Cheap Loans Heat Spending"
+          },
+          {
+            "value": "Low Flame",
+            "label": "Higher EMI Cools Prices"
+          },
+          {
+            "value": "4% Target",
+            "label": "CPI Comfort Band"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "simplified--cover--badge",
+      "keywordSlug": "simplified",
+      "keywordName": "Simplified",
+      "categorySlug": "understanding",
+      "name": "Simplified · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Simplified cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Zero Jargon · Everyday Analogy",
         "title": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
@@ -15465,6 +15949,122 @@
       }
     },
     {
+      "slug": "knowledge--cover--diagonal",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Knowledge cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "knowledge--cover--sidebar",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Knowledge cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "knowledge--cover--journal",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Knowledge cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "knowledge--cover--badge",
+      "keywordSlug": "knowledge",
+      "keywordName": "Knowledge",
+      "categorySlug": "understanding",
+      "name": "Knowledge · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Knowledge cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Evergreen Knowledge · News Context",
+        "title": "How Global Shipping Chokepoints Shape Everyday Prices",
+        "subtitle": "Six narrow sea lanes carry the world's oil, grain, and semiconductors — explaining why distant crises hit home.",
+        "badge": "KNOWLEDGE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "20% Oil",
+            "label": "Strait of Hormuz"
+          },
+          {
+            "value": "~12% Trade",
+            "label": "Suez / Red Sea"
+          },
+          {
+            "value": "~30% Boxed",
+            "label": "Malacca Strait"
+          }
+        ]
+      }
+    },
+    {
       "slug": "knowledge--cover--masthead",
       "keywordSlug": "knowledge",
       "keywordName": "Knowledge",
@@ -15623,6 +16223,122 @@
       "name": "Glossary · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Glossary deck is about.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "glossary--cover--diagonal",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Glossary cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "glossary--cover--sidebar",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Glossary cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "glossary--cover--journal",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Glossary cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Tech Lexicon · 8 Core Terms Decoded",
+        "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
+        "subtitle": "Decode GPU vs NPU, Foundries, OSAT, 3nm nodes, HBM stacks, SLMs, and Sovereign Compute clearly.",
+        "badge": "GLOSSARY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "45,000+",
+            "label": "IndiaAI GPUs"
+          },
+          {
+            "value": "12+ Units",
+            "label": "Approved ISM Fabs/OSAT"
+          },
+          {
+            "value": "₹76,000 Cr",
+            "label": "Chip Mission Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "glossary--cover--badge",
+      "keywordSlug": "glossary",
+      "keywordName": "Glossary",
+      "categorySlug": "understanding",
+      "name": "Glossary · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Glossary cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Tech Lexicon · 8 Core Terms Decoded",
         "title": "8 AI & Semiconductor Terms Everyone Mixes Up",
@@ -15825,6 +16541,122 @@
       }
     },
     {
+      "slug": "faq--cover--diagonal",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash FAQ cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "faq--cover--sidebar",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine FAQ cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "faq--cover--journal",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page FAQ cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "faq--cover--badge",
+      "keywordSlug": "faq",
+      "keywordName": "FAQ",
+      "categorySlug": "understanding",
+      "name": "FAQ · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase FAQ cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Straight Answers · Zero Fine-Print Fog",
+        "title": "NPS vs UPS: 7 Questions Employees Actually Ask",
+        "subtitle": "How the Unified Pension Scheme compares to NPS on assured payout, 10-year floors, and switching rules.",
+        "badge": "FAQ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "10 Yrs",
+            "label": "Min Service Floor"
+          },
+          {
+            "value": "₹10,000",
+            "label": "Min Monthly Pension"
+          },
+          {
+            "value": "18.5%",
+            "label": "Govt Contribution"
+          }
+        ]
+      }
+    },
+    {
       "slug": "faq--cover--masthead",
       "keywordSlug": "faq",
       "keywordName": "FAQ",
@@ -15983,6 +16815,122 @@
       "name": "Cheat Sheet · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Cheat Sheet deck is about.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--diagonal",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Cheat Sheet cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--sidebar",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Cheat Sheet cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--journal",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Cheat Sheet cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Pocket Reference · Everything on One Card",
+        "title": "New Income Tax Regime FY26–27 Cheat Sheet",
+        "subtitle": "Revised slabs, ₹75,000 standard deduction, Section 87A rebate up to ₹12L, and zero-paperwork comparison.",
+        "badge": "CHEAT SHEET · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹75,000",
+            "label": "Standard Deduction"
+          },
+          {
+            "value": "0% Tax",
+            "label": "Up to ₹4L Slab"
+          },
+          {
+            "value": "30% Top",
+            "label": "Above ₹24L"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cheat-sheet--cover--badge",
+      "keywordSlug": "cheat-sheet",
+      "keywordName": "Cheat Sheet",
+      "categorySlug": "understanding",
+      "name": "Cheat Sheet · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Cheat Sheet cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Pocket Reference · Everything on One Card",
         "title": "New Income Tax Regime FY26–27 Cheat Sheet",
@@ -16185,6 +17133,122 @@
       }
     },
     {
+      "slug": "data--cover--diagonal",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Data cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "data--cover--sidebar",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Data cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "data--cover--journal",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Data cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "data--cover--badge",
+      "keywordSlug": "data",
+      "keywordName": "Data",
+      "categorySlug": "data-evidence",
+      "name": "Data · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Data cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Visual Data · Numbers as the Argument",
+        "title": "India's Real-Time UPI Explosion in 8 Charts",
+        "subtitle": "24,162 crore annual transactions and ₹314 lakh crore cleared in FY26 alone — tracked across volume, ticket size & rails.",
+        "badge": "DATA · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "820M+",
+            "label": "Daily Swipes"
+          },
+          {
+            "value": "62%",
+            "label": "Merchant P2M Share"
+          },
+          {
+            "value": "~₹1,300",
+            "label": "Avg Ticket Size"
+          }
+        ]
+      }
+    },
+    {
       "slug": "data--cover--masthead",
       "keywordSlug": "data",
       "keywordName": "Data",
@@ -16343,6 +17407,122 @@
       "name": "Statistics · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Statistics deck is about.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "statistics--cover--diagonal",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Statistics cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "statistics--cover--sidebar",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Statistics cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "statistics--cover--journal",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Statistics cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Official Aggregates · MoSPI PLFS Survey",
+        "title": "India's Female Workforce Surge: Official PLFS Figures",
+        "subtitle": "What official Periodic Labour Force Survey aggregates reveal about female participation, self-employment, and wage gaps.",
+        "badge": "STATISTICS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "+19.7 pts",
+            "label": "6-Yr Gain"
+          },
+          {
+            "value": "40.3%",
+            "label": "Rural Female WPR"
+          },
+          {
+            "value": "23.3%",
+            "label": "Urban Female WPR"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "statistics--cover--badge",
+      "keywordSlug": "statistics",
+      "keywordName": "Statistics",
+      "categorySlug": "data-evidence",
+      "name": "Statistics · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Statistics cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Official Aggregates · MoSPI PLFS Survey",
         "title": "India's Female Workforce Surge: Official PLFS Figures",
@@ -16545,6 +17725,122 @@
       }
     },
     {
+      "slug": "analytical--cover--diagonal",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Analytical cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "analytical--cover--sidebar",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Analytical cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "analytical--cover--journal",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Analytical cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "analytical--cover--badge",
+      "keywordSlug": "analytical",
+      "keywordName": "Analytical",
+      "categorySlug": "data-evidence",
+      "name": "Analytical · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Analytical cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Causal Decomposition · What Moved & Why",
+        "title": "Why India's Electronics Exports Tripled in 5 Years",
+        "subtitle": "Breaking down the shift from import dependence to $38B+ electronics exports: PLI scale, tariff parity, and ecosystem pulls.",
+        "badge": "ANALYTICAL · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "3.2×",
+            "label": "5-Yr Export Jump"
+          },
+          {
+            "value": "99%",
+            "label": "Phones Made Locally"
+          },
+          {
+            "value": "14 Sectors",
+            "label": "PLI Anchors"
+          }
+        ]
+      }
+    },
+    {
       "slug": "analytical--cover--masthead",
       "keywordSlug": "analytical",
       "keywordName": "Analytical",
@@ -16703,6 +17999,122 @@
       "name": "Facts · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Facts deck is about.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "facts--cover--diagonal",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Facts cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "facts--cover--sidebar",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Facts cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "facts--cover--journal",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Facts cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Verified Claims Only · Zero Opinion",
+        "title": "10 Verified Facts About India's Clean Energy Grid",
+        "subtitle": "Discrete official milestones on solar capacity, non-fossil targets, storage tenders, and green hydrogen.",
+        "badge": "FACTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "300+ GW",
+            "label": "Non-Fossil Cap"
+          },
+          {
+            "value": "500 GW",
+            "label": "2030 Goal"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Added"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "facts--cover--badge",
+      "keywordSlug": "facts",
+      "keywordName": "Facts",
+      "categorySlug": "data-evidence",
+      "name": "Facts · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Facts cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Verified Claims Only · Zero Opinion",
         "title": "10 Verified Facts About India's Clean Energy Grid",
@@ -16905,6 +18317,122 @@
       }
     },
     {
+      "slug": "myth-vs-fact--cover--diagonal",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Myth vs Fact cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "myth-vs-fact--cover--sidebar",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Myth vs Fact cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "myth-vs-fact--cover--journal",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Myth vs Fact cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "myth-vs-fact--cover--badge",
+      "keywordSlug": "myth-vs-fact",
+      "keywordName": "Myth vs Fact",
+      "categorySlug": "data-evidence",
+      "name": "Myth vs Fact · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Myth vs Fact cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Reality Check · Misconceptions Debunked",
+        "title": "8 Mutual Fund & SIP Myths Costing Investors Lakhs",
+        "subtitle": "Retail SIP inflows hit record highs — yet costly myths about NAVs, NFOs, and market dips persist.",
+        "badge": "MYTH VS FACT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹100",
+            "label": "Min SIP Start"
+          },
+          {
+            "value": "0%",
+            "label": "NAV Price Magic"
+          },
+          {
+            "value": "T+1/2",
+            "label": "Liquid Exit"
+          }
+        ]
+      }
+    },
+    {
       "slug": "myth-vs-fact--cover--masthead",
       "keywordSlug": "myth-vs-fact",
       "keywordName": "Myth vs Fact",
@@ -17063,6 +18591,122 @@
       "name": "Fact Check / Data Check · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Fact Check / Data Check deck is about.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fact-check--cover--diagonal",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Fact Check / Data Check cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fact-check--cover--sidebar",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Fact Check / Data Check cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fact-check--cover--journal",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Fact Check / Data Check cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
+        "title": "Data Check: Are Indian Household Savings Really Collapsing?",
+        "subtitle": "Sorting viral headlines on net financial savings from gross flows, housing debt, and equity wealth.",
+        "badge": "FACT CHECK / DATA CHECK · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "11.4% GDP",
+            "label": "Gross Fin. Assets"
+          },
+          {
+            "value": "6.2% GDP",
+            "label": "Household Debt"
+          },
+          {
+            "value": "Real Estate",
+            "label": "Upcycle Surge"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fact-check--cover--badge",
+      "keywordSlug": "fact-check",
+      "keywordName": "Fact Check / Data Check",
+      "categorySlug": "data-evidence",
+      "name": "Fact Check / Data Check · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Fact Check / Data Check cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Claim vs Primary Ledger · RBI & MoSPI Audit",
         "title": "Data Check: Are Indian Household Savings Really Collapsing?",
@@ -17265,6 +18909,122 @@
       }
     },
     {
+      "slug": "one-number-decoded--cover--diagonal",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash One Number Decoded cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "one-number-decoded--cover--sidebar",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine One Number Decoded cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "one-number-decoded--cover--journal",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page One Number Decoded cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "one-number-decoded--cover--badge",
+      "keywordSlug": "one-number-decoded",
+      "keywordName": "One Number Decoded",
+      "categorySlug": "data-evidence",
+      "name": "One Number Decoded · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase One Number Decoded cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Single Metric Dissected · Anatomy of a Figure",
+        "title": "One Number Decoded: What India's $4 Trillion GDP Counts & Hides",
+        "subtitle": "Why nominal GDP headlines capture aggregate output — and what per-capita gaps, informality, and inflation hide.",
+        "badge": "ONE NUMBER DECODED · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "~$2,900",
+            "label": "Nominal Per Capita"
+          },
+          {
+            "value": "$16T+",
+            "label": "PPP GDP Equivalent"
+          },
+          {
+            "value": "1.44B",
+            "label": "Denominator Size"
+          }
+        ]
+      }
+    },
+    {
       "slug": "one-number-decoded--cover--masthead",
       "keywordSlug": "one-number-decoded",
       "keywordName": "One Number Decoded",
@@ -17423,6 +19183,122 @@
       "name": "Paradox · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Paradox deck is about.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "paradox--cover--diagonal",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Paradox cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "paradox--cover--sidebar",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Paradox cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "paradox--cover--journal",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Paradox cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Two True Numbers · One Industry Puzzle",
+        "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
+        "subtitle": "16+ crore domestic passengers packed airports in 2025–26 — yet carriers still struggle for durable margins.",
+        "badge": "PARADOX · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "90%+",
+            "label": "Load Factors"
+          },
+          {
+            "value": "~40%",
+            "label": "Jet Fuel Cost Share"
+          },
+          {
+            "value": "700+",
+            "label": "Planes on Order"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "paradox--cover--badge",
+      "keywordSlug": "paradox",
+      "keywordName": "Paradox",
+      "categorySlug": "data-evidence",
+      "name": "Paradox · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Paradox cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Two True Numbers · One Industry Puzzle",
         "title": "The Indian Aviation Paradox: Record Flyers, Razor-Thin Airline Profits",
@@ -17625,6 +19501,122 @@
       }
     },
     {
+      "slug": "ranking-top-n--cover--diagonal",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Ranking / Top N cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ranking-top-n--cover--sidebar",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Ranking / Top N cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ranking-top-n--cover--journal",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Ranking / Top N cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ranking-top-n--cover--badge",
+      "keywordSlug": "ranking-top-n",
+      "keywordName": "Ranking / Top N",
+      "categorySlug": "data-evidence",
+      "name": "Ranking / Top N · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Ranking / Top N cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Ordered Leaderboard · MNRE Official Figures",
+        "title": "Top 7 States Driving India's Renewable Energy Capacity",
+        "subtitle": "Ranked breakdown of the states supplying over 75% of India's utility solar and wind capacity.",
+        "badge": "RANKING / TOP N · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "75%+",
+            "label": "Top-7 Share"
+          },
+          {
+            "value": "100+ GW",
+            "label": "Solar Base"
+          },
+          {
+            "value": "49+ GW",
+            "label": "Wind Base"
+          }
+        ]
+      }
+    },
+    {
       "slug": "ranking-top-n--cover--masthead",
       "keywordSlug": "ranking-top-n",
       "keywordName": "Ranking / Top N",
@@ -17783,6 +19775,122 @@
       "name": "Comparison · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Comparison deck is about.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "comparison--cover--diagonal",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Comparison cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "comparison--cover--sidebar",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Comparison cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "comparison--cover--journal",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Comparison cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
+        "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
+        "subtitle": "Comparing settlement speed, offline capability, merchant cost, and privacy across India's three digital payment rails.",
+        "badge": "COMPARISON · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "0% MDR",
+            "label": "Basic UPI QR"
+          },
+          {
+            "value": "T+0",
+            "label": "CBDC Finality"
+          },
+          {
+            "value": "Global",
+            "label": "Card Reach"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "comparison--cover--badge",
+      "keywordSlug": "comparison",
+      "keywordName": "Comparison",
+      "categorySlug": "data-evidence",
+      "name": "Comparison · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Comparison cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "3-Way Side-by-Side Matrix · Payment Rails",
         "title": "UPI vs Card Networks vs CBDC (e-Rupee): Head-to-Head",
@@ -17985,6 +20093,122 @@
       }
     },
     {
+      "slug": "timeline--cover--diagonal",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Timeline cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "timeline--cover--sidebar",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Timeline cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "timeline--cover--journal",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Timeline cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "timeline--cover--badge",
+      "keywordSlug": "timeline",
+      "keywordName": "Timeline",
+      "categorySlug": "change-over-time",
+      "name": "Timeline · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Timeline cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Chronology & Inflection Points · 1984–2026",
+        "title": "42 Years of India's Semiconductor Push: 1984–2026",
+        "subtitle": "How a 1989 cleanroom fire stalled early wafer fabs for three decades — and what unlocked the ₹1.6L Cr manufacturing wave.",
+        "badge": "TIMELINE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "1984",
+            "label": "SCL Mohali Live"
+          },
+          {
+            "value": "2021",
+            "label": "₹76k Cr ISM Launch"
+          },
+          {
+            "value": "2026",
+            "label": "Made-in-India Chips"
+          }
+        ]
+      }
+    },
+    {
       "slug": "timeline--cover--masthead",
       "keywordSlug": "timeline",
       "keywordName": "Timeline",
@@ -18143,6 +20367,122 @@
       "name": "Before / After · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Before / After deck is about.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "before-after--cover--diagonal",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Before / After cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "before-after--cover--sidebar",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Before / After cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "before-after--cover--journal",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Before / After cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Two States Contrasted · Logistics Transformation",
+        "title": "Port Turnaround Before vs After Sagarmala Automation",
+        "subtitle": "How digitized customs, deeper drafts, and mechanised berths halved container vessel wait times at major Indian ports.",
+        "badge": "BEFORE / AFTER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "-49%",
+            "label": "Wait Time Cut"
+          },
+          {
+            "value": "20m Draft",
+            "label": "Vadhavan Mega Port"
+          },
+          {
+            "value": "1,600+ MMT",
+            "label": "Port Capacity"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "before-after--cover--badge",
+      "keywordSlug": "before-after",
+      "keywordName": "Before / After",
+      "categorySlug": "change-over-time",
+      "name": "Before / After · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Before / After cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Two States Contrasted · Logistics Transformation",
         "title": "Port Turnaround Before vs After Sagarmala Automation",
@@ -18345,6 +20685,122 @@
       }
     },
     {
+      "slug": "then-vs-now--cover--diagonal",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Then vs Now cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "then-vs-now--cover--sidebar",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Then vs Now cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "then-vs-now--cover--journal",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Then vs Now cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "then-vs-now--cover--badge",
+      "keywordSlug": "then-vs-now",
+      "keywordName": "Then vs Now",
+      "categorySlug": "change-over-time",
+      "name": "Then vs Now · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Then vs Now cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Long-Horizon Shift · Same Metric Across 12 Years",
+        "title": "India's Telecom & Mobile Data Cost: 2014 vs 2026",
+        "subtitle": "From ₹269 per GB in 2014 to ₹9–13 per GB with nationwide 5G — how cheap bandwidth reshaped the digital economy.",
+        "badge": "THEN VS NOW · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "21 GB+",
+            "label": "Monthly Avg Usage"
+          },
+          {
+            "value": "99%+",
+            "label": "Districts With 5G"
+          },
+          {
+            "value": "1.17B",
+            "label": "Telecom Base"
+          }
+        ]
+      }
+    },
+    {
       "slug": "then-vs-now--cover--masthead",
       "keywordSlug": "then-vs-now",
       "keywordName": "Then vs Now",
@@ -18503,6 +20959,122 @@
       "name": "Roadmap / What's Next · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Roadmap / What's Next deck is about.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "roadmap--cover--diagonal",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Roadmap / What's Next cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "roadmap--cover--sidebar",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Roadmap / What's Next cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "roadmap--cover--journal",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Roadmap / What's Next cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Announced Targets & Dates · Orbital Horizon",
+        "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
+        "subtitle": "Tracing India's scheduled space milestones: uncrewed orbital tests, human flight, Bharatiya Antariksh Station, and lunar sample return.",
+        "badge": "ROADMAP / WHAT'S NEXT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2027",
+            "label": "Crewed Gaganyaan"
+          },
+          {
+            "value": "2028",
+            "label": "BAS Base Module"
+          },
+          {
+            "value": "2035",
+            "label": "5-Module Station"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "roadmap--cover--badge",
+      "keywordSlug": "roadmap",
+      "keywordName": "Roadmap / What's Next",
+      "categorySlug": "change-over-time",
+      "name": "Roadmap / What's Next · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Roadmap / What's Next cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Announced Targets & Dates · Orbital Horizon",
         "title": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
@@ -18705,6 +21277,122 @@
       }
     },
     {
+      "slug": "state-of-play--cover--diagonal",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash State of Play cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "state-of-play--cover--sidebar",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine State of Play cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "state-of-play--cover--journal",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page State of Play cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "state-of-play--cover--badge",
+      "keywordSlug": "state-of-play",
+      "keywordName": "State of Play",
+      "categorySlug": "change-over-time",
+      "name": "State of Play · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase State of Play cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Current Snapshot · Zero History",
+        "title": "State of Play: India's EV Adoption Across Segments Today",
+        "subtitle": "Where battery adoption actually stands right now across two-wheelers, three-wheelers, buses, and passenger cars.",
+        "badge": "STATE OF PLAY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "57%+",
+            "label": "E-3W Penetration"
+          },
+          {
+            "value": "~6%",
+            "label": "E-2W Share"
+          },
+          {
+            "value": "~2.5%",
+            "label": "E-Car Share"
+          }
+        ]
+      }
+    },
+    {
       "slug": "state-of-play--cover--masthead",
       "keywordSlug": "state-of-play",
       "keywordName": "State of Play",
@@ -18863,6 +21551,122 @@
       "name": "Insights · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Insights deck is about.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "insights--cover--diagonal",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Insights cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "insights--cover--sidebar",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Insights cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "insights--cover--journal",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Insights cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Strategic Reading · Beyond Headline Jobs",
+        "title": "Second-Order Insights From India's Global Capability Centres",
+        "subtitle": "1,700+ GCCs aren't back-office cost centers anymore — they are rewriting real estate, AI IP, and leadership tracks.",
+        "badge": "INSIGHTS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "$64B+",
+            "label": "GCC Export Value"
+          },
+          {
+            "value": "2.5M+",
+            "label": "2030 Headcount"
+          },
+          {
+            "value": "Tier-2",
+            "label": "New City Wave"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "insights--cover--badge",
+      "keywordSlug": "insights",
+      "keywordName": "Insights",
+      "categorySlug": "people-interpretation",
+      "name": "Insights · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Insights cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Strategic Reading · Beyond Headline Jobs",
         "title": "Second-Order Insights From India's Global Capability Centres",
@@ -19065,6 +21869,122 @@
       }
     },
     {
+      "slug": "why-it-matters--cover--diagonal",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Why It Matters cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "why-it-matters--cover--sidebar",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Why It Matters cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "why-it-matters--cover--journal",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Why It Matters cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "why-it-matters--cover--badge",
+      "keywordSlug": "why-it-matters",
+      "keywordName": "Why It Matters",
+      "categorySlug": "people-interpretation",
+      "name": "Why It Matters · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Why It Matters cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "From Macro Headline to Your Wallet",
+        "title": "Why Global Bond Index Inclusion Matters to Your Loan & Rupee",
+        "subtitle": "How billions in foreign capital flowing into Indian government bonds quietly lowers borrowing costs across the economy.",
+        "badge": "WHY IT MATTERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Yields",
+            "label": "Cheaper Borrowing"
+          },
+          {
+            "value": "FX Buffer",
+            "label": "Stronger Reserves"
+          },
+          {
+            "value": "Crowding In",
+            "label": "More Bank Credit"
+          }
+        ]
+      }
+    },
+    {
       "slug": "why-it-matters--cover--masthead",
       "keywordSlug": "why-it-matters",
       "keywordName": "Why It Matters",
@@ -19223,6 +22143,122 @@
       "name": "Winners & Losers · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Winners & Losers deck is about.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "winners-losers--cover--diagonal",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Winners & Losers cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "winners-losers--cover--sidebar",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Winners & Losers cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "winners-losers--cover--journal",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Winners & Losers cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Incentives & Tradeoffs · Stakeholder Map",
+        "title": "ONDC Open Commerce: Who Wins, Who Pays?",
+        "subtitle": "How unbundling discovery, payments, and logistics onto open protocols reshapes margins for kiranas, apps, and platforms.",
+        "badge": "WINNERS & LOSERS · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Lower Comm.",
+            "label": "3–8% vs 25%"
+          },
+          {
+            "value": "Open Rail",
+            "label": "Multi-App Buyer"
+          },
+          {
+            "value": "Friction",
+            "label": "Dispute Hurdles"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "winners-losers--cover--badge",
+      "keywordSlug": "winners-losers",
+      "keywordName": "Winners & Losers",
+      "categorySlug": "people-interpretation",
+      "name": "Winners & Losers · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Winners & Losers cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Incentives & Tradeoffs · Stakeholder Map",
         "title": "ONDC Open Commerce: Who Wins, Who Pays?",
@@ -19425,6 +22461,122 @@
       }
     },
     {
+      "slug": "case-study--cover--diagonal",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Case Study cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "case-study--cover--sidebar",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Case Study cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "case-study--cover--journal",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Case Study cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "case-study--cover--badge",
+      "keywordSlug": "case-study",
+      "keywordName": "Case Study",
+      "categorySlug": "people-interpretation",
+      "name": "Case Study · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Case Study cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Institutional Lens · Municipal Turnaround",
+        "title": "Case Study: How Indore Built India's Cleanest City Engine",
+        "subtitle": "How strict 6-bin source segregation, bio-CNG plants, and user fees transformed waste from an expense into civic revenue.",
+        "badge": "CASE STUDY · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "100%",
+            "label": "Door-to-Door Pickup"
+          },
+          {
+            "value": "6 Bins",
+            "label": "Source Sorting"
+          },
+          {
+            "value": "550 TPD",
+            "label": "Bio-CNG Plant"
+          }
+        ]
+      }
+    },
+    {
       "slug": "case-study--cover--masthead",
       "keywordSlug": "case-study",
       "keywordName": "Case Study",
@@ -19583,6 +22735,122 @@
       "name": "Profile · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Profile deck is about.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "profile--cover--diagonal",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Profile cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "profile--cover--sidebar",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Profile cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "profile--cover--journal",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Profile cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Institution Dossier · Not-for-Profit Switch",
+        "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
+        "subtitle": "Inside the bank-owned, RBI-backed non-profit infrastructure operator that processes over 60% of the world's real-time retail payments.",
+        "badge": "PROFILE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "2008",
+            "label": "Founded by RBI+IBA"
+          },
+          {
+            "value": "15B+",
+            "label": "Monthly Txns Scale"
+          },
+          {
+            "value": "0 Profit",
+            "label": "Mandate Model"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "profile--cover--badge",
+      "keywordSlug": "profile",
+      "keywordName": "Profile",
+      "categorySlug": "people-interpretation",
+      "name": "Profile · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Profile cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Institution Dossier · Not-for-Profit Switch",
         "title": "Institution Profile: How NPCI Quietly Engineered UPI & RuPay",
@@ -19785,6 +23053,122 @@
       }
     },
     {
+      "slug": "quote--cover--diagonal",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Quote cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quote--cover--sidebar",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Quote cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quote--cover--journal",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Quote cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quote--cover--badge",
+      "keywordSlug": "quote",
+      "keywordName": "Quote",
+      "categorySlug": "people-interpretation",
+      "name": "Quote · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Quote cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Primary Source Line · Unpacked",
+        "title": "“Data Should Empower Citizens Before It Monetizes Them”",
+        "subtitle": "Why India's Digital Public Infrastructure architects prioritized interoperable public protocols over closed platform silos.",
+        "badge": "QUOTE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Open APIs",
+            "label": "Shared Rails"
+          },
+          {
+            "value": "User Consent",
+            "label": "Key Principle"
+          },
+          {
+            "value": "Competition",
+            "label": "Layer Above"
+          }
+        ]
+      }
+    },
+    {
       "slug": "quote--cover--masthead",
       "keywordSlug": "quote",
       "keywordName": "Quote",
@@ -19943,6 +23327,122 @@
       "name": "Counterpoint · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Counterpoint deck is about.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counterpoint--cover--diagonal",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Counterpoint cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counterpoint--cover--sidebar",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Counterpoint cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counterpoint--cover--journal",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Counterpoint cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Steelman Objection · Both Arguments Unpacked",
+        "title": "The Strongest Case Against Hyper-Subsidized Free Power",
+        "subtitle": "Beyond populism vs economics: weighing rural farm income security against discom debt, groundwater depletion, and grid strain.",
+        "badge": "COUNTERPOINT · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Groundwater",
+            "label": "Water Table Drop"
+          },
+          {
+            "value": "DBT Solar",
+            "label": "Clean Fix"
+          },
+          {
+            "value": "Crop Shift",
+            "label": "Incentive Twist"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counterpoint--cover--badge",
+      "keywordSlug": "counterpoint",
+      "keywordName": "Counterpoint",
+      "categorySlug": "people-interpretation",
+      "name": "Counterpoint · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Counterpoint cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Steelman Objection · Both Arguments Unpacked",
         "title": "The Strongest Case Against Hyper-Subsidized Free Power",
@@ -20145,6 +23645,122 @@
       }
     },
     {
+      "slug": "deep-dive--cover--diagonal",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Deep Dive cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "deep-dive--cover--sidebar",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Deep Dive cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "deep-dive--cover--journal",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Deep Dive cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "deep-dive--cover--badge",
+      "keywordSlug": "deep-dive",
+      "keywordName": "Deep Dive",
+      "categorySlug": "people-interpretation",
+      "name": "Deep Dive · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Deep Dive cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Comprehensive Long-Form Analysis · 14 Slides",
+        "title": "Deep Dive: Inside India's $120B Logistics & Freight Cost Overhaul",
+        "subtitle": "Unpacking why moving a container from factory to port cost ~13–14% of GDP — and how DFCs, GST, and coastal shipping attack it.",
+        "badge": "DEEP DIVE · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "66%",
+            "label": "Road Freight Share"
+          },
+          {
+            "value": "2,843 km",
+            "label": "Dedicated Rail"
+          },
+          {
+            "value": "2×",
+            "label": "Train Speed Gain"
+          }
+        ]
+      }
+    },
+    {
       "slug": "deep-dive--cover--masthead",
       "keywordSlug": "deep-dive",
       "keywordName": "Deep Dive",
@@ -20303,6 +23919,122 @@
       "name": "Policy Primer · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Policy Primer deck is about.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "policy-primer--cover--diagonal",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Policy Primer cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "policy-primer--cover--sidebar",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Policy Primer cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "policy-primer--cover--journal",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Policy Primer cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
+        "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
+        "subtitle": "What the Digital Personal Data Protection Act requires from apps, what rights you hold as a citizen, and penalties for breaches.",
+        "badge": "POLICY PRIMER · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "Consent",
+            "label": "Clear Plain Text"
+          },
+          {
+            "value": "1-Tap",
+            "label": "Withdraw Right"
+          },
+          {
+            "value": "<18 Yrs",
+            "label": "Parental Gate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "policy-primer--cover--badge",
+      "keywordSlug": "policy-primer",
+      "keywordName": "Policy Primer",
+      "categorySlug": "practical",
+      "name": "Policy Primer · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Policy Primer cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Law & Scheme Guide · Who It Covers & How to Use",
         "title": "Policy Primer: India's DPDP Data Privacy Act & Your Rights",
@@ -20505,6 +24237,122 @@
       }
     },
     {
+      "slug": "budget-breakdown--cover--diagonal",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Budget Breakdown cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "budget-breakdown--cover--sidebar",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Budget Breakdown cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "budget-breakdown--cover--journal",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Budget Breakdown cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "budget-breakdown--cover--badge",
+      "keywordSlug": "budget-breakdown",
+      "keywordName": "Budget Breakdown",
+      "categorySlug": "practical",
+      "name": "Budget Breakdown · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Budget Breakdown cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "100 Paise Decoded · Receipts vs Outlays",
+        "title": "Union Budget 2026–27: Where Every ₹100 Goes",
+        "subtitle": "Out of ₹53.5 lakh crore in central spending, states' tax devolution and past debt interest lock in 42 paise upfront.",
+        "badge": "BUDGET BREAKDOWN · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "22p",
+            "label": "States' Tax Share"
+          },
+          {
+            "value": "20p",
+            "label": "Debt Interest"
+          },
+          {
+            "value": "₹12.2L Cr",
+            "label": "Public Capex"
+          }
+        ]
+      }
+    },
+    {
       "slug": "budget-breakdown--cover--masthead",
       "keywordSlug": "budget-breakdown",
       "keywordName": "Budget Breakdown",
@@ -20663,6 +24511,122 @@
       "name": "Cost of X · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Cost of X deck is about.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--diagonal",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Cost of X cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--sidebar",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Cost of X cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--journal",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Cost of X cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Unit Economics · Total Cost of Ownership",
+        "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
+        "subtitle": "Sticker prices tell half the story — adding charging, battery upkeep, depreciation, and fuel exposes the real break-even.",
+        "badge": "COST OF X · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "₹1.8 / km",
+            "label": "Home EV Power"
+          },
+          {
+            "value": "₹8.5 / km",
+            "label": "Petrol Fuel Cost"
+          },
+          {
+            "value": "~45k km",
+            "label": "Break-Even Mark"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cost-of-x--cover--badge",
+      "keywordSlug": "cost-of-x",
+      "keywordName": "Cost of X",
+      "categorySlug": "practical",
+      "name": "Cost of X · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Cost of X cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Unit Economics · Total Cost of Ownership",
         "title": "The Real Cost of Operating an EV vs Petrol Car Over 7 Years",
@@ -20865,6 +24829,122 @@
       }
     },
     {
+      "slug": "checklist--cover--diagonal",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Checklist cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "checklist--cover--sidebar",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Checklist cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "checklist--cover--journal",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Checklist cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "checklist--cover--badge",
+      "keywordSlug": "checklist",
+      "keywordName": "Checklist",
+      "categorySlug": "practical",
+      "name": "Checklist · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Checklist cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Actionable Verification · Save & Check",
+        "title": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
+        "subtitle": "Verify SEBI/RBI registration, nominee records, 2FA locks, and lien rules in 10 minutes before locking long-term money.",
+        "badge": "CHECKLIST · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "SEBI Check",
+            "label": "Verify Advisor ID"
+          },
+          {
+            "value": "Nominee",
+            "label": "Updated Online"
+          },
+          {
+            "value": "SIM Lock",
+            "label": "Stop Hijacks"
+          }
+        ]
+      }
+    },
+    {
       "slug": "checklist--cover--masthead",
       "keywordSlug": "checklist",
       "keywordName": "Checklist",
@@ -21045,6 +25125,122 @@
       }
     },
     {
+      "slug": "map--cover--diagonal",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Map cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "map--cover--sidebar",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Map cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "map--cover--journal",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Map cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "map--cover--badge",
+      "keywordSlug": "map",
+      "keywordName": "Map",
+      "categorySlug": "practical",
+      "name": "Map · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Map cover with centered typography above a framed visual stage.",
+      "defaultCoverData": {
+        "kicker": "Geography as Strategy · EDFC, WDFC & NICDP",
+        "title": "Mapping India's 2,843 km Freight Spine & 12 Industrial Cities",
+        "subtitle": "Over 96% of Dedicated Freight Corridors are open — linking inland hubs across 10 states directly to deep-water ports.",
+        "badge": "MAP · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "96%+",
+            "label": "DFC Operational"
+          },
+          {
+            "value": "12 Cities",
+            "label": "NICDP Smart Nodes"
+          },
+          {
+            "value": "₹28,602 Cr",
+            "label": "Node Outlay"
+          }
+        ]
+      }
+    },
+    {
       "slug": "map--cover--masthead",
       "keywordSlug": "map",
       "keywordName": "Map",
@@ -21203,6 +25399,122 @@
       "name": "Quiz · Framed Poster",
       "styleKey": "spotlight",
       "description": "Framed gallery poster cover highlighting what your Quiz deck is about.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quiz--cover--diagonal",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Diagonal Slash",
+      "styleKey": "diagonal",
+      "description": "Dynamic angled sash Quiz cover balancing upper display typography and floating keyword visual.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quiz--cover--sidebar",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Editorial Rail",
+      "styleKey": "sidebar",
+      "description": "Editorial left-rail spine Quiz cover pairing a vertical metadata dock with crisp focal art.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quiz--cover--journal",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Broadsheet Front",
+      "styleKey": "journal",
+      "description": "Broadsheet front-page Quiz cover with ruled masthead, abstract column, and figure box.",
+      "defaultCoverData": {
+        "kicker": "Interactive Challenge · Answers Revealed at End",
+        "title": "Can You Score 4/4 on India's Economy & Infrastructure?",
+        "subtitle": "Lock your A, B, C, or D picks across 4 questions — then swipe to the Answer Key & Score Card.",
+        "badge": "QUIZ · 10–20 SLIDES",
+        "metrics": [
+          {
+            "value": "4 Qs",
+            "label": "Multiple Choice"
+          },
+          {
+            "value": "End Key",
+            "label": "Answers Revealed"
+          },
+          {
+            "value": "Score",
+            "label": "3 Tier Ranks"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quiz--cover--badge",
+      "keywordSlug": "quiz",
+      "keywordName": "Quiz",
+      "categorySlug": "practical",
+      "name": "Quiz · Keynote Card",
+      "styleKey": "badge",
+      "description": "Modern keynote showcase Quiz cover with centered typography above a framed visual stage.",
       "defaultCoverData": {
         "kicker": "Interactive Challenge · Answers Revealed at End",
         "title": "Can You Score 4/4 on India's Economy & Infrastructure?",

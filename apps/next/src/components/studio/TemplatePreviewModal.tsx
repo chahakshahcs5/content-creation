@@ -17,13 +17,14 @@ import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
 import { ThemePicker } from './ThemePicker';
+import { CoverLayoutPicker } from './CoverLayoutPicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from './PaletteSwatchEditor';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
-import { buildTopicPayload, BUILTIN_THEMES, COVER_STYLES } from '@/lib/studio/catalog';
+import { buildTopicPayload, BUILTIN_THEMES } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg-builder';
 import type {
@@ -363,30 +364,16 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
 
             {/* Cover Style selector when PPT cover is included */}
             {template.kind === 'ppt' && coverMode !== 'none' && (
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 block">
-                  Cover Edition Layout
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {COVER_STYLES.map((cs) => (
-                    <button
-                      key={cs.key}
-                      type="button"
-                      onClick={() => {
-                        setCoverStyle(cs.key);
-                        setSlideIdx(0);
-                      }}
-                      className={`px-2.5 py-1 rounded-xl text-xs font-semibold border transition-all ${
-                        coverStyle === cs.key
-                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100 dark:hover:bg-zinc-900'
-                      }`}
-                    >
-                      {cs.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <CoverLayoutPicker
+                value={coverStyle}
+                keywordSlug={template.keyword_slug}
+                compact
+                label="Cover Layout & Edition"
+                onChange={(nextStyle) => {
+                  setCoverStyle(nextStyle);
+                  setSlideIdx(0);
+                }}
+              />
             )}
 
             {/* Theme / Background Switcher */}

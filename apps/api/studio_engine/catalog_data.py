@@ -34,6 +34,10 @@ COVER_STYLES: List[Dict[str, str]] = [
     {"key": "hero", "name": "Minimal Title", "description": "Airy presentation title slide with commanding typography, generous breathing room, and pure atmosphere."},
     {"key": "split", "name": "Two-Tone Split", "description": "Vibrant gradient poster panel paired with clean editorial contrast and architectural geometry."},
     {"key": "spotlight", "name": "Framed Poster", "description": "Gallery-matte poster frame with focused headline, crisp subtitle, and subtle abstract motif."},
+    {"key": "diagonal", "name": "Diagonal Slash", "description": "Dynamic angled color band across the lower canvas framing crisp upper typography and showcase motif."},
+    {"key": "sidebar", "name": "Editorial Rail", "description": "Structural left spine dock carrying vertical category metadata beside a wide typographic stage."},
+    {"key": "journal", "name": "Broadsheet Front", "description": "Double-ruled front-page masthead layout with split summary brief and bordered schematic figure."},
+    {"key": "badge", "name": "Keynote Card", "description": "Centered keynote typography paired with an elevated showcase medallion and subtle triad chrome."},
     {"key": "masthead", "name": "Editorial Masthead", "description": "Front-page magazine masthead paired with a dedicated keyword-specific feature emblem plate."},
     {"key": "monograph", "name": "Bold Monograph", "description": "High-contrast monograph cover with crisp structural framing and luminous keyword centerpiece."},
     {"key": "blueprint", "name": "Keyword Plate", "description": "Precision exhibition plate with corner registration brackets, spine index, and secondary keyword artwork."},
@@ -1479,6 +1483,10 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
             "hero": f"Clean {kw['name']} presentation cover with minimal typography and '{kw['visualMotif'].replace('_', ' ')}' atmosphere.",
             "split": f"Modern two-tone gradient {kw['name']} poster cover with crisp headline contrast.",
             "spotlight": f"Framed gallery poster cover highlighting what your {kw['name']} deck is about.",
+            "diagonal": f"Dynamic angled sash {kw['name']} cover balancing upper display typography and floating keyword visual.",
+            "sidebar": f"Editorial left-rail spine {kw['name']} cover pairing a vertical metadata dock with crisp focal art.",
+            "journal": f"Broadsheet front-page {kw['name']} cover with ruled masthead, abstract column, and figure box.",
+            "badge": f"Modern keynote showcase {kw['name']} cover with centered typography above a framed visual stage.",
         }
         kw_editions = KEYWORD_COVER_EDITIONS.get(kw["slug"], {})
         for cs in COVER_STYLES:

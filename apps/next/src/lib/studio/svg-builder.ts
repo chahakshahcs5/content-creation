@@ -1621,6 +1621,370 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       parts.push(`<text x="${(mainX + 18 * s).toFixed(1)}" y="${(specY + specH - 14 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">SPECIMEN · ${esc(badgeTag)}</text>`);
       parts.push(`<text x="${(mainX + mainW - 18 * s).toFixed(1)}" y="${(specY + specH - 14 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())}</text>`);
     }
+  } else if (coverStyle === 'diagonal') {
+    const sashFill = mixHex(pal.accent, pal.secondary, 0.25);
+    const goldBar = pal.gold || pal.secondary;
+    if (isLand) {
+      const xTop = w * 0.56;
+      const xBot = w * 0.44;
+      parts.unshift(
+        `<polygon points="${xTop.toFixed(1)},0 ${w},0 ${w},${chrome.botY.toFixed(1)} ${xBot.toFixed(1)},${chrome.botY.toFixed(1)}" fill="${esc(sashFill)}" fill-opacity="0.93"/>`,
+        `<line x1="${(xTop - 10 * s).toFixed(1)}" y1="0" x2="${(xBot - 10 * s).toFixed(1)}" y2="${chrome.botY.toFixed(1)}" stroke="${esc(goldBar)}" stroke-width="${(5 * s).toFixed(1)}"/>`
+      );
+      const textW = usableW * 0.46;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 56 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX,
+        width: textW,
+        zoneTop: contentStartY,
+        zoneH: availH - 20 * s,
+        vBias: 0.46,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: goldBar,
+        },
+      }));
+      const cardX = w * 0.58;
+      const cardW = w - padX - cardX;
+      const cardY = contentStartY + 26 * s;
+      const cardH = availH - 52 * s;
+      parts.push(`<rect x="${cardX.toFixed(1)}" y="${cardY.toFixed(1)}" width="${cardW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="24" fill="${esc(pal.surfaceBg)}" stroke="${esc(goldBar)}" stroke-width="2.2" fill-opacity="0.96"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: cardX + 20 * s,
+        y: cardY + 20 * s,
+        w: cardW - 40 * s,
+        h: cardH - 40 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+    } else {
+      const yLeft = contentStartY + availH * 0.54;
+      const yRight = contentStartY + availH * 0.42;
+      parts.push(`<polygon points="0,${yLeft.toFixed(1)} ${w},${yRight.toFixed(1)} ${w},${chrome.botY.toFixed(1)} 0,${chrome.botY.toFixed(1)}" fill="${esc(sashFill)}" fill-opacity="0.93"/>`);
+      parts.push(`<line x1="0" y1="${(yLeft - 10 * s).toFixed(1)}" x2="${w}" y2="${(yRight - 10 * s).toFixed(1)}" stroke="${esc(goldBar)}" stroke-width="${(5 * s).toFixed(1)}"/>`);
+      const textW = usableW * 0.94;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 62 * s, 38 * s, 4);
+      const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX,
+        width: textW,
+        zoneTop: contentStartY + 4 * s,
+        zoneH: availH * 0.46,
+        vBias: 0.36,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: goldBar,
+        },
+      }));
+      const cardY = contentStartY + availH * 0.53;
+      const cardH = availH * 0.41;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${cardY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="24" fill="${esc(pal.surfaceBg)}" stroke="${esc(goldBar)}" stroke-width="2.2" fill-opacity="0.97"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: padX + 24 * s,
+        y: cardY + 18 * s,
+        w: usableW - 48 * s,
+        h: cardH - 48 * s,
+        pal,
+        s,
+        opacity: 0.95,
+      }));
+      parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(cardY + cardH - 16 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
+      parts.push(`<text x="${(w - padX - 24 * s).toFixed(1)}" y="${(cardY + cardH - 16 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)}</text>`);
+    }
+  } else if (coverStyle === 'sidebar') {
+    const railBg = tk.isDark ? mixHex(pal.accent, '#090D16', 0.42) : mixHex(pal.inkStrong, pal.accent, 0.22);
+    const onRail = contrastTextOn(railBg);
+    const railGold = pal.gold || pal.secondary;
+    const railW = Math.max(96 * s, usableW * (isLand ? 0.17 : 0.21));
+    const railH = availH - 8 * s;
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${contentStartY.toFixed(1)}" width="${railW.toFixed(1)}" height="${railH.toFixed(1)}" rx="18" fill="${esc(railBg)}"/>`);
+    parts.push(`<rect x="${(padX + railW - 6 * s).toFixed(1)}" y="${(contentStartY + 18 * s).toFixed(1)}" width="${(6 * s).toFixed(1)}" height="${(railH - 36 * s).toFixed(1)}" rx="3" fill="${esc(railGold)}"/>`);
+    const railCx = padX + (railW - 6 * s) / 2;
+    const railCy = contentStartY + railH * 0.5;
+    parts.push(`<text x="${railCx.toFixed(1)}" y="${(contentStartY + 38 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(railGold)}" text-anchor="middle" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(payload.meta.issueCode)}</text>`);
+    parts.push(`<text x="${railCx.toFixed(1)}" y="${railCy.toFixed(1)}" transform="rotate(-90 ${railCx.toFixed(1)} ${railCy.toFixed(1)})" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(onRail)}" text-anchor="middle" letter-spacing="2.2" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} · ${esc(badgeTag)}</text>`);
+    parts.push(`<text x="${railCx.toFixed(1)}" y="${(contentStartY + railH - 22 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(onRail)}" fill-opacity="0.78" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(totalSlides)} SLIDES</text>`);
+
+    const mainX = padX + railW + 24 * s;
+    const mainW = usableW - railW - 24 * s;
+    if (isLand) {
+      const colW = mainW * 0.54;
+      const artX = mainX + colW + 20 * s;
+      const artW = mainW - colW - 20 * s;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, colW, 54 * s, 34 * s, 4);
+      const sLines = wrapLines(subText, Math.max(16, Math.floor(colW / (subSize * 0.54))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: mainX,
+        width: colW,
+        zoneTop: contentStartY,
+        zoneH: railH,
+        vBias: 0.48,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: railGold,
+        },
+      }));
+      parts.push(`<rect x="${artX.toFixed(1)}" y="${contentStartY.toFixed(1)}" width="${artW.toFixed(1)}" height="${railH.toFixed(1)}" rx="20" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.8"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: artX + 14 * s,
+        y: contentStartY + 18 * s,
+        w: artW - 28 * s,
+        h: railH - 36 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+    } else {
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, mainW, 58 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(mainW / (subSize * 0.54))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: mainX,
+        width: mainW,
+        zoneTop: contentStartY,
+        zoneH: railH * 0.53,
+        vBias: 0.4,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: pal.surfaceBg,
+          pillBorder: pal.surfaceBorder,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: railGold,
+        },
+      }));
+      const boxY = contentStartY + railH * 0.57;
+      const boxH = railH * 0.43;
+      parts.push(`<rect x="${mainX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${mainW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="20" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.8"/>`);
+      parts.push(`<rect x="${mainX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${mainW.toFixed(1)}" height="${(6 * s).toFixed(1)}" rx="3" fill="${esc(pal.accent)}"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: mainX + 16 * s,
+        y: boxY + 20 * s,
+        w: mainW - 32 * s,
+        h: boxH - 36 * s,
+        pal,
+        s,
+        opacity: 0.95,
+      }));
+    }
+  } else if (coverStyle === 'journal') {
+    const jSerif = `font-family="Georgia, 'Times New Roman', serif"`;
+    const goldCol = pal.gold || pal.secondary;
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${contentStartY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${contentStartY.toFixed(1)}" stroke="${esc(pal.inkStrong)}" stroke-width="3"/>`);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(contentStartY + 6 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(contentStartY + 6 * s).toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="1.2"/>`);
+    const metaY = contentStartY + 30 * s;
+    parts.push(`<text x="${padX.toFixed(1)}" y="${metaY.toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
+    parts.push(`<text x="${(w * 0.5).toFixed(1)}" y="${metaY.toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} REPORT</text>`);
+    parts.push(`<text x="${(w - padX).toFixed(1)}" y="${metaY.toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.meta.issueCode)}</text>`);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(metaY + 12 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(metaY + 12 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+
+    const headY = metaY + 26 * s;
+    const headMaxH = availH * (isLand ? 0.34 : 0.38);
+    const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, usableW, (isLand ? 54 : 62) * s, 34 * s, 3);
+    const lh = tSz * 1.12;
+    parts.push(tspans(tLines, padX, headY + tSz * 0.9, lh, tSz, pal.inkStrong, 900, 'start', jSerif));
+    const divY = Math.min(headY + headMaxH, headY + tLines.length * lh + 18 * s);
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${divY.toFixed(1)}" width="${(96 * s).toFixed(1)}" height="${(5 * s).toFixed(1)}" rx="2.5" fill="${esc(pal.accent)}"/>`);
+    parts.push(`<rect x="${(padX + 104 * s).toFixed(1)}" y="${divY.toFixed(1)}" width="${(48 * s).toFixed(1)}" height="${(5 * s).toFixed(1)}" rx="2.5" fill="${esc(goldCol)}"/>`);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${(divY + 14 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(divY + 14 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.4"/>`);
+
+    const colsY = divY + 28 * s;
+    const colsH = Math.max(160 * s, chrome.botY - colsY - 18 * s);
+    const leftW = usableW * 0.44;
+    const rightX = padX + leftW + 24 * s;
+    const rightW = usableW - leftW - 24 * s;
+    parts.push(`<line x1="${(padX + leftW + 12 * s).toFixed(1)}" y1="${colsY.toFixed(1)}" x2="${(padX + leftW + 12 * s).toFixed(1)}" y2="${(colsY + colsH).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
+
+    // Left column abstract brief + kicker tag
+    parts.push(`<text x="${padX.toFixed(1)}" y="${(colsY + 18 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.secondary)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(kickerText.toUpperCase())}</text>`);
+    const absLines = wrapLines(subText, Math.max(16, Math.floor(leftW / (subSize * 0.54))), 6);
+    parts.push(tspans(absLines, padX, colsY + 52 * s, subSize * 1.32, subSize, pal.body, 500));
+    const metric0 = cov.metrics?.[0];
+    if (metric0 && colsH > 220 * s) {
+      const mY = colsY + colsH - 72 * s;
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${mY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${(68 * s).toFixed(1)}" rx="12" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
+      parts.push(`<text x="${(padX + 16 * s).toFixed(1)}" y="${(mY + 32 * s).toFixed(1)}" font-size="${Math.max(20, 26 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(metric0.value)}</text>`);
+      parts.push(`<text x="${(padX + 16 * s).toFixed(1)}" y="${(mY + 54 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(metric0.label.slice(0, 32))}</text>`);
+    }
+
+    // Right column figure box
+    parts.push(`<rect x="${rightX.toFixed(1)}" y="${colsY.toFixed(1)}" width="${rightW.toFixed(1)}" height="${colsH.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.6"/>`);
+    parts.push(`<rect x="${rightX.toFixed(1)}" y="${colsY.toFixed(1)}" width="${rightW.toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="6" fill="${esc(pal.secondary)}" fill-opacity="0.14"/>`);
+    parts.push(`<text x="${(rightX + 14 * s).toFixed(1)}" y="${(colsY + 20 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.secondary)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">FIGURE 01 · ${esc(badgeTag)}</text>`);
+    parts.push(renderCoverAbstractArt({
+      slug: payload.keywordSlug,
+      composition: comp,
+      variant: 'masthead',
+      x: rightX + 14 * s,
+      y: colsY + 42 * s,
+      w: rightW - 28 * s,
+      h: colsH - 56 * s,
+      pal,
+      s,
+      opacity: 0.96,
+    }));
+  } else if (coverStyle === 'badge') {
+    const goldCol = pal.gold || pal.secondary;
+    if (isLand) {
+      const textW = usableW * 0.48;
+      const rightX = padX + textW + 26 * s;
+      const rightW = usableW - textW - 26 * s;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 56 * s, 36 * s, 4);
+      const sLines = wrapLines(subText, Math.max(18, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: padX,
+        width: textW,
+        zoneTop: contentStartY,
+        zoneH: availH - 18 * s,
+        vBias: 0.48,
+        align: 'start',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: false,
+        isTrack: false,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: mixHex(pal.accent, pal.canvasBg, 0.86),
+          pillBorder: pal.accent,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: goldCol,
+        },
+      }));
+      parts.push(`<rect x="${(rightX + 8 * s).toFixed(1)}" y="${(contentStartY + 18 * s).toFixed(1)}" width="${rightW.toFixed(1)}" height="${(availH - 28 * s).toFixed(1)}" rx="28" fill="${esc(pal.secondary)}" fill-opacity="0.14"/>`);
+      parts.push(`<rect x="${rightX.toFixed(1)}" y="${(contentStartY + 10 * s).toFixed(1)}" width="${rightW.toFixed(1)}" height="${(availH - 28 * s).toFixed(1)}" rx="28" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
+      [pal.accent, goldCol, pal.secondary].forEach((dotC, di) => {
+        parts.push(`<circle cx="${(rightX + 24 * s + di * 16 * s).toFixed(1)}" cy="${(contentStartY + 32 * s).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${esc(dotC)}"/>`);
+      });
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: rightX + 20 * s,
+        y: contentStartY + 48 * s,
+        w: rightW - 40 * s,
+        h: availH - 80 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+    } else {
+      const textW = usableW * 0.92;
+      const blockX = padX + (usableW - textW) / 2;
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 64 * s, 38 * s, 4);
+      const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
+      parts.push(renderCoverTypographyStack({
+        x: blockX,
+        width: textW,
+        zoneTop: contentStartY + 4 * s,
+        zoneH: availH * 0.48,
+        vBias: 0.44,
+        align: 'middle',
+        kickerText,
+        titleLines: tLines,
+        titleSize: tSz,
+        titleFontAttr,
+        subLines: sLines,
+        subSize,
+        isCentered: true,
+        isTrack: false,
+        s,
+        inks: {
+          kicker: pal.accent,
+          pillBg: mixHex(pal.accent, pal.canvasBg, 0.86),
+          pillBorder: pal.accent,
+          title: pal.inkStrong,
+          sub: pal.body,
+          rule: goldCol,
+        },
+      }));
+      const boxW = usableW * 0.86;
+      const boxX = padX + (usableW - boxW) / 2;
+      const boxY = contentStartY + availH * 0.52;
+      const boxH = availH * 0.40;
+      parts.push(`<rect x="${(boxX + 10 * s).toFixed(1)}" y="${(boxY + 10 * s).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="28" fill="${esc(pal.secondary)}" fill-opacity="0.14"/>`);
+      parts.push(`<rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="28" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
+      [pal.accent, goldCol, pal.secondary].forEach((dotC, di) => {
+        parts.push(`<circle cx="${(boxX + 26 * s + di * 16 * s).toFixed(1)}" cy="${(boxY + 24 * s).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${esc(dotC)}"/>`);
+      });
+      parts.push(`<text x="${(boxX + boxW - 24 * s).toFixed(1)}" y="${(boxY + 28 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="end" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: boxX + 22 * s,
+        y: boxY + 42 * s,
+        w: boxW - 44 * s,
+        h: boxH - 58 * s,
+        pal,
+        s,
+        opacity: 0.96,
+      }));
+    }
   } else {
     // 'hero': Minimal Architectural Title Cover
     if (isLand) {

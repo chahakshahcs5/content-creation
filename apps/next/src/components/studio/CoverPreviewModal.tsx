@@ -8,6 +8,7 @@ import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
 import { ThemePicker } from './ThemePicker';
+import { CoverLayoutPicker } from './CoverLayoutPicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -15,7 +16,6 @@ import {
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import {
   BUILTIN_THEMES,
-  COVER_STYLES,
   KEYWORDS,
   buildTopicPayload,
 } from '@/lib/studio/catalog';
@@ -230,26 +230,14 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
           </div>
 
           {cover.style_key !== 'custom' && (
-            <div className="mt-3 pt-3 border-t border-stone-200 dark:border-white/10 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
-                Compare Cover Style Layout
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {COVER_STYLES.map((st) => (
-                  <button
-                    key={st.key}
-                    type="button"
-                    onClick={() => setStyleKey(st.key)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
-                      styleKey === st.key
-                        ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                        : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-                    }`}
-                  >
-                    {st.name}
-                  </button>
-                ))}
-              </div>
+            <div className="mt-3 pt-3 border-t border-stone-200 dark:border-white/10">
+              <CoverLayoutPicker
+                value={styleKey}
+                keywordSlug={cover.keyword_slug}
+                compact
+                label="Compare Cover Layout & Edition"
+                onChange={setStyleKey}
+              />
             </div>
           )}
         </div>

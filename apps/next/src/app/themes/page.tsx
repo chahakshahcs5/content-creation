@@ -15,7 +15,7 @@ import {
   Eye,
   SlidersHorizontal,
 } from 'lucide-react';
-import { BUILTIN_THEMES, COVER_STYLES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
+import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderCoverSvg, renderInfographicSvg, renderInnerSlideSvg } from '@/lib/studio/svg-builder';
@@ -28,6 +28,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
+import { CoverLayoutPicker } from '@/components/studio/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
@@ -323,30 +324,16 @@ export default function ThemesExplorePage() {
                 </label>
                 <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
               </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  Cover Edition Preset (When Previewing Covers)
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {COVER_STYLES.map((cs) => (
-                    <button
-                      key={cs.key}
-                      type="button"
-                      onClick={() => {
-                        setCoverStylePreview(cs.key);
-                        setPreviewMode('cover');
-                      }}
-                      className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                        coverStylePreview === cs.key && previewMode === 'cover'
-                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100'
-                      }`}
-                    >
-                      {cs.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <CoverLayoutPicker
+                value={coverStylePreview}
+                keywordSlug={keywordFilter === 'all' ? 'explainer' : keywordFilter}
+                compact
+                label="Cover Layout & Edition (When Previewing Covers)"
+                onChange={(st) => {
+                  setCoverStylePreview(st);
+                  setPreviewMode('cover');
+                }}
+              />
             </div>
           )}
         </section>
@@ -571,9 +558,10 @@ export default function ThemesExplorePage() {
       <ThemePreviewModal
         theme={previewTheme}
         initialAspect={previewAspect}
-        initialKeyword={keywordFilter === 'all' ? undefined : keywordFilter}
+        initialKeyword={keywordFilter === 'all' ? 'explainer' : keywordFilter}
         initialCoverStyle={coverStylePreview}
         initialViewMode={previewMode === 'infographic' ? 'infographic' : 'deck'}
+        initialSlideIdx={previewMode === 'cover' ? 0 : 1}
         initialBranding={showBranding}
         initialTopic={liveTopic}
         initialColorOverrides={

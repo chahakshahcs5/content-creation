@@ -25,13 +25,11 @@ import {
 } from 'lucide-react';
 import {
   BUILTIN_THEMES,
-  COVER_STYLES,
   INFOGRAPHIC_VARIANTS,
   KEYWORDS,
   PPT_VARIANTS,
   buildTopicPayload,
   detectKeywordFromTopic,
-  getKeywordCoverEdition,
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { analyzeImageColors, resolveThemeTokens } from '@/lib/studio/themes';
@@ -54,6 +52,7 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
 import { ThemePicker } from '@/components/studio/ThemePicker';
+import { CoverLayoutPicker } from '@/components/studio/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
@@ -150,7 +149,18 @@ function parseStudioQueryParams(sp: { get: (k: string) => string | null }): Pars
   const rawCoverStyle = sp.get('coverStyle') as CoverStyleKey | null;
   const coverStyle: CoverStyleKey =
     rawCoverStyle &&
-    ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(rawCoverStyle)
+    [
+      'hero',
+      'split',
+      'spotlight',
+      'diagonal',
+      'sidebar',
+      'journal',
+      'badge',
+      'masthead',
+      'monograph',
+      'blueprint',
+    ].includes(rawCoverStyle)
       ? rawCoverStyle
       : 'hero';
 
@@ -1039,36 +1049,15 @@ function StudioWorkspace() {
                 />
 
                 {kind !== 'infographic' && (
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
-                      Cover Edition Presets
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {COVER_STYLES.map((cs) => {
-                        const edName = getKeywordCoverEdition(keywordSlug, cs.key)?.name || cs.name;
-                        const isSelected = coverMode !== 'none' && coverStyle === cs.key;
-                        return (
-                          <button
-                            key={cs.key}
-                            type="button"
-                            onClick={() => {
-                              if (coverMode === 'none') handleCoverModeChange('dynamic');
-                              setCoverStyle(cs.key);
-                            }}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-semibold border transition-all ${
-                              isSelected
-                                ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                                : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100'
-                            }`}
-                          >
-                            {edName}
-                          </button>
-                        );
-                      })}
+                  <div className="space-y-2.5 pt-2 border-t border-stone-200/80 dark:border-white/10">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        Cover Layout &amp; Edition Presets
+                      </span>
                       <button
                         type="button"
                         onClick={() => handleCoverModeChange(coverMode === 'none' ? 'dynamic' : 'none')}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all ${
+                        className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all ${
                           coverMode === 'none'
                             ? 'bg-rose-600 text-white border-rose-600'
                             : 'bg-white dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10 hover:bg-stone-100'
@@ -1077,6 +1066,15 @@ function StudioWorkspace() {
                         {coverMode === 'none' ? 'Cover Skipped' : 'Skip Cover'}
                       </button>
                     </div>
+                    <CoverLayoutPicker
+                      value={coverStyle}
+                      keywordSlug={keywordSlug}
+                      compact
+                      onChange={(nextStyle) => {
+                        if (coverMode === 'none') handleCoverModeChange('dynamic');
+                        setCoverStyle(nextStyle);
+                      }}
+                    />
                   </div>
                 )}
 
@@ -1481,25 +1479,12 @@ function StudioWorkspace() {
                 </div>
 
                 {coverMode === 'dynamic' && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {COVER_STYLES.map((cs) => {
-                      const edName = getKeywordCoverEdition(keywordSlug, cs.key)?.name || cs.name;
-                      return (
-                        <button
-                          key={cs.key}
-                          type="button"
-                          onClick={() => setCoverStyle(cs.key)}
-                          className={`py-2 px-2 rounded-xl text-xs font-semibold border truncate ${
-                            coverStyle === cs.key
-                              ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300'
-                              : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950'
-                          }`}
-                          title={getKeywordCoverEdition(keywordSlug, cs.key)?.description || cs.description}
-                        >
-                          {edName}
-                        </button>
-                      );
-                    })}
+                  <div className="pt-3 border-t border-stone-200/80 dark:border-white/10">
+                    <CoverLayoutPicker
+                      value={coverStyle}
+                      keywordSlug={keywordSlug}
+                      onChange={setCoverStyle}
+                    />
                   </div>
                 )}
 

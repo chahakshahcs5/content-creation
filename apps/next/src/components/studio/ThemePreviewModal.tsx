@@ -17,12 +17,13 @@ import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
 import { ModernSelect } from '../ModernSelect';
+import { SIGNATURE_COVER_STYLE_KEYS } from './CoverLayoutPicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from './PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
-import { COVER_STYLES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
+import { COVER_STYLES, KEYWORDS, buildTopicPayload, getKeywordCoverEdition } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg-builder';
 import type {
@@ -38,6 +39,7 @@ interface ThemePreviewModalProps {
   initialKeyword?: KeywordSlug;
   initialCoverStyle?: CoverStyleKey;
   initialViewMode?: 'deck' | 'infographic';
+  initialSlideIdx?: number;
   initialBranding?: boolean;
   initialTopic?: string;
   initialColorOverrides?: PaletteColorOverrides;
@@ -56,6 +58,7 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
   initialKeyword,
   initialCoverStyle,
   initialViewMode,
+  initialSlideIdx = 1,
   initialBranding = true,
   initialTopic = '',
   initialColorOverrides,
@@ -88,13 +91,14 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
     setTopicText(initialTopic || '');
     setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
     setViewMode(initialViewMode || 'deck');
-    setSlideIdx(initialViewMode === 'deck' && initialCoverStyle ? 0 : 1);
+    setSlideIdx(typeof initialSlideIdx === 'number' ? initialSlideIdx : 1);
   }, [
     theme,
     initialAspect,
     initialKeyword,
     initialCoverStyle,
     initialViewMode,
+    initialSlideIdx,
     initialBranding,
     initialTopic,
     initialColorOverrides,
@@ -367,7 +371,9 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
                   options={KEYWORDS.map((kw) => ({
                     value: kw.slug,
                     label: kw.name,
-                    badge: kw.categoryName,
+                    badge: theme?.recommended_keywords?.includes(kw.slug)
+                      ? 'Best Match'
+                      : kw.categoryName,
                   }))}
                 />
               </div>
@@ -387,10 +393,14 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
                       setViewMode('deck');
                       setSlideIdx(0);
                     }}
-                    options={COVER_STYLES.map((st) => ({
-                      value: st.key,
-                      label: st.name,
-                    }))}
+                    options={COVER_STYLES.map((st) => {
+                      const isSig = SIGNATURE_COVER_STYLE_KEYS.has(st.key);
+                      return {
+                        value: st.key,
+                        label: getKeywordCoverEdition(keywordSlug, st.key)?.name || st.name,
+                        badge: isSig ? 'Signature' : 'Base',
+                      };
+                    })}
                   />
                   <button
                     type="button"

@@ -16,6 +16,7 @@ from core.supabase_client import supabase_service
 from templates.engine.catalog_data import (
     COVER_STYLES,
     INFOGRAPHIC_VARIANTS,
+    KEYWORD_COVER_EDITIONS,
     KEYWORD_LIST,
     PPT_VARIANTS,
     build_topic_payload,
@@ -129,24 +130,37 @@ def seed_all() -> None:
         client.table("templates").upsert(chunk, on_conflict="slug").execute()
     print(f"Seeded {len(template_rows)} templates (PPT + Infographic)")
 
-    # 3. Seed 111 Cover Templates (37 keywords x 3 styles)
+    # 3. Seed 370 Cover Templates (37 keywords x 10 layouts)
     cover_rows = []
     for kw in KEYWORD_LIST:
         vibe_desc = {
-            "hero": f"Bespoke {kw['name']} cover featuring '{kw['visualMotif'].replace('_', ' ')}' motif art and dynamic metrics.",
-            "split": f"High-contrast color-blocked {kw['name']} masthead split paired with keyword schematic visual.",
-            "spotlight": f"Oversized headline metric hook ('{kw['sampleData']['heroMetric']['value']}') leading into {kw['name']} preview art.",
+            "hero": f"Clean {kw['name']} presentation cover with minimal typography and '{kw['visualMotif'].replace('_', ' ')}' atmosphere.",
+            "split": f"Modern two-tone gradient {kw['name']} poster cover with crisp headline contrast.",
+            "spotlight": f"Framed gallery poster cover highlighting what your {kw['name']} deck is about.",
+            "diagonal": f"Dynamic angled sash {kw['name']} cover balancing upper display typography and floating keyword visual.",
+            "sidebar": f"Editorial left-rail spine {kw['name']} cover pairing a vertical metadata dock with crisp focal art.",
+            "journal": f"Broadsheet front-page {kw['name']} cover with ruled masthead, abstract column, and figure box.",
+            "badge": f"Modern keynote showcase {kw['name']} cover with centered typography above a framed visual stage.",
         }
+        kw_editions = KEYWORD_COVER_EDITIONS.get(kw["slug"], {})
         for cs in COVER_STYLES:
+            ed = kw_editions.get(cs["key"])
+            ed_name = ed["name"] if ed else cs["name"]
+            ed_desc = ed["description"] if ed else vibe_desc.get(cs["key"], cs["description"])
+            ed_badge = ed["badge"] if ed else None
+            cov_data = dict(kw["sampleData"]["cover"])
+            if ed_badge:
+                cov_data["editionBadge"] = ed_badge
+                cov_data["editionTitle"] = ed_name
             cover_rows.append({
                 "slug": f"{kw['slug']}--cover--{cs['key']}",
                 "keyword_slug": kw["slug"],
                 "keyword_name": kw["name"],
                 "category_slug": kw["categorySlug"],
-                "name": f"{kw['name']} · {cs['name']}",
+                "name": f"{kw['name']} · {ed_name}",
                 "style_key": cs["key"],
-                "description": vibe_desc.get(cs["key"], cs["description"]),
-                "default_cover_data": kw["sampleData"]["cover"],
+                "description": ed_desc,
+                "default_cover_data": cov_data,
                 "is_builtin": True,
                 "is_custom": False,
             })

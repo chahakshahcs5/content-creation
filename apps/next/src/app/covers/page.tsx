@@ -36,6 +36,7 @@ import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
 import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
 import { ThemePicker } from '@/components/studio/ThemePicker';
+import { SIGNATURE_COVER_STYLE_KEYS } from '@/components/studio/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
@@ -201,7 +202,7 @@ export default function CoversExplorePage() {
             <div className="max-w-2xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
                 <ImageIcon className="w-3.5 h-3.5" />
-                <span>Explore Covers · All 37 Keywords × 6 Editions ({covers.length})</span>
+                <span>Explore Covers · All 37 Keywords × {COVER_STYLES.length} Layouts ({covers.length})</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Dynamic Cover Pages &amp; Custom Cover Studio
@@ -311,8 +312,12 @@ export default function CoversExplorePage() {
                   setPage(1);
                 }}
                 options={[
-                  { value: 'all', label: 'All 6 Styles' },
-                  ...COVER_STYLES.map((cs) => ({ value: cs.key, label: cs.name })),
+                  { value: 'all', label: `All ${COVER_STYLES.length} Layouts` },
+                  ...COVER_STYLES.map((cs) => ({
+                    value: cs.key,
+                    label: cs.name,
+                    badge: SIGNATURE_COVER_STYLE_KEYS.has(cs.key) ? 'Signature' : 'Base',
+                  })),
                   { value: 'custom', label: 'Custom Uploaded' },
                 ]}
               />
