@@ -7,6 +7,7 @@ import {
   Instagram,
   LayoutDashboard,
   LayoutGrid,
+  Layers,
   Sparkles,
   Palette,
   Image as ImageIcon,
@@ -47,6 +48,7 @@ export const Navigation: React.FC = () => {
   const navLinks = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/gallery', label: 'Gallery', icon: LayoutGrid },
+    { href: '/templates', label: 'Templates', icon: Layers },
     { href: '/studio', label: 'Studio', icon: Sparkles },
     { href: '/themes', label: 'Themes', icon: Palette },
     { href: '/covers', label: 'Covers', icon: ImageIcon },
@@ -76,7 +78,7 @@ export const Navigation: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-0.5 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5 shrink-0">
+        <nav className="hidden xl:flex items-center gap-0.5 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5 shrink-0">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -137,7 +139,7 @@ export const Navigation: React.FC = () => {
       </div>
 
       {/* Compact Mobile & Tablet Scrollable Navigation */}
-      <nav className="lg:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 flex items-center gap-1 overflow-x-auto bg-white/85 dark:bg-zinc-950/75">
+      <nav className="xl:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 flex items-center gap-1 overflow-x-auto bg-white/85 dark:bg-zinc-950/75">
         {navLinks.map((link) => {
           const Icon = link.icon;
           const isActive = pathname === link.href;

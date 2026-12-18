@@ -3,198 +3,581 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowRight,
+  Eye,
+  Image as ImageIcon,
   LayoutGrid,
   Layers,
-  Image as ImageIcon,
-  Search,
-  Sparkles,
-  Eye,
-  ArrowRight,
-  SlidersHorizontal,
   Palette,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import {
+  BUILTIN_COVERS,
   BUILTIN_TEMPLATES,
   BUILTIN_THEMES,
   CATEGORIES,
+  COVER_STYLES,
   KEYWORDS,
   buildTopicPayload,
-  detectKeywordFromTopic,
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg, renderInfographicSvg } from '@/lib/studio/svg-builder';
-import { fetchStudioTemplates, fetchStudioThemes } from '@/lib/studio/api';
+import {
+  renderCoverSvg,
+  renderInfographicSvg,
+  renderInnerSlideSvg,
+} from '@/lib/studio/svg-builder';
+import {
+  fetchStudioCovers,
+  fetchStudioTemplates,
+  fetchStudioThemes,
+} from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { TemplatePreviewModal } from '@/components/studio/TemplatePreviewModal';
-import { ThemePicker } from '@/components/studio/ThemePicker';
+import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
+import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
 import { ModernSelect } from '@/components/ModernSelect';
-import {
-  PaletteSwatchEditor,
-  buildColorQueryString,
-  type PaletteColorOverrides,
-} from '@/components/studio/PaletteSwatchEditor';
+import { PaletteSwatchEditor } from '@/components/studio/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,
   BrandThemeRecord,
   CategorySlug,
+  CoverStyleKey,
+  CoverTemplateRecord,
   KeywordSlug,
   TemplateKind,
   TemplateRecord,
+  ThemePalette,
 } from '@/types/studio';
+
+type ShowcaseType = 'all' | 'template' | 'theme' | 'cover';
+type SortOption = 'recommended' | 'name' | 'type';
+
+type ShowcaseItem =
+  | { type: 'template'; key: string; name: string; template: TemplateRecord }
+  | { type: 'theme'; key: string; name: string; theme: BrandThemeRecord }
+  | { type: 'cover'; key: string; name: string; cover: CoverTemplateRecord };
+
+interface ShowcaseCard {
+  key: string;
+  type: 'template' | 'theme' | 'cover';
+  typeLabel: string;
+  badgeClass: string;
+  subLabel: string;
+  metaRight: string;
+  eyebrow: string;
+  name: string;
+  description: string;
+  svg: string;
+  palette: ThemePalette;
+  tags: string[];
+  preview: () => void;
+  useLabel: string;
+  studioHref: string;
+  browseHref: string;
+  browseLabel: string;
+}
 
 const ITEMS_PER_PAGE = 18;
 
-export default function GalleryPage() {
+const TYPE_TABS: Array<{ value: ShowcaseType; label: string }> = [
+  { value: 'all', label: 'Everything' },
+  { value: 'template', label: 'Templates' },
+  { value: 'theme', label: 'Themes' },
+  { value: 'cover', label: 'Covers' },
+];
+
+export default function ShowcaseGalleryPage() {
   const [templates, setTemplates] = useState<TemplateRecord[]>(BUILTIN_TEMPLATES);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
-  const [kindFilter, setKindFilter] = useState<'all' | TemplateKind>('all');
+  const [covers, setCovers] = useState<CoverTemplateRecord[]>(BUILTIN_COVERS);
+
+  const [typeFilter, setTypeFilter] = useState<ShowcaseType>('all');
+  const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
   const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
-  const [search, setSearch] = useState('');
-  const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
-  const [previewThemeKey, setPreviewThemeKey] = useState<string>('auto');
-  const [showControls, setShowControls] = useState(false);
-  const [showColorBar, setShowColorBar] = useState(false);
-  const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
-  const [cardColorOverrides, setCardColorOverrides] = useState<
-    Record<string, PaletteColorOverrides>
-  >({});
-  const [activeModalState, setActiveModalState] = useState<{
-    template: TemplateRecord;
-    themeKey: string;
-    colors: PaletteColorOverrides;
-  } | null>(null);
+  const [templateKindFilter, setTemplateKindFilter] = useState<'all' | TemplateKind>('all');
+  const [polarityFilter, setPolarityFilter] = useState<'all' | 'light' | 'dark'>('all');
+  const [styleFamilyFilter, setStyleFamilyFilter] = useState<string>('all');
+  const [coverStyleFilter, setCoverStyleFilter] = useState<'all' | CoverStyleKey>('all');
+  const [sortBy, setSortBy] = useState<SortOption>('recommended');
+
+  const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
+  const [showRatio, setShowRatio] = useState(false);
   const [page, setPage] = useState(1);
 
+  const [activeTemplate, setActiveTemplate] = useState<TemplateRecord | null>(null);
+  const [activeTheme, setActiveTheme] = useState<BrandThemeRecord | null>(null);
+  const [activeCover, setActiveCover] = useState<CoverTemplateRecord | null>(null);
+
   useEffect(() => {
-    Promise.allSettled([fetchStudioTemplates(), fetchStudioThemes()]).then(([tplRes, thmRes]) => {
-      if (tplRes.status === 'fulfilled' && tplRes.value.length > 0) {
-        setTemplates(tplRes.value);
-      }
-      if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) {
-        setThemes(thmRes.value);
-      }
+    Promise.allSettled([
+      fetchStudioTemplates(),
+      fetchStudioThemes(),
+      fetchStudioCovers(),
+    ]).then(([tplRes, thmRes, covRes]) => {
+      if (tplRes.status === 'fulfilled' && tplRes.value.length > 0) setTemplates(tplRes.value);
+      if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) setThemes(thmRes.value);
+      if (covRes.status === 'fulfilled' && covRes.value.length > 0) setCovers(covRes.value);
     });
   }, []);
 
-  const detectedKeyword = useMemo(() => {
-    if (!search.trim()) return null;
-    return detectKeywordFromTopic(search);
-  }, [search]);
+  const styleFamilies = useMemo(
+    () =>
+      Array.from(new Set(themes.map((t) => t.style_family || 'editorial'))).sort((a, b) =>
+        a.localeCompare(b)
+      ),
+    [themes]
+  );
 
-  const filtered = useMemo(() => {
+  const { counts, items } = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return templates.filter((t) => {
-      if (kindFilter !== 'all' && t.kind !== kindFilter) return false;
+    const kwCategory = (kwSlug: string) =>
+      KEYWORDS.find((k) => k.slug === kwSlug)?.categorySlug;
+    const kwName = (kwSlug: string) => KEYWORDS.find((k) => k.slug === kwSlug)?.name || kwSlug;
+
+    const matchesTemplate = (t: TemplateRecord) => {
       if (categoryFilter !== 'all' && t.category_slug !== categoryFilter) return false;
       if (keywordFilter !== 'all' && t.keyword_slug !== keywordFilter) return false;
+      if (
+        typeFilter === 'template' &&
+        templateKindFilter !== 'all' &&
+        t.kind !== templateKindFilter
+      ) {
+        return false;
+      }
       if (q) {
-        const hit =
-          t.name.toLowerCase().includes(q) ||
-          t.keyword_name.toLowerCase().includes(q) ||
-          t.category_name.toLowerCase().includes(q) ||
-          t.description.toLowerCase().includes(q) ||
-          (t.tags || []).some((tag) => tag.toLowerCase().includes(q));
-        if (!hit && detectedKeyword?.slug !== t.keyword_slug) return false;
+        const hay = [
+          t.name,
+          t.keyword_name,
+          t.category_name,
+          t.description,
+          t.variant_key,
+          t.kind,
+          ...(t.tags || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
       }
       return true;
-    });
-  }, [templates, kindFilter, categoryFilter, keywordFilter, search, detectedKeyword]);
+    };
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    const matchesTheme = (th: BrandThemeRecord) => {
+      const recs = th.recommended_keywords || [];
+      if (categoryFilter !== 'all' && !recs.some((kw) => kwCategory(kw) === categoryFilter)) {
+        return false;
+      }
+      if (keywordFilter !== 'all' && !recs.includes(keywordFilter)) return false;
+      if (typeFilter === 'theme') {
+        if (polarityFilter !== 'all' && th.polarity !== polarityFilter) return false;
+        if (styleFamilyFilter !== 'all' && (th.style_family || 'editorial') !== styleFamilyFilter) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = [
+          th.name,
+          th.description,
+          th.style_family,
+          th.polarity,
+          th.theme_config?.pattern,
+          th.theme_config?.cardStyle,
+          th.theme_config?.fontStyle,
+          ...recs.map(kwName),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+
+    const matchesCover = (c: CoverTemplateRecord) => {
+      if (categoryFilter !== 'all' && c.category_slug !== categoryFilter) return false;
+      if (keywordFilter !== 'all' && c.keyword_slug !== keywordFilter) return false;
+      if (
+        typeFilter === 'cover' &&
+        coverStyleFilter !== 'all' &&
+        c.style_key !== coverStyleFilter
+      ) {
+        return false;
+      }
+      if (q) {
+        const hay = [
+          c.name,
+          c.keyword_name,
+          c.description,
+          c.style_key,
+          CATEGORIES.find((cat) => cat.slug === c.category_slug)?.name,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+
+    const tplItems: ShowcaseItem[] = templates
+      .filter(matchesTemplate)
+      .map((t) => ({ type: 'template', key: `template:${t.slug}`, name: t.name, template: t }));
+    const thmItems: ShowcaseItem[] = themes
+      .filter(matchesTheme)
+      .map((t) => ({ type: 'theme', key: `theme:${t.brand_key}`, name: t.name, theme: t }));
+    const covItems: ShowcaseItem[] = covers
+      .filter(matchesCover)
+      .map((c) => ({ type: 'cover', key: `cover:${c.slug}`, name: c.name, cover: c }));
+
+    const counts = {
+      all: tplItems.length + thmItems.length + covItems.length,
+      template: tplItems.length,
+      theme: thmItems.length,
+      cover: covItems.length,
+    };
+
+    let ordered: ShowcaseItem[] = [];
+    if (typeFilter === 'all') {
+      const max = Math.max(tplItems.length, thmItems.length, covItems.length);
+      for (let i = 0; i < max; i += 1) {
+        if (tplItems[i]) ordered.push(tplItems[i]);
+        if (thmItems[i]) ordered.push(thmItems[i]);
+        if (covItems[i]) ordered.push(covItems[i]);
+      }
+    } else if (typeFilter === 'template') {
+      ordered = tplItems;
+    } else if (typeFilter === 'theme') {
+      ordered = thmItems;
+    } else {
+      ordered = covItems;
+    }
+
+    if (sortBy === 'name') {
+      ordered = [...ordered].sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'type') {
+      const rank = { template: 0, theme: 1, cover: 2 } as const;
+      ordered = [...ordered].sort(
+        (a, b) => rank[a.type] - rank[b.type] || a.name.localeCompare(b.name)
+      );
+    }
+
+    return { counts, items: ordered };
+  }, [
+    templates,
+    themes,
+    covers,
+    search,
+    categoryFilter,
+    keywordFilter,
+    typeFilter,
+    templateKindFilter,
+    polarityFilter,
+    styleFamilyFilter,
+    coverStyleFilter,
+    sortBy,
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
+  const pageItems = items.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
 
   const visibleKeywords = useMemo(() => {
     if (categoryFilter === 'all') return KEYWORDS;
     return KEYWORDS.filter((k) => k.categorySlug === categoryFilter);
   }, [categoryFilter]);
 
-  const resolveTemplateTheme = (tpl: TemplateRecord): BrandThemeRecord => {
-    if (previewThemeKey !== 'auto') {
-      return themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0];
+  const handleTypeChange = (next: ShowcaseType) => {
+    setTypeFilter(next);
+    if (next !== 'template') setTemplateKindFilter('all');
+    if (next !== 'theme') {
+      setPolarityFilter('all');
+      setStyleFamilyFilter('all');
     }
-    const recKey =
-      tpl.recommended_themes?.[0] ||
-      KEYWORDS.find((k) => k.slug === tpl.keyword_slug)?.recommendedThemes?.[0];
+    if (next !== 'cover') setCoverStyleFilter('all');
+    setPage(1);
+  };
+
+  const resetAllFilters = () => {
+    setSearch('');
+    setTypeFilter('all');
+    setCategoryFilter('all');
+    setKeywordFilter('all');
+    setTemplateKindFilter('all');
+    setPolarityFilter('all');
+    setStyleFamilyFilter('all');
+    setCoverStyleFilter('all');
+    setSortBy('recommended');
+    setPage(1);
+  };
+
+  const activeChips: Array<{ key: string; label: string; clear: () => void }> = [];
+  if (search.trim()) {
+    activeChips.push({
+      key: 'search',
+      label: `“${search.trim()}”`,
+      clear: () => {
+        setSearch('');
+        setPage(1);
+      },
+    });
+  }
+  if (typeFilter !== 'all') {
+    activeChips.push({
+      key: 'type',
+      label: TYPE_TABS.find((t) => t.value === typeFilter)?.label || typeFilter,
+      clear: () => handleTypeChange('all'),
+    });
+  }
+  if (categoryFilter !== 'all') {
+    activeChips.push({
+      key: 'category',
+      label: CATEGORIES.find((c) => c.slug === categoryFilter)?.name || categoryFilter,
+      clear: () => {
+        setCategoryFilter('all');
+        setPage(1);
+      },
+    });
+  }
+  if (keywordFilter !== 'all') {
+    activeChips.push({
+      key: 'keyword',
+      label: KEYWORDS.find((k) => k.slug === keywordFilter)?.name || keywordFilter,
+      clear: () => {
+        setKeywordFilter('all');
+        setPage(1);
+      },
+    });
+  }
+  if (templateKindFilter !== 'all') {
+    activeChips.push({
+      key: 'kind',
+      label: templateKindFilter === 'ppt' ? 'PPT Decks' : 'Infographics',
+      clear: () => {
+        setTemplateKindFilter('all');
+        setPage(1);
+      },
+    });
+  }
+  if (polarityFilter !== 'all') {
+    activeChips.push({
+      key: 'polarity',
+      label: `${polarityFilter === 'dark' ? 'Dark' : 'Light'} themes`,
+      clear: () => {
+        setPolarityFilter('all');
+        setPage(1);
+      },
+    });
+  }
+  if (styleFamilyFilter !== 'all') {
+    activeChips.push({
+      key: 'style',
+      label: styleFamilyFilter,
+      clear: () => {
+        setStyleFamilyFilter('all');
+        setPage(1);
+      },
+    });
+  }
+  if (coverStyleFilter !== 'all') {
+    activeChips.push({
+      key: 'coverStyle',
+      label: `Cover: ${coverStyleFilter}`,
+      clear: () => {
+        setCoverStyleFilter('all');
+        setPage(1);
+      },
+    });
+  }
+
+  const resolveThemeForKeyword = (kwSlug: KeywordSlug): BrandThemeRecord => {
+    const recKey = KEYWORDS.find((k) => k.slug === kwSlug)?.recommendedThemes?.[0];
     return themes.find((t) => t.brand_key === recKey) || themes[0] || BUILTIN_THEMES[0];
   };
 
-  const getMergedColors = (slug: string): PaletteColorOverrides => ({
-    ...globalColors,
-    ...(cardColorOverrides[slug] || {}),
+  const tokensForTheme = (th: BrandThemeRecord, hasBg: boolean) =>
+    resolveThemeTokens({ theme: th, hasCustomBgImage: hasBg, backgroundEnabled: true });
+
+  const brandingForTheme = (th: BrandThemeRecord) => ({
+    brandingEnabled: true,
+    backgroundEnabled: true,
+    brandHandle: th.handle || '@content.studio',
+    brandName: th.brand_name || 'Content Studio',
+    brandLogoUrl: th.logo_url || null,
+    polarity: th.polarity,
   });
 
-  const renderCardThumbnail = (tpl: TemplateRecord) => {
-    const cardTheme = resolveTemplateTheme(tpl);
-    const mergedColors = getMergedColors(tpl.slug);
-    const cardTokens = resolveThemeTokens({
-      theme: cardTheme,
-      hasCustomBgImage: Boolean(cardTheme.slide_bg_url),
-      bgColorOverride: mergedColors.canvasBg || null,
-      accentOverride: mergedColors.accent || null,
-      secondaryOverride: mergedColors.secondary || null,
-      goldOverride: mergedColors.gold || null,
-      inkOverride: mergedColors.ink || null,
-      backgroundEnabled: true,
-    });
+  const renderTemplateThumb = (tpl: TemplateRecord): string => {
+    const th = resolveThemeForKeyword(tpl.keyword_slug);
+    const tokens = tokensForTheme(th, Boolean(th.slide_bg_url));
     const payload = buildTopicPayload({
       keywordSlug: tpl.keyword_slug,
       slideCount: 10,
       includeCover: true,
       variantKey: tpl.variant_key,
     });
-    const branding = {
-      brandingEnabled: true,
-      backgroundEnabled: true,
-      brandHandle: cardTheme.handle || '@content.studio',
-      brandName: cardTheme.brand_name || 'Content Studio',
-      brandLogoUrl: cardTheme.logo_url || null,
-      polarity: cardTheme.polarity,
-      customBgColor: mergedColors.canvasBg || null,
-      accentOverride: mergedColors.accent || null,
-      secondaryOverride: mergedColors.secondary || null,
-      goldOverride: mergedColors.gold || null,
-      inkOverride: mergedColors.ink || null,
-    };
-
+    const branding = brandingForTheme(th);
     if (tpl.kind === 'infographic') {
-      return {
-        svg: renderInfographicSvg({
-          payload,
-          aspect: previewAspect,
-          tokens: cardTokens,
-          variantKey: tpl.variant_key as 'broadsheet' | 'bento' | 'split',
-          branding,
-          bgDataUri: cardTheme.slide_bg_url || null,
-        }),
-        cardTheme,
-        mergedColors,
-      };
+      return renderInfographicSvg({
+        payload,
+        aspect,
+        tokens,
+        variantKey: tpl.variant_key,
+        branding,
+        bgDataUri: th.slide_bg_url || null,
+      });
     }
-
     const coverStyle =
       tpl.variant_key === 'data-visual-grid'
         ? 'spotlight'
         : tpl.variant_key === 'executive-brief'
         ? 'split'
         : 'hero';
+    return renderCoverSvg({
+      payload,
+      aspect,
+      tokens,
+      coverStyle,
+      branding,
+      bgDataUri: th.cover_bg_url || th.slide_bg_url || null,
+      slideNum: 1,
+      totalSlides: 10,
+    });
+  };
+
+  const renderThemeThumb = (th: BrandThemeRecord): string => {
+    const kwSlug = ((th.recommended_keywords || [])[0] as KeywordSlug) || 'explainer';
+    const payload = buildTopicPayload({ keywordSlug: kwSlug, slideCount: 10, includeCover: true });
+    const tokens = tokensForTheme(th, Boolean(th.slide_bg_url));
+    return renderInnerSlideSvg({
+      payload,
+      slide: payload.slides[0],
+      aspect,
+      tokens,
+      slideNum: 2,
+      totalSlides: 10,
+      branding: brandingForTheme(th),
+      bgDataUri: th.slide_bg_url || null,
+    });
+  };
+
+  const renderCoverThumb = (cov: CoverTemplateRecord): string => {
+    const th = resolveThemeForKeyword(cov.keyword_slug);
+    const tokens = tokensForTheme(th, Boolean(th.cover_bg_url || th.slide_bg_url));
+    const payload = buildTopicPayload({
+      keywordSlug: cov.keyword_slug,
+      slideCount: 10,
+      includeCover: true,
+    });
+    return renderCoverSvg({
+      payload,
+      aspect,
+      tokens,
+      coverStyle: cov.style_key === 'custom' ? 'hero' : cov.style_key,
+      branding: brandingForTheme(th),
+      bgDataUri: th.cover_bg_url || th.slide_bg_url || null,
+      coverBgDataUri: th.cover_bg_url || th.slide_bg_url || null,
+      customCoverUri: cov.is_custom && cov.image_url ? cov.image_url : null,
+      customCoverOverlay: true,
+      slideNum: 1,
+      totalSlides: 10,
+    });
+  };
+
+  const buildCard = (item: ShowcaseItem): ShowcaseCard => {
+    if (item.type === 'template') {
+      const tpl = item.template;
+      const th = resolveThemeForKeyword(tpl.keyword_slug);
+      return {
+        key: item.key,
+        type: 'template',
+        typeLabel: 'Template',
+        badgeClass: 'bg-rose-600 text-white dark:bg-pink-600',
+        subLabel: tpl.kind === 'ppt' ? 'PPT Deck' : 'Infographic',
+        metaRight: tpl.variant_key,
+        eyebrow: tpl.keyword_name,
+        name: tpl.name,
+        description: tpl.description,
+        svg: renderTemplateThumb(tpl),
+        palette: th.palette,
+        tags: (tpl.tags || []).slice(0, 3),
+        preview: () => setActiveTemplate(tpl),
+        useLabel: 'Use Template',
+        studioHref: buildStudioUrl({
+          kind: tpl.kind,
+          keyword: tpl.keyword_slug,
+          variant: tpl.variant_key,
+          theme: th.brand_key,
+          aspect,
+          slideCount: tpl.kind === 'ppt' ? tpl.default_slide_count || 10 : undefined,
+        }),
+        browseHref: '/templates',
+        browseLabel: 'View Templates',
+      };
+    }
+
+    if (item.type === 'theme') {
+      const th = item.theme;
+      const kwSlug = ((th.recommended_keywords || [])[0] as KeywordSlug) || 'explainer';
+      return {
+        key: item.key,
+        type: 'theme',
+        typeLabel: 'Theme',
+        badgeClass: 'bg-indigo-600 text-white',
+        subLabel: th.polarity,
+        metaRight: th.style_family || 'editorial',
+        eyebrow: th.style_family || 'editorial',
+        name: th.name,
+        description: th.description,
+        svg: renderThemeThumb(th),
+        palette: th.palette,
+        tags: (th.recommended_keywords || []).slice(0, 3),
+        preview: () => setActiveTheme(th),
+        useLabel: 'Use Theme',
+        studioHref: buildStudioUrl({
+          kind: 'ppt',
+          theme: th.brand_key,
+          keyword: kwSlug,
+          aspect,
+        }),
+        browseHref: '/themes',
+        browseLabel: 'View Themes',
+      };
+    }
+
+    const cov = item.cover;
+    const th = resolveThemeForKeyword(cov.keyword_slug);
     return {
-      svg: renderCoverSvg({
-        payload,
-        aspect: previewAspect,
-        tokens: cardTokens,
-        coverStyle,
-        branding,
-        bgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
-        slideNum: 1,
-        totalSlides: 10,
+      key: item.key,
+      type: 'cover',
+      typeLabel: 'Cover',
+      badgeClass: 'bg-amber-600 text-white',
+      subLabel: cov.style_key,
+      metaRight: cov.is_custom ? 'Custom Upload' : 'Built-in',
+      eyebrow: cov.keyword_name,
+      name: cov.name,
+      description: cov.description,
+      svg: renderCoverThumb(cov),
+      palette: th.palette,
+      tags: [],
+      preview: () => setActiveCover(cov),
+      useLabel: 'Use Cover',
+      studioHref: buildStudioUrl({
+        kind: 'ppt',
+        keyword: cov.keyword_slug,
+        coverMode: cov.is_custom && cov.image_url ? 'custom' : 'dynamic',
+        coverStyle: cov.style_key,
+        customCover: cov.is_custom && cov.image_url ? cov.image_url : null,
+        theme: th.brand_key,
+        aspect,
       }),
-      cardTheme,
-      mergedColors,
+      browseHref: '/covers',
+      browseLabel: 'View Covers',
     };
   };
 
@@ -205,39 +588,48 @@ export default function GalleryPage() {
         <section className="rounded-3xl border border-stone-200/90 dark:border-white/10 bg-white dark:bg-white/[0.03] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-2xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20">
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span>37 Keywords × Multiple Variants · {templates.length} Templates</span>
+                <span>Unified Showcase · {templates.length + themes.length + covers.length} Assets</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                PPT &amp; Infographic Template Gallery
+                Showcase Gallery
               </h1>
               <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Explore multiple 10–20 slide presentation decks and single-sheet infographics across all 5 content categories. Preview any template across custom aspect ratios and brand themes, export directly, or generate from your own data.
+                Everything in one place: presentation templates, brand themes &amp; backgrounds, and
+                cover editions. Filter by type, category, keyword, tone, style, or layout &mdash;
+                then preview, customize, or jump straight into the Studio.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
+                href="/templates"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
+              >
+                <Layers className="w-4 h-4 text-rose-600 dark:text-pink-400" />
+                <span>Templates</span>
+              </Link>
+              <Link
                 href="/themes"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
               >
-                <Palette className="w-4 h-4 text-rose-600 dark:text-pink-400" />
-                <span>Explore Themes</span>
+                <Palette className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span>Themes</span>
               </Link>
               <Link
                 href="/covers"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
               >
-                <ImageIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>Explore Covers</span>
+                <ImageIcon className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span>Covers</span>
               </Link>
               <Link
                 href="/studio"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 shadow-sm"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Open Generator Studio</span>
+                <span>Open Studio</span>
               </Link>
             </div>
           </div>
@@ -246,7 +638,6 @@ export default function GalleryPage() {
         {/* Search & Filter Controls */}
         <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-            {/* Search input with auto keyword matcher */}
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -256,38 +647,38 @@ export default function GalleryPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Search keyword or paste a topic (e.g. 'How UPI works', 'Myth vs Fact', 'Budget Breakdown')..."
+                placeholder="Search templates, themes, covers, keywords, styles..."
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
               />
             </div>
 
-            {/* Kind Switcher */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10 shrink-0">
-              {([
-                { value: 'all', label: 'All' },
-                { value: 'ppt', label: 'PPT Decks (10–20)' },
-                { value: 'infographic', label: 'Infographics' },
-              ] as const).map((tab) => (
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10 overflow-x-auto shrink-0">
+              {TYPE_TABS.map((tab) => (
                 <button
                   key={tab.value}
                   type="button"
-                  onClick={() => {
-                    setKindFilter(tab.value);
-                    setPage(1);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    kindFilter === tab.value
+                  onClick={() => handleTypeChange(tab.value)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+                    typeFilter === tab.value
                       ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900'
+                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  {tab.label}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${
+                      typeFilter === tab.value
+                        ? 'bg-rose-100 text-rose-700 dark:bg-pink-500/20 dark:text-pink-300'
+                        : 'bg-stone-200/80 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400'
+                    }`}
+                  >
+                    {counts[tab.value]}
+                  </span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Category & Keyword Dropdowns + Color & Ratio controls */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <ModernSelect
@@ -296,8 +687,15 @@ export default function GalleryPage() {
                 prefix="Category"
                 searchable={false}
                 onChange={(val) => {
-                  setCategoryFilter(val as 'all' | CategorySlug);
-                  setKeywordFilter('all');
+                  const next = val as 'all' | CategorySlug;
+                  setCategoryFilter(next);
+                  if (
+                    keywordFilter !== 'all' &&
+                    next !== 'all' &&
+                    KEYWORDS.find((k) => k.slug === keywordFilter)?.categorySlug !== next
+                  ) {
+                    setKeywordFilter('all');
+                  }
                   setPage(1);
                 }}
                 options={[
@@ -335,138 +733,168 @@ export default function GalleryPage() {
                   })),
                 ]}
               />
+
+              {typeFilter === 'template' && (
+                <ModernSelect
+                  value={templateKindFilter}
+                  ariaLabel="Filter by template kind"
+                  prefix="Format"
+                  searchable={false}
+                  onChange={(val) => {
+                    setTemplateKindFilter(val as 'all' | TemplateKind);
+                    setPage(1);
+                  }}
+                  options={[
+                    { value: 'all', label: 'All Formats' },
+                    { value: 'ppt', label: 'PPT Decks (10–20 slides)' },
+                    { value: 'infographic', label: 'Single Infographics' },
+                  ]}
+                />
+              )}
+
+              {typeFilter === 'theme' && (
+                <>
+                  <ModernSelect
+                    value={polarityFilter}
+                    ariaLabel="Filter by theme tone"
+                    prefix="Tone"
+                    searchable={false}
+                    onChange={(val) => {
+                      setPolarityFilter(val as 'all' | 'light' | 'dark');
+                      setPage(1);
+                    }}
+                    options={[
+                      { value: 'all', label: 'All Tones' },
+                      { value: 'light', label: 'Light' },
+                      { value: 'dark', label: 'Dark' },
+                    ]}
+                  />
+                  <ModernSelect
+                    value={styleFamilyFilter}
+                    ariaLabel="Filter by theme style family"
+                    prefix="Style"
+                    searchable={false}
+                    onChange={(val) => {
+                      setStyleFamilyFilter(val);
+                      setPage(1);
+                    }}
+                    options={[
+                      { value: 'all', label: 'All Families' },
+                      ...styleFamilies.map((st) => ({ value: st, label: st })),
+                    ]}
+                  />
+                </>
+              )}
+
+              {typeFilter === 'cover' && (
+                <ModernSelect
+                  value={coverStyleFilter}
+                  ariaLabel="Filter by cover layout"
+                  prefix="Layout"
+                  searchable={false}
+                  onChange={(val) => {
+                    setCoverStyleFilter(val as 'all' | CoverStyleKey);
+                    setPage(1);
+                  }}
+                  options={[
+                    { value: 'all', label: `All ${COVER_STYLES.length} Layouts` },
+                    ...COVER_STYLES.map((cs) => ({ value: cs.key, label: cs.name })),
+                    { value: 'custom', label: 'Custom Uploaded' },
+                  ]}
+                />
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <ModernSelect
+                value={sortBy}
+                ariaLabel="Sort showcase items"
+                prefix="Sort"
+                searchable={false}
+                onChange={(val) => {
+                  setSortBy(val as SortOption);
+                  setPage(1);
+                }}
+                options={[
+                  { value: 'recommended', label: 'Recommended Mix' },
+                  { value: 'type', label: 'By Type' },
+                  { value: 'name', label: 'Name A–Z' },
+                ]}
+              />
+
               <button
                 type="button"
-                onClick={() => setShowColorBar((c) => !c)}
+                onClick={() => setShowRatio((s) => !s)}
                 className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                  showColorBar || Object.values(globalColors).some(Boolean)
-                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
+                  showRatio || aspect.key !== '4:5'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30'
                     : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
                 }`}
               >
-                <Palette className="w-3.5 h-3.5" />
-                <span>Customize Colors &amp; Font</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowControls((s) => !s)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
-              >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Ratio &amp; Theme</span>
+                <span>Preview Ratio · {aspect.key === 'custom' ? aspect.ratioText : aspect.key.toUpperCase()}</span>
               </button>
             </div>
           </div>
 
-          {showColorBar && (
-            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
-              <PaletteSwatchEditor
-                basePalette={
-                  (themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0])
-                    .palette
-                }
-                overrides={globalColors}
-                onChange={setGlobalColors}
-                mode="panel"
-                title="Override Infographic & PPT Palette Colors & Font (Synced to Studio)"
-              />
+          {showRatio && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10 space-y-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                Live Showcase Aspect Ratio ({aspect.width}×{aspect.height})
+              </label>
+              <AspectRatioPicker value={aspect} onChange={setAspect} compact />
             </div>
           )}
 
-          {detectedKeyword && search.trim().length > 2 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-xs">
-              <span className="text-indigo-800 dark:text-indigo-300 font-medium">
-                Topic matched keyword: <strong>{detectedKeyword.name}</strong> ({detectedKeyword.categoryName})
+          {activeChips.length > 0 && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mr-1">
+                Active filters
               </span>
-              <Link
-                href={`/studio?keyword=${detectedKeyword.slug}&topic=${encodeURIComponent(search.trim())}`}
-                className="inline-flex items-center gap-1 font-bold text-indigo-700 dark:text-indigo-200 hover:underline"
-              >
-                <span>Generate &ldquo;{search.trim().slice(0, 32)}&rdquo; in Studio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          )}
-
-          {showControls && (
-            <div className="pt-3 border-t border-stone-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  Live Gallery Aspect Ratio
-                </label>
-                <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
-              </div>
-              <ThemePicker
-                themes={themes}
-                value={previewThemeKey}
-                allowAuto
-                autoResolvedTheme={
-                  keywordFilter !== 'all'
-                    ? themes.find((t) =>
-                        KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes?.includes(
-                          t.brand_key
-                        )
-                      ) || themes[0]
-                    : themes[0]
-                }
-                recommendedKeys={
-                  keywordFilter !== 'all'
-                    ? KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes || []
-                    : []
-                }
-                title="Live Gallery Theme Preset"
-                onChange={setPreviewThemeKey}
-              />
-            </div>
-          )}
-
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setCategoryFilter('all');
-                setKeywordFilter('all');
-                setPage(1);
-              }}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                categoryFilter === 'all'
-                  ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900'
-                  : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-              }`}
-            >
-              All 5 Categories (37)
-            </button>
-            {CATEGORIES.map((cat) => (
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={chip.clear}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-200 hover:border-rose-300 hover:text-rose-700 dark:hover:text-pink-300"
+                >
+                  <span>{chip.label}</span>
+                  <X className="w-3 h-3" />
+                </button>
+              ))}
               <button
-                key={cat.slug}
                 type="button"
-                onClick={() => {
-                  setCategoryFilter(cat.slug);
-                  setKeywordFilter('all');
-                  setPage(1);
-                }}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                  categoryFilter === cat.slug
-                    ? 'bg-rose-600 text-white border-rose-600 dark:bg-pink-600'
-                    : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-                }`}
+                onClick={resetAllFilters}
+                className="px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-600 dark:text-pink-400 hover:bg-rose-50 dark:hover:bg-pink-500/10"
               >
-                {cat.name}
+                Reset all
               </button>
-            ))}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Results Meta + Pagination Top */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-zinc-400">
-          <span>
-            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> templates ·{' '}
-            <span className="font-mono">{previewAspect.width}×{previewAspect.height}</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              Showing <strong>{pageItems.length}</strong> of <strong>{items.length}</strong> assets
+            </span>
+            <span className="text-slate-400 dark:text-zinc-500">·</span>
+            <span className="inline-flex items-center gap-1 text-rose-600 dark:text-pink-400 font-semibold">
+              <Layers className="w-3 h-3" /> {counts.template} templates
+            </span>
+            <span className="text-slate-400 dark:text-zinc-500">·</span>
+            <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold">
+              <Palette className="w-3 h-3" /> {counts.theme} themes
+            </span>
+            <span className="text-slate-400 dark:text-zinc-500">·</span>
+            <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold">
+              <ImageIcon className="w-3 h-3" /> {counts.cover} covers
+            </span>
+            <span className="text-slate-400 dark:text-zinc-500">·</span>
+            <span className="font-mono">
+              {aspect.width}×{aspect.height}
+            </span>
           </span>
           {totalPages > 1 && (
             <div className="flex items-center gap-1.5">
@@ -493,69 +921,109 @@ export default function GalleryPage() {
           )}
         </div>
 
-        {/* Template Grid */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {pageItems.map((tpl) => {
-            const { svg: thumbSvg, cardTheme, mergedColors } = renderCardThumbnail(tpl);
-            const colorQs = buildColorQueryString(mergedColors);
-            const openModal = () =>
-              setActiveModalState({
-                template: tpl,
-                themeKey: cardTheme.brand_key,
-                colors: mergedColors,
-              });
+        {/* Empty State */}
+        {pageItems.length === 0 && (
+          <section className="glass-card rounded-3xl p-10 text-center space-y-3">
+            <Search className="w-8 h-8 mx-auto text-slate-300 dark:text-zinc-600" />
+            <p className="font-bold text-slate-900 dark:text-white">No assets match these filters</p>
+            <p className="text-xs text-slate-500 dark:text-zinc-400">
+              Try a different search term, or clear the active filters to see the full showcase.
+            </p>
+            <button
+              type="button"
+              onClick={resetAllFilters}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 dark:bg-pink-600 hover:bg-rose-600"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Clear all filters</span>
+            </button>
+          </section>
+        )}
 
+        {/* Unified Showcase Grid */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {pageItems.map((item) => {
+            const card = buildCard(item);
             return (
               <div
-                key={tpl.slug}
+                key={card.key}
                 className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
               >
                 <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between gap-2">
-                  <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider shadow-sm ${
-                      tpl.kind === 'ppt'
-                        ? 'bg-slate-900 text-white dark:bg-pink-600'
-                        : 'bg-emerald-600 text-white'
-                    }`}
-                  >
-                    {tpl.kind === 'ppt' ? 'PPT · 10–20 Slides' : 'Infographic'}
-                  </span>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider shadow-sm shrink-0 ${card.badgeClass}`}
+                    >
+                      {card.typeLabel}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-stone-200 dark:border-white/10 truncate max-w-[110px]">
+                      {card.subLabel}
+                    </span>
+                  </div>
                   <span className="text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[140px]">
-                    {cardTheme.name} · {previewAspect.width}×{previewAspect.height}
+                    {card.metaRight}
                   </span>
                 </div>
+
                 <div
-                  onClick={openModal}
-                  className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 cursor-pointer flex items-center justify-center"
+                  role="button"
+                  tabIndex={0}
+                  onClick={card.preview}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      card.preview();
+                    }
+                  }}
+                  title="Click for full live preview"
+                  className="group relative px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center cursor-pointer"
                 >
-                  <div className={previewAspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
-                    <SvgCanvas svg={thumbSvg} aspect={previewAspect} />
+                  <div className={aspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
+                    <SvgCanvas svg={card.svg} aspect={aspect} />
                   </div>
+                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-4 right-5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white shadow">
+                    <Eye className="w-3 h-3" /> Live Preview
+                  </span>
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-                        <span>{tpl.keyword_name}</span>
-                        <span className="text-slate-400 dark:text-zinc-500">{tpl.variant_key}</span>
+                        <span className="truncate">{card.eyebrow}</span>
+                        <Link
+                          href={card.browseHref}
+                          className="shrink-0 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:underline normal-case"
+                        >
+                          {card.browseLabel} →
+                        </Link>
                       </div>
                       <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug mt-0.5">
-                        {tpl.name}
+                        {card.name}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2 mt-0.5">
-                        {tpl.description}
+                        {card.description}
                       </p>
+                      {card.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1.5">
+                          {card.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    {/* Colors Used (Read-only preview indicator; edit inside Preview & Export modal) */}
                     <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
                         Colors Used
                       </span>
                       <PaletteSwatchEditor
-                        basePalette={cardTheme.palette}
-                        overrides={mergedColors}
+                        basePalette={card.palette}
                         mode="compact"
                         readOnly
                       />
@@ -565,7 +1033,7 @@ export default function GalleryPage() {
                   <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={openModal}
+                      onClick={card.preview}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-200"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -573,19 +1041,12 @@ export default function GalleryPage() {
                     </button>
 
                     <Link
-                      href={buildStudioUrl({
-                        kind: tpl.kind,
-                        keyword: tpl.keyword_slug,
-                        variant: tpl.variant_key,
-                        theme: cardTheme.brand_key,
-                        aspect: previewAspect,
-                        slideCount: tpl.kind === 'ppt' ? tpl.default_slide_count || 10 : undefined,
-                        colors: mergedColors,
-                      })}
+                      href={card.studioHref}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
                     >
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>Use Template</span>
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{card.useLabel}</span>
+                      <ArrowRight className="w-3 h-3" />
                     </Link>
                   </div>
                 </div>
@@ -621,18 +1082,23 @@ export default function GalleryPage() {
       </div>
 
       <TemplatePreviewModal
-        template={activeModalState?.template || null}
+        template={activeTemplate}
         themes={themes}
-        initialThemeKey={activeModalState?.themeKey}
-        initialAspect={previewAspect}
-        initialColorOverrides={activeModalState?.colors}
-        onColorsChange={(slug, next) =>
-          setCardColorOverrides((prev) => ({
-            ...prev,
-            [slug]: next,
-          }))
-        }
-        onClose={() => setActiveModalState(null)}
+        initialAspect={aspect}
+        onClose={() => setActiveTemplate(null)}
+      />
+
+      <ThemePreviewModal
+        theme={activeTheme}
+        initialAspect={aspect}
+        onClose={() => setActiveTheme(null)}
+      />
+
+      <CoverPreviewModal
+        cover={activeCover}
+        themes={themes}
+        initialAspect={aspect}
+        onClose={() => setActiveCover(null)}
       />
     </>
   );

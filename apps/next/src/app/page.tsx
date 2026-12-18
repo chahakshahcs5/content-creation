@@ -145,11 +145,11 @@ export default function DashboardPage() {
             </Link>
 
             <Link
-              href="/gallery"
+              href="/templates"
               className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-stone-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors"
             >
               <LayoutGrid className="h-4 w-4 text-rose-600 dark:text-pink-400" />
-              Browse 222 Templates
+              Browse Templates
             </Link>
 
             <Link
@@ -175,7 +175,7 @@ export default function DashboardPage() {
 
       {/* Studio Quick Launch Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link href="/gallery" className="glass-card rounded-2xl p-4 space-y-1.5">
+        <Link href="/templates" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <LayoutGrid className="w-5 h-5 text-rose-600 dark:text-pink-400" />
             <span className="text-[11px] font-bold text-slate-400">37 Keywords</span>
