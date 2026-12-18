@@ -241,30 +241,6 @@ export default function ThemesExplorePage() {
 
         {/* Filter & Live Layer Controls (Matches Gallery Preview Toolbar) */}
         <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
-          <div className="flex flex-wrap items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowColorBar((c) => !c)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                  showColorBar || Object.values(globalColors).some(Boolean)
-                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
-                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
-                }`}
-              >
-                <Palette className="w-3.5 h-3.5" />
-                <span>Customize Colors &amp; Font</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowControls((s) => !s)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Ratio &amp; Presets</span>
-              </button>
-          </div>
-
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -351,6 +327,29 @@ export default function ThemesExplorePage() {
               />
             </div>
 
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowColorBar((c) => !c)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  showColorBar || Object.values(globalColors).some(Boolean)
+                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
+                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
+                }`}
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>Customize Colors &amp; Font</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowControls((s) => !s)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Ratio &amp; Presets</span>
+              </button>
+            </div>
           </div>
 
           {showColorBar && (
