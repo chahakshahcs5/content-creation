@@ -268,10 +268,18 @@ export default function ThemesExplorePage() {
                 className="glass-card rounded-3xl overflow-hidden flex flex-col justify-between"
               >
                 <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-stone-200 dark:border-white/10">
                       {th.polarity}
                     </span>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-stone-200 dark:border-white/10">
+                      {th.style_family}
+                    </span>
+                    {th.theme_config?.pattern && th.theme_config.pattern !== 'none' && (
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/25">
+                        {th.theme_config.pattern}
+                      </span>
+                    )}
                     {th.is_custom && (
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-indigo-600 text-white">
                         Custom Upload

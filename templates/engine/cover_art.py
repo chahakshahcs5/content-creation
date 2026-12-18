@@ -225,8 +225,9 @@ def render_keyword_cover_art(
     hero_m = info.get("heroMetric") or {"value": cov_metrics[0].get("value", "100%"), "label": payload.get("topic", "")}
     cx, cy = x + w / 2, y + h / 2
     gap = max(8.0, 12.0 * s)
-    f1 = max(11.0, 14.0 * s)
-    f2 = max(12.0, 16.0 * s)
+    f1 = max(14.0, 19.0 * s)
+    f2 = max(16.0, 23.0 * s)
+    f0 = max(13.0, 17.0 * s)
 
     def card(rx: float, ry: float, rw: float, rh: float, fill: str = "", stroke: str = "", sw: float = 1.8, radius: int = 14) -> str:
         fc = fill or pal["surfaceBg"]
@@ -248,28 +249,28 @@ def render_keyword_cover_art(
             rw = w - i * (14 * s)
             mid = i == 1
             if i > 0:
-                out.append(f'<line x1="{x + 28*s:.1f}" y1="{ry - gap:.1f}" x2="{ox + 28*s:.1f}" y2="{ry:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>')
+                out.append(f'<line x1="{x + 30*s:.1f}" y1="{ry - gap:.1f}" x2="{ox + 30*s:.1f}" y2="{ry:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>')
             out.append(card(ox, ry, rw, rh, pal["accent"] if mid else pal["surfaceBg"], pal["accent"] if mid else pal["surfaceBorder"]))
-            out.append(f'<circle cx="{ox + 28*s:.1f}" cy="{ry + rh/2:.1f}" r="{15*s:.1f}" fill="{_e("#FFFFFF" if mid else pal["accent"])}"/>')
-            out.append(txt(it.get("code") or f"0{i+1}", ox + 28*s, ry + rh/2 + 5*s, f1, pal["accent"] if mid else "#FFFFFF", 900, "middle"))
-            out.append(txt(_trunc(it.get("title", ""), max(10, int(rw / (f2 * 0.56)))), ox + 54*s, ry + rh*0.45, f2, "#FFFFFF" if mid else pal["inkStrong"], 800))
-            out.append(txt(_trunc(it.get("body", ""), max(14, int(rw / (f1 * 0.5)))), ox + 54*s, ry + rh*0.76, f1 * 0.9, "#FFFFFF" if mid else pal["muted"], 500))
+            out.append(f'<circle cx="{ox + 30*s:.1f}" cy="{ry + rh/2:.1f}" r="{17*s:.1f}" fill="{_e("#FFFFFF" if mid else pal["accent"])}"/>')
+            out.append(txt(it.get("code") or f"0{i+1}", ox + 30*s, ry + rh/2 + 6*s, f1, pal["accent"] if mid else "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(it.get("title", ""), max(10, int((rw - 72*s) / (f2 * 0.56)))), ox + 58*s, ry + rh*0.44, f2, "#FFFFFF" if mid else pal["inkStrong"], 800))
+            out.append(txt(_trunc(it.get("body", ""), max(12, int((rw - 72*s) / (f0 * 0.52)))), ox + 58*s, ry + rh*0.77, f0, "#FFFFFF" if mid else pal["muted"], 500))
         return "".join(out)
 
     if slug == "what-is-this":
         items = pillars[:3]
         out = [
             card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 18),
-            f'<rect x="{x + 18*s:.1f}" y="{y + 16*s:.1f}" width="{144*s:.1f}" height="{26*s:.1f}" rx="13" fill="{_e(pal["accent"])}"/>',
-            txt("NOUN / CONCEPT", x + 90*s, y + 33*s, f1 * 0.85, "#FFFFFF", 900, "middle"),
-            txt(_trunc(f"/{payload.get('keywordName', 'term').lower()}/", 28), x + w - 18*s, y + 34*s, f1, pal["muted"], 600, "end", True),
-            f'<line x1="{x + 18*s:.1f}" y1="{y + 52*s:.1f}" x2="{x + w - 18*s:.1f}" y2="{y + 52*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>',
+            f'<rect x="{x + 18*s:.1f}" y="{y + 14*s:.1f}" width="{182*s:.1f}" height="{30*s:.1f}" rx="15" fill="{_e(pal["accent"])}"/>',
+            txt("NOUN / CONCEPT", x + 109*s, y + 34*s, f0, "#FFFFFF", 900, "middle"),
+            txt(_trunc(f"/{payload.get('keywordName', 'term').lower()}/", 22), x + w - 18*s, y + 36*s, f1, pal["muted"], 600, "end", True),
+            f'<line x1="{x + 18*s:.1f}" y1="{y + 56*s:.1f}" x2="{x + w - 18*s:.1f}" y2="{y + 56*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>',
         ]
-        row_h = (h - 68 * s) / max(1, len(items))
+        row_h = (h - 70 * s) / max(1, len(items))
         for idx, p in enumerate(items):
-            ry = y + 60 * s + idx * row_h
-            out.append(f'<circle cx="{x + 28*s:.1f}" cy="{ry + row_h*0.45:.1f}" r="{5*s:.1f}" fill="{_e(pal["secondary"])}"/>')
-            out.append(txt(_trunc(f'{p.get("title","")}: {p.get("body","")}', max(18, int((w - 58*s) / (f1 * 0.5)))), x + 44*s, ry + row_h*0.52, f1, pal["ink"], 600))
+            ry = y + 62 * s + idx * row_h
+            out.append(f'<circle cx="{x + 28*s:.1f}" cy="{ry + row_h*0.45:.1f}" r="{6*s:.1f}" fill="{_e(pal["secondary"])}"/>')
+            out.append(txt(_trunc(f'{p.get("title","")}: {p.get("body","")}', max(16, int((w - 58*s) / (f1 * 0.52)))), x + 46*s, ry + row_h*0.52, f1, pal["ink"], 600))
         return "".join(out)
 
     if slug == "how-it-works":
@@ -287,7 +288,7 @@ def render_keyword_cover_art(
             out.append(f'<circle cx="{nx + cw/2:.1f}" cy="{ny + 28*s:.1f}" r="{14*s:.1f}" fill="{_e("#FFFFFF" if is_final else pal["accent"])}"/>')
             out.append(txt(str(idx + 1), nx + cw/2, ny + 33*s, f1 * 0.9, pal["accent"] if is_final else "#FFFFFF", 900, "middle"))
             out.append(txt(_trunc(st.get("title", ""), max(8, int(cw / (f1 * 0.6)))), nx + cw/2, ny + nh*0.62, f1 * 0.95, "#FFFFFF" if is_final else pal["inkStrong"], 800, "middle"))
-            out.append(txt(_trunc(st.get("tag") or "STEP", 10), nx + cw/2, ny + nh*0.84, f1 * 0.72, "#FFFFFF" if is_final else pal["muted"], 700, "middle"))
+            out.append(txt(_trunc(st.get("tag") or "STEP", 9), nx + cw/2, ny + nh*0.84, f0, "#FFFFFF" if is_final else pal["muted"], 700, "middle"))
         return "".join(out)
 
     if slug == "simplified":
@@ -385,7 +386,7 @@ def render_keyword_cover_art(
             op = "1" if i == len(vals) - 1 else "0.65"
             bp.append(f'<rect x="{bx:.1f}" y="{base_y - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="7" fill="{_e(col)}" fill-opacity="{op}"/>')
             bp.append(txt(_trunc(b.get("display", ""), 10), bx + bw/2, base_y - bh - 16*s, f1*0.88, pal["inkStrong"], 900, "middle"))
-            bp.append(txt(_trunc(b.get("label", ""), 12), bx + bw/2, base_y + 18*s, f1*0.78, pal["muted"], 600, "middle"))
+            bp.append(txt(_trunc(b.get("label", ""), 11), bx + bw/2, base_y + 20*s, f0, pal["muted"], 600, "middle"))
         return "".join([
             card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16),
             f'<line x1="{x + 18*s:.1f}" y1="{base_y:.1f}" x2="{x + w - 18*s:.1f}" y2="{base_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="2"/>',
@@ -451,13 +452,13 @@ def render_keyword_cover_art(
         bw = (w - gap) / 2
         return "".join([
             card(x, y, bw, h, pal["surfaceBg"], "#EF4444", 2.4, 16),
-            f'<rect x="{x + 12*s:.1f}" y="{y + 12*s:.1f}" width="{78*s:.1f}" height="{24*s:.1f}" rx="12" fill="#EF4444"/>',
-            txt("✗ MYTH", x + 51*s, y + 28*s, f1 * 0.8, "#FFFFFF", 900, "middle"),
-            txt(_trunc(myth, int((bw - 24*s)/(f1*0.52))), x + 14*s, y + h*0.56, f1, pal["inkStrong"], 700),
+            f'<rect x="{x + 12*s:.1f}" y="{y + 12*s:.1f}" width="{96*s:.1f}" height="{28*s:.1f}" rx="14" fill="#EF4444"/>',
+            txt("✗ MYTH", x + 60*s, y + 31*s, f0, "#FFFFFF", 900, "middle"),
+            txt(_trunc(myth, int((bw - 24*s)/(f1*0.54))), x + 14*s, y + h*0.56, f1, pal["inkStrong"], 700),
             f'<line x1="{x + 14*s:.1f}" y1="{y + h*0.54:.1f}" x2="{x + bw - 14*s:.1f}" y2="{y + h*0.54:.1f}" stroke="#EF4444" stroke-opacity="0.55" stroke-width="2"/>',
             card(x + bw + gap, y, bw, h, pal["surfaceBg"], "#10B981", 2.4, 16),
-            f'<rect x="{x + bw + gap + 12*s:.1f}" y="{y + 12*s:.1f}" width="{78*s:.1f}" height="{24*s:.1f}" rx="12" fill="#059669"/>',
-            txt("✓ FACT", x + bw + gap + 51*s, y + 28*s, f1 * 0.8, "#FFFFFF", 900, "middle"),
+            f'<rect x="{x + bw + gap + 12*s:.1f}" y="{y + 12*s:.1f}" width="{96*s:.1f}" height="{28*s:.1f}" rx="14" fill="#059669"/>',
+            txt("✓ FACT", x + bw + gap + 60*s, y + 31*s, f0, "#FFFFFF", 900, "middle"),
             txt(_trunc(fact, int((bw - 24*s)/(f1*0.52))), x + bw + gap + 14*s, y + h*0.56, f1, pal["inkStrong"], 800),
         ])
 
@@ -736,7 +737,7 @@ def render_keyword_cover_art(
         opt_w, opt_h = (w - 28 * s - gap) / 2, (h - 46 * s - gap) / 2
         out = [
             card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 16),
-            txt("TEST YOUR KNOWLEDGE · ANSWERS AT END", x + 16*s, y + 26*s, f1*0.8, pal["accent"], 900),
+            txt("TEST YOUR KNOWLEDGE", x + 16*s, y + 28*s, f0, pal["accent"], 900),
         ]
         for idx, p in enumerate(items):
             bx = x + 14 * s + (idx % 2) * (opt_w + gap)

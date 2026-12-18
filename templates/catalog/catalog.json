@@ -192,7 +192,7 @@
       ],
       "visualMotif": "split",
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -490,9 +490,9 @@
       ],
       "visualMotif": "comparison",
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "modeScript": "mode_04_simplified.py",
       "sampleTopic": "Repo Rate & Inflation Simplified Like a Kitchen Stove",
@@ -785,9 +785,9 @@
       ],
       "visualMotif": "checklist",
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "modeScript": "mode_06_glossary.py",
       "sampleTopic": "8 AI & Semiconductor Terms Everyone Mixes Up",
@@ -1236,9 +1236,9 @@
       ],
       "visualMotif": "bars",
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "modeScript": "mode_09_data.py",
       "sampleTopic": "India's Real-Time UPI Explosion in 8 Charts",
@@ -1686,9 +1686,9 @@
       ],
       "visualMotif": "kpi_grid",
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "modeScript": "mode_12_facts.py",
       "sampleTopic": "10 Verified Facts About India's Clean Energy Grid",
@@ -1981,9 +1981,9 @@
       ],
       "visualMotif": "comparison",
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "modeScript": "mode_14_fact_check.py",
       "sampleTopic": "Data Check: Are Indian Household Savings Really Collapsing?",
@@ -3178,9 +3178,9 @@
       ],
       "visualMotif": "timeline",
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "modeScript": "mode_22_roadmap.py",
       "sampleTopic": "ISRO's Space Roadmap 2026–2035: Gaganyaan to Space Station",
@@ -3914,9 +3914,9 @@
       ],
       "visualMotif": "editorial_split",
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "modeScript": "mode_27_case_study.py",
       "sampleTopic": "Case Study: How Indore Built India's Cleanest City Engine",
@@ -4209,9 +4209,9 @@
       ],
       "visualMotif": "quote",
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "modeScript": "mode_29_quote.py",
       "sampleTopic": "“Data Should Empower Citizens Before It Monetizes Them”",
@@ -5107,9 +5107,9 @@
       ],
       "visualMotif": "checklist",
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "modeScript": "mode_35_checklist.py",
       "sampleTopic": "8-Point Cyber & Financial Hygiene Checklist Before Investing",
@@ -5926,7 +5926,7 @@
         "footerInk": "#DDD6FE"
       },
       "theme_config": {
-        "pattern": "orb-glow",
+        "pattern": "aurora-mesh",
         "scrimOpacity": 0.4
       }
     },
@@ -5994,7 +5994,7 @@
         "footerInk": "#E0F2FE"
       },
       "theme_config": {
-        "pattern": "swiss-dots",
+        "pattern": "iso-diamonds",
         "scrimOpacity": 0.08
       }
     },
@@ -6028,7 +6028,7 @@
         "footerInk": "#FFFFFF"
       },
       "theme_config": {
-        "pattern": "masthead-lines",
+        "pattern": "halftone-wave",
         "scrimOpacity": 0.05
       }
     },
@@ -6096,7 +6096,7 @@
         "footerInk": "#FFE4E6"
       },
       "theme_config": {
-        "pattern": "orb-glow",
+        "pattern": "warm-gradient-wash",
         "scrimOpacity": 0.1
       }
     },
@@ -6130,7 +6130,7 @@
         "footerInk": "#99F6E4"
       },
       "theme_config": {
-        "pattern": "soft-arcs",
+        "pattern": "topographic",
         "scrimOpacity": 0.38
       }
     },
@@ -6232,7 +6232,7 @@
         "footerInk": "#FEF3C7"
       },
       "theme_config": {
-        "pattern": "swiss-dots",
+        "pattern": "iso-diamonds",
         "scrimOpacity": 0.08
       }
     },
@@ -6333,7 +6333,7 @@
         "footerInk": "#FDF6E9"
       },
       "theme_config": {
-        "pattern": "soft-arcs",
+        "pattern": "editorial-frame",
         "scrimOpacity": 0.09
       }
     },
@@ -6436,6 +6436,270 @@
       "theme_config": {
         "pattern": "orb-glow",
         "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "aurora-prism",
+      "name": "Aurora Glass Prism",
+      "description": "Luminous deep indigo-to-violet gradient wash with iridescent cyan & orchid highlights.",
+      "style_family": "modern",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "how-it-works",
+        "insights",
+        "deep-dive",
+        "roadmap"
+      ],
+      "palette": {
+        "canvasBg": "#12082E",
+        "canvasBgAlt": "#2A1263",
+        "surfaceBg": "rgba(28, 16, 72, 0.84)",
+        "surfaceBorder": "rgba(167, 139, 250, 0.34)",
+        "ink": "#F5F3FF",
+        "inkStrong": "#FFFFFF",
+        "body": "#DDD6FE",
+        "muted": "#C4B5FD",
+        "accent": "#22D3EE",
+        "secondary": "#E879F9",
+        "gold": "#FDE047",
+        "hairline": "rgba(196, 181, 253, 0.25)",
+        "footerBg": "#0A041C",
+        "footerInk": "#EDE9FE"
+      },
+      "theme_config": {
+        "pattern": "aurora-mesh",
+        "scrimOpacity": 0.32
+      }
+    },
+    {
+      "brand_key": "neo-terracotta-sunset",
+      "name": "Vermilion Sunset Gradient",
+      "description": "Full-bleed warm apricot-to-coral gradient poster with bold espresso ink & vermilion punch.",
+      "style_family": "warm",
+      "polarity": "light",
+      "recommended_keywords": [
+        "before-after",
+        "why-it-matters",
+        "cheat-sheet",
+        "simplified"
+      ],
+      "palette": {
+        "canvasBg": "#FFE4CE",
+        "canvasBgAlt": "#F9B895",
+        "surfaceBg": "#FFFBF7",
+        "surfaceBorder": "#F49F75",
+        "ink": "#2D1206",
+        "inkStrong": "#180802",
+        "body": "#4F2310",
+        "muted": "#8A4322",
+        "accent": "#D92D20",
+        "secondary": "#0F766E",
+        "gold": "#D97706",
+        "hairline": "rgba(45, 18, 6, 0.16)",
+        "footerBg": "#2D1206",
+        "footerInk": "#FFE4CE"
+      },
+      "theme_config": {
+        "pattern": "warm-gradient-wash",
+        "scrimOpacity": 0.12
+      }
+    },
+    {
+      "brand_key": "matcha-editorial",
+      "name": "Matcha & Espresso",
+      "description": "Rich botanical pistachio-green paper with modernist Bauhaus geometry and burnt orange accents.",
+      "style_family": "editorial",
+      "polarity": "light",
+      "recommended_keywords": [
+        "glossary",
+        "checklist",
+        "case-study",
+        "knowledge"
+      ],
+      "palette": {
+        "canvasBg": "#DCEAD4",
+        "canvasBgAlt": "#C4DAB8",
+        "surfaceBg": "#F7FBF4",
+        "surfaceBorder": "#8BB585",
+        "ink": "#102819",
+        "inkStrong": "#07170D",
+        "body": "#21422D",
+        "muted": "#426B50",
+        "accent": "#D9531E",
+        "secondary": "#0F766E",
+        "gold": "#B45309",
+        "hairline": "rgba(16, 40, 25, 0.18)",
+        "footerBg": "#102819",
+        "footerInk": "#DCEAD4"
+      },
+      "theme_config": {
+        "pattern": "bauhaus-blocks",
+        "scrimOpacity": 0.12
+      }
+    },
+    {
+      "brand_key": "electric-cobalt-poster",
+      "name": "Electric Klein Cobalt",
+      "description": "Iconic saturated cobalt-blue museum poster with blazing white type and solar yellow highlights.",
+      "style_family": "bold",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "what-is-this",
+        "faq",
+        "quiz",
+        "explainer"
+      ],
+      "palette": {
+        "canvasBg": "#1638D6",
+        "canvasBgAlt": "#0F269E",
+        "surfaceBg": "#1D44ED",
+        "surfaceBorder": "rgba(255, 255, 255, 0.30)",
+        "ink": "#FFFFFF",
+        "inkStrong": "#FFFFFF",
+        "body": "#E0E7FF",
+        "muted": "#BFD0FF",
+        "accent": "#FACC15",
+        "secondary": "#34D399",
+        "gold": "#FDE047",
+        "hairline": "rgba(255, 255, 255, 0.25)",
+        "footerBg": "#0A1B73",
+        "footerInk": "#FFFFFF"
+      },
+      "theme_config": {
+        "pattern": "bauhaus-blocks",
+        "scrimOpacity": 0.26
+      }
+    },
+    {
+      "brand_key": "deep-forest-brass",
+      "name": "Botanical Brass Pine",
+      "description": "Deep hunter-green canvas textured with topographic contours and warm antique brass accents.",
+      "style_family": "editorial",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "map",
+        "policy-primer",
+        "facts",
+        "state-of-play"
+      ],
+      "palette": {
+        "canvasBg": "#08241C",
+        "canvasBgAlt": "#113D30",
+        "surfaceBg": "#0F3127",
+        "surfaceBorder": "rgba(234, 179, 8, 0.32)",
+        "ink": "#ECFDF5",
+        "inkStrong": "#FFFFFF",
+        "body": "#D1FAE5",
+        "muted": "#86EFAC",
+        "accent": "#EAB308",
+        "secondary": "#34D399",
+        "gold": "#FACC15",
+        "hairline": "rgba(167, 243, 208, 0.20)",
+        "footerBg": "#041611",
+        "footerInk": "#FEF3C7"
+      },
+      "theme_config": {
+        "pattern": "topographic",
+        "scrimOpacity": 0.32
+      }
+    },
+    {
+      "brand_key": "cyber-synth-grid",
+      "name": "Cyber Neon Matrix",
+      "description": "Pitch obsidian canvas with glowing dual neon cyber-grid lines in electric magenta & cyan.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "data",
+        "statistics",
+        "analytical",
+        "ranking-top-n"
+      ],
+      "palette": {
+        "canvasBg": "#070414",
+        "canvasBgAlt": "#170B3B",
+        "surfaceBg": "#120A2B",
+        "surfaceBorder": "rgba(34, 211, 238, 0.34)",
+        "ink": "#F8FAFC",
+        "inkStrong": "#FFFFFF",
+        "body": "#E2E8F0",
+        "muted": "#94A3B8",
+        "accent": "#FF2E88",
+        "secondary": "#00F0FF",
+        "gold": "#FDE047",
+        "hairline": "rgba(0, 240, 255, 0.22)",
+        "footerBg": "#03010A",
+        "footerInk": "#00F0FF"
+      },
+      "theme_config": {
+        "pattern": "cyber-grid",
+        "scrimOpacity": 0.38
+      }
+    },
+    {
+      "brand_key": "swiss-vermilion",
+      "name": "Swiss Bauhaus Poster",
+      "description": "Museum-grade archival bone backdrop anchored by bold modernist red geometry & jet ink.",
+      "style_family": "minimal",
+      "polarity": "light",
+      "recommended_keywords": [
+        "comparison",
+        "counterpoint",
+        "fact-check",
+        "myth-vs-fact"
+      ],
+      "palette": {
+        "canvasBg": "#F1ECE1",
+        "canvasBgAlt": "#E5DDD0",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#141414",
+        "ink": "#141414",
+        "inkStrong": "#000000",
+        "body": "#262626",
+        "muted": "#525252",
+        "accent": "#E11D48",
+        "secondary": "#0284C7",
+        "gold": "#D97706",
+        "hairline": "rgba(20, 20, 20, 0.22)",
+        "footerBg": "#141414",
+        "footerInk": "#F1ECE1"
+      },
+      "theme_config": {
+        "pattern": "bauhaus-blocks",
+        "scrimOpacity": 0.1
+      }
+    },
+    {
+      "brand_key": "rose-quartz-magazine",
+      "name": "Rose Velvet Luxe",
+      "description": "Lush blush-terracotta editorial magazine spread framed in deep oxblood and warm copper.",
+      "style_family": "editorial",
+      "polarity": "light",
+      "recommended_keywords": [
+        "quote",
+        "profile",
+        "case-study",
+        "one-number-decoded"
+      ],
+      "palette": {
+        "canvasBg": "#FCE1DE",
+        "canvasBgAlt": "#F7C5BF",
+        "surfaceBg": "#FFF8F7",
+        "surfaceBorder": "#E5989B",
+        "ink": "#420B1B",
+        "inkStrong": "#28040E",
+        "body": "#5C1B2D",
+        "muted": "#8C3D52",
+        "accent": "#B91C1C",
+        "secondary": "#0F766E",
+        "gold": "#B45309",
+        "hairline": "rgba(66, 11, 27, 0.16)",
+        "footerBg": "#420B1B",
+        "footerInk": "#FCE1DE"
+      },
+      "theme_config": {
+        "pattern": "editorial-frame",
+        "scrimOpacity": 0.1
       }
     }
   ],
@@ -6623,7 +6887,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6652,7 +6916,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6681,7 +6945,7 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6710,7 +6974,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6737,7 +7001,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6764,7 +7028,7 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
-        "cobalt-civic",
+        "electric-cobalt-poster",
         "warm-parchment",
         "minimal-studio-white"
       ],
@@ -6959,9 +7223,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -6988,9 +7252,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -7017,9 +7281,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -7046,9 +7310,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -7073,9 +7337,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -7100,9 +7364,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "neo-terracotta-sunset",
         "minimal-studio-white",
-        "sage-botanical",
-        "lavender-studio"
+        "sage-botanical"
       ],
       "tags": [
         "understanding",
@@ -7295,9 +7559,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7324,9 +7588,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7353,9 +7617,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7382,9 +7646,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7409,9 +7673,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7436,9 +7700,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "clean-plain-neutral",
-        "warm-parchment"
+        "clean-plain-neutral"
       ],
       "tags": [
         "understanding",
@@ -7799,9 +8063,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -7828,9 +8092,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -7857,9 +8121,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -7886,9 +8150,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -7913,9 +8177,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -7940,9 +8204,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "cyber-synth-grid",
         "carbon-emerald",
-        "broadsheet-newsprint",
-        "amber-ledger"
+        "broadsheet-newsprint"
       ],
       "tags": [
         "data-evidence",
@@ -8303,9 +8567,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8332,9 +8596,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8361,9 +8625,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8390,9 +8654,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8417,9 +8681,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8444,9 +8708,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "deep-forest-brass",
         "emerald-civic",
-        "monochrome-brutalist",
-        "clean-plain-neutral"
+        "monochrome-brutalist"
       ],
       "tags": [
         "data-evidence",
@@ -8639,9 +8903,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -8668,9 +8932,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -8697,9 +8961,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -8726,9 +8990,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -8753,9 +9017,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -8780,9 +9044,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "swiss-vermilion",
         "monochrome-brutalist",
-        "charcoal-signal",
-        "crimson-crimson-dark"
+        "charcoal-signal"
       ],
       "tags": [
         "data-evidence",
@@ -9983,9 +10247,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10012,9 +10276,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10041,9 +10305,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10070,9 +10334,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10097,9 +10361,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10124,9 +10388,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "aurora-prism",
         "blueprint-grid",
-        "royal-indigo",
-        "cobalt-civic"
+        "royal-indigo"
       ],
       "tags": [
         "change-over-time",
@@ -10823,9 +11087,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -10852,9 +11116,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -10881,9 +11145,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -10910,9 +11174,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -10937,9 +11201,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -10964,9 +11228,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "golden-hour-editorial",
-        "terracotta-warmth",
-        "ocean-teal-deep"
+        "terracotta-warmth"
       ],
       "tags": [
         "people-interpretation",
@@ -11159,9 +11423,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -11188,9 +11452,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -11217,9 +11481,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -11246,9 +11510,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -11273,9 +11537,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -11300,9 +11564,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "rose-quartz-magazine",
         "plum-noir",
-        "ivory-classic",
-        "monochrome-brutalist"
+        "ivory-classic"
       ],
       "tags": [
         "people-interpretation",
@@ -12167,9 +12431,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -12196,9 +12460,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -12225,9 +12489,9 @@
       "minSlides": 10,
       "maxSlides": 20,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -12254,9 +12518,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -12281,9 +12545,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",
@@ -12308,9 +12572,9 @@
       "minSlides": 1,
       "maxSlides": 1,
       "recommendedThemes": [
+        "matcha-editorial",
         "sage-botanical",
-        "emerald-civic",
-        "clean-plain-neutral"
+        "emerald-civic"
       ],
       "tags": [
         "practical",

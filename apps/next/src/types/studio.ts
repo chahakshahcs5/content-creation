@@ -109,6 +109,14 @@ export interface ThemeConfigSpec {
     | 'soft-arcs'
     | 'masthead-lines'
     | 'diagonal-mesh'
+    | 'aurora-mesh'
+    | 'warm-gradient-wash'
+    | 'bauhaus-blocks'
+    | 'topographic'
+    | 'cyber-grid'
+    | 'editorial-frame'
+    | 'halftone-wave'
+    | 'iso-diamonds'
     | 'none';
   scrimOpacity?: number;
 }

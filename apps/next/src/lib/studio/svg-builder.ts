@@ -69,6 +69,15 @@ function tspans(
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fontSize.toFixed(1)}" font-weight="${weight}" fill="${esc(fill)}" text-anchor="${anchor}"${fontAttr}${extraAttrs ? ` ${extraAttrs}` : ''}>${body}</text>`;
 }
 
+function shortSvgId(seed: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
 function renderBackdrop(
   w: number,
   h: number,
@@ -80,10 +89,24 @@ function renderBackdrop(
   const pal = tokens.palette;
   const pattern = tokens.pattern;
   const scrimOp = scrimOverride ?? tokens.scrimOpacity ?? 0.2;
-  const parts: string[] = [
-    `<rect width="${w}" height="${h}" fill="${esc(pal.canvasBg)}"/>`,
-    `<ellipse cx="${Math.round(w * 0.5)}" cy="${Math.round(h * 0.24)}" rx="${Math.round(w * 0.58)}" ry="${Math.round(h * 0.42)}" fill="${esc(pal.canvasBgAlt || pal.canvasBg)}" fill-opacity="0.48"/>`,
-  ];
+  const uid = shortSvgId(`${tokens.brandKey}:${pattern}:${pal.canvasBg}:${pal.accent}:${w}x${h}`);
+  const altBg = pal.canvasBgAlt || pal.canvasBg;
+  const defs: string[] = [];
+  const parts: string[] = [];
+
+  if (backgroundEnabled && !bgUri && (pattern === 'aurora-mesh' || pattern === 'warm-gradient-wash')) {
+    defs.push(
+      `<linearGradient id="bg_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">` +
+        `<stop offset="0%" stop-color="${esc(pal.canvasBg)}"/>` +
+        `<stop offset="55%" stop-color="${esc(altBg)}"/>` +
+        `<stop offset="100%" stop-color="${esc(pattern === 'aurora-mesh' ? pal.canvasBg : altBg)}"/>` +
+      `</linearGradient>`
+    );
+    parts.push(`<rect width="${w}" height="${h}" fill="url(#bg_${uid})"/>`);
+  } else {
+    parts.push(`<rect width="${w}" height="${h}" fill="${esc(pal.canvasBg)}"/>`);
+    parts.push(`<ellipse cx="${Math.round(w * 0.5)}" cy="${Math.round(h * 0.24)}" rx="${Math.round(w * 0.58)}" ry="${Math.round(h * 0.42)}" fill="${esc(altBg)}" fill-opacity="0.52"/>`);
+  }
 
   if (backgroundEnabled) {
     if (bgUri) {
@@ -92,38 +115,98 @@ function renderBackdrop(
         const scrimCol = tokens.isDark ? '#090D16' : '#FFFFFF';
         parts.push(`<rect width="${w}" height="${h}" fill="${scrimCol}" fill-opacity="${scrimOp.toFixed(2)}"/>`);
       }
+    } else if (pattern === 'aurora-mesh') {
+      defs.push(
+        `<radialGradient id="am1_${uid}" cx="18%" cy="14%" r="55%"><stop offset="0%" stop-color="${esc(pal.accent)}" stop-opacity="0.34"/><stop offset="100%" stop-color="${esc(pal.accent)}" stop-opacity="0"/></radialGradient>`,
+        `<radialGradient id="am2_${uid}" cx="86%" cy="84%" r="58%"><stop offset="0%" stop-color="${esc(pal.secondary)}" stop-opacity="0.30"/><stop offset="100%" stop-color="${esc(pal.secondary)}" stop-opacity="0"/></radialGradient>`
+      );
+      parts.push(`<rect width="${w}" height="${h}" fill="url(#am1_${uid})"/>`);
+      parts.push(`<rect width="${w}" height="${h}" fill="url(#am2_${uid})"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.88)}" cy="${Math.round(h * 0.16)}" r="${Math.round(Math.min(w, h) * 0.26)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.18" stroke-width="1.5"/>`);
+    } else if (pattern === 'warm-gradient-wash') {
+      defs.push(
+        `<radialGradient id="wg_${uid}" cx="82%" cy="12%" r="60%"><stop offset="0%" stop-color="${esc(pal.accent)}" stop-opacity="0.24"/><stop offset="100%" stop-color="${esc(pal.accent)}" stop-opacity="0"/></radialGradient>`
+      );
+      parts.push(`<rect width="${w}" height="${h}" fill="url(#wg_${uid})"/>`);
+      parts.push(`<path d="M0 ${Math.round(h * 0.72)} Q${Math.round(w * 0.48)} ${Math.round(h * 0.62)} ${w} ${Math.round(h * 0.78)} L${w} ${h} L0 ${h} Z" fill="${esc(altBg)}" fill-opacity="0.45"/>`);
+    } else if (pattern === 'bauhaus-blocks') {
+      const m = Math.min(w, h);
+      parts.push(`<circle cx="${w}" cy="0" r="${Math.round(m * 0.24)}" fill="${esc(pal.accent)}" fill-opacity="0.16"/>`);
+      parts.push(`<path d="M0 ${Math.round(h * 0.74)} A${Math.round(m * 0.22)} ${Math.round(m * 0.22)} 0 0 1 ${Math.round(m * 0.22)} ${h} L0 ${h} Z" fill="${esc(pal.secondary)}" fill-opacity="0.18"/>`);
+      parts.push(`<rect x="0" y="0" width="${Math.round(w * 0.035)}" height="${Math.round(h * 0.22)}" fill="${esc(pal.accent)}" fill-opacity="0.72"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.08)}" cy="${Math.round(h * 0.88)}" r="${Math.round(m * 0.035)}" fill="${esc(pal.gold || pal.accent)}" fill-opacity="0.48"/>`);
+    } else if (pattern === 'topographic') {
+      const rBase = Math.min(w, h);
+      [0.18, 0.28, 0.38, 0.48].forEach((m, idx) => {
+        parts.push(`<circle cx="${Math.round(w * 0.92)}" cy="${Math.round(h * 0.1)}" r="${Math.round(rBase * m)}" fill="none" stroke="${esc(idx % 2 === 0 ? pal.accent : pal.secondary)}" stroke-opacity="0.14" stroke-width="1.6"/>`);
+        parts.push(`<circle cx="${Math.round(w * 0.08)}" cy="${Math.round(h * 0.88)}" r="${Math.round(rBase * m * 0.82)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.11" stroke-width="1.4"/>`);
+      });
+    } else if (pattern === 'cyber-grid') {
+      const step = Math.max(44, Math.round(Math.min(w, h) / 15));
+      const lines: string[] = [];
+      for (let gx = 0; gx < w; gx += step) lines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${h}"/>`);
+      for (let gy = 0; gy < h; gy += step) lines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}"/>`);
+      parts.push(`<g stroke="${esc(pal.secondary)}" stroke-opacity="0.12" stroke-width="1">${lines.join('')}</g>`);
+      defs.push(`<radialGradient id="cg_${uid}" cx="15%" cy="15%" r="55%"><stop offset="0%" stop-color="${esc(pal.accent)}" stop-opacity="0.28"/><stop offset="100%" stop-color="${esc(pal.accent)}" stop-opacity="0"/></radialGradient>`);
+      parts.push(`<rect width="${w}" height="${h}" fill="url(#cg_${uid})"/>`);
+    } else if (pattern === 'editorial-frame') {
+      const m = Math.round(Math.min(w, h) * 0.022);
+      parts.push(`<rect x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.28" stroke-width="2"/>`);
+      parts.push(`<rect x="${m + 8}" y="${m + 8}" width="${w - 2 * (m + 8)}" height="${h - 2 * (m + 8)}" fill="none" stroke="${esc(pal.gold || pal.hairline)}" stroke-opacity="0.32" stroke-width="1"/>`);
+    } else if (pattern === 'halftone-wave') {
+      const cols = 12;
+      const rows = 5;
+      const dx = w / (cols + 1);
+      const dy = (h * 0.22) / rows;
+      const dots: string[] = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const rad = Math.max(1.2, (5.2 - r * 0.85) * (Math.min(w, h) / 1080));
+          dots.push(`<circle cx="${((c + 1) * dx).toFixed(1)}" cy="${(24 + r * dy).toFixed(1)}" r="${rad.toFixed(1)}"/>`);
+        }
+      }
+      parts.push(`<g fill="${esc(pal.accent)}" fill-opacity="0.13">${dots.join('')}</g>`);
+    } else if (pattern === 'iso-diamonds') {
+      const step = Math.max(80, Math.round(Math.min(w, h) / 9));
+      const dLines: string[] = [];
+      for (let x = -h; x < w + h; x += step) {
+        dLines.push(`<line x1="${x}" y1="0" x2="${x + h}" y2="${h}"/>`);
+        dLines.push(`<line x1="${x}" y1="${h}" x2="${x + h}" y2="0"/>`);
+      }
+      parts.push(`<g stroke="${esc(pal.gold || pal.accent)}" stroke-opacity="0.09" stroke-width="1">${dLines.join('')}</g>`);
     } else if (pattern === 'radial-swoosh') {
-      parts.push(`<path d="M0 0 L${Math.round(w * 0.42)} 0 C${Math.round(w * 0.3)} ${Math.round(h * 0.07)} ${Math.round(w * 0.18)} ${Math.round(h * 0.11)} 0 ${Math.round(h * 0.15)} Z" fill="${esc(pal.accent)}" fill-opacity="0.11"/>`);
-      parts.push(`<path d="M0 ${Math.round(h * 0.08)} C${Math.round(w * 0.16)} ${Math.round(h * 0.05)} ${Math.round(w * 0.28)} ${Math.round(h * 0.03)} ${Math.round(w * 0.38)} 0 L${Math.round(w * 0.46)} 0 C${Math.round(w * 0.33)} ${Math.round(h * 0.08)} ${Math.round(w * 0.18)} ${Math.round(h * 0.13)} 0 ${Math.round(h * 0.18)} Z" fill="${esc(pal.secondary)}" fill-opacity="0.09"/>`);
+      parts.push(`<path d="M0 0 L${Math.round(w * 0.42)} 0 C${Math.round(w * 0.3)} ${Math.round(h * 0.07)} ${Math.round(w * 0.18)} ${Math.round(h * 0.11)} 0 ${Math.round(h * 0.15)} Z" fill="${esc(pal.accent)}" fill-opacity="0.13"/>`);
+      parts.push(`<path d="M0 ${Math.round(h * 0.08)} C${Math.round(w * 0.16)} ${Math.round(h * 0.05)} ${Math.round(w * 0.28)} ${Math.round(h * 0.03)} ${Math.round(w * 0.38)} 0 L${Math.round(w * 0.46)} 0 C${Math.round(w * 0.33)} ${Math.round(h * 0.08)} ${Math.round(w * 0.18)} ${Math.round(h * 0.13)} 0 ${Math.round(h * 0.18)} Z" fill="${esc(pal.secondary)}" fill-opacity="0.11"/>`);
     } else if (pattern === 'blueprint-grid') {
       const step = Math.max(36, Math.round(Math.min(w, h) / 18));
       const lines: string[] = [];
       for (let gx = 0; gx < w; gx += step) lines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${h}"/>`);
       for (let gy = 0; gy < h; gy += step) lines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}"/>`);
-      parts.push(`<g stroke="${esc(pal.accent)}" stroke-opacity="0.10" stroke-width="1">${lines.join('')}</g>`);
+      parts.push(`<g stroke="${esc(pal.accent)}" stroke-opacity="0.12" stroke-width="1">${lines.join('')}</g>`);
     } else if (pattern === 'orb-glow') {
-      parts.push(`<circle cx="${Math.round(w * 0.86)}" cy="${Math.round(h * 0.14)}" r="${Math.round(Math.min(w, h) * 0.28)}" fill="${esc(pal.accent)}" fill-opacity="0.13"/>`);
-      parts.push(`<circle cx="${Math.round(w * 0.12)}" cy="${Math.round(h * 0.84)}" r="${Math.round(Math.min(w, h) * 0.24)}" fill="${esc(pal.secondary)}" fill-opacity="0.11"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.86)}" cy="${Math.round(h * 0.14)}" r="${Math.round(Math.min(w, h) * 0.28)}" fill="${esc(pal.accent)}" fill-opacity="0.15"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.12)}" cy="${Math.round(h * 0.84)}" r="${Math.round(Math.min(w, h) * 0.24)}" fill="${esc(pal.secondary)}" fill-opacity="0.12"/>`);
     } else if (pattern === 'swiss-dots') {
       const step = Math.max(38, Math.round(Math.min(w, h) / 18));
       const dots: string[] = [];
       for (let gx = step; gx < w; gx += step) {
         for (let gy = step; gy < h; gy += step) {
-          dots.push(`<circle cx="${gx}" cy="${gy}" r="1.5"/>`);
+          dots.push(`<circle cx="${gx}" cy="${gy}" r="1.8"/>`);
         }
       }
-      parts.push(`<g fill="${esc(pal.ink)}" fill-opacity="0.09">${dots.join('')}</g>`);
+      parts.push(`<g fill="${esc(pal.ink)}" fill-opacity="0.11">${dots.join('')}</g>`);
     } else if (pattern === 'soft-arcs') {
-      parts.push(`<circle cx="${w}" cy="0" r="${Math.round(Math.min(w, h) * 0.45)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.14" stroke-width="2"/>`);
-      parts.push(`<circle cx="0" cy="${h}" r="${Math.round(Math.min(w, h) * 0.38)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.12" stroke-width="2"/>`);
+      parts.push(`<circle cx="${w}" cy="0" r="${Math.round(Math.min(w, h) * 0.45)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.16" stroke-width="2.5"/>`);
+      parts.push(`<circle cx="0" cy="${h}" r="${Math.round(Math.min(w, h) * 0.38)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.14" stroke-width="2.5"/>`);
     } else if (pattern === 'masthead-lines') {
-      parts.push(`<rect x="0" y="0" width="${w}" height="8" fill="${esc(pal.accent)}"/>`);
+      parts.push(`<rect x="0" y="0" width="${w}" height="10" fill="${esc(pal.accent)}"/>`);
     } else if (pattern === 'diagonal-mesh') {
-      parts.push(`<polygon points="0,0 ${Math.round(w * 0.5)},0 0,${Math.round(h * 0.35)}" fill="${esc(pal.accent)}" fill-opacity="0.09"/>`);
-      parts.push(`<polygon points="${w},${h} ${Math.round(w * 0.55)},${h} ${w},${Math.round(h * 0.65)}" fill="${esc(pal.secondary)}" fill-opacity="0.09"/>`);
+      parts.push(`<polygon points="0,0 ${Math.round(w * 0.5)},0 0,${Math.round(h * 0.35)}" fill="${esc(pal.accent)}" fill-opacity="0.12"/>`);
+      parts.push(`<polygon points="${w},${h} ${Math.round(w * 0.55)},${h} ${w},${Math.round(h * 0.65)}" fill="${esc(pal.secondary)}" fill-opacity="0.12"/>`);
     }
   }
-  return parts.join('');
+  const defBlock = defs.length > 0 ? `<defs>${defs.join('')}</defs>` : '';
+  return `${defBlock}${parts.join('')}`;
 }
 
 function renderChrome(options: {
@@ -158,22 +241,22 @@ function renderChrome(options: {
       leftX += logoSz + 12 * s;
     }
     const labelStr = [sectionLabel, branding.brandHandle || branding.brandName].filter(Boolean).join(' · ');
-    parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(labelStr)}</text>`);
+    parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(labelStr)}</text>`);
     if (counterText) {
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(counterText)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(counterText)}</text>`);
     }
     const lineY = topY + headerH - 6 * s;
     parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
     contentTop = lineY + Math.max(18, 22 * s);
   }
 
-  const footerH = Math.max(46, 56 * s);
+  const footerH = Math.max(50, 60 * s);
   const footerY = h - footerH;
   parts.push(`<rect x="0" y="${footerY.toFixed(1)}" width="${w}" height="${footerH.toFixed(1)}" fill="${esc(pal.footerBg)}"/>`);
   parts.push(`<rect x="0" y="${footerY.toFixed(1)}" width="${(w * 0.5).toFixed(1)}" height="4" fill="${esc(pal.accent)}"/>`);
   parts.push(`<rect x="${(w * 0.5).toFixed(1)}" y="${footerY.toFixed(1)}" width="${(w * 0.5).toFixed(1)}" height="4" fill="${esc(pal.secondary)}"/>`);
   const fLabel = footerText || branding.brandName || branding.brandHandle;
-  parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(footerY + footerH * 0.64).toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="2.0" font-family="Segoe UI, sans-serif">${esc(fLabel)}</text>`);
+  parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(footerY + footerH * 0.65).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(fLabel)}</text>`);
 
   return { svg: parts.join(''), topY: contentTop, botY: footerY - Math.max(18, 22 * s) };
 }
@@ -342,16 +425,16 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   const isClash = comp === 'color-clash';
   const isTactile = comp === 'tactile-cards';
 
-  const titleScale = isMonument ? 0.88 : isClash ? 0.92 : 1.0;
-  const titleSize = Math.max(30, (isLand ? 48 : 54) * titleScale * s);
+  const titleScale = isMonument ? 0.9 : isClash ? 0.94 : 1.0;
+  const titleSize = Math.max(32, (isLand ? 52 : 58) * titleScale * s);
   const titleWidthFactor = isLand ? 0.52 : isTrack ? 0.9 : 0.94;
-  const titleMaxChars = Math.max(18, Math.floor((usableW * titleWidthFactor) / (titleSize * 0.56)));
+  const titleMaxChars = Math.max(16, Math.floor((usableW * titleWidthFactor) / (titleSize * 0.56)));
   const titleLines = wrapLines(cov.title || payload.topic, titleMaxChars, isMonument ? 2 : 3);
-  const subSize = Math.max(16, (isMonument ? 19 : 21) * s);
+  const subSize = Math.max(18, (isMonument ? 22 : 24) * s);
   const subLines = wrapLines(
     cov.subtitle || '',
-    Math.max(24, Math.floor((usableW * titleWidthFactor) / (subSize * 0.52))),
-    isMonument || isClash ? 2 : 2
+    Math.max(20, Math.floor((usableW * titleWidthFactor) / (subSize * 0.53))),
+    2
   );
 
   const parts: string[] = [];
@@ -364,13 +447,13 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       parts.push(`<image href="${esc(branding.brandLogoUrl)}" x="${lx.toFixed(1)}" y="${(chrome.topY - 6 * s).toFixed(1)}" width="${lsz.toFixed(1)}" height="${lsz.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`);
       lx += lsz + 10 * s;
     }
-    parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 16 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
-    const pillW = Math.min(208 * s, Math.max(148 * s, vibe.badgeTag.length * 10.5 * s + 34 * s));
+    parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 18 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
+    const pillW = Math.min(244 * s, Math.max(166 * s, vibe.badgeTag.length * 12.2 * s + 36 * s));
     const pillFill = isMonument || isClash ? pal.accent : pal.surfaceBg;
     const pillStroke = isMonument || isClash ? pal.accent : pal.accent;
     const pillInk = isMonument || isClash ? '#FFFFFF' : pal.accent;
-    parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(26 * s).toFixed(1)}" rx="${isCentered ? 4 : 13}" fill="${esc(pillFill)}" fill-opacity="${isMonument || isClash ? '0.95' : '0.88'}" stroke="${esc(pillStroke)}" stroke-width="1.5"/>`);
-    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 14 * s).toFixed(1)}" font-size="${Math.max(10.5, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(pillInk)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(vibe.badgeTag)}</text>`);
+    parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 6 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="${isCentered ? 5 : 15}" fill="${esc(pillFill)}" fill-opacity="${isMonument || isClash ? '0.95' : '0.88'}" stroke="${esc(pillStroke)}" stroke-width="1.5"/>`);
+    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 14 * s).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(pillInk)}" text-anchor="middle" letter-spacing="1.0" font-family="Segoe UI, sans-serif">${esc(vibe.badgeTag)}</text>`);
     if (isCentered) {
       parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 30 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 30 * s).toFixed(1)}" stroke="${esc(pal.gold || pal.accent)}" stroke-width="2"/>`);
       parts.push(`<line x1="${padX.toFixed(1)}" y1="${(chrome.topY + 35 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(chrome.topY + 35 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1"/>`);
@@ -495,16 +578,16 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   }
 
   if (metrics.length > 0) {
-    const mY = chrome.botY - 100 * s;
+    const mY = chrome.botY - 108 * s;
     if (isMonument || isTactile || isClash) {
       const mGap = 10 * s;
       const cellW = (usableW - mGap * (metrics.length - 1)) / metrics.length;
-      const cellH = 88 * s;
+      const cellH = 96 * s;
       metrics.forEach((m, i) => {
         const mx = padX + i * (cellW + mGap);
         parts.push(`<rect x="${mx.toFixed(1)}" y="${(mY + 6 * s).toFixed(1)}" width="${cellW.toFixed(1)}" height="${cellH.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
-        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 30 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? pal.accent : pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
-        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 74 * s).toFixed(1)}" font-size="${Math.max(11, 15 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 48 * s).toFixed(1)}" font-size="${Math.max(22, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? pal.accent : pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
+        parts.push(`<text x="${(mx + 14 * s).toFixed(1)}" y="${(mY + 80 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
       });
     } else {
       parts.push(`<line x1="${padX.toFixed(1)}" y1="${mY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${mY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
@@ -515,8 +598,8 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
           parts.push(`<line x1="${mx.toFixed(1)}" y1="${(mY + 14 * s).toFixed(1)}" x2="${mx.toFixed(1)}" y2="${(chrome.botY - 6 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
         }
         const ox = mx + (i > 0 ? 16 * s : 0);
-        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 48 * s).toFixed(1)}" font-size="${Math.max(22, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
-        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 78 * s).toFixed(1)}" font-size="${Math.max(12, 17 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 50 * s).toFixed(1)}" font-size="${Math.max(24, 38 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(m.value)}</text>`);
+        parts.push(`<text x="${ox.toFixed(1)}" y="${(mY + 82 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
       });
     }
   }
@@ -548,17 +631,17 @@ export function renderInnerSlideSvg(
   let curY = chrome.topY + 12 * s;
   const parts: string[] = [];
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(slide.eyebrow || payload.keywordName.toUpperCase())}</text>`);
-  const tSize = Math.max(28, 42 * s);
+  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(slide.eyebrow || payload.keywordName.toUpperCase())}</text>`);
+  const tSize = Math.max(30, 48 * s);
   curY += tSize * 0.96 + 10 * s;
 
-  const tLines = wrapLines(slide.title, Math.max(20, usableW / (tSize * 0.56)), 2);
+  const tLines = wrapLines(slide.title, Math.max(16, usableW / (tSize * 0.56)), 2);
   parts.push(tspans(tLines, padX, curY, tSize * 1.12, tSize, pal.inkStrong, 900));
-  curY += Math.max(0, tLines.length - 1) * tSize * 1.12 + 30 * s;
+  curY += Math.max(0, tLines.length - 1) * tSize * 1.12 + 32 * s;
 
   if (slide.subtitle) {
-    const subSz = Math.max(16, 21 * s);
-    const sLines = wrapLines(slide.subtitle, Math.max(28, usableW / (subSz * 0.5)), 2);
+    const subSz = Math.max(18, 25 * s);
+    const sLines = wrapLines(slide.subtitle, Math.max(24, usableW / (subSz * 0.52)), 2);
     parts.push(tspans(sLines, padX, curY, subSz * 1.32, subSz, pal.body, 500));
     curY += Math.max(1, sLines.length) * subSz * 1.32 + 12 * s;
   }
@@ -571,8 +654,8 @@ export function renderInnerSlideSvg(
     const rowH = remH / bars.length;
     bars.forEach((b, i) => {
       const ry = curY + i * rowH + 6 * s;
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 20 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(ry + 20 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
       const barY = ry + 32 * s;
       const barH = Math.max(14, Math.min(22, rowH * 0.28));
       const pct = Math.max(6, Math.min(100, b.pct));
@@ -595,12 +678,12 @@ export function renderInnerSlideSvg(
       ].forEach(({ x: cx, data, col }) => {
         parts.push(`<rect x="${cx.toFixed(1)}" y="${curY.toFixed(1)}" width="${cw.toFixed(1)}" height="${remH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
         parts.push(`<rect x="${cx.toFixed(1)}" y="${curY.toFixed(1)}" width="${cw.toFixed(1)}" height="8" rx="4" fill="${esc(col)}"/>`);
-        parts.push(`<text x="${(cx + 22 * s).toFixed(1)}" y="${(curY + 44 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
-        let py = curY + 84 * s;
+        parts.push(`<text x="${(cx + 22 * s).toFixed(1)}" y="${(curY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
+        let py = curY + 86 * s;
         data.points.slice(0, 4).forEach((pt) => {
-          const lines = wrapLines(`• ${pt}`, (cw - 44 * s) / (19 * s * 0.52), 2);
-          parts.push(tspans(lines, cx + 22 * s, py, 24 * s, Math.max(15, 20 * s), pal.body, 600));
-          py += lines.length * 26 * s + 16 * s;
+          const lines = wrapLines(`• ${pt}`, (cw - 44 * s) / (22 * s * 0.54), 2);
+          parts.push(tspans(lines, cx + 22 * s, py, 27 * s, Math.max(17, 22 * s), pal.body, 600));
+          py += lines.length * 28 * s + 16 * s;
         });
       });
     } else {
@@ -611,30 +694,30 @@ export function renderInnerSlideSvg(
       ].forEach(({ data, col }, idx) => {
         const ry = curY + idx * (ch + gap);
         parts.push(`<rect x="${padX.toFixed(1)}" y="${ry.toFixed(1)}" width="${usableW.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-        parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(ry + 40 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
-        let py = ry + 78 * s;
+        parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(ry + 42 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
+        let py = ry + 80 * s;
         data.points.slice(0, 3).forEach((pt) => {
-          const lines = wrapLines(`• ${pt}`, (usableW - 48 * s) / (20 * s * 0.52), 2);
-          parts.push(tspans(lines, padX + 24 * s, py, 25 * s, Math.max(16, 20 * s), pal.body, 600));
-          py += lines.length * 26 * s + 14 * s;
+          const lines = wrapLines(`• ${pt}`, (usableW - 48 * s) / (23 * s * 0.54), 2);
+          parts.push(tspans(lines, padX + 24 * s, py, 28 * s, Math.max(18, 23 * s), pal.body, 600));
+          py += lines.length * 29 * s + 14 * s;
         });
       });
     }
   } else if (slide.layout === 'hero_stat' && slide.heroValue) {
     const boxH = remH * 0.44;
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="20" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`);
-    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.48).toFixed(1)}" font-size="${Math.max(44, 76 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(slide.heroValue)}</text>`);
-    const hl = wrapLines(slide.heroLabel || '', 44, 2);
-    parts.push(tspans(hl, w / 2, curY + boxH * 0.72, 26 * s, Math.max(17, 22 * s), pal.body, 600, 'middle'));
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.48).toFixed(1)}" font-size="${Math.max(48, 82 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(slide.heroValue)}</text>`);
+    const hl = wrapLines(slide.heroLabel || '', 38, 2);
+    parts.push(tspans(hl, w / 2, curY + boxH * 0.72, 30 * s, Math.max(19, 25 * s), pal.body, 600, 'middle'));
     const items = (slide.items || []).slice(0, 3);
     if (items.length) {
       const iy = curY + boxH + 26 * s;
       const cw = usableW / items.length;
       items.forEach((it, idx) => {
         const ix = padX + idx * cw;
-        parts.push(`<text x="${(ix + 10 * s).toFixed(1)}" y="${(iy + 24 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, (cw - 20 * s) / (18 * s * 0.54), 3);
-        parts.push(tspans(bl, ix + 10 * s, iy + 54 * s, 23 * s, Math.max(14, 18 * s), pal.body, 500));
+        parts.push(`<text x="${(ix + 10 * s).toFixed(1)}" y="${(iy + 26 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, (cw - 20 * s) / (21 * s * 0.54), 3);
+        parts.push(tspans(bl, ix + 10 * s, iy + 58 * s, 26 * s, Math.max(16, 21 * s), pal.body, 500));
       });
     }
   } else {
@@ -649,10 +732,10 @@ export function renderInnerSlideSvg(
         const bx = padX + (idx % cols) * (cw + gap);
         const by = curY + Math.floor(idx / cols) * (ch + gap);
         parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 42 * s).toFixed(1)}" font-size="${Math.max(22, 32 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
-        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 78 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, (cw - 40 * s) / (19 * s * 0.52), 3);
-        parts.push(tspans(bl, bx + 20 * s, by + 110 * s, 25 * s, Math.max(15, 19 * s), pal.body, 500));
+        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 44 * s).toFixed(1)}" font-size="${Math.max(24, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
+        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 82 * s).toFixed(1)}" font-size="${Math.max(19, 26 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, (cw - 40 * s) / (22 * s * 0.54), 3);
+        parts.push(tspans(bl, bx + 20 * s, by + 116 * s, 28 * s, Math.max(17, 22 * s), pal.body, 500));
       });
     } else {
       const rowH = remH / Math.max(1, items.length);
@@ -661,11 +744,11 @@ export function renderInnerSlideSvg(
         if (idx > 0) {
           parts.push(`<line x1="${padX.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
         }
-        parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 44 * s).toFixed(1)}" font-size="${Math.max(24, 38 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
-        const tx = padX + 74 * s;
-        parts.push(`<text x="${tx.toFixed(1)}" y="${(ry + 36 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, (usableW - 84 * s) / (20 * s * 0.52), 3);
-        parts.push(tspans(bl, tx, ry + 68 * s, 26 * s, Math.max(15, 20 * s), pal.body, 500));
+        parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 48 * s).toFixed(1)}" font-size="${Math.max(26, 42 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
+        const tx = padX + 78 * s;
+        parts.push(`<text x="${tx.toFixed(1)}" y="${(ry + 38 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, (usableW - 88 * s) / (23 * s * 0.54), 3);
+        parts.push(tspans(bl, tx, ry + 72 * s, 29 * s, Math.max(17, 23 * s), pal.body, 500));
       });
     }
   }
@@ -696,8 +779,8 @@ export function renderClosingSlideSvg(opts: RenderOptions & { slideNum: number; 
   let curY = chrome.topY + 18 * s;
   const parts: string[] = [];
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(cl.eyebrow)}</text>`);
-  const tSz = Math.max(28, 42 * s);
+  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(cl.eyebrow)}</text>`);
+  const tSz = Math.max(32, 52 * s);
   curY += tSz * 0.98 + 10 * s;
 
   const tLines = wrapLines(cl.title, usableW / (tSz * 0.56), 2);
@@ -706,22 +789,22 @@ export function renderClosingSlideSvg(opts: RenderOptions & { slideNum: number; 
 
   parts.push(`<line x1="${padX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${curY.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2.5"/>`);
   curY += 42 * s;
-  const takeSz = Math.max(20, 29 * s);
-  const takeLines = wrapLines(`“${cl.takeaway}”`, usableW / (takeSz * 0.52), 4);
+  const takeSz = Math.max(22, 32 * s);
+  const takeLines = wrapLines(`“${cl.takeaway}”`, usableW / (takeSz * 0.54), 4);
   parts.push(tspans(takeLines, padX, curY, takeSz * 1.32, takeSz, pal.ink, 600, 'start', 'font-style="italic"'));
   curY += takeLines.length * takeSz * 1.35 + 24 * s;
   parts.push(`<line x1="${padX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${curY.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2.5"/>`);
   curY += 40 * s;
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">VERIFIED SOURCES</text>`);
-  curY += 28 * s;
+  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 20 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">VERIFIED SOURCES</text>`);
+  curY += 30 * s;
   cl.sources.slice(0, 4).forEach((src) => {
-    const slines = wrapLines(`• ${src}`, usableW / (19 * s * 0.5), 2);
-    parts.push(tspans(slines, padX, curY, 24 * s, Math.max(15, 19 * s), pal.body, 600));
-    curY += slines.length * 25 * s + 10 * s;
+    const slines = wrapLines(`• ${src}`, usableW / (21 * s * 0.52), 2);
+    parts.push(tspans(slines, padX, curY, 27 * s, Math.max(16, 21 * s), pal.body, 600));
+    curY += slines.length * 27 * s + 10 * s;
   });
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${(chrome.botY - 10 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(cl.cta)}</text>`);
+  parts.push(`<text x="${padX.toFixed(1)}" y="${(chrome.botY - 10 * s).toFixed(1)}" font-size="${Math.max(18, 23 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(cl.cta)}</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${backdrop}${parts.join('')}${chrome.svg}</svg>`;
 }
 
@@ -768,18 +851,18 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
   let curY = chrome.topY + 6 * s;
   const parts: string[] = [];
 
-  const tSz = Math.max(26, 38 * s);
-  const subSz = Math.max(14, 18 * s);
+  const tSz = Math.max(28, 42 * s);
+  const subSz = Math.max(16, 21 * s);
   curY += tSz * 0.92;
   const tLines = wrapLines(info.title || payload.topic, usableW / (tSz * 0.56), 2);
   parts.push(tspans(tLines, padX, curY, tSz * 1.12, tSz, pal.inkStrong, 900));
   curY += Math.max(0, tLines.length - 1) * tSz * 1.12 + subSz * 1.25 + 12 * s;
-  const sLines = wrapLines(info.subtitle, usableW / (subSz * 0.5), 2);
+  const sLines = wrapLines(info.subtitle, usableW / (subSz * 0.52), 2);
   parts.push(tspans(sLines, padX, curY, subSz * 1.28, subSz, pal.body, 500));
   curY += Math.max(0, sLines.length - 1) * subSz * 1.28 + 24 * s;
 
   const remH = Math.max(220, chrome.botY - curY);
-  const srcH = Math.max(46, 56 * s);
+  const srcH = Math.max(52, 62 * s);
   const bodyH = remH - srcH - 12 * s;
   const gap = 16 * s;
   const pillars = info.pillars.slice(0, 4);
@@ -794,9 +877,9 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     const rightW = usableW - leftW - gap;
 
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.accent)}"/>`);
-    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(28, 44 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
-    const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (16 * s * 0.52), 2);
-    parts.push(tspans(hl, padX + 20 * s, curY + topH * 0.72, 20 * s, Math.max(13, 16 * s), '#FFFFFF', 600));
+    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(30, 46 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (19 * s * 0.53), 2);
+    parts.push(tspans(hl, padX + 20 * s, curY + topH * 0.72, 23 * s, Math.max(15, 19 * s), '#FFFFFF', 600));
 
     parts.push(`<rect x="${(padX + leftW + gap).toFixed(1)}" y="${curY.toFixed(1)}" width="${rightW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
     parts.push(renderMotifDiagram(info.visualType, padX + leftW + gap + 10 * s, curY + 10 * s, rightW - 20 * s, topH - 20 * s, pal));
@@ -808,9 +891,9 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
       const bx = padX + (idx % 2) * (cw + gap);
       const by = midY + Math.floor(idx / 2) * (ch + gap);
       parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
-      parts.push(`<text x="${(bx + 16 * s).toFixed(1)}" y="${(by + 30 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
-      const pl = wrapLines(p.body, (cw - 32 * s) / (15 * s * 0.52), 2);
-      parts.push(tspans(pl, bx + 16 * s, by + 56 * s, 20 * s, Math.max(13, 15 * s), pal.body, 500));
+      parts.push(`<text x="${(bx + 16 * s).toFixed(1)}" y="${(by + 32 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
+      const pl = wrapLines(p.body, (cw - 32 * s) / (18 * s * 0.54), 2);
+      parts.push(tspans(pl, bx + 16 * s, by + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
     });
 
     const lowY = midY + midH + gap;
@@ -818,17 +901,17 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     const bw = usableW / Math.max(1, bars.length);
     bars.forEach((b, idx) => {
       const bx = padX + idx * bw + 14 * s;
-      parts.push(`<text x="${bx.toFixed(1)}" y="${(lowY + lowH * 0.42).toFixed(1)}" font-size="${Math.max(15, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
-      const bl = wrapLines(b.label, (bw - 24 * s) / (13 * s * 0.54), 2);
-      parts.push(tspans(bl, bx, lowY + lowH * 0.64, 17 * s, Math.max(11, 13 * s), pal.muted, 600));
+      parts.push(`<text x="${bx.toFixed(1)}" y="${(lowY + lowH * 0.42).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      const bl = wrapLines(b.label, (bw - 24 * s) / (16 * s * 0.54), 2);
+      parts.push(tspans(bl, bx, lowY + lowH * 0.66, 20 * s, Math.max(13, 16 * s), pal.muted, 600));
     });
   } else if (isLand || variantKey === 'split') {
     const leftW = usableW * (isLand ? 0.44 : 0.46);
     const rightW = usableW - leftW - gap;
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
-    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + 52 * s).toFixed(1)}" font-size="${Math.max(30, 48 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
-    const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (16 * s * 0.52), 3);
-    parts.push(tspans(hl, padX + 20 * s, curY + 84 * s, 22 * s, Math.max(14, 17 * s), pal.body, 600));
+    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + 54 * s).toFixed(1)}" font-size="${Math.max(32, 50 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (19 * s * 0.53), 3);
+    parts.push(tspans(hl, padX + 20 * s, curY + 88 * s, 25 * s, Math.max(16, 19 * s), pal.body, 600));
     parts.push(renderMotifDiagram(info.visualType, padX + 14 * s, curY + bodyH * 0.44, leftW - 28 * s, bodyH * 0.5, pal));
 
     const rx = padX + leftW + gap;
@@ -836,16 +919,16 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     pillars.forEach((p, idx) => {
       const ry = curY + idx * rowH;
       parts.push(`<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rightW.toFixed(1)}" height="${(rowH - 10 * s).toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
-      parts.push(`<text x="${(rx + 18 * s).toFixed(1)}" y="${(ry + 32 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.code)} · ${esc(p.title)}</text>`);
-      const pl = wrapLines(p.body, (rightW - 36 * s) / (16 * s * 0.52), 2);
-      parts.push(tspans(pl, rx + 18 * s, ry + 58 * s, 20 * s, Math.max(13, 16 * s), pal.body, 500));
+      parts.push(`<text x="${(rx + 18 * s).toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.code)} · ${esc(p.title)}</text>`);
+      const pl = wrapLines(p.body, (rightW - 36 * s) / (18 * s * 0.53), 2);
+      parts.push(tspans(pl, rx + 18 * s, ry + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
     });
   } else {
     const heroH = bodyH * 0.25;
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${heroH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
-    parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + heroH * 0.5).toFixed(1)}" font-size="${Math.max(34, 54 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
-    const hl = wrapLines(info.heroMetric.label, 42, 2);
-    parts.push(tspans(hl, padX + 24 * s, curY + heroH * 0.76, 22 * s, Math.max(15, 18 * s), pal.body, 600));
+    parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + heroH * 0.48).toFixed(1)}" font-size="${Math.max(36, 56 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    const hl = wrapLines(info.heroMetric.label, 38, 2);
+    parts.push(tspans(hl, padX + 24 * s, curY + heroH * 0.76, 25 * s, Math.max(17, 21 * s), pal.body, 600));
 
     const midY = curY + heroH + gap;
     const midH = bodyH * 0.44;
@@ -853,10 +936,10 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     pillars.forEach((p, idx) => {
       const ry = midY + idx * rowH;
       if (idx > 0) parts.push(`<line x1="${padX.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 32 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.code || `0${idx + 1}`)}</text>`);
-      parts.push(`<text x="${(padX + 56 * s).toFixed(1)}" y="${(ry + 28 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
-      const pl = wrapLines(p.body, (usableW - 64 * s) / (17 * s * 0.52), 2);
-      parts.push(tspans(pl, padX + 56 * s, ry + 54 * s, 21 * s, Math.max(14, 17 * s), pal.body, 500));
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(20, 26 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.code || `0${idx + 1}`)}</text>`);
+      parts.push(`<text x="${(padX + 58 * s).toFixed(1)}" y="${(ry + 30 * s).toFixed(1)}" font-size="${Math.max(18, 23 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
+      const pl = wrapLines(p.body, (usableW - 68 * s) / (19 * s * 0.53), 2);
+      parts.push(tspans(pl, padX + 58 * s, ry + 58 * s, 23 * s, Math.max(16, 19 * s), pal.body, 500));
     });
 
     const barY = midY + midH + gap;
@@ -866,17 +949,17 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
       const by = barY + idx * bhRow;
       const pct = Math.max(8, Math.min(100, b.pct));
       const col = idx % 2 === 0 ? pal.accent : pal.secondary;
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(by + 16 * s).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(by + 16 * s).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
-      parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 24 * s).toFixed(1)}" width="${usableW.toFixed(1)}" height="${Math.max(10, 14 * s).toFixed(1)}" rx="6" fill="${esc(pal.surfaceBorder)}"/>`);
-      parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 24 * s).toFixed(1)}" width="${(usableW * (pct / 100)).toFixed(1)}" height="${Math.max(10, 14 * s).toFixed(1)}" rx="6" fill="${esc(col)}"/>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 26 * s).toFixed(1)}" width="${usableW.toFixed(1)}" height="${Math.max(12, 16 * s).toFixed(1)}" rx="7" fill="${esc(pal.surfaceBorder)}"/>`);
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 26 * s).toFixed(1)}" width="${(usableW * (pct / 100)).toFixed(1)}" height="${Math.max(12, 16 * s).toFixed(1)}" rx="7" fill="${esc(col)}"/>`);
     });
   }
 
   const srcY = chrome.botY - srcH + 12 * s;
   parts.push(`<line x1="${padX.toFixed(1)}" y1="${(srcY - 10 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(srcY - 10 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
-  const srcLines = wrapLines(`Sources: ${info.sources.join(' · ')}`, usableW / (14 * s * 0.5), 2);
-  parts.push(tspans(srcLines, padX, srcY + 12 * s, 18 * s, Math.max(12, 14 * s), pal.muted, 600));
+  const srcLines = wrapLines(`Sources: ${info.sources.join(' · ')}`, usableW / (17 * s * 0.52), 2);
+  parts.push(tspans(srcLines, padX, srcY + 14 * s, 21 * s, Math.max(14, 17 * s), pal.muted, 600));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${backdrop}${parts.join('')}${chrome.svg}</svg>`;
 }

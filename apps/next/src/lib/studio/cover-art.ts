@@ -383,8 +383,9 @@ export function renderKeywordCoverArt(opts: {
   const cx = x + w / 2;
   const cy = y + h / 2;
   const gap = Math.max(8, 12 * s);
-  const f1 = Math.max(11, 14 * s);
-  const f2 = Math.max(12, 16 * s);
+  const f1 = Math.max(14, 19 * s);
+  const f2 = Math.max(16, 23 * s);
+  const f0 = Math.max(13, 17 * s);
 
   const card = (
     rx: number,
@@ -424,13 +425,13 @@ export function renderKeywordCoverArt(opts: {
           const isMid = i === 1;
           return [
             i > 0
-              ? `<line x1="${(x + 28 * s).toFixed(1)}" y1="${(ry - gap).toFixed(1)}" x2="${(ox + 28 * s).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`
+              ? `<line x1="${(x + 30 * s).toFixed(1)}" y1="${(ry - gap).toFixed(1)}" x2="${(ox + 30 * s).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`
               : '',
             card(ox, ry, rw, rh, isMid ? pal.accent : pal.surfaceBg, isMid ? pal.accent : pal.surfaceBorder),
-            `<circle cx="${(ox + 28 * s).toFixed(1)}" cy="${(ry + rh / 2).toFixed(1)}" r="${(15 * s).toFixed(1)}" fill="${esc(isMid ? '#FFFFFF' : pal.accent)}"/>`,
-            txt(it.code || `0${i + 1}`, ox + 28 * s, ry + rh / 2 + 5 * s, f1, isMid ? pal.accent : '#FFFFFF', 900, 'middle'),
-            txt(trunc(it.title, Math.floor(rw / (f2 * 0.56))), ox + 54 * s, ry + rh * 0.45, f2, isMid ? '#FFFFFF' : pal.inkStrong, 800),
-            txt(trunc(it.body, Math.floor(rw / (f1 * 0.5))), ox + 54 * s, ry + rh * 0.76, f1 * 0.9, isMid ? '#FFFFFF' : pal.muted, 500),
+            `<circle cx="${(ox + 30 * s).toFixed(1)}" cy="${(ry + rh / 2).toFixed(1)}" r="${(17 * s).toFixed(1)}" fill="${esc(isMid ? '#FFFFFF' : pal.accent)}"/>`,
+            txt(it.code || `0${i + 1}`, ox + 30 * s, ry + rh / 2 + 6 * s, f1, isMid ? pal.accent : '#FFFFFF', 900, 'middle'),
+            txt(trunc(it.title, Math.floor((rw - 72 * s) / (f2 * 0.56))), ox + 58 * s, ry + rh * 0.44, f2, isMid ? '#FFFFFF' : pal.inkStrong, 800),
+            txt(trunc(it.body, Math.floor((rw - 72 * s) / (f0 * 0.52))), ox + 58 * s, ry + rh * 0.77, f0, isMid ? '#FFFFFF' : pal.muted, 500),
           ].join('');
         })
         .join('');
@@ -440,16 +441,16 @@ export function renderKeywordCoverArt(opts: {
       const items = pillars.slice(0, 3);
       const out: string[] = [
         card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 18),
-        `<rect x="${(x + 18 * s).toFixed(1)}" y="${(y + 16 * s).toFixed(1)}" width="${(144 * s).toFixed(1)}" height="${(26 * s).toFixed(1)}" rx="13" fill="${esc(pal.accent)}"/>`,
-        txt('NOUN / CONCEPT', x + 90 * s, y + 33 * s, f1 * 0.85, '#FFFFFF', 900, 'middle'),
-        txt(trunc(`/${payload.keywordName.toLowerCase()}/`, 28), x + w - 18 * s, y + 34 * s, f1, pal.muted, 600, 'end', true),
-        `<line x1="${(x + 18 * s).toFixed(1)}" y1="${(y + 52 * s).toFixed(1)}" x2="${(x + w - 18 * s).toFixed(1)}" y2="${(y + 52 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`,
+        `<rect x="${(x + 18 * s).toFixed(1)}" y="${(y + 14 * s).toFixed(1)}" width="${(182 * s).toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="15" fill="${esc(pal.accent)}"/>`,
+        txt('NOUN / CONCEPT', x + 109 * s, y + 34 * s, f0, '#FFFFFF', 900, 'middle'),
+        txt(trunc(`/${payload.keywordName.toLowerCase()}/`, 22), x + w - 18 * s, y + 36 * s, f1, pal.muted, 600, 'end', true),
+        `<line x1="${(x + 18 * s).toFixed(1)}" y1="${(y + 56 * s).toFixed(1)}" x2="${(x + w - 18 * s).toFixed(1)}" y2="${(y + 56 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`,
       ];
-      const rowH = (h - 68 * s) / Math.max(1, items.length);
+      const rowH = (h - 70 * s) / Math.max(1, items.length);
       items.forEach((p, idx) => {
-        const ry = y + 60 * s + idx * rowH;
-        out.push(`<circle cx="${(x + 28 * s).toFixed(1)}" cy="${(ry + rowH * 0.45).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${esc(pal.secondary)}"/>`);
-        out.push(txt(trunc(`${p.title}: ${p.body}`, Math.floor((w - 58 * s) / (f1 * 0.5))), x + 44 * s, ry + rowH * 0.52, f1, pal.ink, 600));
+        const ry = y + 62 * s + idx * rowH;
+        out.push(`<circle cx="${(x + 28 * s).toFixed(1)}" cy="${(ry + rowH * 0.45).toFixed(1)}" r="${(6 * s).toFixed(1)}" fill="${esc(pal.secondary)}"/>`);
+        out.push(txt(trunc(`${p.title}: ${p.body}`, Math.floor((w - 58 * s) / (f1 * 0.52))), x + 46 * s, ry + rowH * 0.52, f1, pal.ink, 600));
       });
       return out.join('');
     }
@@ -473,7 +474,7 @@ export function renderKeywordCoverArt(opts: {
             `<circle cx="${(nx + cw / 2).toFixed(1)}" cy="${(ny + 28 * s).toFixed(1)}" r="${(14 * s).toFixed(1)}" fill="${esc(isFinal ? '#FFFFFF' : pal.accent)}"/>`,
             txt(String(idx + 1), nx + cw / 2, ny + 33 * s, f1 * 0.9, isFinal ? pal.accent : '#FFFFFF', 900, 'middle'),
             txt(trunc(st.title, Math.max(8, Math.floor(cw / (f1 * 0.6)))), nx + cw / 2, ny + nh * 0.62, f1 * 0.95, isFinal ? '#FFFFFF' : pal.inkStrong, 800, 'middle'),
-            txt(trunc(st.tag || 'STEP', 10), nx + cw / 2, ny + nh * 0.84, f1 * 0.72, isFinal ? '#FFFFFF' : pal.muted, 700, 'middle'),
+            txt(trunc(st.tag || 'STEP', 9), nx + cw / 2, ny + nh * 0.84, f0, isFinal ? '#FFFFFF' : pal.muted, 700, 'middle'),
           ].join('');
         })
         .join('');
@@ -595,7 +596,7 @@ export function renderKeywordCoverArt(opts: {
         return [
           `<rect x="${bx.toFixed(1)}" y="${(baseY - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="7" fill="${esc(i === vals.length - 1 ? pal.accent : pal.secondary)}" fill-opacity="${i === vals.length - 1 ? 1 : 0.65}"/>`,
           txt(trunc(b.display, 10), bx + bw / 2, baseY - bh - 16 * s, f1 * 0.88, pal.inkStrong, 900, 'middle'),
-          txt(trunc(b.label, 12), bx + bw / 2, baseY + 18 * s, f1 * 0.78, pal.muted, 600, 'middle'),
+          txt(trunc(b.label, 11), bx + bw / 2, baseY + 20 * s, f0, pal.muted, 600, 'middle'),
         ].join('');
       });
       return [
@@ -674,13 +675,13 @@ export function renderKeywordCoverArt(opts: {
       const bw = (w - gap) / 2;
       return [
         card(x, y, bw, h, pal.surfaceBg, '#EF4444', 2.4, 16),
-        `<rect x="${(x + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(78 * s).toFixed(1)}" height="${(24 * s).toFixed(1)}" rx="12" fill="#EF4444"/>`,
-        txt('✗ MYTH', x + 51 * s, y + 28 * s, f1 * 0.8, '#FFFFFF', 900, 'middle'),
-        txt(trunc(myth, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + 14 * s, y + h * 0.56, f1, pal.inkStrong, 700),
+        `<rect x="${(x + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(96 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="#EF4444"/>`,
+        txt('✗ MYTH', x + 60 * s, y + 31 * s, f0, '#FFFFFF', 900, 'middle'),
+        txt(trunc(myth, Math.floor((bw - 24 * s) / (f1 * 0.54))), x + 14 * s, y + h * 0.56, f1, pal.inkStrong, 700),
         `<line x1="${(x + 14 * s).toFixed(1)}" y1="${(y + h * 0.54).toFixed(1)}" x2="${(x + bw - 14 * s).toFixed(1)}" y2="${(y + h * 0.54).toFixed(1)}" stroke="#EF4444" stroke-opacity="0.55" stroke-width="2"/>`,
         card(x + bw + gap, y, bw, h, pal.surfaceBg, '#10B981', 2.4, 16),
-        `<rect x="${(x + bw + gap + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(78 * s).toFixed(1)}" height="${(24 * s).toFixed(1)}" rx="12" fill="#059669"/>`,
-        txt('✓ FACT', x + bw + gap + 51 * s, y + 28 * s, f1 * 0.8, '#FFFFFF', 900, 'middle'),
+        `<rect x="${(x + bw + gap + 12 * s).toFixed(1)}" y="${(y + 12 * s).toFixed(1)}" width="${(96 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="#059669"/>`,
+        txt('✓ FACT', x + bw + gap + 60 * s, y + 31 * s, f0, '#FFFFFF', 900, 'middle'),
         txt(trunc(fact, Math.floor((bw - 24 * s) / (f1 * 0.52))), x + bw + gap + 14 * s, y + h * 0.56, f1, pal.inkStrong, 800),
       ].join('');
     }
@@ -1067,7 +1068,7 @@ export function renderKeywordCoverArt(opts: {
       const tags = ['A', 'B', 'C', 'D'];
       return [
         card(x, y, w, h, pal.surfaceBg, pal.accent, 2.2, 16),
-        txt('TEST YOUR KNOWLEDGE · ANSWERS AT END', x + 16 * s, y + 26 * s, f1 * 0.8, pal.accent, 900),
+        txt('TEST YOUR KNOWLEDGE', x + 16 * s, y + 28 * s, f0, pal.accent, 900),
         ...items.map((p, idx) => {
           const bx = x + 14 * s + (idx % 2) * (optW + gap);
           const by = y + 38 * s + Math.floor(idx / 2) * (optH + gap);
