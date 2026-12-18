@@ -232,7 +232,7 @@ CREATE TABLE IF NOT EXISTS public.cover_templates (
     keyword_name TEXT NOT NULL,
     category_slug TEXT NOT NULL,
     name TEXT NOT NULL,
-    style_key TEXT NOT NULL CHECK (style_key IN ('hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint', 'custom')),
+    style_key TEXT NOT NULL CHECK (style_key IN ('hero', 'split', 'spotlight', 'diagonal', 'sidebar', 'journal', 'badge', 'masthead', 'monograph', 'blueprint', 'dashboard', 'custom')),
     description TEXT NOT NULL DEFAULT '',
     image_path TEXT,
     image_url TEXT,
