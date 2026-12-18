@@ -52,6 +52,7 @@ def _expand_slides_for_keyword(
     data: Dict[str, Any],
     target_slides: int,
     include_cover: bool,
+    variant_key: str = "editorial-signature",
 ) -> Tuple[Optional[Dict[str, Any]], List[Dict[str, Any]], Dict[str, Any]]:
     """Produce structured cover + inner slides + closing strictly summing to target_slides (10..20)."""
     target_slides = max(10, min(20, int(target_slides)))
@@ -159,6 +160,47 @@ def _expand_slides_for_keyword(
                 "rightColumn": right_col,
             })
 
+    # Variant-specific composition so each template family reads differently
+    if not user_slides:
+        if variant_key == "data-visual-grid":
+            data_slide = next((sl for sl in inner if sl.get("id") == "s-data"), None)
+            rest = [sl for sl in inner if sl.get("id") != "s-data"]
+            bars_all = data.get("bars") or sample["bars"]
+            chart_slides = [
+                {
+                    "id": "s-chart-rank",
+                    "layout": "bar_compare",
+                    "eyebrow": "RANKED BENCHMARKS",
+                    "title": "Every Metric Side by Side",
+                    "bars": bars_all,
+                    "items": [
+                        {"code": f"0{i+1}", "title": b["label"], "body": b["display"], "pct": b["pct"]}
+                        for i, b in enumerate(bars_all[:4])
+                    ],
+                },
+                {
+                    "id": "s-chart-share",
+                    "layout": "donut_share",
+                    "eyebrow": "SHARE OF TOTAL",
+                    "title": "Where the Numbers Concentrate",
+                    "bars": bars_all,
+                    "items": (data.get("pillars") or sample["pillars"])[:4],
+                },
+            ]
+            inner = ([data_slide] if data_slide else []) + chart_slides + rest
+        elif variant_key == "executive-brief":
+            for sl in inner:
+                if sl.get("layout") == "editorial_split":
+                    sl["layout"] = "big_index"
+            order = {
+                "hero_stat": 0,
+                "comparison_table": 1,
+                "bar_compare": 2,
+                "kpi_grid": 3,
+                "big_index": 4,
+            }
+            inner.sort(key=lambda sl: order.get(sl.get("layout"), 6))
+
     # Pad or trim cleanly to hit exact needed_inner (ensuring total 10..20)
     extra_pool = data.get("extra_slides") or []
     for ex in extra_pool:
@@ -214,7 +256,7 @@ def build_topic_payload(
         raw["topic"] = topic
 
     slide_count = max(10, min(20, int(slide_count)))
-    cover, slides, closing = _expand_slides_for_keyword(kw, raw, slide_count, include_cover)
+    cover, slides, closing = _expand_slides_for_keyword(kw, raw, slide_count, include_cover, variant_key)
     sample = kw["sampleData"]
 
     infographic = raw.get("infographic") or {

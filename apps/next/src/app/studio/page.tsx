@@ -833,7 +833,11 @@ function StudioWorkspace() {
                     searchable={false}
                     onChange={(val) => {
                       setVariantKey(val);
-                      setPayload((p) => ({ ...p, variantKey: val }));
+                      if (kind === 'ppt') {
+                        handleRebuildFromTopic(keywordSlug, slideCount, coverMode, val);
+                      } else {
+                        setPayload((p) => ({ ...p, variantKey: val }));
+                      }
                     }}
                     options={(kind === 'infographic' ? INFOGRAPHIC_VARIANTS : PPT_VARIANTS).map((v) => ({
                       value: v.key,

@@ -193,6 +193,53 @@ export function buildTopicPayload(options: {
         ];
 
   let padIdx = 0;
+  // Variant-specific composition so each template family reads differently
+  if (!existingPayload?.slides?.length) {
+    if (variantKey === 'data-visual-grid') {
+      const dataSlide = inner.find((sl) => sl.id === 's-data');
+      const rest = inner.filter((sl) => sl.id !== 's-data');
+      inner = [
+        ...(dataSlide ? [dataSlide] : []),
+        {
+          id: 's-chart-rank',
+          layout: 'bar_compare',
+          eyebrow: 'RANKED BENCHMARKS',
+          title: 'Every Metric Side by Side',
+          bars: sample.bars.map((b) => ({ ...b })),
+          items: sample.bars.slice(0, 4).map((b, i) => ({
+            code: `0${i + 1}`,
+            title: b.label,
+            body: b.display,
+            pct: b.pct,
+          })),
+        },
+        {
+          id: 's-chart-share',
+          layout: 'donut_share',
+          eyebrow: 'SHARE OF TOTAL',
+          title: 'Where the Numbers Concentrate',
+          bars: sample.bars.map((b) => ({ ...b })),
+          items: pillars.slice(0, 4),
+        },
+        ...rest,
+      ];
+    } else if (variantKey === 'executive-brief') {
+      const order: Record<string, number> = {
+        hero_stat: 0,
+        comparison_table: 1,
+        bar_compare: 2,
+        kpi_grid: 3,
+        big_index: 4,
+      };
+      inner = inner.map((sl) =>
+        sl.layout === 'editorial_split'
+          ? { ...sl, layout: 'big_index' as SlideData['layout'] }
+          : sl
+      );
+      inner = [...inner].sort((a, b) => (order[a.layout] ?? 6) - (order[b.layout] ?? 6));
+    }
+  }
+
   while (inner.length < neededInner) {
     padIdx += 1;
     const st = steps[(padIdx - 1) % steps.length];
