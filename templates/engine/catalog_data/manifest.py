@@ -77,6 +77,7 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
             "dashboard": f"Telemetry-style {kw['name']} cover with KPI chips, mini chart strip, and a data-room header.",
             "index": f"Numbered index plate for {kw['name']} briefings with metric strip and editorial rules.",
             "frame": f"Archival framed {kw['name']} cover with corner registration ticks and centered typography.",
+            "quote-card": f"Editorial pull-quote {kw['name']} cover with oversized quotation mark, serif headline, and metric footer.",
         }
         kw_editions = KEYWORD_COVER_EDITIONS.get(kw["slug"], {})
         for cs in COVER_STYLES:

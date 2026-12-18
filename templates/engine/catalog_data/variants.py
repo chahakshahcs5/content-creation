@@ -39,6 +39,7 @@ COVER_STYLES: List[Dict[str, str]] = [
     {"key": "dashboard", "name": "Metric Dashboard", "description": "Data-room cover with KPI chips, a mini chart strip, and a clean telemetry header."},
     {"key": "index", "name": "Index Ledger", "description": "Editorial index plate listing every core idea with numbered rows and a metric footer strip."},
     {"key": "frame", "name": "Architect Frame", "description": "Full-bleed double frame with corner registration ticks and a centered typographic stage."},
+    {"key": "quote-card", "name": "Pull-Quote Card", "description": "Editorial quote card with oversized quotation mark, serif headline, and a metric footer row."},
 ]
 
 KEYWORD_COVER_EDITIONS: Dict[str, Dict[str, Dict[str, str]]] = {

@@ -495,6 +495,32 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
     const footY = h - fm - 18 * s;
     parts.push(`<text x="${(fm + 18 * s).toFixed(1)}" y="${footY.toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
     parts.push(`<text x="${(w - fm - 18 * s).toFixed(1)}" y="${footY.toFixed(1)}" text-anchor="end" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} · ${esc(aspect.ratioText)}</text>`);
+  } else if (coverStyle === 'quote-card') {
+    const cardX = padX;
+    const cardW = usableW;
+    const cardY = contentStartY + 10 * s;
+    const cardH = availH - 18 * s;
+    const inX = cardX + 56 * s;
+    const textW = cardW - 112 * s;
+    parts.push(`<rect x="${cardX.toFixed(1)}" y="${cardY.toFixed(1)}" width="${cardW.toFixed(1)}" height="${cardH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.6"/>`);
+    parts.push(`<text x="${inX.toFixed(1)}" y="${(cardY + 118 * s).toFixed(1)}" font-size="${(210 * s).toFixed(1)}" font-weight="900" font-family="Georgia, serif" fill="${esc(pal.accent)}" fill-opacity="0.15">“</text>`);
+    parts.push(`<text x="${(inX + 8 * s).toFixed(1)}" y="${(cardY + 62 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.5" font-family="Segoe UI, sans-serif">${esc(kickerText.toUpperCase())}</text>`);
+    const { lines: qLines, fontSize: qSz } = fitCoverHeadline(titleText, textW, isLand ? 58 * s : 66 * s, 36 * s, 4);
+    const qStartY = cardY + 158 * s;
+    parts.push(tspans(qLines, inX, qStartY, qSz * 1.12, qSz, pal.inkStrong, 800, 'start', "font-family=\"Georgia, 'Times New Roman', serif\""));
+    const qSubLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
+    const qSubY = qStartY + Math.max(0, qLines.length - 1) * qSz * 1.12 + 46 * s;
+    parts.push(tspans(qSubLines, inX, qSubY, subSize * 1.34, subSize, pal.body, 500));
+    const qRuleY = qSubY + Math.max(0, qSubLines.length - 1) * subSize * 1.34 + 30 * s;
+    parts.push(`<line x1="${inX.toFixed(1)}" y1="${qRuleY.toFixed(1)}" x2="${(cardX + cardW - 56 * s).toFixed(1)}" y2="${qRuleY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
+    const qMets = (cov.metrics || []).slice(0, 3);
+    qMets.forEach((m, i) => {
+      const mx = inX + i * (textW / Math.max(1, qMets.length));
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(qRuleY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 28 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? pal.accent : i === 1 ? pal.secondary : pal.gold || pal.accent)}" font-family="${fontFamilyFor('title', tk)}">${esc(m.value)}</text>`);
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(qRuleY + 66 * s).toFixed(1)}" font-size="${Math.max(10, 12 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${esc(m.label)}</text>`);
+    });
+    parts.push(`<text x="${inX.toFixed(1)}" y="${(cardY + cardH - 24 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
+    parts.push(`<text x="${(cardX + cardW - 56 * s).toFixed(1)}" y="${(cardY + cardH - 24 * s).toFixed(1)}" text-anchor="end" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} · ${esc(aspect.ratioText)}</text>`);
   } else if (coverStyle === 'masthead') {
     // Broadsheet Masthead Edition: Newspaper banner + double rules + keyword-bespoke Masthead artwork
     const barCol = isClash ? pal.secondary : pal.accent;

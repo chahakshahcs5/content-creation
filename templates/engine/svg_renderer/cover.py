@@ -317,6 +317,32 @@ def render_cover_svg(
         foot_y = h - fm - 18 * s
         body_parts.append(f'<text x="{fm + 18*s:.1f}" y="{foot_y:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
         body_parts.append(f'<text x="{w - fm - 18*s:.1f}" y="{foot_y:.1f}" text-anchor="end" font-size="{max(11, 13*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} · {_e(aspect.ratio_text)}</text>')
+    elif cover_style == "quote-card":
+        card_x = pad_x
+        card_w = usable_w
+        card_y = content_start_y + 10 * s
+        card_h = avail_h - 18 * s
+        in_x = card_x + 56 * s
+        text_w = card_w - 112 * s
+        body_parts.append(f'<rect x="{card_x:.1f}" y="{card_y:.1f}" width="{card_w:.1f}" height="{card_h:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.6"/>')
+        body_parts.append(f'<text x="{in_x:.1f}" y="{card_y + 118*s:.1f}" font-size="{210*s:.1f}" font-weight="900" font-family="Georgia, serif" fill="{_e(pal["accent"])}" fill-opacity="0.15">“</text>')
+        body_parts.append(f'<text x="{in_x + 8*s:.1f}" y="{card_y + 62*s:.1f}" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.5" font-family="Segoe UI, sans-serif">{_e(kicker_text.upper())}</text>')
+        q_lines, q_sz = _fit_cover_headline(title_text, text_w, (58 if is_land else 66) * s, 36 * s, 4)
+        q_start_y = card_y + 158 * s
+        body_parts.append(_tspans(q_lines, in_x, q_start_y, q_sz * 1.12, q_sz, pal["inkStrong"], weight=800, extra_attrs="font-family=\"Georgia, 'Times New Roman', serif\""))
+        q_sub_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
+        q_sub_y = q_start_y + max(0, len(q_lines) - 1) * q_sz * 1.12 + 46 * s
+        body_parts.append(_tspans(q_sub_lines, in_x, q_sub_y, sub_size * 1.34, sub_size, pal["body"], weight=500))
+        q_rule_y = q_sub_y + max(0, len(q_sub_lines) - 1) * sub_size * 1.34 + 30 * s
+        body_parts.append(f'<line x1="{in_x:.1f}" y1="{q_rule_y:.1f}" x2="{card_x + card_w - 56*s:.1f}" y2="{q_rule_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+        q_metrics = list((cov.get("metrics") or [])[:3])
+        for i, m in enumerate(q_metrics):
+            mx = in_x + i * (text_w / max(1, len(q_metrics)))
+            met_col = pal["accent"] if i == 0 else (pal["secondary"] if i == 1 else pal.get("gold", pal["accent"]))
+            body_parts.append(f'<text x="{mx:.1f}" y="{q_rule_y + 46*s:.1f}" font-size="{max(21, 30*s):.1f}" font-weight="900" fill="{_e(met_col)}" font-family="{_font_family("title", tokens)}">{_e(m.get("value", ""))}</text>')
+            body_parts.append(f'<text x="{mx:.1f}" y="{q_rule_y + 66*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" font-family="Segoe UI, sans-serif">{_e(m.get("label", ""))}</text>')
+        body_parts.append(f'<text x="{in_x:.1f}" y="{card_y + card_h - 24*s:.1f}" font-size="{max(11, 13*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
+        body_parts.append(f'<text x="{card_x + card_w - 56*s:.1f}" y="{card_y + card_h - 24*s:.1f}" text-anchor="end" font-size="{max(12, 14*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} · {_e(aspect.ratio_text)}</text>')
     elif cover_style == "masthead":
         bar_col = pal["secondary"] if is_clash else pal["accent"]
         on_bar_ink = _contrast_text_on(bar_col)

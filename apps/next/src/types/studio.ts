@@ -65,6 +65,7 @@ export type CoverStyleKey =
   | 'dashboard'
   | 'index'
   | 'frame'
+  | 'quote-card'
   | 'custom';
 export type CoverMode = 'dynamic' | 'custom' | 'none';
 

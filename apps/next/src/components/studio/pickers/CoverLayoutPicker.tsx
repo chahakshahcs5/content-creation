@@ -20,6 +20,7 @@ export const CORE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverSt
   'dashboard',
   'index',
   'frame',
+  'quote-card',
 ]);
 
 export const SIGNATURE_COVER_STYLE_KEYS: ReadonlySet<CoverStyleKey> = new Set<CoverStyleKey>([
@@ -39,6 +40,7 @@ const STYLE_HINTS: Partial<Record<CoverStyleKey, string>> = {
   dashboard: 'Data sheet',
   index: 'Index ledger',
   frame: 'Architect frame',
+  'quote-card': 'Pull quote',
 };
 
 interface CoverLayoutPickerProps {
@@ -169,6 +171,18 @@ function CoverMiniWireframe({
           <rect x="7" y="11" width="14" height="2.6" rx="1" fill={muted} opacity="0.85" />
           <rect x="9" y="15.5" width="10" height="1.8" rx="0.9" fill={muted} opacity="0.5" />
           <circle cx="14" cy="22" r="3.4" fill="none" stroke={accent} strokeWidth="1" opacity="0.8" />
+        </>
+      )}
+      {styleKey === 'quote-card' && (
+        <>
+          <rect x="2.5" y="3" width="23" height="28" rx="2" fill="none" stroke={muted} strokeWidth="0.9" opacity="0.6" />
+          <text x="5" y="12" fontSize="9" fontWeight="900" fontFamily="Georgia, serif" fill={accent} opacity="0.55">“</text>
+          <rect x="6.5" y="13.5" width="15" height="2.4" rx="1" fill={muted} opacity="0.85" />
+          <rect x="6.5" y="17.5" width="12" height="1.8" rx="0.9" fill={muted} opacity="0.5" />
+          <line x1="6.5" y1="22" x2="21.5" y2="22" stroke={muted} strokeWidth="0.6" opacity="0.5" />
+          <rect x="6.5" y="24.5" width="4" height="2" rx="0.6" fill={accent} opacity="0.7" />
+          <rect x="12" y="24.5" width="4" height="2" rx="0.6" fill={muted} opacity="0.5" />
+          <rect x="17.5" y="24.5" width="4" height="2" rx="0.6" fill={muted} opacity="0.5" />
         </>
       )}
       {styleKey === 'masthead' && (
