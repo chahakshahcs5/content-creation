@@ -1635,7 +1635,7 @@ function StudioWorkspace() {
 
         {/* RIGHT COLUMN: Live Interactive Preview & Multi-Format Export */}
         <div
-          className={`lg:col-span-6 space-y-4 ${
+          className={`lg:col-span-6 space-y-4 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto no-scrollbar ${
             mobileView === 'preview' ? 'block' : 'hidden lg:block'
           }`}
         >

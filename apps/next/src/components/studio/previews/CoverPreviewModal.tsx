@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { Maximize2, Minimize2, RotateCcw, Sparkles, Type, X } from 'lucide-react';
+import { useModalBehavior } from '@/lib/use-modal-behavior';
 import { SvgCanvas } from '../SvgCanvas';
 import { AspectRatioPicker } from '../pickers/AspectRatioPicker';
 import { ExportMenu } from '../ExportMenu';
@@ -62,6 +63,7 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
   const [subtitleText, setSubtitleText] = useState('');
   const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
   const [isFullscreen, setIsFullscreen] = useState(false);
+  useModalBehavior(onClose, Boolean(cover));
 
   useEffect(() => {
     if (!cover) return;

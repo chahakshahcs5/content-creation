@@ -443,6 +443,50 @@ export function renderCoverTypographyStack(opts: {
   return out.join('');
 }
 
+function renderThemeAccent(
+  w: number,
+  h: number,
+  pal: ResolvedThemeTokens['palette'],
+  seed: number
+): string {
+  const m = Math.min(w, h);
+  const kind = seed % 6;
+  const right = (seed >> 3) % 2 === 0;
+  const x = right ? w * 0.88 : w * 0.12;
+  const y = h * (0.14 + ((seed >> 5) % 4) * 0.08);
+  const sw = Math.max(1, 1.6 * (m / 1080));
+  const out: string[] = [];
+
+  if (kind === 0) {
+    const L = m * 0.1;
+    const dx = right ? -1 : 1;
+    out.push(`<path d="M${x.toFixed(1)} ${(y + L).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(x + dx * L).toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.3" stroke-width="${(sw * 2).toFixed(1)}"/>`);
+  } else if (kind === 1) {
+    out.push(`<line x1="${x.toFixed(1)}" y1="${(h * 0.1).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(h * 0.42).toFixed(1)}" stroke="${esc(pal.secondary)}" stroke-opacity="0.24" stroke-width="${sw.toFixed(1)}"/>`);
+    for (let i = 0; i < 6; i += 1) {
+      const ty = h * 0.1 + i * ((h * 0.32) / 5);
+      out.push(`<line x1="${x.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(x + (right ? -8 : 8) * (m / 1080)).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-opacity="0.35" stroke-width="${sw.toFixed(1)}"/>`);
+    }
+  } else if (kind === 2) {
+    const bandY = h * (0.12 + ((seed >> 5) % 5) * 0.16);
+    out.push(`<rect x="0" y="${bandY.toFixed(1)}" width="${w}" height="${(m * 0.006).toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.22"/>`);
+    out.push(`<rect x="0" y="${(bandY + m * 0.012).toFixed(1)}" width="${(w * 0.36).toFixed(1)}" height="${(m * 0.003).toFixed(1)}" fill="${esc(pal.secondary)}" fill-opacity="0.3"/>`);
+  } else if (kind === 3) {
+    const r = m * (0.07 + ((seed >> 4) % 3) * 0.02);
+    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.22" stroke-width="${sw.toFixed(1)}"/>`);
+    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.55).toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.2" stroke-width="${sw.toFixed(1)}" stroke-dasharray="3 4"/>`);
+  } else if (kind === 4) {
+    const dx = m * 0.16;
+    out.push(`<polygon points="${x.toFixed(1)},0 ${(x + dx).toFixed(1)},0 ${(x - dx).toFixed(1)},${h} ${x.toFixed(1)},${h}" fill="${esc(pal.secondary)}" fill-opacity="0.07"/>`);
+  } else {
+    for (let i = 0; i < 7; i += 1) {
+      const ry = h * 0.14 + i * m * 0.045;
+      out.push(`<circle cx="${x.toFixed(1)}" cy="${ry.toFixed(1)}" r="${(m * 0.005).toFixed(1)}" fill="${esc(i % 3 === 0 ? pal.accent : pal.secondary)}" fill-opacity="${i % 3 === 0 ? 0.4 : 0.2}"/>`);
+    }
+  }
+  return out.join('');
+}
+
 export function renderBackdrop(
   w: number,
   h: number,
@@ -762,7 +806,7 @@ export function renderBackdrop(
     const shiftY = (((seed >> 6) % 3) - 1) * h * 0.02;
     const cx = w / 2;
     const cy = h / 2;
-    const inner = parts.slice(patternStart).join('');
+    const inner = parts.slice(patternStart).join('') + renderThemeAccent(w, h, pal, seed);
     parts.splice(
       patternStart,
       parts.length - patternStart,

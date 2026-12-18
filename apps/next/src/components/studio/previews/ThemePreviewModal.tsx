@@ -14,6 +14,7 @@ import {
   Type,
   X,
 } from 'lucide-react';
+import { useModalBehavior } from '@/lib/use-modal-behavior';
 import { SvgCanvas } from '../SvgCanvas';
 import { AspectRatioPicker } from '../pickers/AspectRatioPicker';
 import {
@@ -49,6 +50,7 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
   const [aspect, setAspect] = useState<AspectSpec>(initialAspect);
   const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
   const [isFullscreen, setIsFullscreen] = useState(false);
+  useModalBehavior(onClose, Boolean(theme));
 
   useEffect(() => {
     if (!theme) return;

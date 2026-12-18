@@ -80,11 +80,14 @@ export const Navigation: React.FC = () => {
         <nav className="hidden xl:flex items-center gap-0.5 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5 shrink-0">
           {navLinks.map((link) => {
             const Icon = link.icon;
-            const isActive = pathname === link.href;
+            const isActive =
+              pathname === link.href ||
+              (link.href !== '/' && pathname.startsWith(`${link.href}/`));
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'page' : undefined}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm border border-stone-200/80 dark:border-white/10'
@@ -138,14 +141,17 @@ export const Navigation: React.FC = () => {
       </div>
 
       {/* Compact Mobile & Tablet Scrollable Navigation */}
-      <nav className="xl:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 flex items-center gap-1 overflow-x-auto bg-white/85 dark:bg-zinc-950/75">
+      <nav className="xl:hidden no-scrollbar border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 flex items-center gap-1 overflow-x-auto bg-white/85 dark:bg-zinc-950/75">
         {navLinks.map((link) => {
           const Icon = link.icon;
-          const isActive = pathname === link.href;
+          const isActive =
+            pathname === link.href ||
+            (link.href !== '/' && pathname.startsWith(`${link.href}/`));
           return (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={isActive ? 'page' : undefined}
               className={`flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300'

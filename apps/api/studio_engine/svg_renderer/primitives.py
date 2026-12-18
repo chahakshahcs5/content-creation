@@ -355,6 +355,43 @@ def _render_cover_typography_stack(
     return "".join(out)
 
 
+def _render_theme_accent(w: int, h: int, pal: Dict[str, Any], seed: int) -> str:
+    """Seeded decorative accent so themes sharing a pattern still compose differently."""
+    m = min(w, h)
+    kind = seed % 6
+    right = (seed >> 3) % 2 == 0
+    x = w * 0.88 if right else w * 0.12
+    y = h * (0.14 + ((seed >> 5) % 4) * 0.08)
+    sw = max(1.0, 1.6 * (m / 1080))
+    out: List[str] = []
+
+    if kind == 0:
+        length = m * 0.1
+        dx = -1 if right else 1
+        out.append(f'<path d="M{x:.1f} {y + length:.1f} L{x:.1f} {y:.1f} L{x + dx * length:.1f} {y:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.3" stroke-width="{sw * 2:.1f}"/>')
+    elif kind == 1:
+        out.append(f'<line x1="{x:.1f}" y1="{h * 0.1:.1f}" x2="{x:.1f}" y2="{h * 0.42:.1f}" stroke="{_e(pal["secondary"])}" stroke-opacity="0.24" stroke-width="{sw:.1f}"/>')
+        for i in range(6):
+            ty = h * 0.1 + i * ((h * 0.32) / 5)
+            out.append(f'<line x1="{x:.1f}" y1="{ty:.1f}" x2="{x + (-8 if right else 8) * (m / 1080):.1f}" y2="{ty:.1f}" stroke="{_e(pal["accent"])}" stroke-opacity="0.35" stroke-width="{sw:.1f}"/>')
+    elif kind == 2:
+        band_y = h * (0.12 + ((seed >> 5) % 5) * 0.16)
+        out.append(f'<rect x="0" y="{band_y:.1f}" width="{w}" height="{m * 0.006:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.22"/>')
+        out.append(f'<rect x="0" y="{band_y + m * 0.012:.1f}" width="{w * 0.36:.1f}" height="{m * 0.003:.1f}" fill="{_e(pal["secondary"])}" fill-opacity="0.3"/>')
+    elif kind == 3:
+        radius = m * (0.07 + ((seed >> 4) % 3) * 0.02)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.22" stroke-width="{sw:.1f}"/>')
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius * 0.55:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.2" stroke-width="{sw:.1f}" stroke-dasharray="3 4"/>')
+    elif kind == 4:
+        dx = m * 0.16
+        out.append(f'<polygon points="{x:.1f},0 {x + dx:.1f},0 {x - dx:.1f},{h} {x:.1f},{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.07"/>')
+    else:
+        for i in range(7):
+            ry = h * 0.14 + i * m * 0.045
+            out.append(f'<circle cx="{x:.1f}" cy="{ry:.1f}" r="{m * 0.005:.1f}" fill="{_e(pal["accent"] if i % 3 == 0 else pal["secondary"])}" fill-opacity="{0.4 if i % 3 == 0 else 0.2}"/>')
+    return "".join(out)
+
+
 def _render_backdrop(
     *,
     w: int,
@@ -630,7 +667,7 @@ def _render_backdrop(
         sy = 1 + ((seed >> 3) % 3) * 0.05
         shift_y = (((seed >> 6) % 3) - 1) * h * 0.02
         cx, cy = w / 2, h / 2
-        inner = "".join(parts[pattern_start:])
+        inner = "".join(parts[pattern_start:]) + _render_theme_accent(w, h, pal, seed)
         parts = parts[:pattern_start] + [
             f'<g transform="translate({cx:.1f} {cy:.1f}) scale({sx:.3f} {sy:.3f}) translate({-cx:.1f} {-cy + shift_y:.1f})">{inner}</g>'
         ]
