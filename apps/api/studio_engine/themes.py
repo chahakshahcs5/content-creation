@@ -1643,6 +1643,10 @@ def resolve_theme_tokens(
     elif has_bg_color and bg_color and is_dark and not bg_bytes:
         pal["surfaceBg"] = _mix_hex_py(bg_color, "#FFFFFF", 0.08)
         pal["surfaceBorder"] = _mix_hex_py(bg_color, "#FFFFFF", 0.2)
+    elif has_bg_color and bg_color and not is_dark and not bg_bytes:
+        pal["surfaceBg"] = _mix_hex_py(bg_color, "#FFFFFF", 0.65)
+        pal["surfaceBorder"] = _mix_hex_py(bg_color, "#0F172A", 0.16)
+        pal["hairline"] = _mix_hex_py(bg_color, "#0F172A", 0.14)
 
     if not background_enabled:
         pal["canvasBg"] = "#FFFFFF" if not is_dark else "#0B1120"

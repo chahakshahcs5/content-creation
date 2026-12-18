@@ -860,9 +860,10 @@ def render_cover_svg(
             body_parts.append(f'<image href="{_e(brand_logo_uri)}" x="{lx:.1f}" y="{top_y - 4*s:.1f}" width="{lsz:.1f}" height="{lsz:.1f}" preserveAspectRatio="xMidYMid meet"/>')
             lx += lsz + 10 * s
         body_parts.append(f'<text x="{lx:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(16, 20*s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" fill-opacity="0.86" font-family="Segoe UI, sans-serif">{_e(brand_handle or brand_name)}</text>')
-        pill_w = min(310.0 * s, max(156.0 * s, len(badge_tag) * 11.4 * s + 34.0 * s))
-        body_parts.append(f'<rect x="{w - pad_x - pill_w:.1f}" y="{top_y - 4*s:.1f}" width="{pill_w:.1f}" height="{28*s:.1f}" rx="{5 if is_centered else 14}" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.85" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.2"/>')
-        body_parts.append(f'<text x="{w - pad_x - pill_w/2:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
+        pill_w = min(324.0 * s, max(166.0 * s, len(badge_tag) * 11.4 * s + 44.0 * s))
+        body_parts.append(f'<rect x="{w - pad_x - pill_w:.1f}" y="{top_y - 4*s:.1f}" width="{pill_w:.1f}" height="{28*s:.1f}" rx="{5 if is_centered else 14}" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.88" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.2"/>')
+        body_parts.append(f'<circle cx="{w - pad_x - pill_w + 15*s:.1f}" cy="{top_y + 10*s:.1f}" r="{4.5*s:.1f}" fill="{_e(pal.get("gold", pal["secondary"]))}"/>')
+        body_parts.append(f'<text x="{w - pad_x - pill_w/2 + 6*s:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(12, 14.5*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(badge_tag)}</text>')
 
     content_start_y = top_y + (54.0 * s if branding_enabled else 22.0 * s)
     avail_h = max(240.0, bot_y - content_start_y - 14.0 * s)
@@ -1180,6 +1181,8 @@ def render_cover_svg(
             ))
             sig_y = bot_y - 18 * s
             body_parts.append(f'<line x1="{pad_x:.1f}" y1="{sig_y - 28*s:.1f}" x2="{w - pad_x:.1f}" y2="{sig_y - 28*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
+            body_parts.append(f'<rect x="{pad_x:.1f}" y="{sig_y - 30*s:.1f}" width="{48*s:.1f}" height="{4*s:.1f}" rx="2" fill="{_e(pal["secondary"])}"/>')
+            body_parts.append(f'<rect x="{pad_x + 54*s:.1f}" y="{sig_y - 30*s:.1f}" width="{28*s:.1f}" height="{4*s:.1f}" rx="2" fill="{_e(pal.get("gold", pal["accent"]))}"/>')
             body_parts.append(f'<text x="{pad_x:.1f}" y="{sig_y:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
             body_parts.append(f'<text x="{w - pad_x:.1f}" y="{sig_y:.1f}" font-size="{max(14, 17*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} Presentation</text>')
 
@@ -1289,16 +1292,20 @@ def render_inner_slide_svg(
                     py += len(lines) * 30 * s + 16 * s
     elif layout == "hero_stat" and slide.get("heroValue"):
         box_h = rem_h * 0.44
+        gold_col = pal.get("gold", pal["secondary"])
         parts.append(_render_styled_card(x=pad_x, y=cur_y, w=usable_w, h=box_h, rx=20, stroke_color=pal["accent"], stroke_width=2.5, accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
-        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.46:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(slide["heroValue"])}</text>')
+        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.45:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(slide["heroValue"])}</text>')
+        parts.append(f'<rect x="{w/2 - 42*s:.1f}" y="{cur_y + box_h*0.54:.1f}" width="{84*s:.1f}" height="{4.5*s:.1f}" rx="2.5" fill="{_e(gold_col)}"/>')
         hl = _wrap(slide.get("heroLabel", ""), 36, 2)
         parts.append(_tspans(hl, w / 2, cur_y + box_h * 0.72, 32 * s, max(20, 27 * s), pal["body"], weight=600, anchor="middle"))
         items = list(slide.get("items") or [])[:3]
         if items:
             iy = cur_y + box_h + 24 * s
             cw = usable_w / len(items)
+            bar_cols = [pal["accent"], pal["secondary"], gold_col]
             for idx, it in enumerate(items):
                 ix = pad_x + idx * cw
+                parts.append(f'<rect x="{ix + 10*s:.1f}" y="{iy - 2*s:.1f}" width="{42*s:.1f}" height="{4.5*s:.1f}" rx="2.5" fill="{_e(bar_cols[idx % len(bar_cols)])}"/>')
                 parts.append(f'<text x="{ix + 10*s:.1f}" y="{iy + 26*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
                 blines = _wrap(it.get("body", ""), max(15, int((cw - 20 * s) / (22 * s * 0.54))), 3)
                 parts.append(_tspans(blines, ix + 10 * s, iy + 62 * s, 28 * s, max(17, 22 * s), pal["body"], weight=500))

@@ -187,6 +187,10 @@ export function resolveThemeTokens(options: {
   } else if (hasBgColorOverride && bgColorOverride && isDark && !hasCustomBgImage) {
     pal.surfaceBg = mixPaletteHex(bgColorOverride, '#FFFFFF', 0.08);
     pal.surfaceBorder = mixPaletteHex(bgColorOverride, '#FFFFFF', 0.2);
+  } else if (hasBgColorOverride && bgColorOverride && !isDark && !hasCustomBgImage) {
+    pal.surfaceBg = mixPaletteHex(bgColorOverride, '#FFFFFF', 0.65);
+    pal.surfaceBorder = mixPaletteHex(bgColorOverride, '#0F172A', 0.16);
+    pal.hairline = mixPaletteHex(bgColorOverride, '#0F172A', 0.14);
   }
 
   if (!backgroundEnabled) {

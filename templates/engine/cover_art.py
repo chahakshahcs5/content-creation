@@ -119,10 +119,10 @@ def render_cover_decor(slug: str, w: int, h: int, pal: Dict[str, str], s: float)
     parts: List[str] = []
 
     if decor == "chapters":
+        chapter_cols = [pal["accent"], pal["secondary"], pal.get("gold", pal["accent"]), pal["surfaceBorder"]]
         for i in range(4):
             ty = h * (0.24 + i * 0.12)
-            col = pal["accent"] if i == 0 else pal["surfaceBorder"]
-            parts.append(f'<rect x="{w - 18*s:.1f}" y="{ty:.1f}" width="{18*s:.1f}" height="{42*s:.1f}" rx="4" fill="{_e(col)}" fill-opacity="0.7"/>')
+            parts.append(f'<rect x="{w - 20*s:.1f}" y="{ty:.1f}" width="{20*s:.1f}" height="{42*s:.1f}" rx="4" fill="{_e(chapter_cols[i])}" fill-opacity="{0.88 if i < 3 else 0.65:.2f}"/>')
     elif decor == "lexicon":
         m = 24 * s
         parts.append(f'<rect x="{m:.1f}" y="{m:.1f}" width="{w - 2*m:.1f}" height="{h - 2*m:.1f}" rx="8" fill="none" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
@@ -1048,12 +1048,15 @@ def render_cover_abstract_art(
         for i in range(3):
             px, py, pw, ph = bx + i * bw * 0.08, by + i * bh * 0.09, bw * 0.78, bh * 0.78
             is_f = i == 2
-            shapes.append(rc(px, py, pw, ph, pal["surfaceBg"] if is_f else pal.get("canvasBgAlt", pal["surfaceBg"]), pal["accent"] if is_f else pal["surfaceBorder"], 2.5 if is_f else 1.5, 16, 0.96 if is_f else 0.7))
+            sheet_stroke = pal["accent"] if is_f else (gold if i == 1 else pal["secondary"])
+            shapes.append(rc(px, py, pw, ph, pal["surfaceBg"] if is_f else pal.get("canvasBgAlt", pal["surfaceBg"]), sheet_stroke, 2.6 if is_f else 2.0, 16, 0.97 if is_f else 0.78))
             if is_f:
-                shapes.append(rc(px + pw - 22 * s, py + 24 * s, 32 * s, 44 * s, pal["accent"], "none", 0, 8, 0.95))
-                shapes.append(rc(px + 24 * s, py + 28 * s, pw * 0.48, 12 * s, pal["accent"], "none", 0, 6, 0.85))
+                shapes.append(rc(px + pw - 22 * s, py + 22 * s, 32 * s, 42 * s, pal["accent"], "none", 0, 8, 0.96))
+                shapes.append(rc(px + pw - 22 * s, py + 72 * s, 32 * s, 34 * s, gold, "none", 0, 8, 0.94))
+                shapes.append(rc(px + 24 * s, py + 28 * s, pw * 0.44, 12 * s, pal["accent"], "none", 0, 6, 0.9))
+                shapes.append(rc(px + 24 * s + pw * 0.48, py + 28 * s, pw * 0.2, 12 * s, gold, "none", 0, 6, 0.88))
                 shapes.append(rc(px + 24 * s, py + 56 * s, pw * 0.68, 9 * s, pal["hairline"], "none", 0, 4, 0.9))
-                shapes.append(rc(px + 24 * s, py + 76 * s, pw * 0.56, 9 * s, pal["hairline"], "none", 0, 4, 0.75))
+                shapes.append(rc(px + 24 * s, py + 76 * s, pw * 0.56, 9 * s, pal["secondary"], "none", 0, 4, 0.72))
     elif slug == "what-is-this":
         k, m = bw * 0.12, bh * 0.16
         pa = f'fill="none" stroke="{_e(pal["accent"])}" stroke-width="{6*s:.1f}" stroke-linecap="round" stroke-linejoin="round"'

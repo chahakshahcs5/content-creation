@@ -1047,9 +1047,10 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       lx += lsz + 10 * s;
     }
     parts.push(`<text x="${lx.toFixed(1)}" y="${(chrome.topY + 18 * s).toFixed(1)}" font-size="${Math.max(16, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" fill-opacity="0.86" font-family="Segoe UI, sans-serif">${esc(branding.brandHandle || branding.brandName)}</text>`);
-    const pillW = Math.min(310 * s, Math.max(156 * s, badgeTag.length * 11.4 * s + 34 * s));
-    parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="${isCentered ? 5 : 14}" fill="${esc(pal.surfaceBg)}" fill-opacity="0.85" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.2"/>`);
-    parts.push(`<text x="${(w - padX - pillW / 2).toFixed(1)}" y="${(chrome.topY + 15 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
+    const pillW = Math.min(324 * s, Math.max(166 * s, badgeTag.length * 11.4 * s + 44 * s));
+    parts.push(`<rect x="${(w - padX - pillW).toFixed(1)}" y="${(chrome.topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="${isCentered ? 5 : 14}" fill="${esc(pal.surfaceBg)}" fill-opacity="0.88" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.2"/>`);
+    parts.push(`<circle cx="${(w - padX - pillW + 15 * s).toFixed(1)}" cy="${(chrome.topY + 10 * s).toFixed(1)}" r="${(4.5 * s).toFixed(1)}" fill="${esc(pal.gold || pal.secondary)}"/>`);
+    parts.push(`<text x="${(w - padX - pillW / 2 + 6 * s).toFixed(1)}" y="${(chrome.topY + 15 * s).toFixed(1)}" font-size="${Math.max(12, 14.5 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="middle" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(badgeTag)}</text>`);
   }
 
   const contentStartY = chrome.topY + (branding.brandingEnabled ? 54 * s : 22 * s);
@@ -1707,6 +1708,8 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       }));
       const sigY = chrome.botY - 18 * s;
       parts.push(`<line x1="${padX.toFixed(1)}" y1="${(sigY - 28 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(sigY - 28 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
+      parts.push(`<rect x="${padX.toFixed(1)}" y="${(sigY - 30 * s).toFixed(1)}" width="${(48 * s).toFixed(1)}" height="${(4 * s).toFixed(1)}" rx="2" fill="${esc(pal.secondary)}"/>`);
+      parts.push(`<rect x="${(padX + 54 * s).toFixed(1)}" y="${(sigY - 30 * s).toFixed(1)}" width="${(28 * s).toFixed(1)}" height="${(4 * s).toFixed(1)}" rx="2" fill="${esc(pal.gold || pal.accent)}"/>`);
       parts.push(`<text x="${padX.toFixed(1)}" y="${sigY.toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
       parts.push(`<text x="${(w - padX).toFixed(1)}" y="${sigY.toFixed(1)}" font-size="${Math.max(14, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} Presentation</text>`);
     }
@@ -1816,16 +1819,20 @@ export function renderInnerSlideSvg(
     }
   } else if (slide.layout === 'hero_stat' && slide.heroValue) {
     const boxH = remH * 0.44;
+    const goldCol = pal.gold || pal.secondary;
     parts.push(renderStyledCard({ x: padX, y: curY, w: usableW, h: boxH, rx: 20, strokeColor: pal.accent, strokeWidth: 2.5, accentBarColor: pal.accent, pal, tokens, s }));
-    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.48).toFixed(1)}" font-size="${Math.max(48, 82 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(slide.heroValue)}</text>`);
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.45).toFixed(1)}" font-size="${Math.max(48, 82 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(slide.heroValue)}</text>`);
+    parts.push(`<rect x="${(w / 2 - 42 * s).toFixed(1)}" y="${(curY + boxH * 0.54).toFixed(1)}" width="${(84 * s).toFixed(1)}" height="${(4.5 * s).toFixed(1)}" rx="2.5" fill="${esc(goldCol)}"/>`);
     const hl = wrapLines(slide.heroLabel || '', 38, 2);
     parts.push(tspans(hl, w / 2, curY + boxH * 0.72, 30 * s, Math.max(19, 25 * s), pal.body, 600, 'middle'));
     const items = (slide.items || []).slice(0, 3);
     if (items.length) {
       const iy = curY + boxH + 26 * s;
       const cw = usableW / items.length;
+      const barCols = [pal.accent, pal.secondary, goldCol];
       items.forEach((it, idx) => {
         const ix = padX + idx * cw;
+        parts.push(`<rect x="${(ix + 10 * s).toFixed(1)}" y="${(iy - 2 * s).toFixed(1)}" width="${(42 * s).toFixed(1)}" height="${(4.5 * s).toFixed(1)}" rx="2.5" fill="${esc(barCols[idx % barCols.length])}"/>`);
         parts.push(`<text x="${(ix + 10 * s).toFixed(1)}" y="${(iy + 26 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(it.title)}</text>`);
         const bl = wrapLines(it.body, (cw - 20 * s) / (21 * s * 0.54), 3);
         parts.push(tspans(bl, ix + 10 * s, iy + 58 * s, 26 * s, Math.max(16, 21 * s), pal.body, 500));

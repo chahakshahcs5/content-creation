@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   Sun,
   Moon,
+  Eye,
 } from 'lucide-react';
 import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
@@ -24,8 +25,10 @@ import {
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
+import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
 import {
   PaletteSwatchEditor,
+  buildColorQueryString,
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
 import type { BrandThemeRecord, KeywordSlug } from '@/types/studio';
@@ -38,6 +41,7 @@ export default function ThemesExplorePage() {
   const [previewMode, setPreviewMode] = useState<'slide' | 'infographic' | 'cover'>('slide');
   const [showBranding, setShowBranding] = useState(true);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [previewTheme, setPreviewTheme] = useState<BrandThemeRecord | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [themeColorOverrides, setThemeColorOverrides] = useState<
     Record<string, PaletteColorOverrides>
@@ -106,8 +110,11 @@ export default function ThemesExplorePage() {
     }
   };
 
-  const handleSaveCustomThemeColors = async (theme: BrandThemeRecord) => {
-    const ov = themeColorOverrides[theme.brand_key];
+  const handleSaveCustomThemeColors = async (
+    theme: BrandThemeRecord,
+    explicitOverrides?: PaletteColorOverrides
+  ) => {
+    const ov = explicitOverrides || themeColorOverrides[theme.brand_key];
     if (!theme.id || !theme.is_custom || !ov) return;
     try {
       setSavingColorsKey(theme.brand_key);
@@ -264,14 +271,10 @@ export default function ThemesExplorePage() {
               inkOverride: ov.ink || null,
               backgroundEnabled: true,
             });
-            const colorParams = new URLSearchParams();
-            if (ov.canvasBg) colorParams.set('bgColor', ov.canvasBg);
-            if (ov.accent) colorParams.set('accent', ov.accent);
-            if (ov.secondary) colorParams.set('secondary', ov.secondary);
-            if (ov.gold) colorParams.set('gold', ov.gold);
-            if (ov.ink) colorParams.set('fontColor', ov.ink);
-            const colorQs = colorParams.toString();
-            const studioThemeHref = `/studio?theme=${th.brand_key}${colorQs ? `&${colorQs}` : ''}`;
+            const colorQs = buildColorQueryString(ov);
+            const studioThemeHref = `/studio?theme=${th.brand_key}${
+              keywordFilter !== 'all' ? `&keyword=${keywordFilter}` : ''
+            }${colorQs ? `&${colorQs}` : ''}`;
             const branding = {
               brandingEnabled: showBranding,
               backgroundEnabled: true,
@@ -350,10 +353,25 @@ export default function ThemesExplorePage() {
                     )}
                   </div>
                 </div>
-                <div className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setPreviewTheme(th)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setPreviewTheme(th);
+                    }
+                  }}
+                  title="Click for full live theme preview across cover, slides & infographic"
+                  className="group relative px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center cursor-pointer"
+                >
                   <div className="w-full max-w-[260px]">
                     <SvgCanvas svg={svg} aspect={previewAspect} />
                   </div>
+                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-4 right-5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white shadow">
+                    <Eye className="w-3 h-3" /> Live Preview
+                  </span>
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
@@ -373,7 +391,7 @@ export default function ThemesExplorePage() {
                       />
                     </div>
                     <p className="text-[11px] font-medium text-slate-400 dark:text-zinc-500">
-                      Click any swatch (incl. <strong className="text-slate-600 dark:text-zinc-300">A</strong> Font) to preview custom theme colors across PPT slides, infographics &amp; covers.
+                      Click any swatch to recolor live, or click card for full deck preview &amp; reset.
                     </p>
                     <p className="text-xs text-slate-600 dark:text-zinc-400">{th.description}</p>
                     {th.recommended_keywords?.length > 0 && (
@@ -425,13 +443,24 @@ export default function ThemesExplorePage() {
                       )}
                     </div>
 
-                    <Link
-                      href={studioThemeHref}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Use This Theme</span>
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewTheme(th)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Preview</span>
+                      </button>
+
+                      <Link
+                        href={studioThemeHref}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>{hasEdits ? 'Use With Colors' : 'Use This Theme'}</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -444,6 +473,28 @@ export default function ThemesExplorePage() {
         open={uploadOpen}
         onClose={() => setUploadOpen(false)}
         onCreated={() => loadThemes()}
+      />
+
+      <ThemePreviewModal
+        theme={previewTheme}
+        initialAspect={previewAspect}
+        initialColorOverrides={
+          previewTheme ? themeColorOverrides[previewTheme.brand_key] || {} : undefined
+        }
+        onColorsChange={(brandKey, next) =>
+          setThemeColorOverrides((prev) => ({
+            ...prev,
+            [brandKey]: next,
+          }))
+        }
+        onSaveCustomColors={async (brandKey, next) => {
+          const target = themes.find((t) => t.brand_key === brandKey);
+          if (!target) return;
+          setThemeColorOverrides((prev) => ({ ...prev, [brandKey]: next }));
+          await handleSaveCustomThemeColors(target, next);
+        }}
+        savingCustomColors={Boolean(savingColorsKey)}
+        onClose={() => setPreviewTheme(null)}
       />
     </>
   );

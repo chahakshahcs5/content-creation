@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
   Loader2,
   ArrowRight,
+  Eye,
 } from 'lucide-react';
 import {
   BUILTIN_COVERS,
@@ -33,8 +34,10 @@ import {
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
+import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
 import {
   PaletteSwatchEditor,
+  buildColorQueryString,
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
 import type {
@@ -67,6 +70,7 @@ export default function CoversExplorePage() {
     Record<string, PaletteColorOverrides>
   >({});
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [previewCover, setPreviewCover] = useState<CoverTemplateRecord | null>(null);
   const [exportingKey, setExportingKey] = useState<string | null>(null);
   const [page, setPage] = useState(1);
 
@@ -153,6 +157,7 @@ export default function CoversExplorePage() {
         polarity: cardTheme.polarity,
       },
       bgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
+      coverBgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
       customCoverUri: cov.is_custom && cov.image_url ? cov.image_url : null,
       customCoverOverlay: true,
       slideNum: 1,
@@ -404,13 +409,8 @@ export default function CoversExplorePage() {
               cov.keyword_slug,
               cov.style_key === 'custom' ? 'hero' : cov.style_key
             );
-            const colorParams = new URLSearchParams();
-            if (mergedColors.canvasBg) colorParams.set('bgColor', mergedColors.canvasBg);
-            if (mergedColors.accent) colorParams.set('accent', mergedColors.accent);
-            if (mergedColors.secondary) colorParams.set('secondary', mergedColors.secondary);
-            if (mergedColors.gold) colorParams.set('gold', mergedColors.gold);
-            if (mergedColors.ink) colorParams.set('fontColor', mergedColors.ink);
-            const colorQs = colorParams.toString();
+            const colorQs = buildColorQueryString(mergedColors);
+            const hasCustomColors = Object.values(mergedColors).some(Boolean);
             const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${cardTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}${colorQs ? `&${colorQs}` : ''}`;
 
             return (
@@ -440,10 +440,25 @@ export default function CoversExplorePage() {
                     </span>
                   )}
                 </div>
-                <div className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setPreviewCover(cov)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setPreviewCover(cov);
+                    }
+                  }}
+                  title="Click for full live preview, custom colors & reset"
+                  className="group relative px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center cursor-pointer"
+                >
                   <div className={aspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
                     <SvgCanvas svg={svg} aspect={aspect} />
                   </div>
+                  <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-4 right-5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white shadow">
+                    <Eye className="w-3 h-3" /> Live Preview
+                  </span>
                 </div>
 
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
@@ -508,14 +523,25 @@ export default function CoversExplorePage() {
                       )}
                     </div>
 
-                    <Link
-                      href={studioUrl}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Use Cover</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewCover(cov)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Preview</span>
+                      </button>
+
+                      <Link
+                        href={studioUrl}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>{hasCustomColors ? 'Use With Colors' : 'Use Cover'}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -529,6 +555,28 @@ export default function CoversExplorePage() {
         defaultKeyword={keywordFilter === 'all' ? 'explainer' : keywordFilter}
         onClose={() => setUploadOpen(false)}
         onCreated={() => loadData()}
+      />
+
+      <CoverPreviewModal
+        cover={previewCover}
+        themes={themes}
+        initialThemeKey={themeKey}
+        initialAspect={aspect}
+        initialColorOverrides={
+          previewCover
+            ? { ...globalColors, ...(cardColorOverrides[previewCover.slug] || {}) }
+            : undefined
+        }
+        initialTopic={liveTopic}
+        initialKicker={liveKicker}
+        initialSubtitle={liveSubtitle}
+        onColorsChange={(slug, next) =>
+          setCardColorOverrides((prev) => ({
+            ...prev,
+            [slug]: next,
+          }))
+        }
+        onClose={() => setPreviewCover(null)}
       />
     </>
   );

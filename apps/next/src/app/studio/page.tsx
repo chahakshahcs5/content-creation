@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -180,6 +180,83 @@ function StudioWorkspace() {
   const [savingDb, setSavingDb] = useState<boolean>(false);
   const [publishing, setPublishing] = useState<boolean>(false);
   const [banner, setBanner] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
+  const syncedQueryRef = useRef<string>('');
+
+  // Keep workspace synchronized when navigated via static shell or client Link query params
+  useEffect(() => {
+    const qs = searchParams.toString();
+    if (!qs || syncedQueryRef.current === qs) return;
+    syncedQueryRef.current = qs;
+
+    const pId = searchParams.get('projectId') || '';
+    if (pId) return;
+
+    const qKind = searchParams.get('kind') as ProjectKind | null;
+    const qKeyword = searchParams.get('keyword') as KeywordSlug | null;
+    const qVariant = searchParams.get('variant');
+    const qTheme = searchParams.get('theme');
+    const qAspect = searchParams.get('aspect');
+    const qCoverStyle = searchParams.get('coverStyle') as CoverStyleKey | null;
+    const qCustomCover = searchParams.get('customCover');
+    const qTopic = searchParams.get('topic');
+    const qBgColor = searchParams.get('bgColor') || '';
+    const qAccent = searchParams.get('accent') || '';
+    const qSecondary = searchParams.get('secondary') || '';
+    const qGold = searchParams.get('gold') || '';
+    const qFontColor = searchParams.get('fontColor') || '';
+
+    const resolvedKind: ProjectKind =
+      qKind && ['ppt', 'infographic', 'cover'].includes(qKind) ? qKind : kind;
+    const resolvedKeyword: KeywordSlug =
+      qKeyword && KEYWORDS.some((k) => k.slug === qKeyword) ? qKeyword : keywordSlug;
+    const resolvedVariant =
+      qVariant ||
+      (resolvedKind === 'infographic'
+        ? variantKey.includes('broadsheet') || variantKey.includes('bento') || variantKey.includes('split')
+          ? variantKey
+          : 'broadsheet'
+        : variantKey);
+
+    if (qKind && ['ppt', 'infographic', 'cover'].includes(qKind)) setKind(qKind);
+    if (qKeyword && KEYWORDS.some((k) => k.slug === qKeyword)) setKeywordSlug(qKeyword);
+    if (qVariant) setVariantKey(qVariant);
+    if (qTheme) setThemeKey(qTheme);
+    if (qAspect) setAspect(resolveAspectSpec(qAspect));
+    if (
+      qCoverStyle &&
+      ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(qCoverStyle)
+    ) {
+      setCoverStyle(qCoverStyle);
+    }
+    if (qCustomCover) {
+      setCustomCoverUrl(qCustomCover);
+      setCoverMode('custom');
+    } else if (qCoverStyle) {
+      setCoverMode('dynamic');
+    }
+    if (qTopic !== null) setTopicInput(qTopic);
+
+    setDeckColors({
+      ...(qBgColor ? { canvasBg: qBgColor } : {}),
+      ...(qAccent ? { accent: qAccent } : {}),
+      ...(qSecondary ? { secondary: qSecondary } : {}),
+      ...(qGold ? { gold: qGold } : {}),
+      ...(qFontColor ? { ink: qFontColor } : {}),
+    });
+
+    if (qKeyword || qTopic || qVariant) {
+      const nextPayload = buildTopicPayload({
+        keywordSlug: resolvedKeyword,
+        topic: qTopic || undefined,
+        slideCount,
+        includeCover: coverMode !== 'none',
+        variantKey: resolvedVariant,
+      });
+      setPayload(nextPayload);
+      setActiveSlideIdx(0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const loadWorkspaceData = useCallback(async () => {
     const [thmRes, projRes] = await Promise.allSettled([
@@ -880,6 +957,11 @@ function StudioWorkspace() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                     4. Theme &amp; Font Colors ({activeTheme.name})
+                    {Object.values(deckColors).some(Boolean) && (
+                      <span className="ml-1.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-pink-500/20 dark:text-pink-300 text-[10px]">
+                        Custom Active
+                      </span>
+                    )}
                   </span>
                   <button
                     type="button"
@@ -890,7 +972,7 @@ function StudioWorkspace() {
                   </button>
                 </div>
                 <PaletteSwatchEditor
-                  basePalette={tokens.palette}
+                  basePalette={activeTheme.palette}
                   overrides={deckColors}
                   onChange={setDeckColors}
                   mode="compact"

@@ -183,9 +183,10 @@ export function renderCoverDecor(
 
   switch (vibe.decor) {
     case 'chapters': {
+      const chapterCols = [pal.accent, pal.secondary, pal.gold || pal.accent, pal.surfaceBorder];
       for (let i = 0; i < 4; i++) {
         const ty = h * (0.24 + i * 0.12);
-        parts.push(`<rect x="${(w - 18 * s).toFixed(1)}" y="${ty.toFixed(1)}" width="${(18 * s).toFixed(1)}" height="${(42 * s).toFixed(1)}" rx="4" fill="${esc(i === 0 ? pal.accent : pal.surfaceBorder)}" fill-opacity="0.7"/>`);
+        parts.push(`<rect x="${(w - 20 * s).toFixed(1)}" y="${ty.toFixed(1)}" width="${(20 * s).toFixed(1)}" height="${(42 * s).toFixed(1)}" rx="4" fill="${esc(chapterCols[i])}" fill-opacity="${i < 3 ? '0.88' : '0.65'}"/>`);
       }
       break;
     }
@@ -1734,19 +1735,22 @@ export function renderCoverAbstractArt(opts: {
 
   switch (slug) {
     case 'explainer': {
-      // Cascading open chapter sheets + crisp bookmark tabs
+      // Cascading open chapter sheets + crisp multi-tone bookmark tabs
       [0, 1, 2].forEach((i) => {
         const px = bx + i * bw * 0.08;
         const py = by + i * bh * 0.09;
         const pw = bw * 0.78;
         const ph = bh * 0.78;
         const isFront = i === 2;
-        shapes.push(rc(px, py, pw, ph, isFront ? pal.surfaceBg : pal.canvasBgAlt || pal.surfaceBg, isFront ? pal.accent : pal.surfaceBorder, isFront ? 2.5 : 1.5, 16, isFront ? 0.96 : 0.7));
+        const sheetStroke = isFront ? pal.accent : (i === 1 ? gold : pal.secondary);
+        shapes.push(rc(px, py, pw, ph, isFront ? pal.surfaceBg : pal.canvasBgAlt || pal.surfaceBg, sheetStroke, isFront ? 2.6 : 2.0, 16, isFront ? 0.97 : 0.78));
         if (isFront) {
-          shapes.push(rc(px + pw - 22 * s, py + 24 * s, 32 * s, 44 * s, pal.accent, 'none', 0, 8, 0.95));
-          shapes.push(rc(px + 24 * s, py + 28 * s, pw * 0.48, 12 * s, pal.accent, 'none', 0, 6, 0.85));
+          shapes.push(rc(px + pw - 22 * s, py + 22 * s, 32 * s, 42 * s, pal.accent, 'none', 0, 8, 0.96));
+          shapes.push(rc(px + pw - 22 * s, py + 72 * s, 32 * s, 34 * s, gold, 'none', 0, 8, 0.94));
+          shapes.push(rc(px + 24 * s, py + 28 * s, pw * 0.44, 12 * s, pal.accent, 'none', 0, 6, 0.9));
+          shapes.push(rc(px + 24 * s + pw * 0.48, py + 28 * s, pw * 0.2, 12 * s, gold, 'none', 0, 6, 0.88));
           shapes.push(rc(px + 24 * s, py + 56 * s, pw * 0.68, 9 * s, pal.hairline, 'none', 0, 4, 0.9));
-          shapes.push(rc(px + 24 * s, py + 76 * s, pw * 0.56, 9 * s, pal.hairline, 'none', 0, 4, 0.75));
+          shapes.push(rc(px + 24 * s, py + 76 * s, pw * 0.56, 9 * s, pal.secondary, 'none', 0, 4, 0.72));
         }
       });
       break;

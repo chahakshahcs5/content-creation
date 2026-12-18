@@ -32,11 +32,11 @@ const COLOR_SLOTS: Array<{
   hint: string;
   isFont?: boolean;
 }> = [
-  { key: 'canvasBg', shortLabel: 'BG', label: 'Background', hint: 'Canvas background color' },
-  { key: 'accent', shortLabel: 'Primary', label: 'Primary', hint: 'Primary accent / slab color' },
-  { key: 'secondary', shortLabel: 'Second', label: 'Secondary', hint: 'Secondary contrast accent' },
-  { key: 'gold', shortLabel: 'Highlight', label: 'Highlight', hint: 'Warm badge & rule highlight' },
-  { key: 'ink', shortLabel: 'Font', label: 'Font Color', hint: 'Headline & body typography color', isFont: true },
+  { key: 'canvasBg', shortLabel: 'BG', label: 'Background', hint: 'Canvas & card surface tint' },
+  { key: 'accent', shortLabel: 'Primary', label: 'Primary', hint: 'Primary shapes, badges & bars' },
+  { key: 'secondary', shortLabel: 'Second', label: 'Secondary', hint: 'Secondary split & stripe contrast' },
+  { key: 'gold', shortLabel: 'Highlight', label: 'Highlight', hint: 'Bookmarks, dividers & warm accents' },
+  { key: 'ink', shortLabel: 'Font', label: 'Font Color', hint: 'All headline & body typography', isFont: true },
 ];
 
 export function normalizeHexInput(val: string | undefined | null, fallback = '#0F172A'): string {
@@ -88,6 +88,7 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
   const hasAnyOverride = COLOR_SLOTS.some((s) => Boolean(overrides[s.key]));
 
   const updateKey = (key: EditableColorRole, val: string) => {
+    if (overrides[key]?.toLowerCase() === val.toLowerCase()) return;
     onChange({ ...overrides, [key]: val });
   };
 
@@ -97,7 +98,7 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
 
   if (mode === 'compact') {
     return (
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-start gap-2">
         {COLOR_SLOTS.map((slot) => {
           const val = resolveSlotHex(basePalette, overrides, slot.key);
           const isChanged = Boolean(overrides[slot.key]);
@@ -105,29 +106,43 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
           return (
             <label
               key={slot.key}
-              title={`${slot.label}: ${val} (Click to change)`}
-              className={`relative inline-flex items-center justify-center w-6 h-6 rounded-full cursor-pointer transition-transform hover:scale-110 border ${
-                isChanged
-                  ? 'ring-2 ring-rose-500 ring-offset-1 dark:ring-offset-zinc-900 border-white/80'
-                  : 'border-black/20 dark:border-white/25'
-              }`}
-              style={{ backgroundColor: val }}
+              title={`${slot.label}: ${val} — ${slot.hint} (Click to change)`}
+              className="group relative flex flex-col items-center gap-0.5 cursor-pointer select-none"
             >
-              {slot.isFont && (
-                <span
-                  className="text-[9px] font-black leading-none select-none pointer-events-none"
-                  style={{ color: fg }}
-                >
-                  A
-                </span>
-              )}
-              <input
-                type="color"
-                value={val}
-                aria-label={`Change ${slot.label}`}
-                onChange={(e) => updateKey(slot.key, e.target.value)}
-                className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
-              />
+              <span
+                className={`relative inline-flex items-center justify-center w-6 h-6 rounded-full transition-transform group-hover:scale-110 border ${
+                  isChanged
+                    ? 'ring-2 ring-rose-500 ring-offset-1 dark:ring-offset-zinc-900 border-white/80'
+                    : 'border-black/20 dark:border-white/25'
+                }`}
+                style={{ backgroundColor: val }}
+              >
+                {slot.isFont && (
+                  <span
+                    className="text-[9px] font-black leading-none select-none pointer-events-none"
+                    style={{ color: fg }}
+                  >
+                    A
+                  </span>
+                )}
+                <input
+                  type="color"
+                  value={val}
+                  aria-label={`Change ${slot.label}`}
+                  onInput={(e) => updateKey(slot.key, e.currentTarget.value)}
+                  onChange={(e) => updateKey(slot.key, e.currentTarget.value)}
+                  className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+                />
+              </span>
+              <span
+                className={`text-[9px] font-bold uppercase tracking-tight leading-none ${
+                  isChanged
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-slate-500 dark:text-zinc-400'
+                }`}
+              >
+                {slot.shortLabel}
+              </span>
             </label>
           );
         })}
@@ -135,8 +150,8 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
           <button
             type="button"
             onClick={resetAll}
-            title="Reset custom colors"
-            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-stone-200"
+            title="Reset custom colors to theme defaults"
+            className="mt-0.5 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100"
           >
             <RotateCcw className="w-2.5 h-2.5" />
             <span>Reset</span>
@@ -147,16 +162,21 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
   }
 
   return (
-    <div className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-          {title || 'Theme, Cover & Font Colors'}
-        </span>
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+            {title || 'Customize Palette & Font Colors'}
+          </span>
+          <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+            <strong className="font-semibold">BG</strong> = canvas · <strong className="font-semibold">Primary</strong> = main accents · <strong className="font-semibold">Second</strong> = contrast bars · <strong className="font-semibold">Highlight</strong> = tabs & rules · <strong className="font-semibold">Font</strong> = all text.
+          </p>
+        </div>
         {hasAnyOverride && (
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-200"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 shrink-0"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Reset All</span>
@@ -180,7 +200,7 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
               }`}
             >
               <span
-                className="w-6 h-6 rounded-lg border border-black/15 shrink-0 flex items-center justify-center text-[10px] font-black"
+                className="w-7 h-7 rounded-lg border border-black/15 shrink-0 flex items-center justify-center text-[11px] font-black"
                 style={{ backgroundColor: val, color: fg }}
               >
                 {slot.isFont ? 'Aa' : ''}
@@ -197,7 +217,8 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
                 type="color"
                 value={val}
                 aria-label={slot.label}
-                onChange={(e) => updateKey(slot.key, e.target.value)}
+                onInput={(e) => updateKey(slot.key, e.currentTarget.value)}
+                onChange={(e) => updateKey(slot.key, e.currentTarget.value)}
                 className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
               />
             </label>
