@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+instagram_session.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vercel/
+.pytest_cache/
+output/
+tmp/
