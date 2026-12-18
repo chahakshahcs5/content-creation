@@ -36,6 +36,7 @@ import {
   type PaletteColorOverrides,
 } from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { resolveTemplateCoverStyle } from '@/lib/studio/template-cover';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -176,12 +177,7 @@ export default function TemplatesPage() {
       };
     }
 
-    const coverStyle =
-      tpl.variant_key === 'data-visual-grid'
-        ? 'spotlight'
-        : tpl.variant_key === 'executive-brief'
-        ? 'split'
-        : 'hero';
+    const coverStyle = resolveTemplateCoverStyle(tpl);
     return {
       svg: renderCoverSvg({
         payload,

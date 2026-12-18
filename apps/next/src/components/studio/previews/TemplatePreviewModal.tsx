@@ -24,6 +24,7 @@ import {
 } from '../palette/PaletteSwatchEditor';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { resolveTemplateCoverStyle } from '@/lib/studio/template-cover';
 import { buildTopicPayload, BUILTIN_THEMES } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg';
@@ -72,7 +73,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
       if (initialAspect) setAspect(initialAspect);
       setSlideCount(Math.max(10, Math.min(20, template.default_slide_count || 10)));
       setCoverMode('dynamic');
-      setCoverStyle('hero');
+      setCoverStyle(resolveTemplateCoverStyle(template));
       setBrandingEnabled(true);
       setTopicText('');
       setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});

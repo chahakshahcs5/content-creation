@@ -43,6 +43,7 @@ import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModa
 import { ModernSelect } from '@/components/ModernSelect';
 import { PaletteSwatchEditor } from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { resolveTemplateCoverStyle } from '@/lib/studio/template-cover';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -432,12 +433,7 @@ export default function ShowcaseGalleryPage() {
         bgDataUri: th.slide_bg_url || null,
       });
     }
-    const coverStyle =
-      tpl.variant_key === 'data-visual-grid'
-        ? 'spotlight'
-        : tpl.variant_key === 'executive-brief'
-        ? 'split'
-        : 'hero';
+    const coverStyle = resolveTemplateCoverStyle(tpl);
     return renderCoverSvg({
       payload,
       aspect,
