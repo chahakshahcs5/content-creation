@@ -17,10 +17,9 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
+import { BUILTIN_THEMES, KEYWORDS } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
-import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg, renderInfographicSvg, renderInnerSlideSvg } from '@/lib/studio/svg';
+import { renderThemeSpecimenSvg } from '@/lib/studio/theme-specimen';
 import {
   deleteCustomTheme,
   fetchStudioThemes,
@@ -30,14 +29,13 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ThemeUploadModal } from '@/components/studio/uploads/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
-import { CoverLayoutPicker } from '@/components/studio/pickers/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
-import type { AspectSpec, BrandThemeRecord, CoverStyleKey, KeywordSlug } from '@/types/studio';
+import type { AspectSpec, BrandThemeRecord, KeywordSlug } from '@/types/studio';
 
 const PER_PAGE = 18;
 
@@ -49,14 +47,10 @@ export default function ThemesExplorePage() {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'name' | 'tone'>('featured');
   const [page, setPage] = useState(1);
-  const [previewMode, setPreviewMode] = useState<'slide' | 'infographic' | 'cover'>('slide');
-  const [coverStylePreview, setCoverStylePreview] = useState<CoverStyleKey>('hero');
-  const [liveTopic, setLiveTopic] = useState('');
   const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
   const [showColorBar, setShowColorBar] = useState(false);
   const [showControls, setShowControls] = useState(false);
   const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
-  const [showBranding, setShowBranding] = useState(true);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [previewTheme, setPreviewTheme] = useState<BrandThemeRecord | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -163,16 +157,6 @@ export default function ThemesExplorePage() {
     });
   }
 
-  const samplePayload = useMemo(
-    () =>
-      buildTopicPayload({
-        keywordSlug: keywordFilter === 'all' ? 'explainer' : keywordFilter,
-        topic: liveTopic.trim() || undefined,
-        slideCount: 10,
-      }),
-    [keywordFilter, liveTopic]
-  );
-
   const handleSetDefault = async (theme: BrandThemeRecord) => {
     if (!theme.id) return;
     try {
@@ -232,13 +216,15 @@ export default function ThemesExplorePage() {
             <div className="max-w-2xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/20">
                 <Palette className="w-3.5 h-3.5" />
-                <span>Explore Themes &amp; Backgrounds ({themes.length} Available)</span>
+                <span>Theme Library · {themes.length} Background Systems</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Explore PPT &amp; Infographic Themes &amp; Backgrounds
+                Theme Library &amp; Background Systems
               </h1>
               <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Preview curated editorial backgrounds and color systems layered beneath our PPT slides, infographics, and covers — or upload your own brand background image, logo, and custom palette.
+                Each theme is a full background system &mdash; pattern composition, chrome, card
+                treatment, typography, and palette &mdash; shown here as a specimen with its
+                configuration. Colors and fonts stay separately overridable on top of any theme.
               </p>
             </div>
 
@@ -255,15 +241,7 @@ export default function ThemesExplorePage() {
 
         {/* Filter & Live Layer Controls (Matches Gallery Preview Toolbar) */}
         <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-            <input
-              type="text"
-              value={liveTopic}
-              onChange={(e) => setLiveTopic(e.target.value)}
-              placeholder={`Optional: Type a custom topic headline to preview live across all ${themes.length} themes...`}
-              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
-            />
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowColorBar((c) => !c)}
@@ -285,7 +263,6 @@ export default function ThemesExplorePage() {
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Ratio &amp; Presets</span>
               </button>
-            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2">
@@ -374,41 +351,6 @@ export default function ThemesExplorePage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
-                {([
-                  { v: 'slide', l: 'PPT Slide', icon: Layers },
-                  { v: 'infographic', l: 'Infographic', icon: ImageIcon },
-                  { v: 'cover', l: 'Cover', icon: Sparkles },
-                ] as const).map(({ v, l, icon: Icon }) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setPreviewMode(v)}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${
-                      previewMode === v
-                        ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-600 dark:text-zinc-400'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{l}</span>
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowBranding((b) => !b)}
-                className={`px-3 py-2 rounded-xl text-xs font-bold border ${
-                  showBranding
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                    : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-white/10 text-slate-600 dark:text-zinc-400'
-                }`}
-              >
-                Brand Chrome: {showBranding ? 'ON' : 'OFF (Optional)'}
-              </button>
-            </div>
           </div>
 
           {showColorBar && (
@@ -431,16 +373,6 @@ export default function ThemesExplorePage() {
                 </label>
                 <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
               </div>
-              <CoverLayoutPicker
-                value={coverStylePreview}
-                keywordSlug={keywordFilter === 'all' ? 'explainer' : keywordFilter}
-                compact
-                label="Cover Layout & Edition (When Previewing Covers)"
-                onChange={(st) => {
-                  setCoverStylePreview(st);
-                  setPreviewMode('cover');
-                }}
-              />
             </div>
           )}
         </section>
@@ -508,63 +440,18 @@ export default function ThemesExplorePage() {
           {pageItems.map((th) => {
             const ov = { ...globalColors, ...(themeColorOverrides[th.brand_key] || {}) };
             const hasEdits = Object.values(ov).some(Boolean);
-            const tokens = resolveThemeTokens({
+            const svg = renderThemeSpecimenSvg({
               theme: th,
-              hasCustomBgImage: Boolean(th.slide_bg_url),
-              bgColorOverride: ov.canvasBg || null,
-              accentOverride: ov.accent || null,
-              secondaryOverride: ov.secondary || null,
-              goldOverride: ov.gold || null,
-              inkOverride: ov.ink || null,
-              backgroundEnabled: true,
+              aspect: previewAspect,
+              overrides: ov,
             });
             const studioThemeHref = buildStudioUrl({
-              kind: previewMode === 'infographic' ? 'infographic' : 'ppt',
+              kind: 'ppt',
               theme: th.brand_key,
               keyword: keywordFilter === 'all' ? undefined : keywordFilter,
-              coverStyle: previewMode === 'cover' ? coverStylePreview : undefined,
-              topic: liveTopic.trim() || undefined,
-              brandingEnabled: showBranding,
               aspect: previewAspect,
               colors: ov,
             });
-            const branding = {
-              brandingEnabled: showBranding,
-              backgroundEnabled: true,
-              brandHandle: th.handle || '@content.studio',
-              brandName: th.brand_name || 'Content Studio',
-              brandLogoUrl: th.logo_url || null,
-              polarity: th.polarity,
-            };
-            const svg =
-              previewMode === 'infographic'
-                ? renderInfographicSvg({
-                    payload: samplePayload,
-                    aspect: previewAspect,
-                    tokens,
-                    variantKey: 'broadsheet',
-                    branding,
-                    bgDataUri: th.slide_bg_url || null,
-                  })
-                : previewMode === 'cover'
-                ? renderCoverSvg({
-                    payload: samplePayload,
-                    aspect: previewAspect,
-                    tokens,
-                    coverStyle: coverStylePreview,
-                    branding,
-                    bgDataUri: th.cover_bg_url || th.slide_bg_url || null,
-                  })
-                : renderInnerSlideSvg({
-                    payload: samplePayload,
-                    slide: samplePayload.slides[0],
-                    aspect: previewAspect,
-                    tokens,
-                    slideNum: 2,
-                    totalSlides: 10,
-                    branding,
-                    bgDataUri: th.slide_bg_url || null,
-                  });
 
             return (
               <div
@@ -695,7 +582,7 @@ export default function ThemesExplorePage() {
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-200 hover:bg-stone-100 dark:hover:bg-zinc-800"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        <span>Preview &amp; Export</span>
+                        <span>Preview Theme</span>
                       </button>
 
                       <Link
@@ -765,12 +652,6 @@ export default function ThemesExplorePage() {
       <ThemePreviewModal
         theme={previewTheme}
         initialAspect={previewAspect}
-        initialKeyword={keywordFilter === 'all' ? 'explainer' : keywordFilter}
-        initialCoverStyle={coverStylePreview}
-        initialViewMode={previewMode === 'infographic' ? 'infographic' : 'deck'}
-        initialSlideIdx={previewMode === 'cover' ? 0 : 1}
-        initialBranding={showBranding}
-        initialTopic={liveTopic}
         initialColorOverrides={
           previewTheme
             ? { ...globalColors, ...(themeColorOverrides[previewTheme.brand_key] || {}) }
