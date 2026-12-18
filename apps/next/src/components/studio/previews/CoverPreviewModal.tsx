@@ -235,18 +235,6 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
               <SvgCanvas svg={svg} aspect={aspect} />
             </div>
           </div>
-
-          {cover.style_key !== 'custom' && (
-            <div className="mt-3 pt-3 border-t border-stone-200 dark:border-white/10">
-              <CoverLayoutPicker
-                value={styleKey}
-                keywordSlug={cover.keyword_slug}
-                compact
-                label="Compare Cover Layout & Edition"
-                onChange={setStyleKey}
-              />
-            </div>
-          )}
         </div>
 
         {/* Right: Color Picker, Text & Export Controls */}
