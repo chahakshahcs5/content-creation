@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "mode_label": "BUDGET BREAKDOWN",
+    "footer_text": "UNION BUDGET 2026–27 • BUDGET BREAKDOWN",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "100 PAISE DECODED • BUDGET 2026–27",
+    "title": "Where Every ₹100 of India’s Union Budget Goes",
+    "subtitle": "Out of ₹53.5 lakh crore in total spending, states’ tax share & debt interest consume 42 paise before a single new scheme is funded.",
+    "hero_badge": "₹53.5L CR TOTAL • 4.3% DEFICIT"
+  },
+  "headline_totals": {
+    "eyebrow": "THE TOP-LINE NUMBERS",
+    "title": "FY 2026–27 Central Math at a Glance",
+    "items": [
+      {
+        "val": "₹53.5L Cr",
+        "lbl": "Total Central Government Expenditure Estimate",
+        "col": "var(--ink)"
+      },
+      {
+        "val": "₹36.5L Cr",
+        "lbl": "Non-Debt Receipts (incl. ₹28.7L Cr net tax revenue)",
+        "col": "var(--green)"
+      },
+      {
+        "val": "₹12.2L Cr",
+        "lbl": "Public Capital Expenditure (up from ₹11.2L Cr in BE 25–26)",
+        "col": "var(--accent)"
+      }
+    ]
+  },
+  "waffle": {
+    "eyebrow": "ONE RUPEE = 100 SQUARES",
+    "title": "Visualizing Where Every Rupee Goes (Major Heads)",
+    "note": "States’ Share (22p) + Debt Interest (20p) alone lock in 42 paise; Major Subsidies take 6p while Misc/Pensions account for the remaining ~2p."
+  },
+  "allocation_bars": {
+    "eyebrow": "EVERY PAISE ACCOUNTED FOR",
+    "title": "Ranked Spending Shares per ₹100",
+    "rows": [
+      {
+        "lbl": "States’ Share of Taxes & Duties",
+        "p": 22,
+        "col": "var(--green)"
+      },
+      {
+        "lbl": "Interest Payments on Debt",
+        "p": 20,
+        "col": "var(--accent)"
+      },
+      {
+        "lbl": "Central Sector Schemes",
+        "p": 17,
+        "col": "var(--ink)"
+      },
+      {
+        "lbl": "Defence (Overall Spend Share)",
+        "p": 11,
+        "col": "var(--ink)"
+      },
+      {
+        "lbl": "Centrally Sponsored Schemes",
+        "p": 8,
+        "col": "var(--green)"
+      },
+      {
+        "lbl": "Finance Comm. / Other Transfers + Other Exp",
+        "p": 14,
+        "col": "var(--muted)"
+      },
+      {
+        "lbl": "Major Subsidies (Food/Fert/Fuel)",
+        "p": 6,
+        "col": "var(--accent)"
+      }
+    ]
+  },
+  "borrowing_slice": {
+    "eyebrow": "WHERE THE RUPEE COMES FROM",
+    "title": "24 Paise Out of Every Rupee Is Still Borrowed",
+    "stat": "24%",
+    "body": "Roughly 24 paise per rupee comes from Borrowings & Other Liabilities—requiring gross market borrowing of ₹17.2 lakh crore (₹11.7L Cr net dated securities) to bridge receipts and expenditure."
+  },
+  "interest_squeeze": {
+    "eyebrow": "WHY PAST DEFICITS MATTER TODAY",
+    "title": "20 Paise Per Rupee Pays Past Interest—Double Defence’s Share",
+    "left": {
+      "val": "20p",
+      "lbl": "Interest Payments on Accumulated Debt",
+      "col": "var(--accent)"
+    },
+    "right": {
+      "val": "11p",
+      "lbl": "Defence Allocation (~₹7.85L Cr Min. Total)",
+      "col": "var(--ink)"
+    }
+  },
+  "capex_bet": {
+    "eyebrow": "QUALITY OF SPENDING",
+    "title": "Why Raising Capex to ₹12.2 Lakh Crore Drives Multi-Year Growth",
+    "points": [
+      {
+        "num": "01",
+        "t": "Creates Durable Physical Assets",
+        "b": "Railways, freight corridors, ports & state capex loans build capacity rather than one-year consumption."
+      },
+      {
+        "num": "02",
+        "t": "Crowds In Private Investment",
+        "b": "Better logistics lowers operating friction for Indian exporters and domestic manufacturers."
+      }
+    ]
+  },
+  "subsidy_trim": {
+    "eyebrow": "SUBSIDY DISCIPLINE",
+    "title": "Major Subsidies Account for 6 Paise Per Rupee",
+    "body": "Digital DBT targeting across foodgrains & fertilizers helped keep central major subsidies tightly contained at ~6 paise on the rupee even with extensive welfare coverage."
+  },
+  "deficit_path": {
+    "eyebrow": "FISCAL GLIDEPATH",
+    "title": "Fiscal Deficit Anchored at 4.3% of GDP",
+    "points": [
+      {
+        "num": "01",
+        "t": "Credibility for Global & Domestic Bond Buyers",
+        "b": "Steady consolidation preserves benign long-term G-Sec borrowing rates."
+      },
+      {
+        "num": "02",
+        "t": "More Headroom Over Time",
+        "b": "Lowering debt-to-GDP trims future interest outflow—freeing paise for schools, health & R&D."
+      }
+    ]
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "BUDGET READING HABIT",
+    "title": "Always Read Two Numbers First: Borrowing & Capex",
+    "takeaway": "With 22p devolved to states and 20p committed to debt interest, India’s central fiscal room hinges on shrinking that 24p borrowing gap while protecting ₹12.2L Cr in capital assets.",
+    "sources": [
+      "Union Budget 2026–27 Official Documents (indiabudget.gov.in) & PIB Budget Highlights",
+      "Rupee Comes From / Rupee Goes To Official 2026–27 Allocation Statements"
+    ],
+    "cta": "Save this 100-paise breakdown to read next year’s Budget in 60 seconds."
+  }
+}

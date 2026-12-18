@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "mode_label": "COUNTERPOINT",
+    "footer_text": "STEELMAN BOTH SIDES • COUNTERPOINT",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "ECONOMIC DEBATE • FISCAL POLICY",
+    "title": "Cash Transfers vs. Public Capex: Two Serious Arguments",
+    "subtitle": "Too often reduced to shouting matches over ‘freebies’. Both fiscal camps point to real macroeconomic evidence—depending on how budgets fund them.",
+    "hero_badge": "DEMAND STIMULUS VS. FISCAL CROWDING OUT"
+  },
+  "framing": {
+    "eyebrow": "THE CORE FISCAL TRADE-OFF",
+    "title": "Every Extra ₹1 Rupee in State Budgets Faces a Choice",
+    "note": "With states and the Centre navigating deficit targets (4.3% of GDP targeted centrally for 2026–27 alongside ₹12.2L Cr Union capex), funding recurring monthly cash puts direct pressure on capital asset spending unless revenue expands."
+  },
+  "clashes": [
+    {
+      "round": "CLASH 01 • GROWTH MULTIPLIER",
+      "title": "Instant Rural Consumption vs. 3-Year Infrastructure Assets",
+      "side_a": {
+        "name": "CASE FOR DIRECT TRANSFERS",
+        "arg": "Low-income households spend almost 100% of direct cash locally on food, garments & school fees—lifting village demand today while cutting intermediaries."
+      },
+      "side_b": {
+        "name": "CASE FOR PHYSICAL CAPEX",
+        "arg": "Roads, ports, cold chains & hospitals permanently reduce business logistics costs and multiply private factory jobs for 20+ years."
+      }
+    },
+    {
+      "round": "CLASH 02 • HOUSEHOLD AGENCY",
+      "title": "Autonomy in Women’s Hands vs. Political Ratchet Risk",
+      "side_a": {
+        "name": "CASE FOR DIRECT TRANSFERS",
+        "arg": "Conditional or unconditional transfers directly into women’s Jan Dhan accounts raise intra-household bargaining power, nutrition & credit worthiness."
+      },
+      "side_b": {
+        "name": "CASE FOR PHYSICAL CAPEX",
+        "arg": "Once started, flat cash schemes become politically irreversible—locking future governments into rising revenue deficits even during lean tax years."
+      }
+    },
+    {
+      "round": "CLASH 03 • INFLATION & CREDIT SUPPLY",
+      "title": "Safety Floor Against Shocks vs. Borrowing Cost Pressure",
+      "side_a": {
+        "name": "CASE FOR DIRECT TRANSFERS",
+        "arg": "Targeted floors protect vulnerable families from food & weather shocks before malnourishment or school dropouts lock in generational poverty."
+      },
+      "side_b": {
+        "name": "CASE FOR PHYSICAL CAPEX",
+        "arg": "Heavy debt-funded revenue spending pushes state bond yields higher—crowding out cheap credit for MSMEs & young job creators."
+      }
+    }
+  ],
+  "steelman_transfer": {
+    "eyebrow": "THE STRONGEST EMPIRICAL PROOF FOR WELFARE TRANSFERS",
+    "title": "Replacing Distorted Price Subsidies With Clean Cash Works",
+    "stat": "DBT WIN",
+    "body": "When transfers replace leaky fertilizer, kerosene or power subsidies via Aadhaar-DBT, households get choice while avoiding market price distortions."
+  },
+  "steelman_capex": {
+    "eyebrow": "THE STRONGEST EMPIRICAL PROOF FOR PUBLIC CAPEX",
+    "title": "Ports, Freight Rails & Grids Compound Private Hiring",
+    "stat": "₹12.2L Cr",
+    "body": "Union Budget 2026–27 lifted public capex to ₹12.2 lakh crore precisely because sustained physical infrastructure lowers private factory costs and grows tax revenue to fund tomorrow’s safety net."
+  },
+  "common_ground": {
+    "eyebrow": "WHERE SERIOUS ECONOMISTS AGREE",
+    "title": "Three Rules That Separate Sound Welfare From Reckless Populism",
+    "rules": [
+      {
+        "num": "01",
+        "t": "Publish Sunset Clauses & Means Targeting",
+        "b": "Exclude affluent tax filers & review eligibility digitally every 3 years."
+      },
+      {
+        "num": "02",
+        "t": "Fund Transfers From Savings, Not Unfunded Debt",
+        "b": "Prune bloated price/power subsidies rather than cutting hospital or school capex."
+      },
+      {
+        "num": "03",
+        "t": "Measure Outcomes Beyond Enrolment",
+        "b": "Track anaemia drops, school attendance & female labour participation—not just disbursement headlines."
+      }
+    ]
+  },
+  "synthesis": {
+    "eyebrow": "THE SYNTHESIS",
+    "title": "It Isn’t Cash OR Concrete—It’s Budget Discipline",
+    "body": "An aging or fast-urbanizing India needs both durable public assets to generate skilled jobs AND nimble direct transfers for genuine vulnerability—paid for transparently without hollowing out roads, schools, and grids."
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "COUNTERPOINT WRAP-UP",
+    "title": "Always Ask One Question: How Is It Funded?",
+    "takeaway": "Targeted direct transfers build real household resilience when funded honestly; unfunded perpetual giveaways crowd out the infrastructure that creates permanent jobs.",
+    "sources": [
+      "Union Budget 2026–27 Estimates (₹12.2L Cr Public Capex / 4.3% Fiscal Deficit)",
+      "RBI State Finances Study & DBT Targeted Transfers Literature"
+    ],
+    "cta": "Where would you allocate ₹100 of state surplus—direct household transfers or logistics capex?"
+  }
+}

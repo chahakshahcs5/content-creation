@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "mode_label": "CHEAT SHEET",
+    "issue_code": "TAX REF 08",
+    "footer_text": "BOOKMARK THIS SHEET  ·  CHEAT SHEET",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  FILE SMART"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "tag": "UNION BUDGET · NEW REGIME",
+    "title": "Indian Income Tax & Capital Gains Cheat Sheet",
+    "subtitle": "Slabs, ₹12.75L salaried tax-free threshold, LTCG 12.5%, STCG 20%, and regime picking in one crisp visual deck.",
+    "highlights": [
+      {
+        "num": "₹12.75L",
+        "lbl": "Salaried Tax-Free Limit (incl. ₹75k Std Ded.)"
+      },
+      {
+        "num": "12.5%",
+        "lbl": "Equity LTCG (>₹1.25L exempt)"
+      },
+      {
+        "num": "20%",
+        "lbl": "Equity STCG (<12 mo)"
+      }
+    ]
+  },
+  "slabs": {
+    "eyebrow": "NEW TAX REGIME SLABS",
+    "title": "The 7-Step Income Tax Staircase",
+    "subtitle": "Up to ₹12 lakh taxable income pays ₹0 tax under Sec 87A rebate (normal income).",
+    "steps": [
+      {
+        "band": "₹0 – ₹4L",
+        "rate": "0%",
+        "pct": 5
+      },
+      {
+        "band": "₹4L – ₹8L",
+        "rate": "5%",
+        "pct": 18
+      },
+      {
+        "band": "₹8L – ₹12L",
+        "rate": "10%",
+        "pct": 33
+      },
+      {
+        "band": "₹12L – ₹16L",
+        "rate": "15%",
+        "pct": 50
+      },
+      {
+        "band": "₹16L – ₹20L",
+        "rate": "20%",
+        "pct": 67
+      },
+      {
+        "band": "₹20L – ₹24L",
+        "rate": "25%",
+        "pct": 83
+      },
+      {
+        "band": "Above ₹24L",
+        "rate": "30%",
+        "pct": 100
+      }
+    ]
+  },
+  "rebate": {
+    "eyebrow": "SALARIED MATH",
+    "title": "How ₹12.75 Lakh Becomes Effectively Tax-Free",
+    "blocks": [
+      {
+        "label": "Gross Salaried Income",
+        "val": "₹12,75,000",
+        "note": "Starting salary package"
+      },
+      {
+        "label": "Less: Standard Deduction",
+        "val": "− ₹75,000",
+        "note": "Automatic deduction under New Regime"
+      },
+      {
+        "label": "Net Taxable Income",
+        "val": "₹12,00,000",
+        "note": "Qualifies for full Sec 87A rebate"
+      },
+      {
+        "label": "Final Normal Income Tax",
+        "val": "₹0",
+        "note": "Marginal relief cushions incomes just above ₹12L"
+      }
+    ]
+  },
+  "capgains": {
+    "eyebrow": "CAPITAL GAINS MATRIX",
+    "title": "Equity & Mutual Fund Tax Rules at a Glance",
+    "short": {
+      "tag": "SHORT TERM (< 12 MONTHS)",
+      "rate": "20%",
+      "note": "Flat STCG rate on listed equity & equity-oriented MFs."
+    },
+    "long": {
+      "tag": "LONG TERM (>= 12 MONTHS)",
+      "rate": "12.5%",
+      "note": "Applies above ₹1.25 lakh annual LTCG exemption per FY."
+    },
+    "caveat": "Special-rate capital gains remain taxable even if salary is under the ₹12L rebate limit."
+  },
+  "regimes": {
+    "eyebrow": "OLD VS. NEW REGIME",
+    "title": "Which Tax Regime Actually Wins for You?",
+    "rows": [
+      {
+        "item": "Standard Deduction",
+        "new": "₹75,000 (Salaried)",
+        "old": "₹50,000"
+      },
+      {
+        "item": "Sec 80C / 80D / HRA",
+        "new": "Not available",
+        "old": "Available (requires proofs)"
+      },
+      {
+        "item": "Employer NPS (80CCD(2))",
+        "new": "Up to 14% Basic allowed",
+        "old": "10% Basic (14% Govt)"
+      },
+      {
+        "item": "Best For",
+        "new": "Most earners below ₹8L deductions",
+        "old": "Very high HRA + home loan + 80C"
+      }
+    ]
+  },
+  "deductions": {
+    "eyebrow": "DEDUCTION CHEAT CODE",
+    "title": "What Still Saves Tax Under the New Regime",
+    "items": [
+      {
+        "name": "₹75,000 Standard Deduction",
+        "desc": "Automatic for all salaried taxpayers and family pensioners (₹25k)."
+      },
+      {
+        "name": "Employer NPS (Sec 80CCD(2))",
+        "desc": "Up to 14% of Basic+DA contributed via employer remains deductible."
+      },
+      {
+        "name": "EPF & VPF Employer Share",
+        "desc": "Within combined ₹7.5L annual cap with NPS & superannuation."
+      }
+    ]
+  },
+  "dates": {
+    "eyebrow": "CALENDAR REMINDERS",
+    "title": "4 Deadlines That Prevent Late Penalties",
+    "dates": [
+      {
+        "dt": "15 JUN / SEP / DEC / MAR",
+        "act": "Advance Tax Quarters (15% / 45% / 75% / 100%) if tax due > ₹10,000."
+      },
+      {
+        "dt": "31 JULY",
+        "act": "Standard ITR filing deadline for non-audit individuals."
+      },
+      {
+        "dt": "31 DECEMBER",
+        "act": "Belated or revised ITR cutoff (with late fee u/s 234F)."
+      },
+      {
+        "dt": "31 MARCH",
+        "act": "Last day for LTCG ₹1.25L tax-harvesting & FY investments."
+      }
+    ]
+  },
+  "mistakes": {
+    "eyebrow": "COMMON ERRORS",
+    "title": "Three Filing Traps to Dodge",
+    "items": [
+      {
+        "t": "Assuming ₹12L Rebate Covers Equity Gains",
+        "b": "Special capital-gains tax applies separately from normal slab rebate."
+      },
+      {
+        "t": "Ignoring AIS & Form 26AS",
+        "b": "Mismatched dividend or FD interest entries trigger automated tax notices."
+      },
+      {
+        "t": "Missing 15-March Advance Tax on Gains",
+        "b": "Late stock-sale taxes invite monthly 234B/234C interest penalties."
+      }
+    ]
+  },
+  "decision": {
+    "eyebrow": "ONE-MINUTE DECISION RULE",
+    "title": "How to Pick Your Regime in 30 Seconds",
+    "steps": [
+      {
+        "q": "Step 1",
+        "rule": "Add up genuine HRA + Home Loan Interest + 80C + 80D deductions."
+      },
+      {
+        "q": "Step 2",
+        "rule": "Compare total deductions against your break-even gap (~₹4L–₹8L+)."
+      },
+      {
+        "q": "Step 3",
+        "rule": "Use the official Income Tax portal calculator—switch cleanly before ITR deadline."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "CHEAT SHEET RECAP & SOURCES",
+    "title": "Simple Slabs, Fewer Paper Proofs",
+    "takeaway": "New Regime gives salaried earners up to ₹12.75L tax-free normal income—just track special capital gains separately.",
+    "sources": [
+      "Press Information Bureau (PIB) — Union Budget New Tax Regime Highlights",
+      "Income Tax Department / CBDT — Slabs, Sec 87A Rebate & Capital Gains Rules"
+    ],
+    "cta": "Save for tax season · Share with salaried colleagues"
+  },
+  "extra_slides": []
+}

@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "mode_label": "COST OF X",
+    "footer_text": "TRUE FINANCIAL BREAKDOWN • COST OF X",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "TRUE HOUSEHOLD BILL • NHA DATA",
+    "title": "The Real Cost of Falling Ill in India—and Why Cash Bills Are Shifting",
+    "subtitle": "Out-of-pocket medical spending once trapped millions of families in debt. National Health Accounts show a 21.5-point drop—yet hidden costs remain.",
+    "hero_badge": "OOPE: 64.2% (2013–14) → 42.7% (2023–24)"
+  },
+  "receipt_view": {
+    "eyebrow": "THE MEDICAL BILL REALITY",
+    "title": "Where Indian Families Still Pay Directly From Savings",
+    "items": [
+      {
+        "cat": "Outpatient Medicines",
+        "note": "Daily pharmacy strips & chronic diabetes/BP refills drive recurring household cash outflows."
+      },
+      {
+        "cat": "Diagnostics & Lab Tests",
+        "note": "Private MRI, pathology & outpatient imaging hit before hospitalization insurance kicks in."
+      },
+      {
+        "cat": "Private Tertiary Hospitalization",
+        "note": "Uninsured surgical procedures rapidly wipe out emergency savings."
+      },
+      {
+        "cat": "Lost Daily Wages",
+        "note": "Informal earners lose household income the very days a caregiver stays at hospital bedsides."
+      }
+    ]
+  },
+  "oope_drop": {
+    "eyebrow": "THE 10-YEAR SHIFT",
+    "title": "Out-of-Pocket Share Dropped 21.5 Percentage Points",
+    "then": {
+      "yr": "2013–14 NHA",
+      "val": "64.2%",
+      "bar": 64,
+      "note": "Nearly two-thirds of all health rupees came straight from patient wallets."
+    },
+    "now": {
+      "yr": "2023–24 NHA",
+      "val": "42.7%",
+      "bar": 43,
+      "note": "Government share expansion pulled household cash burden down by over a fifth."
+    }
+  },
+  "govt_triple": {
+    "eyebrow": "THE DRIVER BEHIND THE SHIFT",
+    "title": "Government Health Spending More Than Tripled Over 10 Years",
+    "stat": "₹4.14L Cr",
+    "body": "Public Government Health Expenditure rose from ₹1.30 lakh crore (2013–14) to ₹4.14 lakh crore (2023–24), climbing from 1.15% to 1.84% range of GDP across NHA cycles."
+  },
+  "drivers_detail": [
+    {
+      "num": "01",
+      "title": "Hospital Cover Scaled via Ayushman Bharat (PM-JAY)",
+      "body": "Secondary & tertiary hospitalization cashless safety nets absorbed catastrophic surgery bills that previously pushed rural families into moneylender debt.",
+      "take": "Covers severe in-patient spikes—less effective for monthly outpatient bills."
+    },
+    {
+      "num": "02",
+      "title": "Jan Aushadhi & Free Diagnostics Cut Retail Markups",
+      "body": "Generic pharmacy access lowers molecule prices dramatically compared to branded outpatient prescriptions—directly trimming chronic monthly bills.",
+      "take": "Generic awareness still concentrates unevenly across urban vs semi-urban districts."
+    }
+  ],
+  "gdp_gap": {
+    "eyebrow": "THE TARGET BENCHMARK GAP",
+    "title": "Still Short of the 2.5% GDP Public Health Target",
+    "left": {
+      "val": "~1.84%",
+      "lbl": "Recent Public Health Share of GDP (NHA)",
+      "col": "var(--accent)"
+    },
+    "right": {
+      "val": "2.5%",
+      "lbl": "National Health Policy Target Share",
+      "col": "var(--green)"
+    }
+  },
+  "household_shield": {
+    "eyebrow": "WHAT EVERY FAMILY SHOULD DO",
+    "title": "Three Ways to Stop Medical Inflation From Breaking Your Budget",
+    "tips": [
+      {
+        "num": "01",
+        "t": "Never Rely Solely on Employer Insurance",
+        "b": "Hold an independent base + super-top-up family floater that travels with you between job switches."
+      },
+      {
+        "num": "02",
+        "t": "Price Generic Equivalence on Long-Term Drugs",
+        "b": "Confirm salt composition & certified generics to save 50%+ on continuous chronic prescriptions."
+      },
+      {
+        "num": "03",
+        "t": "Build a Dedicated OPD Cash Buffer",
+        "b": "Since most policies skip outpatient fees & diagnostics, pair insurance with liquid emergency reserves."
+      }
+    ]
+  },
+  "outlook": {
+    "eyebrow": "WHY PRIMARY CARE WINS NEXT",
+    "title": "The Cheapest Hospital Bill Is One Prevented Early",
+    "body": "Strengthening local Health & Wellness Centres, clean water & hypertension/diabetes screening cuts expensive late-stage ICU admissions across both public and family budgets."
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "COST OF X WRAP-UP",
+    "title": "Lower Out-of-Pocket Burden, Still Watch OPD & Private Hospital Bills",
+    "takeaway": "India cut household cash share of healthcare from 64.2% to 42.7% in a decade, yet families still pay heavily for outpatient medicines & diagnostics unless they shield proactively.",
+    "sources": [
+      "Ministry of Health & Family Welfare: National Health Accounts (NHA 2023–24 Estimates / PIB)",
+      "National Health Policy 2.5% GDP Public Health Spending Benchmark"
+    ],
+    "cta": "Save this guide to structure your family’s medical shield before an emergency."
+  }
+}

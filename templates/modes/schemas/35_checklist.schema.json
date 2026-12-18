@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "mode_label": "CHECKLIST",
+    "footer_text": "ACTIONABLE VERIFICATION • CHECKLIST",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "BORROWER SAFETY • RBI KFS RULES",
+    "title": "Before You Tap ‘Accept’ on Any Loan App: 10-Point RBI Checklist",
+    "subtitle": "From mandatory upfront Key Fact Statements (KFS) to penalty-free cooling-off exits—verify these 10 regulatory protections before borrowing a rupee.",
+    "hero_badge": "RBI DIGITAL LENDING & KFS MANDATE"
+  },
+  "stages": [
+    {
+      "eyebrow": "PART 1 • BEFORE YOU SIGN (ITEMS 1–3)",
+      "title": "Verify the Lender & Key Fact Statement First",
+      "checks": [
+        {
+          "num": "01",
+          "t": "Upfront Key Fact Statement (KFS) Issued",
+          "b": "Mandatory standardized summary MUST reach you before clicking accept or executing any contract."
+        },
+        {
+          "num": "02",
+          "t": "Named RBI Regulated Entity (Bank / NBFC)",
+          "b": "The app is only a tech LSP; check which licensed Bank or NBFC actually holds your loan on RBI’s list."
+        },
+        {
+          "num": "03",
+          "t": "Minimum 3-Working-Day KFS Validity",
+          "b": "For loans of 7+ days, offered KFS terms remain valid for a minimum window so you aren’t rushed."
+        }
+      ]
+    },
+    {
+      "eyebrow": "PART 2 • COST CLARITY (ITEMS 4–6)",
+      "title": "Catch Hidden Charges Inside the APR Math",
+      "checks": [
+        {
+          "num": "04",
+          "t": "All-Inclusive Annual Percentage Rate (APR)",
+          "b": "Must combine interest rate + processing fee + insurance + platform fee into one true annual percentage."
+        },
+        {
+          "num": "05",
+          "t": "Zero Direct App Fee Charged to You",
+          "b": "Lending Service Providers (apps) cannot bill separate direct fees; everything routes via the Regulated Entity."
+        },
+        {
+          "num": "06",
+          "t": "Exact Net Disbursal & Non-Compounded Penalties",
+          "b": "Upfront deductions & penal charges must be clearly itemized—no compounding interest on penalty fees."
+        }
+      ]
+    },
+    {
+      "eyebrow": "PART 3 • EXIT & GRIEVANCE (ITEMS 7–8)",
+      "title": "Know Your Cooling-Off Right Before Disbursal",
+      "checks": [
+        {
+          "num": "07",
+          "t": "Minimum 1+ Day Cooling-Off / Look-Up Exit",
+          "b": "RBI rules guarantee an explicit cancellation window (not less than 1 day) with zero prepayment penalty—pay only principal + proportionate APR."
+        },
+        {
+          "num": "08",
+          "t": "Named Grievance Redressal Officer (GRO)",
+          "b": "KFS must state the designated officer’s direct email/phone—escalate unresolved complaints on RBI CMS (cms.rbi.org.in)."
+        }
+      ]
+    }
+  ],
+  "red_flags": {
+    "eyebrow": "PART 4 • DATA & SAFETY (ITEMS 9–10)",
+    "title": "Two Instant Walk-Away Triggers on Any Loan App",
+    "items": [
+      {
+        "num": "09",
+        "t": "Refuse Persistent Contact-List & Gallery Access",
+        "b": "Apps may only take one-time camera/mic/location consent during KYC—never harvest your phonebook for harassment."
+      },
+      {
+        "num": "10",
+        "t": "Repay Only Into the Licensed Bank / NBFC Pool",
+        "b": "Disbursal and EMI repayments flow directly between your bank account and the regulated entity—never transfer EMIs to random personal UPI IDs."
+      }
+    ]
+  },
+  "cool_off_math": {
+    "eyebrow": "HOW COOLING-OFF WORKS IN PRACTICE",
+    "title": "Changed Your Mind Within the Look-Up Window?",
+    "stat": "0% PENALTY",
+    "body": "Cancel digitally -> refund principal received -> pay only proportionate APR for days funds were held (plus explicitly pre-disclosed proportionate processing fee if any). Bundled insurance cancels too."
+  },
+  "kfs_vs_ad": {
+    "eyebrow": "MARKETING VS. LEGAL REALITY",
+    "title": "Why Headline ‘1.5% Monthly’ Ads Hide 28%+ True APR",
+    "left": {
+      "val": "1.5%/mo",
+      "lbl": "Banner Ad Copy (excludes processing & upfront cuts)",
+      "col": "var(--muted)"
+    },
+    "right": {
+      "val": "APR %",
+      "lbl": "KFS Mandatory True Annualized Cost of Credit",
+      "col": "var(--green)"
+    }
+  },
+  "reporting": {
+    "eyebrow": "IF AN APP CROSSES THE LINE",
+    "title": "Three Documentation Habits That Win Escalations",
+    "points": [
+      {
+        "num": "01",
+        "t": "Download the KFS PDF & Sanction Letter Immediately",
+        "b": "Apps occasionally hide screens after acceptance; save screenshots right away."
+      },
+      {
+        "num": "02",
+        "t": "Save All Bank UTR Numbers",
+        "b": "Prove exact net amount received vs deducted charges."
+      },
+      {
+        "num": "03",
+        "t": "Log Complaint on Sachet / RBI CMS + Cyber 1930",
+        "b": "Unlicensed apps threatening contacts fall straight under Sachet & Cyber Crime reporting."
+      }
+    ]
+  },
+  "quick_recap": {
+    "eyebrow": "ONE-SCREEN SUMMARY",
+    "title": "If Any App Skips the KFS — Close the App Immediately",
+    "body": "No legitimate bank or NBFC-backed digital lender operates without an upfront Key Fact Statement, disclosed APR, Grievance Officer, and board-approved cooling-off policy."
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "CHECKLIST SAVED",
+    "title": "Five Minutes Checking Beats Five Months Regretting",
+    "takeaway": "Bookmark this 10-point RBI KFS & cooling-off checklist—share it with friends or family before anyone downloads a quick-cash app.",
+    "sources": [
+      "Reserve Bank of India (RBI): Guidelines on Digital Lending & Harmonized Key Fact Statement (KFS)",
+      "RBI Complaint Management System (cms.rbi.org.in) & Sachet Portal Rules"
+    ],
+    "cta": "Save this 10-point loan safety audit before accepting credit."
+  }
+}

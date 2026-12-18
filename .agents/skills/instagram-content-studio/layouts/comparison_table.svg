@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" lang="en" data-pptx-page-role="content" font-family="Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="22%" r="74%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="60%" stop-color="#FAF3E5" />
+      <stop offset="100%" stop-color="#F2E6CE" />
+    </radialGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#0F2342" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#warmGlow)" />
+  <path id="deco_ribbon_1" data-pptx-role="decoration" d="M 0 0 L 420 0 C 310 68 185 110 0 165 Z" fill="#E8540D" fill-opacity="0.10" />
+  <path id="deco_ribbon_2" data-pptx-role="decoration" d="M 0 110 C 170 72 295 40 390 0 L 460 0 C 345 84 195 140 0 198 Z" fill="#137A2A" fill-opacity="0.09" />
+
+  <g id="header_brand" data-pptx-bounds="48 34 984 58">
+    <g transform="translate(48 42)" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="7" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="13" cy="13" r="5.2" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="20" cy="6" r="1.6" fill="#0F2342" />
+    </g>
+    <text x="86" y="64" font-size="24" font-weight="700" fill="#0F2342" letter-spacing="0.4">an.indian.lens</text>
+    <line x1="48" y1="78" x2="116" y2="78" stroke="#E8540D" stroke-width="3.5" />
+    <line x1="116" y1="78" x2="184" y2="78" stroke="#D5CBB8" stroke-width="3.5" />
+    <line x1="184" y1="78" x2="252" y2="78" stroke="#137A2A" stroke-width="3.5" />
+    <rect x="903" y="38" width="129" height="40" rx="20" fill="#FFFDF9" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="967" y="64" font-size="18" font-weight="800" fill="#0F2342" text-anchor="middle" letter-spacing="0.8">04 / 10</text>
+  </g>
+
+  <g id="page_title" data-pptx-bounds="56 106 968 140">
+    <text x="56" y="134" font-size="19" font-weight="700" fill="#B83B08" letter-spacing="1.6">COMPARISON • AT A GLANCE</text>
+    <text x="56" y="192" font-size="45" font-weight="800" fill="#0F2342">Options side by side</text>
+    <text x="56" y="234" font-size="23" font-weight="500" fill="#334155">Same criteria, different answers</text>
+  </g>
+
+  <g id="comparison_table" data-pptx-bounds="56 270 968 590">
+    <line x1="56" y1="280" x2="1024" y2="280" stroke="#0F2342" stroke-width="3" />
+    <line x1="56" y1="280" x2="176" y2="280" stroke="#E8540D" stroke-width="5" />
+
+    <text x="96" y="318" font-size="18" font-weight="800" fill="#475569" letter-spacing="1.4">LABEL</text>
+    <text x="520" y="318" font-size="18" font-weight="800" fill="#475569" text-anchor="middle" letter-spacing="1.4">OPTION A</text>
+    <text x="720" y="318" font-size="18" font-weight="800" fill="#475569" text-anchor="middle" letter-spacing="1.4">OPTION B</text>
+    <text x="1024" y="318" font-size="18" font-weight="800" fill="#475569" text-anchor="end" letter-spacing="1.4">SHARE</text>
+    <line x1="56" y1="336" x2="1024" y2="336" stroke="#D5CBB8" stroke-width="1.5" />
+
+    <rect x="56" y="350" width="968" height="70" fill="#F9E9D8" />
+    <text x="56" y="400" font-size="18" font-weight="800" fill="#0F2342">01</text>
+    <text x="96" y="400" font-size="20" font-weight="700" fill="#0F2342">Label</text>
+    <text x="520" y="400" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="400" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="388" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="388" width="60" height="8" rx="4" fill="#E8540D" />
+    <text x="1024" y="401" font-size="22" font-weight="800" fill="#B83B08" text-anchor="end">42%</text>
+
+    <text x="56" y="480" font-size="18" font-weight="800" fill="#8A8272">02</text>
+    <text x="96" y="480" font-size="20" font-weight="600" fill="#253041">Label</text>
+    <text x="520" y="480" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="480" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="468" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="468" width="55" height="8" rx="4" fill="#0F2342" fill-opacity="0.6" />
+    <text x="1024" y="481" font-size="22" font-weight="800" fill="#0F2342" text-anchor="end">38%</text>
+    <line x1="56" y1="508" x2="1024" y2="508" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="560" font-size="18" font-weight="800" fill="#8A8272">03</text>
+    <text x="96" y="560" font-size="20" font-weight="600" fill="#253041">Label</text>
+    <text x="520" y="560" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="560" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="548" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="548" width="39" height="8" rx="4" fill="#0F2342" fill-opacity="0.5" />
+    <text x="1024" y="561" font-size="22" font-weight="800" fill="#0F2342" text-anchor="end">27%</text>
+    <line x1="56" y1="588" x2="1024" y2="588" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="640" font-size="18" font-weight="800" fill="#8A8272">04</text>
+    <text x="96" y="640" font-size="20" font-weight="600" fill="#253041">Label</text>
+    <text x="520" y="640" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="640" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="628" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="628" width="27" height="8" rx="4" fill="#0F2342" fill-opacity="0.42" />
+    <text x="1024" y="641" font-size="22" font-weight="800" fill="#0F2342" text-anchor="end">19%</text>
+    <line x1="56" y1="668" x2="1024" y2="668" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="720" font-size="18" font-weight="800" fill="#8A8272">05</text>
+    <text x="96" y="720" font-size="20" font-weight="600" fill="#253041">Label</text>
+    <text x="520" y="720" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="720" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="708" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="708" width="17" height="8" rx="4" fill="#0F2342" fill-opacity="0.36" />
+    <text x="1024" y="721" font-size="22" font-weight="800" fill="#0F2342" text-anchor="end">12%</text>
+    <line x1="56" y1="748" x2="1024" y2="748" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="800" font-size="18" font-weight="800" fill="#8A8272">06</text>
+    <text x="96" y="800" font-size="20" font-weight="600" fill="#253041">Label</text>
+    <text x="520" y="800" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <text x="720" y="800" font-size="20" font-weight="500" fill="#334155" text-anchor="middle">Label</text>
+    <rect x="840" y="788" width="144" height="8" rx="4" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="840" y="788" width="12" height="8" rx="4" fill="#0F2342" fill-opacity="0.3" />
+    <text x="1024" y="801" font-size="22" font-weight="800" fill="#0F2342" text-anchor="end">8%</text>
+    <line x1="56" y1="828" x2="1024" y2="828" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="56" y="846" font-size="18" font-weight="500" fill="#6B7280">Sample source - Organisation name</text>
+  </g>
+
+  <g id="reading_note" data-pptx-bounds="56 890 968 140">
+    <rect x="56" y="890" width="968" height="140" rx="14" fill="#0F2342" fill-opacity="0.04" />
+    <rect x="56" y="890" width="4" height="140" fill="#0F2342" fill-opacity="0.35" />
+    <text x="92" y="932" font-size="24" font-weight="800" fill="#0F2342">Label</text>
+    <text x="92" y="968" font-size="20" font-weight="500" fill="#334155">Sample source - Organisation name<tspan x="92" dy="30">Neutral placeholder copy for the reading note</tspan></text>
+    <text x="992" y="932" font-size="18" font-weight="800" fill="#B83B08" text-anchor="end" letter-spacing="1.4">HEADLINE METRIC</text>
+  </g>
+
+  <g id="footer_bar" data-pptx-bounds="0 1288 1080 62">
+    <rect x="0" y="1288" width="1080" height="62" fill="#0F2342" />
+    <rect x="0" y="1288" width="360" height="4" fill="#E8540D" />
+    <rect x="360" y="1288" width="360" height="4" fill="#FAF5EB" />
+    <rect x="720" y="1288" width="360" height="4" fill="#137A2A" />
+    <text x="540" y="1327" font-size="19" font-weight="700" fill="#FAF5EB" text-anchor="middle" letter-spacing="2.1">LAYOUT TEMPLATE</text>
+  </g>
+</svg>

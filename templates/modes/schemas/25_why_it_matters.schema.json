@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "mode_label": "WHY IT MATTERS",
+    "footer_text": "MACRO TO WALLET STAKES • WHY IT MATTERS",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "SO WHAT? • CAPITAL FLOWS",
+    "title": "Why Foreign Funds Buying Indian Govt Bonds Matters to Your EMI",
+    "subtitle": "JPMorgan’s GBI-EM inclusion sounded like niche bond-desk jargon—until $20B–$26B+ of steady passive demand reshaped sovereign yields and rupee buffers.",
+    "hero_badge": "10% INDEX WEIGHT • $330B+ POOL"
+  },
+  "funnel": {
+    "eyebrow": "THE TRANSMISSION CHAIN",
+    "title": "How a Wall Street Index Weight Reaches an Indian Household",
+    "steps": [
+      {
+        "lvl": "TIER 1 • GLOBAL BENCHMARK",
+        "txt": "$236B+ in global EM bond funds automatically track the JPMorgan GBI-EM index."
+      },
+      {
+        "lvl": "TIER 2 • SOVEREIGN BOND DEMAND",
+        "txt": "10% weight sent ~$20–26B passive (+active) buying into FAR G-Secs across 10 monthly steps."
+      },
+      {
+        "lvl": "TIER 3 • LOWER TREASURY YIELDS",
+        "txt": "Fresh foreign buyers let domestic banks free up funds instead of absorbing every rupee of fiscal supply."
+      },
+      {
+        "lvl": "TIER 4 • BORROWERS & CAPEX",
+        "txt": "Steadier benchmark G-Sec yields filter down to cheaper corporate bonds, infra finance & loan pricing."
+      }
+    ]
+  },
+  "ramp_chart": {
+    "eyebrow": "THE 10-MONTH PHASE-IN",
+    "title": "From 1% (June 2024) to 10% Heavyweight (March 2025)",
+    "note": "Rather than an overnight flood, index weight climbed ~1% per month across RBI-designated Fully Accessible Route (FAR) bonds—putting India alongside China at the 10% index cap."
+  },
+  "stakes": [
+    {
+      "num": "01",
+      "who": "FOR SALARIED BORROWERS",
+      "headline": "Relieves Borrowing Crowding-Out Inside Indian Banks",
+      "body": "When government deficits used to be financed 100% domestically, banks parked massive deposits in govt bonds—leaving less cheap capital for private companies & consumers."
+    },
+    {
+      "num": "02",
+      "who": "FOR THE RUPEE & FX RESERVES",
+      "headline": "Adds Permanent Bond-Flow Cushion Next to Equity FIIs",
+      "body": "Even before inclusion started, foreign funds pre-positioned ~$8B–$10B+—helping strengthen RBI’s reserve defense against sudden global dollar rallies."
+    },
+    {
+      "num": "03",
+      "who": "FOR INFRASTRUCTURE & CAPEX",
+      "headline": "Longer 10–30 Year Yields Anchor Highway & Grid Loans",
+      "body": "Steady pension & sovereign fund appetite anchors India’s 10-year benchmark yield, the base pricing curve for every infrastructure developer."
+    },
+    {
+      "num": "04",
+      "who": "FOR YOUR EVERYDAY BILLS",
+      "headline": "A Calmer Rupee Dampens Imported Oil & Gadget Shocks",
+      "body": "Consistent structural inflows reduce sharp rupee depreciation spikes that pass straight into petrol, electronics & fertilizer bills."
+    }
+  ],
+  "catch": {
+    "eyebrow": "THE FLIP SIDE EVERY CITIZEN SHOULD KNOW",
+    "title": "Global Buyers Cut Both Ways When Global Rates Panic",
+    "points": [
+      {
+        "num": "01",
+        "t": "Two-Way Capital Volatility",
+        "b": "What flows in easily can pause or reverse during global risk-off shocks—requiring deeper domestic markets."
+      },
+      {
+        "num": "02",
+        "t": "Fiscal Discipline Becomes Visible Daily",
+        "b": "Global bond vigilantes re-price yields instantly if state/central fiscal deficits slip off target."
+      }
+    ]
+  },
+  "next_horizon": {
+    "eyebrow": "POST-2025 BASELINE",
+    "title": "From Initial Inclusion Shock to Steady Index Member",
+    "body": "Through 2026+, the one-time inclusion surge settles into durable foreign participation—broadening India’s debt market while keeping RBI’s external stability guardrails essential."
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "WHY IT MATTERS TAKEAWAY",
+    "title": "Never Ignore Who Buys the Government’s Debt",
+    "takeaway": "When $330B+ of Indian sovereign bonds enter global portfolios, the benefit doesn’t stay on Dalal Street—it steadies yields, the rupee, and long-term funding costs at home.",
+    "sources": [
+      "JPMorgan GBI-EM Index Inclusion Schedule (Jun 28, 2024 – Mar 31, 2025, 10% weight cap)",
+      "RBI Fully Accessible Route (FAR) Securities & FPI Debt Flow Releases"
+    ],
+    "cta": "Save this breakdown whenever you hear ‘bond index inflows’ in Budget season."
+  }
+}

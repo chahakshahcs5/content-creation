@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "mode_label": "KNOWLEDGE",
+    "issue_code": "ALMANAC 05",
+    "footer_text": "EVERGREEN BRIEF  ·  KNOWLEDGE",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  LEARN"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "kicker": "Macro Literacy · Evergreen Guide",
+    "title": "How India’s Forex Reserves Actually Shield the Rupee",
+    "subtitle": "Beyond the weekly headline figure: what sits inside RBI’s vault, how import cover works, and why gold crossed 880 tonnes.",
+    "anchors": [
+      {
+        "num": "$785.7B",
+        "label": "All-Time Peak (Sep 2026)"
+      },
+      {
+        "num": "~$700B",
+        "label": "Late-2026 Buffer Zone"
+      },
+      {
+        "num": "10–11 Mo",
+        "label": "Import Cover Runway"
+      }
+    ]
+  },
+  "jobs": {
+    "eyebrow": "THE 3 CORE JOBS",
+    "title": "Why Any Country Needs a Foreign Currency War Chest",
+    "items": [
+      {
+        "num": "01",
+        "title": "Pay Critical Import Bills",
+        "body": "Guarantees dollars to keep crude oil, electronics & fertilizers flowing even in global crunches."
+      },
+      {
+        "num": "02",
+        "title": "Smooth Sudden Rupee Swings",
+        "body": "Lets RBI supply USD when foreign investors exit rapidly—preventing panic currency crashes."
+      },
+      {
+        "num": "03",
+        "title": "Anchor Sovereign Credit Trust",
+        "body": "Signals external debt safety to global bond markets, lowering India’s borrowing spreads."
+      }
+    ]
+  },
+  "vault": {
+    "eyebrow": "INSIDE THE VAULT",
+    "title": "What Makes Up India’s ~$700 Billion Reserves?",
+    "subtitle": "Forex reserves are not piles of cash—they are diversified sovereign assets.",
+    "segments": [
+      {
+        "label": "Foreign Currency Assets (FCAs)",
+        "pct": 83,
+        "desc": "US Treasuries, Euro/Yen sovereign bonds & foreign central-bank deposits (~83%).",
+        "color": "var(--ink)"
+      },
+      {
+        "label": "Gold Reserves",
+        "pct": 14,
+        "desc": "Crossed 880+ tonnes (~14% of total value), providing an inflation & sanctions hedge.",
+        "color": "var(--accent)"
+      },
+      {
+        "label": "SDRs & IMF Reserve Tranche",
+        "pct": 3,
+        "desc": "IMF Special Drawing Rights & India’s reserve position (~3%).",
+        "color": "var(--green)"
+      }
+    ]
+  },
+  "intervention": {
+    "eyebrow": "HOW RBI INTERVENES",
+    "title": "Inside the Central Bank’s Rupee Stabiliser",
+    "left": {
+      "title": "When Foreign Capital Exits",
+      "body": "FPI outflows create sudden dollar demand that pushes USD/INR up fast."
+    },
+    "center": "RBI SELLS USD FROM RESERVES",
+    "right": {
+      "title": "Orderly Exchange Market",
+      "body": "Extra dollar supply absorbs volatility without defending an artificial fixed peg."
+    },
+    "note": "RBI targets smooth transitions—not a rigid rupee price."
+  },
+  "gold": {
+    "eyebrow": "STRATEGIC SHIFT",
+    "title": "Why RBI’s Gold Vault Crossed 880+ Tonnes",
+    "hero": "880+ TONNES",
+    "sub": "Gold share climbed toward ~14% of total reserves in 2026 for multi-currency resilience.",
+    "reasons": [
+      "Reduces single-currency concentration risk in US Dollar assets",
+      "Hedges global geopolitical & sovereign sanction shocks",
+      "Tracks central-bank bullion accumulation worldwide"
+    ]
+  },
+  "cover_ruler": {
+    "eyebrow": "SAFETY METRIC",
+    "title": "The 3-Month Floor vs. India’s 11-Month Shield",
+    "subtitle": "Economists judge reserve strength by how many months of imports a nation can pay without fresh inflows.",
+    "floor": {
+      "label": "IMF Minimum Crisis Floor",
+      "val": "3 Months",
+      "pct": 27
+    },
+    "india": {
+      "label": "India Import Cover (2026)",
+      "val": "10–11 Months",
+      "pct": 95
+    }
+  },
+  "fluctuations": {
+    "eyebrow": "READING WEEKLY DATA",
+    "title": "Why Reserves Rise or Drop Every Friday",
+    "drivers": [
+      {
+        "name": "Spot & Forward Market Operations",
+        "desc": "Net USD bought during FPI booms or sold to curb rupee volatility."
+      },
+      {
+        "name": "Valuation Repricing",
+        "desc": "Even zero RBI action moves totals if gold prices or EUR/GBP rates swing."
+      },
+      {
+        "name": "Trade Deficit & Crude Oil",
+        "desc": "Oil import spikes pull net FX outflows unless offset by services & remittances."
+      }
+    ]
+  },
+  "myths": {
+    "eyebrow": "BOUNDARY CHECK",
+    "title": "What Forex Reserves Cannot Do",
+    "items": [
+      {
+        "title": "Cannot Fund Fiscal Budgets",
+        "body": "Reserves are RBI balance-sheet assets matched by rupee liabilities—not free tax revenue."
+      },
+      {
+        "title": "Cannot Defend an Overvalued Currency Forever",
+        "body": "Burning reserves to fight fundamentals only delays adjustment."
+      },
+      {
+        "title": "Cannot Replace Export Competitiveness",
+        "body": "Durable currency strength relies on manufacturing & services surpluses."
+      }
+    ]
+  },
+  "history": {
+    "eyebrow": "HISTORICAL PERSPECTIVE",
+    "title": "From Weeks of Import Cover (1991) to ~$700B+",
+    "left": {
+      "era": "1991 CRISIS",
+      "stat": "~3 Weeks",
+      "desc": "Barely $1B liquid FX; forced emergency gold pledging and structural reforms."
+    },
+    "right": {
+      "era": "2026 BUFFER",
+      "stat": "10–11 Months",
+      "desc": "Peaked at $785.7B (Sep 2026), giving India top-tier global external buffers."
+    }
+  },
+  "closing": {
+    "eyebrow": "ALMANAC RECAP & SOURCES",
+    "title": "Why Reserves Make Everyday News Make Sense",
+    "takeaway": "India’s ~$700B+ reserve chest—83% foreign assets and 880+ tonnes of gold—buys 10–11 months of import insurance against global shocks.",
+    "sources": [
+      "Reserve Bank of India (RBI) — Weekly Statistical Supplement & External Sector Reports",
+      "Press Information Bureau (PIB) — Economic Survey Import Cover Metrics",
+      "TradingEconomics / Market Reserve Tracking (Sep–Dec 2026)"
+    ],
+    "cta": "Save this macro primer · Share with curious news readers"
+  },
+  "extra_slides": []
+}

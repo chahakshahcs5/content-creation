@@ -13,6 +13,9 @@ import {
   Sparkles,
   ArrowRight,
   X,
+  LayoutGrid,
+  Palette,
+  Image as ImageIcon,
 } from 'lucide-react';
 import {
   deletePost,
@@ -134,11 +137,27 @@ export default function DashboardPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/create"
+              href="/studio"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-rose-500/20 hover:from-rose-700 hover:to-orange-600 transition-all"
             >
+              <Sparkles className="h-4 w-4" />
+              Open Template Studio
+            </Link>
+
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-stone-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors"
+            >
+              <LayoutGrid className="h-4 w-4 text-rose-600 dark:text-pink-400" />
+              Browse 222 Templates
+            </Link>
+
+            <Link
+              href="/create"
+              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-stone-50 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10 transition-colors"
+            >
               <PlusCircle className="h-4 w-4" />
-              Create New Post
+              Upload Media
             </Link>
 
             {(stats.drafts ?? 0) > 0 && (
@@ -152,6 +171,53 @@ export default function DashboardPage() {
             )}
           </div>
         </div>
+      </section>
+
+      {/* Studio Quick Launch Cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Link href="/gallery" className="glass-card rounded-2xl p-4 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <LayoutGrid className="w-5 h-5 text-rose-600 dark:text-pink-400" />
+            <span className="text-[11px] font-bold text-slate-400">37 Keywords</span>
+          </div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Template Gallery</div>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Browse 10–20 slide PPTs &amp; Infographics across 5 categories.
+          </p>
+        </Link>
+
+        <Link href="/themes" className="glass-card rounded-2xl p-4 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Palette className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <span className="text-[11px] font-bold text-slate-400">24+ Themes</span>
+          </div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Explore Themes &amp; BGs</div>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Preview backgrounds or upload custom brand themes &amp; logos.
+          </p>
+        </Link>
+
+        <Link href="/covers" className="glass-card rounded-2xl p-4 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <ImageIcon className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+            <span className="text-[11px] font-bold text-slate-400">111+ Covers</span>
+          </div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Explore Covers</div>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Dynamic per-keyword covers &amp; custom cover uploads.
+          </p>
+        </Link>
+
+        <Link href="/studio" className="glass-card rounded-2xl p-4 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <span className="text-[11px] font-bold text-slate-400">Multi-Export</span>
+          </div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Generator Studio</div>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Auto-build &amp; export PPTX, PDF, PNG, SVG, HTML &amp; ZIP.
+          </p>
+        </Link>
       </section>
 
       {/* Inline Error Banner */}

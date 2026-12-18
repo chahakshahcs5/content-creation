@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "mode_label": "INSIGHTS",
+    "footer_text": "SECOND-ORDER THINKING • INSIGHTS",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "SECOND-ORDER LENS • RBI & WGC DATA",
+    "title": "Why RBI Repatriated Gold—While Households Sit on 25,000 Tonnes",
+    "subtitle": "Everyone watches gold’s spot price. Almost nobody watches the structural shift in where India’s sovereign and private gold sits—and what that unlocks next.",
+    "hero_badge": "880.5t RBI • ~25,000t HOUSEHOLDS"
+  },
+  "scale_gap": {
+    "eyebrow": "THE SCALE GAP",
+    "title": "Household Holdings Dwarf Central Bank Vaults by ~28x",
+    "subtitle": "One reserve sits on the RBI balance sheet; the other powers India’s informal family credit & wedding safety net.",
+    "rbi_t": "880.52 Tonnes",
+    "hh_t": "~25,000 Tonnes",
+    "note": "Roughly ~84% of the RBI’s 880.52 tonnes now rests inside domestic Indian vaults following multi-year repatriation from overseas custodians."
+  },
+  "ripples": {
+    "eyebrow": "THREE-RING RIPPLE MAP",
+    "title": "What Reserve Repatriation Sets in Motion",
+    "orders": [
+      {
+        "ring": "1ST ORDER",
+        "t": "Zero Custodial & Sanctions Risk",
+        "b": "Physical bars in Mumbai/Nagpur can’t be frozen by foreign jurisdictions during geopolitical crises."
+      },
+      {
+        "ring": "2ND ORDER",
+        "t": "Reserve Composition Rebalances (~14% Gold)",
+        "b": "Holding both USD Treasuries and domestic gold diversifies FX reserve swings when global rates shift."
+      },
+      {
+        "ring": "3RD ORDER",
+        "t": "Collateral & Rupee Confidence Anchored",
+        "b": "Deeper gold backing steadies sovereign risk perception even while crude oil bills fluctuate."
+      }
+    ]
+  },
+  "insights": [
+    {
+      "num": "01",
+      "kicker": "INSIGHT 01 • LIQUIDITY ENGINE",
+      "headline": "Gold Jewellery Is India’s Unrecognized Working-Capital Bank",
+      "body": "Small shopkeepers and rural families regularly pledge household jewellery rather than face slow unsecured loan bureaucracy—turning ~25,000 tonnes into instant emergency credit.",
+      "take": "Physical gold isn’t dead savings; it’s India’s fastest collateral rail."
+    },
+    {
+      "num": "02",
+      "kicker": "INSIGHT 02 • SOVEREIGN TIMING",
+      "headline": "Buying Gold Steadily Was a Shield Against Single-Currency Dependence",
+      "body": "Central banks worldwide witnessed sovereign dollar assets frozen in 2022. Quietly stacking gold inside domestic borders became cheap sovereign insurance.",
+      "take": "Custody location matters nearly as much as ownership."
+    },
+    {
+      "num": "03",
+      "kicker": "INSIGHT 03 • MONETIZATION LIMITS",
+      "headline": "Why Household Gold Won’t Easily Enter Formal Bank Vaults",
+      "body": "Past gold monetization schemes offered low coupon rates while eroding heirloom craftsmanship sentiment—leaving sovereign bonds & ETFs far better bridges for new demand.",
+      "take": "Digital gold paper captures new savings faster than melting old jewellery."
+    },
+    {
+      "num": "04",
+      "kicker": "INSIGHT 04 • CURRENT ACCOUNT DRAG",
+      "headline": "Every Gold Import Surge Tests India’s Trade Balance",
+      "body": "India mines minimal gold; heavy festive import waves pull billions in foreign currency outward unless balanced by services exports and domestic ETF recycling.",
+      "take": "Cultural savings preference still shows up directly on the trade deficit."
+    },
+    {
+      "num": "05",
+      "kicker": "INSIGHT 05 • ASSET ALLOCATION",
+      "headline": "Domestic Prices Reflect Both Global Bullion AND USD/INR",
+      "body": "Because gold is priced globally in dollars, Indian buyers receive a built-in currency hedge whenever the rupee drifts weaker.",
+      "take": "Two engines lift rupee gold returns—spot metal plus FX movement."
+    }
+  ],
+  "synthesis": {
+    "eyebrow": "THE NON-OBVIOUS SO-WHAT",
+    "title": "Trust Is Moving Onshore—Slowly and Deliberately",
+    "points": [
+      {
+        "num": "01",
+        "t": "84% Sovereign Custody Inside India",
+        "b": "Signals long-term geopolitical prudence across RBI reserve management."
+      },
+      {
+        "num": "02",
+        "t": "Financialized Gold Demand Rising",
+        "b": "Younger urban buyers split inflows between ETFs/mutual fund gold and traditional ornaments."
+      }
+    ]
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "INSIGHTS WRAP-UP",
+    "title": "Don’t Confuse Quiet Gold Policy With Nostalgia",
+    "takeaway": "From RBI repatriation to rural jewellery credit lines, gold in India acts as sovereign geopolitical insurance and grassroots liquidity at the same time.",
+    "sources": [
+      "Reserve Bank of India (RBI) Half-Yearly Report on Management of Foreign Exchange Reserves",
+      "World Gold Council (WGC) India Household Stock Estimates (~25,000 tonnes)"
+    ],
+    "cta": "Save this mental model for reading India’s next reserve & bullion headline."
+  }
+}

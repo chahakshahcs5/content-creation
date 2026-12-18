@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "mode_label": "THEN VS NOW",
+    "footer_text": "DECADE BENCHMARK • THEN VS NOW",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "2014 VS. 2026 • MNRE / CEA DATA",
+    "title": "India’s Clean Power Shift: Then vs. Now",
+    "subtitle": "In twelve years, non-fossil capacity climbed from ~76 GW past 300+ GW—passing 50% of grid capacity five years before its 2030 Paris pledge.",
+    "hero_badge": "~76 GW (2014) → 300+ GW (2026)"
+  },
+  "slope_slide": {
+    "eyebrow": "THE DECADE SLOPEGRAPH",
+    "title": "Three Power Metrics: 2014 Baseline vs. 2026",
+    "lines": [
+      {
+        "label": "Non-Fossil Grid Share",
+        "then": "~76 GW",
+        "now": "300.5 GW (Jul ’26)",
+        "y1": 230,
+        "y2": 58,
+        "col": "var(--green)"
+      },
+      {
+        "label": "Solar Power Capacity",
+        "then": "2.82 GW",
+        "now": "150.26+ GW",
+        "y1": 310,
+        "y2": 135,
+        "col": "var(--accent)"
+      },
+      {
+        "label": "Wind Capacity",
+        "then": "21.04 GW",
+        "now": "56.09+ GW",
+        "y1": 280,
+        "y2": 225,
+        "col": "var(--ink)"
+      }
+    ],
+    "note": "By Sep 2026 total non-fossil capacity reached 308+ GW—almost 4x the entire 2014 renewable + nuclear footprint."
+  },
+  "solar_jump": {
+    "eyebrow": "SOLAR CAPACITY EXPLOSION",
+    "title": "From Under 3 GW to Over 150 GW Installed",
+    "then_val": "2.82 GW",
+    "now_val": "150.26+ GW",
+    "mult": "53x+",
+    "note": "Surpassing 164 GW by mid-2026, solar became the fastest-growing source in India’s electricity grid—led by Rajasthan, Gujarat, Tamil Nadu & Maharashtra parks."
+  },
+  "mfg_turn": {
+    "eyebrow": "FACTORY FLOOR SHIFT",
+    "title": "Solar Module Manufacturing Turned Domestic",
+    "then": {
+      "yr": "2014",
+      "val": "2.3 GW",
+      "note": "India relied heavily on imported Chinese panels even for small rooftops."
+    },
+    "now": {
+      "yr": "2026",
+      "val": "172+ GW",
+      "note": "ALMM policies & PLI expanded module capacity past 172–225 GW (cell/wafer upstream scaling next)."
+    }
+  },
+  "ndc_early": {
+    "eyebrow": "CLIMATE PLEDGE MILESTONE",
+    "title": "50% Non-Fossil Capacity Crossed 5 Years Early",
+    "stat": "2025",
+    "body": "Under its Paris NDC, India pledged 50% cumulative electric power capacity from non-fossil sources by 2030. It crossed that threshold in mid-2025—reaching ~54–55% by mid-2026."
+  },
+  "record_add": {
+    "eyebrow": "ANNUAL SPEED THEN VS. NOW",
+    "title": "55.29 GW Added in a Single Year (FY 2025–26)",
+    "stat": "55.29 GW",
+    "body": "One fiscal year’s clean energy additions in FY26 equaled more than 70% of India’s entire cumulative non-fossil fleet from 2014."
+  },
+  "global_climb": {
+    "eyebrow": "WORLD RANKING SHIFT",
+    "title": "Now Ranked #3 Globally in Renewable Capacity",
+    "rows": [
+      {
+        "t": "Overtook Brazil to Hold Global #3 Spot",
+        "b": "India stands behind only China & the US in total renewable energy installed capacity."
+      },
+      {
+        "t": "Hydro & Nuclear Anchor Base Load",
+        "b": "Large/small hydro (~51–57 GW) & nuclear (~8.78 GW) provide essential clean inertia alongside intermittent wind & solar."
+      }
+    ]
+  },
+  "scorecard": {
+    "eyebrow": "QUICK DECADE SCORECARD",
+    "title": "2014 vs. 2026 Side-by-Side",
+    "items": [
+      {
+        "k": "Non-Fossil Fleet",
+        "v1": "~76 GW",
+        "v2": "300.5–308 GW"
+      },
+      {
+        "k": "Solar Power",
+        "v1": "2.82 GW",
+        "v2": "150–164+ GW"
+      },
+      {
+        "k": "Wind Power",
+        "v1": "21.04 GW",
+        "v2": "56–58+ GW"
+      },
+      {
+        "k": "Solar Module Mfg",
+        "v1": "2.3 GW",
+        "v2": "172–225 GW"
+      }
+    ]
+  },
+  "next_test": {
+    "eyebrow": "WHAT 2026–2030 MUST SOLVE",
+    "title": "Generation Grew Faster Than Grid Storage & Polysilicon",
+    "points": [
+      {
+        "num": "01",
+        "t": "Battery Storage (BESS) & Pumped Hydro",
+        "b": "Moving surplus noon solar power to meet 7 PM sunset cooling demand."
+      },
+      {
+        "num": "02",
+        "t": "Upstream Wafers & Ingots",
+        "b": "Module assembly scaled past 170+ GW; upstream solar cell & wafer integration is still catching up."
+      }
+    ]
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "THEN VS. NOW WRAP-UP",
+    "title": "From Marginal Clean Share to Grid Majority",
+    "takeaway": "India scaled clean generation 4x and solar capacity over 50x in twelve years—making storage & grid transmission the defining battle of the next decade.",
+    "sources": [
+      "Ministry of New and Renewable Energy (MNRE) Physical Progress Releases (2026)",
+      "Central Electricity Authority (CEA) Installed Capacity Reports",
+      "PIB NDC Achievement & Domestic Solar Module Updates"
+    ],
+    "cta": "Save this 2014 vs 2026 benchmark before the next power policy cycle."
+  }
+}

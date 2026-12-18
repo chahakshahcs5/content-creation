@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "mode_label": "COMPARISON",
+    "footer_text": "SIDE BY SIDE • COMPARISON",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "SIDE-BY-SIDE • RETIREMENT RULES",
+    "title": "EPF vs. NPS vs. UPS: 3 Retirement Systems Compared",
+    "subtitle": "With the Unified Pension Scheme active since April 1, 2025, Indian workers now navigate three very different payout designs. Here is the clean math.",
+    "hero_badge": "EPFO • PFRDA • PIB RULES"
+  },
+  "contribution_bars": {
+    "eyebrow": "WHO PUTS IN HOW MUCH?",
+    "title": "Monthly Contribution Flows Across All Three",
+    "rows": [
+      {
+        "name": "EPF (Private)",
+        "emp": 12.0,
+        "er": 12.0,
+        "note": "12% Employee + 12% Employer (3.67% EPF + 8.33% EPS cap)",
+        "color": "var(--ink)"
+      },
+      {
+        "name": "NPS (Central Govt)",
+        "emp": 10.0,
+        "er": 14.0,
+        "note": "10% Employee + 14% Govt (market-linked Tier-I corpus)",
+        "color": "var(--accent)"
+      },
+      {
+        "name": "UPS (Since Apr 2025)",
+        "emp": 10.0,
+        "er": 18.5,
+        "note": "10% Employee + 10% individual + pooled boost (~18.5% Govt)",
+        "color": "var(--green)"
+      }
+    ]
+  },
+  "matrix_a": {
+    "eyebrow": "MATRIX PART 1",
+    "title": "Eligibility, Risk & Core Guarantee",
+    "rows": [
+      {
+        "dim": "Target Coverage",
+        "epf": "Salaried private & organized sector",
+        "nps": "Open to all citizens (18–70 yrs)",
+        "ups": "Eligible Central Govt NPS staff"
+      },
+      {
+        "dim": "Who Bears Risk",
+        "epf": "Declared annual EPFO rate",
+        "nps": "Subscriber (market equity/debt)",
+        "ups": "Government backstops payout"
+      },
+      {
+        "dim": "Minimum Vesting",
+        "epf": "10 yrs service for EPS pension",
+        "nps": "Exit at 60 (flexible partial rules)",
+        "ups": "25 yrs full; 10 yrs pro-rata"
+      }
+    ]
+  },
+  "matrix_b": {
+    "eyebrow": "MATRIX PART 2",
+    "title": "Payout Structure & Inflation Indexation",
+    "rows": [
+      {
+        "dim": "Monthly Pension",
+        "epf": "Capped by ₹15,000 EPS ceiling",
+        "nps": "Depends on 40% annuity rate",
+        "ups": "50% avg basic pay (last 12 mo)"
+      },
+      {
+        "dim": "Lump Sum at Exit",
+        "epf": "100% EPF corpus tax-exempt (rules apply)",
+        "nps": "Up to 60% corpus withdrawal",
+        "ups": "1/10th monthly pay per 6-mo + gratuity"
+      },
+      {
+        "dim": "Inflation Protection",
+        "epf": "None after pension starts (EPS fixed)",
+        "nps": "Flat annuity unless escalating plan",
+        "ups": "Dearness Relief linked to AICPI-IW"
+      }
+    ]
+  },
+  "epf_focus": {
+    "eyebrow": "SYSTEM 01 DEEP CHECK",
+    "title": "EPF: Strong Compounding, Weak EPS Pension",
+    "badge": "ORGANIZED PRIVATE SECTOR",
+    "points": [
+      {
+        "k": "Fixed Income Power",
+        "v": "Employee 12% + 3.67% employer share builds a sovereign-backed debt cushion."
+      },
+      {
+        "k": "The EPS Catch",
+        "v": "8.33% goes to EPS only up to ₹15,000 basic ceiling (₹1,250/mo) for most post-2014 joiners."
+      },
+      {
+        "k": "Best Role",
+        "v": "Core safe debt base—not a complete inflation-proof retirement engine by itself."
+      }
+    ]
+  },
+  "nps_focus": {
+    "eyebrow": "SYSTEM 02 DEEP CHECK",
+    "title": "NPS: Highest Growth Potential, Annuity Lock-In",
+    "badge": "MARKET-LINKED FLEXIBILITY",
+    "points": [
+      {
+        "k": "Equity Compounding",
+        "v": "Allows up to 75% equity allocation (Auto/Active choice) for long 25–30 year horizons."
+      },
+      {
+        "k": "Mandatory 40% Annuity",
+        "v": "Up to 60% corpus is withdrawable at 60; at least 40% buys an annuity plan whose payout is taxable."
+      },
+      {
+        "k": "Best Role",
+        "v": "Self-employed & private earners who want low-fee equity compounding over decades."
+      }
+    ]
+  },
+  "ups_focus": {
+    "eyebrow": "SYSTEM 03 DEEP CHECK",
+    "title": "UPS: 50% Pay Floor Without Breaking Contributory Math",
+    "badge": "ACTIVE FROM APRIL 1, 2025",
+    "points": [
+      {
+        "k": "Assured 50% Formula",
+        "v": "Guarantees 50% of last 12 months’ average basic pay after 25+ years of qualifying service."
+      },
+      {
+        "k": "Minimum Safety Floor",
+        "v": "Retiring with 10+ years triggers at least ₹10,000/month assured pension + 60% family pension."
+      },
+      {
+        "k": "Funded Architecture",
+        "v": "Unlike pre-2004 OPS, UPS stays contributory (10% staff + enhanced ~18.5% Govt commitment)."
+      }
+    ]
+  },
+  "decision_guide": {
+    "eyebrow": "WHICH FITS WHO?",
+    "title": "How Each Worker Profile Compares",
+    "profiles": [
+      {
+        "who": "Private Salaried (25–40)",
+        "pick": "EPF + NPS Equity Tilt",
+        "why": "Pairs safe EPF debt with equity compounding + extra Sec 80CCD tax-efficient employer routes."
+      },
+      {
+        "who": "Central Govt Long Career",
+        "pick": "Evaluate UPS vs NPS Corpus",
+        "why": "Long-tenured roles gain inflation-indexed 50% basic pay + DR certainty under UPS."
+      },
+      {
+        "who": "Short-Tenure Govt / Mobile",
+        "pick": "Standard NPS Portability",
+        "why": "Under 10 years’ service or frequent sector switches favor portable individual corpus ownership."
+      }
+    ]
+  },
+  "blindspots": {
+    "eyebrow": "THREE FINE-PRINT TRAPS",
+    "title": "What Workers Miss Until Retirement",
+    "traps": [
+      {
+        "num": "01",
+        "t": "Leaving High Basic Pay Untapped",
+        "b": "Under EPF, high special-allowance splits shrink mandatory PF contributions unless restructured."
+      },
+      {
+        "num": "02",
+        "t": "Forgetting Annuity Tax Drag",
+        "b": "NPS annuity income is taxed at your slab rate in retirement; only the lump-sum withdrawal escapes."
+      },
+      {
+        "num": "03",
+        "t": "25-Year Pro-Rata Rule in UPS",
+        "b": "Full 50% basic requires 25 qualifying years; shorter stints scale down proportionately."
+      }
+    ]
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "COMPARISON WRAP-UP",
+    "title": "One Compiles Wealth, One Promises a Floor",
+    "takeaway": "EPF builds stable debt, NPS maximizes long-horizon market growth with a 40% annuity lock-in, and UPS trades upside for a 50% inflation-indexed government pension.",
+    "sources": [
+      "PIB Notification: Unified Pension Scheme (UPS) Operational Framework (Effective Apr 1, 2025)",
+      "EPFO Contribution Split & EPS ₹15,000 Wage Ceiling Rules",
+      "PFRDA National Pension System Exit & Annuity Guidelines"
+    ],
+    "cta": "Save this cheat sheet before choosing or switching your retirement mix."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "mode_label": "BEFORE / AFTER",
+    "footer_text": "SYSTEM TRANSFORMATION • BEFORE / AFTER",
+    "closing_footer_text": "SWIPE & SAVE • SOURCE VERIFIED"
+  },
+  "cover": {
+    "tag": "STRUCTURAL SHIFT • INDIA’S WELFARE RAIL",
+    "title": "Welfare Plumbing: Before & After Direct Benefit Transfer",
+    "subtitle": "How replacing paper muster rolls and multi-tier cash handlers with the JAM Trinity (Jan Dhan, Aadhaar, Mobile) plugged ₹5.14+ lakh crore in leakage.",
+    "hero_badge": "₹54.9L CR+ SENT • ₹5.14L CR+ SAVED"
+  },
+  "plumbing_shift": {
+    "eyebrow": "THE CORE MECHANISM CHANGE",
+    "title": "From Multi-Hop Leakage to Direct Bank Settlement",
+    "subtitle": "The plumbing mattered more than the slogan: money moved from Treasury directly into Aadhaar-seeded citizen accounts."
+  },
+  "shifts": [
+    {
+      "num": "01",
+      "domain": "COOKING GAS SUBSIDY (PAHAL / LPG)",
+      "before": "Subsidized cylinders sold at artificially cheap shop prices, encouraging hoarding & black-market diversion to commercial hotels.",
+      "after": "Every household pays market price; subsidy lands straight in bank accounts—weeding out millions of duplicate or ghost connections.",
+      "gain": "DUPLICATE CONNECTIONS PRUNED"
+    },
+    {
+      "num": "02",
+      "domain": "RATION SHOPS (PDS & ONE NATION ONE RATION)",
+      "before": "Locked to a single home-village dealer; migrant workers lost food access when they moved cities for jobs.",
+      "after": "e-PoS Aadhaar authentication enables grain portability across states with electronic stock trails.",
+      "gain": "PORTABILITY ACROSS STATE BORDERS"
+    },
+    {
+      "num": "03",
+      "domain": "RURAL WAGE PAYMENTS (MGNREGS)",
+      "before": "Paper attendance muster rolls & cash middlemen delayed wages for weeks while fictitious names padded books.",
+      "after": "Geo-tagged worksite checks plus Aadhaar-Payment Bridge push wages into worker-owned Jan Dhan accounts.",
+      "gain": "TRACEABLE TREASURY TO BANK TRAIL"
+    },
+    {
+      "num": "04",
+      "domain": "STUDENT SCHOLARSHIPS & FARM SUPPORT",
+      "before": "Multiple state/central portals let ghost institutions siphon funds; cheques cleared months after term fees were due.",
+      "after": "National Scholarship Portal & PM-KISAN batch transfers hit seeded accounts directly on announced tranche dates.",
+      "gain": "SIMULTANEOUS MILLION-FARMER PAYOUTS"
+    },
+    {
+      "num": "05",
+      "domain": "BANKING EXCLUSION BASELINE",
+      "before": "Over half of adult citizens lacked formal zero-balance bank accounts—forcing benefits into cash envelopes.",
+      "after": "56–59 crore+ Jan Dhan accounts paired with 144 crore+ Aadhaar IDs created near-universal last-mile rails.",
+      "gain": "WOMEN HOLD >55% OF PMJDY ACCOUNTS"
+    }
+  ],
+  "macro_ledger": {
+    "eyebrow": "THE CUMULATIVE LEDGER (DBT BHARAT / PIB)",
+    "title": "What 12+ Years of Direct Transfers Added Up To",
+    "stats": [
+      {
+        "val": "₹54.9L Cr+",
+        "lbl": "Cumulative Direct Benefit Transfers sent straight to citizens",
+        "col": "var(--green)"
+      },
+      {
+        "val": "₹5.14L Cr+",
+        "lbl": "Estimated cumulative savings by plugging fake/duplicate leakage",
+        "col": "var(--accent)"
+      },
+      {
+        "val": "56–59 Cr+",
+        "lbl": "Jan Dhan zero-balance bank accounts anchoring the last mile",
+        "col": "var(--ink)"
+      }
+    ]
+  },
+  "remaining_gaps": {
+    "eyebrow": "NO SYSTEM IS ZERO-FRICTION",
+    "title": "Three Real-World Failures That Still Need Fixing",
+    "points": [
+      {
+        "num": "01",
+        "t": "Biometric Misfires for Manual Workers",
+        "b": "Worn fingerprints or rural connectivity drops can still stall ration collection without robust OTP/iris fallbacks."
+      },
+      {
+        "num": "02",
+        "t": "Silent Aadhaar-NPCI Seeding Glitches",
+        "b": "A citizen with two bank accounts may see money route to an old dormant branch they rarely visit."
+      },
+      {
+        "num": "03",
+        "t": "Grievance Redressal Latency",
+        "b": "Wrongly flagged deletions take too long for vulnerable families to appeal and restore locally."
+      }
+    ]
+  },
+  "extra_slides": [],
+  "closing": {
+    "eyebrow": "BEFORE / AFTER TAKEAWAY",
+    "title": "Architecture Beat Policing",
+    "takeaway": "India didn’t fix welfare leakage by hiring more inspectors—it re-engineered the pipe so subsidies only flow to verified, de-duplicated accounts.",
+    "sources": [
+      "DBT Bharat Official Portal (Cumulative Transfers & Savings Ledger)",
+      "PIB / Ministry of Finance Financial Inclusion & PMJDY Milestones",
+      "UIDAI Aadhaar Enrolment Saturation Briefs"
+    ],
+    "cta": "Save this Before & After breakdown of India’s JAM public infrastructure."
+  }
+}

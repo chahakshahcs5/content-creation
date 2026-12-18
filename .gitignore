@@ -56,3 +56,8 @@ env/
 venv/
 
 output/
+
+# Generated / template binary files (uploaded to Supabase Storage instead of Git)
+*.pptx
+templates/modes/pptx/
+templates/modes/previews/

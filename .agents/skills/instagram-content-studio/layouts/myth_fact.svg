@@ -1,0 +1,83 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" lang="en" data-pptx-page-role="content" font-family="Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="22%" r="74%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="60%" stop-color="#FAF3E5" />
+      <stop offset="100%" stop-color="#F2E6CE" />
+    </radialGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#0F2342" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#warmGlow)" />
+  <path id="deco_ribbon_1" data-pptx-role="decoration" d="M 0 0 L 420 0 C 310 68 185 110 0 165 Z" fill="#E8540D" fill-opacity="0.10" />
+  <path id="deco_ribbon_2" data-pptx-role="decoration" d="M 0 110 C 170 72 295 40 390 0 L 460 0 C 345 84 195 140 0 198 Z" fill="#137A2A" fill-opacity="0.09" />
+
+  <g id="header_brand" data-pptx-bounds="48 34 984 58">
+    <g transform="translate(48 42)" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="7" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="13" cy="13" r="5.2" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="20" cy="6" r="1.6" fill="#0F2342" />
+    </g>
+    <text x="86" y="64" font-size="24" font-weight="700" fill="#0F2342" letter-spacing="0.4">an.indian.lens</text>
+    <line x1="48" y1="78" x2="116" y2="78" stroke="#E8540D" stroke-width="3.5" />
+    <line x1="116" y1="78" x2="184" y2="78" stroke="#D5CBB8" stroke-width="3.5" />
+    <line x1="184" y1="78" x2="252" y2="78" stroke="#137A2A" stroke-width="3.5" />
+    <rect x="903" y="38" width="129" height="40" rx="20" fill="#FFFDF9" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="967" y="64" font-size="18" font-weight="800" fill="#0F2342" text-anchor="middle" letter-spacing="0.8">06 / 10</text>
+  </g>
+
+  <g id="page_title" data-pptx-bounds="56 106 968 140">
+    <text x="56" y="134" font-size="19" font-weight="700" fill="#B83B08" letter-spacing="1.6">EDITORIAL FORMAT • MYTH VS FACT</text>
+    <text x="56" y="192" font-size="45" font-weight="800" fill="#0F2342">Myth, meet the fact</text>
+    <text x="56" y="234" font-size="23" font-weight="500" fill="#334155">Three common claims, corrected</text>
+  </g>
+
+  <g id="myth_fact_row_1" data-pptx-bounds="56 280 968 240">
+    <rect x="56" y="280" width="968" height="240" fill="#0F2342" fill-opacity="0.035" />
+    <path d="M 1008 296 L 1024 296 M 1024 296 L 1024 312" fill="none" stroke="#0F2342" stroke-width="2" stroke-opacity="0.3" />
+
+    <text x="56" y="332" font-size="56" font-weight="800" fill="#0F2342" fill-opacity="0.15">01</text>
+    <text x="152" y="320" font-size="18" font-weight="800" fill="#8A8272" letter-spacing="1.6">MYTH</text>
+    <text x="240" y="320" font-size="21" font-weight="500" fill="#6B7280" text-decoration="line-through">Claim placeholder that people repeat</text>
+    <line x1="56" y1="342" x2="1024" y2="342" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="152" y="384" font-size="18" font-weight="800" fill="#116924" letter-spacing="1.6">FACT</text>
+    <text x="240" y="384" font-size="21" font-weight="700" fill="#253041">Correction placeholder, stated plainly.</text>
+    <text x="240" y="414" font-size="21" font-weight="500" fill="#334155">Second line of the correction with context.</text>
+    <text x="240" y="450" font-size="18" font-weight="500" fill="#6B7280">Context placeholder - one short supporting line.</text>
+  </g>
+
+  <g id="myth_fact_row_2" data-pptx-bounds="56 560 968 200">
+    <text x="56" y="612" font-size="56" font-weight="800" fill="#0F2342" fill-opacity="0.15">02</text>
+    <text x="152" y="600" font-size="18" font-weight="800" fill="#8A8272" letter-spacing="1.6">MYTH</text>
+    <text x="240" y="600" font-size="21" font-weight="500" fill="#6B7280" text-decoration="line-through">Another claim placeholder, kept short</text>
+    <line x1="56" y1="622" x2="1024" y2="622" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="152" y="664" font-size="18" font-weight="800" fill="#116924" letter-spacing="1.6">FACT</text>
+    <text x="240" y="664" font-size="21" font-weight="700" fill="#253041">Correction placeholder, stated plainly.</text>
+    <text x="240" y="694" font-size="21" font-weight="500" fill="#334155">Second line of the correction with context.</text>
+    <text x="240" y="730" font-size="18" font-weight="500" fill="#6B7280">Context placeholder - one short supporting line.</text>
+  </g>
+
+  <g id="myth_fact_row_3" data-pptx-bounds="56 840 968 200">
+    <text x="56" y="892" font-size="56" font-weight="800" fill="#0F2342" fill-opacity="0.15">03</text>
+    <text x="152" y="880" font-size="18" font-weight="800" fill="#8A8272" letter-spacing="1.6">MYTH</text>
+    <text x="240" y="880" font-size="21" font-weight="500" fill="#6B7280" text-decoration="line-through">A third claim placeholder for the row</text>
+    <line x1="56" y1="902" x2="1024" y2="902" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="152" y="944" font-size="18" font-weight="800" fill="#116924" letter-spacing="1.6">FACT</text>
+    <text x="240" y="944" font-size="21" font-weight="700" fill="#253041">Correction placeholder, stated plainly.</text>
+    <text x="240" y="974" font-size="21" font-weight="500" fill="#334155">Second line of the correction with context.</text>
+    <text x="240" y="1010" font-size="18" font-weight="500" fill="#6B7280">Context placeholder - one short supporting line.</text>
+  </g>
+
+  <g id="footer_bar" data-pptx-bounds="0 1288 1080 62">
+    <rect x="0" y="1288" width="1080" height="62" fill="#0F2342" />
+    <rect x="0" y="1288" width="360" height="4" fill="#E8540D" />
+    <rect x="360" y="1288" width="360" height="4" fill="#FAF5EB" />
+    <rect x="720" y="1288" width="360" height="4" fill="#137A2A" />
+    <text x="540" y="1327" font-size="19" font-weight="700" fill="#FAF5EB" text-anchor="middle" letter-spacing="2.1">LAYOUT TEMPLATE • CAROUSEL SYSTEM</text>
+  </g>
+</svg>

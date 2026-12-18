@@ -23,8 +23,8 @@ Use this skill whenever creating a new single infographic (`.png`) or multi-slid
 3. **Unified Brand Theme & Mobile-First Type Scale**:
    * Load palette, chrome, footer coordinates, mobile-legible font minimums (`>= 20px` body, `>= 23px` headings, `>= 18px` minimum labels), and Storage theme layout from [references/brand-theme.md](./references/brand-theme.md).
    * Keep the **bottom-right corner (`x=680..1080, y=1230..1350`) free of logos, page badges, or text** so `WatermarkRemoverEngine` never blurs content.
-4. **Editorial Pillars & Explanation Story Arcs**:
-   * Structure every topic using one of the 5 proven storytelling blueprints (`Explainer / How It Works / What Is This`, `Event Timeline`, `Analytical / Data & Statistics`, `Insights / Why It Matters`, `Myth vs Fact`) and pick ready topics from [references/content-pillars-and-topics.md](./references/content-pillars-and-topics.md).
+4. **Editorial Pillars & Story Arcs**:
+   * Let each topic pick its own narrative shape (explainer, timeline, data story, myth vs fact, case study...). Pull ready topics from [references/content-pillars-and-topics.md](./references/content-pillars-and-topics.md) - the blueprint list there is inspiration, not a template. Slide layouts are free-form: design each slide around its content instead of reusing a fixed arrangement.
 5. **Instagram Caption & Hashtag Limits**:
    * Keep `caption + hashtags` concise (**~950–1,400 chars**) with **at least 10 targeted hashtags** (brand tag + topic tags, 10–15) plus keyword-rich `altText`.
    * Always end with a save/share/comment prompt and cite verified public sources.

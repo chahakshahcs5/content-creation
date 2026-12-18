@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "mode_label": "DATA",
+    "issue_code": "CHARTS 09",
+    "footer_text": "NUMBERS AS ARGUMENT  ·  DATA",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  CITE DATA"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "tag": "NPCI · 10 YEARS OF UPI",
+    "title": "India’s Real-Time Payments Explosion in 8 Charts",
+    "subtitle": "24,162 crore transactions and ₹314 lakh crore cleared in FY26 alone — tracked visually.",
+    "points": [
+      24,
+      48,
+      86,
+      134,
+      198,
+      241
+    ],
+    "labels": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+    ]
+  },
+  "annual": {
+    "eyebrow": "FY 2025–26 TOTALS",
+    "title": "Two Headline Totals Behind India’s Digital Rail",
+    "volume": {
+      "num": "24,162 Cr",
+      "sub": "Annual transactions (241.62 billion)"
+    },
+    "value": {
+      "num": "₹314L Cr",
+      "sub": "Annual value processed (~$3.7+ trillion)"
+    }
+  },
+  "monthly": {
+    "eyebrow": "MONTHLY VELOCITY",
+    "title": "Crossing 25 Billion Transactions in a Single Month",
+    "subtitle": "Monthly UPI volume scaled from ~20B+ toward 24.7B–25.4B peaks in late 2026.",
+    "bars": [
+      {
+        "m": "2023 Avg",
+        "val": 9.8,
+        "disp": "~9.8B/mo"
+      },
+      {
+        "m": "2024 Avg",
+        "val": 14.5,
+        "disp": "~14.5B/mo"
+      },
+      {
+        "m": "2025 Avg",
+        "val": 18.8,
+        "disp": "~18.8B/mo"
+      },
+      {
+        "m": "Late 2026 Peak",
+        "val": 25.4,
+        "disp": "25.4B/mo"
+      }
+    ]
+  },
+  "daily": {
+    "eyebrow": "EVERY 24 HOURS",
+    "title": "820+ Million Daily Swipes & Scans",
+    "hero": "820M+ / DAY",
+    "sub": "Roughly ~9,500 real-time settlements firing every single second across India.",
+    "note": "Monthly value routinely ranges between ₹29 lakh crore and ₹31+ lakh crore."
+  },
+  "share": {
+    "eyebrow": "COMPOSITION SHIFT",
+    "title": "From Friend-to-Friend Transfers to Kirana Checkouts",
+    "p2m_pct": 62,
+    "p2p_pct": 38,
+    "p2m_note": "Merchant QR payments (P2M) now dominate transaction counts via tiny-ticket daily buys.",
+    "p2p_note": "Peer-to-peer transfers still carry larger average ticket sizes."
+  },
+  "ticket": {
+    "eyebrow": "AVERAGE TICKET PHYSICS",
+    "title": "Why Transaction Count Grew Faster Than Average Size",
+    "insight": "Small-ticket chai, auto, and grocery QR scans pulled average transaction size down toward ~₹1,300 while total volume exploded.",
+    "rows": [
+      {
+        "band": "Under ₹500 (Micro QR & UPI Lite)",
+        "share": "High Volume Core"
+      },
+      {
+        "band": "₹500 – ₹2,000 (Daily Retail & Fuel)",
+        "share": "Mass Merchant Layer"
+      },
+      {
+        "band": "₹2,000+ (Bills, Travel & P2P)",
+        "share": "High-Value Share"
+      }
+    ]
+  },
+  "rails": {
+    "eyebrow": "ECOSYSTEM CONTEXT",
+    "title": "UPI vs. Traditional Card & Cash Rails",
+    "items": [
+      {
+        "name": "Zero MDR on Basic UPI",
+        "desc": "Removed card-machine barriers for millions of street vendors & rural shops."
+      },
+      {
+        "name": "Interoperable QR Standard",
+        "desc": "One Bharat/NPCI QR works across PhonePe, GPay, Paytm, BHIM & bank apps."
+      },
+      {
+        "name": "Credit-on-UPI & AutoPay",
+        "desc": "RuPay Credit Cards & recurring mandates expanded UPI beyond savings accounts."
+      }
+    ]
+  },
+  "global": {
+    "eyebrow": "GLOBAL STANDING",
+    "title": "Cross-Border Reach & Global Benchmark",
+    "body": "Celebrating 10 years of NPCI’s rail, UPI now anchors India’s real-time payment leadership worldwide and links across partner countries in Asia, Europe & the Gulf.",
+    "stats": [
+      {
+        "n": "10 Yrs",
+        "l": "UPI Milestone Decade"
+      },
+      {
+        "n": "#1",
+        "l": "Real-Time Volume Globally"
+      }
+    ]
+  },
+  "takeaways": {
+    "eyebrow": "CHART SUMMARY",
+    "title": "Three Structural Signals in the Data",
+    "points": [
+      {
+        "num": "01",
+        "title": "Scale Is Habitual",
+        "body": "24,162 Cr annual txns mean UPI is daily utility infrastructure, not novelty."
+      },
+      {
+        "num": "02",
+        "title": "Small Merchants Drive Frequency",
+        "body": "Micro-payments keep volume climbing past 25B/month peaks."
+      },
+      {
+        "num": "03",
+        "title": "Next Frontier: Credit & Offline",
+        "body": "UPI Lite & Credit Line on UPI unlock remaining cash pockets."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "DATA METHODOLOGY & SOURCES",
+    "title": "Real-Time Scale, Verified Monthly",
+    "takeaway": "With 24,162 crore annual transactions worth ₹314+ lakh crore, UPI has transformed micro-commerce into real-time digital data.",
+    "sources": [
+      "National Payments Corporation of India (NPCI) — Monthly Product Statistics (2025–26)",
+      "Press Information Bureau (PIB) — 10 Years of UPI Annual FY26 Milestones"
+    ],
+    "cta": "Save these charts · Share with fintech & macro watchers"
+  },
+  "extra_slides": []
+}

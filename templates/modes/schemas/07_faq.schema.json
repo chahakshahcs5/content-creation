@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "mode_label": "FAQ",
+    "issue_code": "Q&A BRIEF 07",
+    "footer_text": "SWIPE FOR ANSWERS  ·  FAQ",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  LEARN"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "kicker": "Reader Questions · Answered Plainly",
+    "title": "New Labour Codes & Your Salary: 6 Big Questions",
+    "subtitle": "Since India notified its 4 consolidated Labour Codes on Nov 21, 2025, here is what changes for take-home pay, PF, and gratuity.",
+    "preview_qs": [
+      "Q1 · Will take-home salary automatically drop?",
+      "Q2 · What is the 50% Basic+DA wage rule?",
+      "Q3 · Do PF & gratuity payouts go up?",
+      "Q4 · What if allowances exceed 50% of CTC?"
+    ]
+  },
+  "rule_visual": {
+    "eyebrow": "THE CORE MECHANISM",
+    "title": "The 50% Wage Floor Inside Your CTC",
+    "subtitle": "Under the Code on Wages, Basic Pay + DA must be at least half of total remuneration.",
+    "before": {
+      "label": "OLD COMMON SPLIT",
+      "basic": 35,
+      "allow": 65,
+      "note": "35% Basic · 65% Allowances (lower PF base)"
+    },
+    "after": {
+      "label": "NEW 50% WAGE FLOOR",
+      "basic": 50,
+      "allow": 50,
+      "note": "50%+ Wages · <=50% Excluded Allowances (higher PF/gratuity base)"
+    }
+  },
+  "qas": [
+    {
+      "qnum": "Q1",
+      "question": "Does take-home salary drop automatically for everyone?",
+      "verdict": "ONLY IF BASIC WAS BELOW 50% & CTC STAYS FIXED",
+      "answer": "If your Basic + DA was already 50%+ of CTC, nothing shrinks. If allowances exceeded 50%, restructuring shifts more into PF unless your company hikes total CTC.",
+      "caveat": "Higher PF means more tax-deferred retirement savings—not lost wealth."
+    },
+    {
+      "qnum": "Q2",
+      "question": "What happens if allowances exceed 50% of total pay?",
+      "verdict": "EXCESS IS ADDED BACK TO ‘WAGES’",
+      "answer": "Any HRA, special allowance, or non-statutory perks above the 50% cap legally count back toward the wage pool used to compute PF and gratuity.",
+      "caveat": "Reimbursements genuinely tied to expenses follow strict statutory exclusions."
+    },
+    {
+      "qnum": "Q3",
+      "question": "Why does gratuity payout climb under the new rule?",
+      "verdict": "CALCULATED ON THE EXPANDED WAGE BASE",
+      "answer": "Gratuity depends on your last drawn ‘wages’. Raising the wage share from 35% to 50% of CTC boosts end-of-tenure gratuity payouts proportionally.",
+      "caveat": "Employer gratuity provisions also rise inside corporate payroll costs."
+    },
+    {
+      "qnum": "Q4",
+      "question": "Does PF contribution go up for both you and your employer?",
+      "verdict": "YES — IF PF WAS LINKED TO FULL WAGES",
+      "answer": "Statutory EPF is 12% of wages. Moving a ₹10L CTC from 35% Basic to 50% Basic increases monthly PF accumulation—lowering net cash-in-hand unless CTC rises.",
+      "caveat": "Some employers cap mandatory statutory EPF at the ₹15,000 wage ceiling where applicable."
+    },
+    {
+      "qnum": "Q5",
+      "question": "Why did India consolidate 29 central labour laws into 4 Codes?",
+      "verdict": "UNIFY COMPLIANCE & PORTABLE SOCIAL SECURITY",
+      "answer": "Replacing 29 overlapping Acts with 4 unified Codes (Wages, Social Security, Industrial Relations, OSH) simplifies filings and extends coverage toward gig & platform workers.",
+      "caveat": "Implementation depends on aligned Central + State rules rolling out through 2026."
+    }
+  ],
+  "rapid": {
+    "eyebrow": "RAPID-FIRE ROUND",
+    "title": "4 Quick Yes / No Checks",
+    "items": [
+      {
+        "q": "Do the 4 Codes apply only to factory workers?",
+        "a": "NO — covers formal, salaried, IT & gig frameworks."
+      },
+      {
+        "q": "Is the 50% rule meant to cut employee wealth?",
+        "a": "NO — it shifts pay from cash perks into retirement safety."
+      },
+      {
+        "q": "Can companies still customize bonus & variable pay?",
+        "a": "YES — subject to statutory exclusions & the 50% floor."
+      },
+      {
+        "q": "Should you review your new payslip breakup?",
+        "a": "YES — check Basic %, PF base & gratuity accrual."
+      }
+    ]
+  },
+  "actions": {
+    "eyebrow": "WHAT TO CHECK ON YOUR PAYSLIP",
+    "title": "Three Questions to Ask HR This Quarter",
+    "points": [
+      {
+        "num": "01",
+        "title": "Check Your Basic + DA Percentage",
+        "body": "Divide (Basic + DA) by gross CTC—see if you already clear the 50% floor."
+      },
+      {
+        "num": "02",
+        "title": "Verify EPF Base Cap vs. Actual Wages",
+        "body": "Confirm whether PF deducts 12% on actual 50% wages or statutory ceiling."
+      },
+      {
+        "num": "03",
+        "title": "Track Updated Gratuity Accrual",
+        "body": "Ask how revised wage definitions affect long-term exit benefits."
+      }
+    ]
+  },
+  "closing": {
+    "eyebrow": "FAQ SUMMARY & SOURCES",
+    "title": "Less Cash Confusion, Clearer Payroll Rules",
+    "takeaway": "India’s Labour Codes trade inflated tax-era allowances for a transparent 50% wage floor that strengthens long-term PF and gratuity.",
+    "sources": [
+      "Ministry of Labour & Employment / PIB — 4 Labour Codes Rollout (Nov 21, 2025)",
+      "Code on Wages & Code on Social Security Statutory Definitions",
+      "PRS Legislative Research — Labour Codes Overview"
+    ],
+    "cta": "Save for appraisal season · Share with salaried friends"
+  },
+  "extra_slides": []
+}

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" lang="en" data-pptx-page-role="content" font-family="Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="22%" r="74%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="60%" stop-color="#FAF3E5" />
+      <stop offset="100%" stop-color="#F2E6CE" />
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#warmGlow)" />
+  <path id="deco_ribbon_1" data-pptx-role="decoration" d="M 0 0 L 420 0 C 310 68 185 110 0 165 Z" fill="#E8540D" fill-opacity="0.10" />
+  <path id="deco_ribbon_2" data-pptx-role="decoration" d="M 0 110 C 170 72 295 40 390 0 L 460 0 C 345 84 195 140 0 198 Z" fill="#137A2A" fill-opacity="0.09" />
+
+  <g id="header_brand" data-pptx-bounds="48 34 984 58">
+    <g transform="translate(48 42)" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="7" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="13" cy="13" r="5.2" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="20" cy="6" r="1.6" fill="#0F2342" />
+    </g>
+    <text x="86" y="64" font-size="24" font-weight="700" fill="#0F2342" letter-spacing="0.4">an.indian.lens</text>
+    <line x1="48" y1="78" x2="116" y2="78" stroke="#E8540D" stroke-width="3.5" />
+    <line x1="116" y1="78" x2="184" y2="78" stroke="#D5CBB8" stroke-width="3.5" />
+    <line x1="184" y1="78" x2="252" y2="78" stroke="#137A2A" stroke-width="3.5" />
+    <rect x="903" y="38" width="129" height="40" rx="20" fill="#FFFDF9" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="967" y="64" font-size="18" font-weight="800" fill="#0F2342" text-anchor="middle" letter-spacing="0.8">06 / 10</text>
+  </g>
+
+  <g id="page_title" data-pptx-bounds="56 106 968 140">
+    <text x="56" y="134" font-size="19" font-weight="700" fill="#B83B08" letter-spacing="1.6">RANKING • TOP FIVE</text>
+    <text x="56" y="192" font-size="45" font-weight="800" fill="#0F2342">The index, ranked</text>
+    <text x="56" y="234" font-size="23" font-weight="500" fill="#334155">Placeholder ranking of five items</text>
+  </g>
+
+  <g id="index_hero" data-pptx-bounds="56 296 968 180">
+    <rect x="56" y="296" width="968" height="180" fill="#0F2342" fill-opacity="0.05" />
+    <rect x="56" y="296" width="5" height="180" fill="#0F2342" />
+    <text x="84" y="430" font-size="120" font-weight="800" fill="#0F2342">01</text>
+    <line x1="240" y1="320" x2="240" y2="440" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="272" y="372" font-size="30" font-weight="800" fill="#0F2342">Placeholder item name one</text>
+    <text x="272" y="406" font-size="18" font-weight="600" fill="#6B7280" letter-spacing="1.2">CATEGORY LABEL</text>
+    <text x="800" y="380" font-size="18" font-weight="700" fill="#8A8272" letter-spacing="1.2">SHARE</text>
+    <text x="1024" y="381" font-size="46" font-weight="800" fill="#B83B08" text-anchor="end">42%</text>
+    <rect x="800" y="400" width="224" height="6" rx="3" fill="#0F2342" fill-opacity="0.12" />
+    <rect x="800" y="400" width="94" height="6" rx="3" fill="#E8540D" />
+  </g>
+
+  <g id="index_header" data-pptx-bounds="56 492 968 34">
+    <text x="56" y="510" font-size="18" font-weight="800" fill="#8A8272" letter-spacing="1.6">RANK</text>
+    <text x="140" y="510" font-size="18" font-weight="800" fill="#8A8272" letter-spacing="1.6">ITEM</text>
+    <text x="1024" y="510" font-size="18" font-weight="800" fill="#8A8272" text-anchor="end" letter-spacing="1.6">VALUE</text>
+    <line x1="56" y1="524" x2="1024" y2="524" stroke="#D5CBB8" stroke-width="1.5" />
+  </g>
+
+  <g id="index_rows" data-pptx-bounds="56 540 968 360">
+    <text x="56" y="570" font-size="26" font-weight="800" fill="#8A8272">02</text>
+    <text x="140" y="568" font-size="21" font-weight="700" fill="#253041">Placeholder item name two</text>
+    <text x="140" y="596" font-size="18" font-weight="500" fill="#6B7280">Category label</text>
+    <text x="1024" y="570" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">28%</text>
+    <rect x="820" y="582" width="204" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="820" y="582" width="57" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.7" />
+    <line x1="56" y1="620" x2="1024" y2="620" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="660" font-size="26" font-weight="800" fill="#8A8272">03</text>
+    <text x="140" y="658" font-size="21" font-weight="700" fill="#253041">Placeholder item name three</text>
+    <text x="140" y="686" font-size="18" font-weight="500" fill="#6B7280">Category label</text>
+    <text x="1024" y="660" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">16%</text>
+    <rect x="820" y="672" width="204" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="820" y="672" width="33" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.55" />
+    <line x1="56" y1="710" x2="1024" y2="710" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="750" font-size="26" font-weight="800" fill="#8A8272">04</text>
+    <text x="140" y="748" font-size="21" font-weight="700" fill="#253041">Placeholder item name four</text>
+    <text x="140" y="776" font-size="18" font-weight="500" fill="#6B7280">Category label</text>
+    <text x="1024" y="750" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">9%</text>
+    <rect x="820" y="762" width="204" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="820" y="762" width="18" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.4" />
+    <line x1="56" y1="800" x2="1024" y2="800" stroke="#EFE7D8" stroke-width="1.5" />
+
+    <text x="56" y="840" font-size="26" font-weight="800" fill="#8A8272">05</text>
+    <text x="140" y="838" font-size="21" font-weight="700" fill="#253041">Placeholder item name five</text>
+    <text x="140" y="866" font-size="18" font-weight="500" fill="#6B7280">Category label</text>
+    <text x="1024" y="840" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">5%</text>
+    <rect x="820" y="852" width="204" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="820" y="852" width="10" height="3" rx="1.5" fill="#0F2342" fill-opacity="0.3" />
+    <line x1="56" y1="890" x2="1024" y2="890" stroke="#EFE7D8" stroke-width="1.5" />
+  </g>
+
+  <g id="total_strip" data-pptx-bounds="56 940 968 120">
+    <line x1="56" y1="940" x2="1024" y2="940" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="88" y="990" font-size="18" font-weight="800" fill="#475569" letter-spacing="1.6">TOTAL</text>
+    <text x="688" y="990" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">100%</text>
+    <rect x="88" y="1004" width="252" height="12" fill="#0F2342" />
+    <rect x="340" y="1004" width="168" height="12" fill="#0F2342" fill-opacity="0.7" />
+    <rect x="508" y="1004" width="96" height="12" fill="#0F2342" fill-opacity="0.5" />
+    <rect x="604" y="1004" width="54" height="12" fill="#0F2342" fill-opacity="0.35" />
+    <rect x="658" y="1004" width="30" height="12" fill="#0F2342" fill-opacity="0.2" />
+    <text x="1024" y="1016" font-size="18" font-weight="500" fill="#6B7280" text-anchor="end">Sample source - Organisation name</text>
+  </g>
+
+  <g id="footer_bar" data-pptx-bounds="0 1288 1080 62">
+    <rect x="0" y="1288" width="1080" height="62" fill="#0F2342" />
+    <rect x="0" y="1288" width="360" height="4" fill="#E8540D" />
+    <rect x="360" y="1288" width="360" height="4" fill="#FAF5EB" />
+    <rect x="720" y="1288" width="360" height="4" fill="#137A2A" />
+    <text x="540" y="1327" font-size="19" font-weight="700" fill="#FAF5EB" text-anchor="middle" letter-spacing="2.1">LAYOUT TEMPLATE • CAROUSEL SYSTEM</text>
+  </g>
+</svg>

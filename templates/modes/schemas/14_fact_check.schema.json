@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "mode_label": "FACT CHECK",
+    "issue_code": "AUDIT 14",
+    "footer_text": "PRIMARY DATA AUDIT  ·  FACT CHECK",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  VERIFY CLAIMS"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "tag": "RBI FINANCIAL STABILITY REPORT",
+    "claim_quote": "“Indian households are drowning in record-breaking debt like Western economies.”",
+    "title": "Fact-Checking India’s Household Debt Narrative",
+    "verdict_badge": "VERDICT: NEEDS CONTEXT",
+    "sub": "Rising fast toward ~45.9% of GDP, yet still structurally far lower than advanced peers — here is the full RBI audit."
+  },
+  "meter": {
+    "eyebrow": "THE VERDICT METER",
+    "title": "Rising Rapidly — Not Yet a Systemic Debt Crisis",
+    "rating": "MISSING CONTEXT",
+    "explain": "Household debt rose from 41.3% of GDP (Mar 2025, Dec 2025 FSR) toward 45.5%–45.9% of GDP in 2026 cycles—significant growth, yet well below major peer averages."
+  },
+  "numbers": {
+    "eyebrow": "WHAT RBI ACTUALLY REPORTED",
+    "title": "Three Anchor Ratios From the FSR Audit",
+    "rows": [
+      {
+        "num": "41.3%",
+        "label": "Household Debt / GDP (End-Mar 2025, Dec 2025 FSR)",
+        "note": "Baseline official FSR benchmark"
+      },
+      {
+        "num": "~45.9%",
+        "label": "Household Debt / GDP (2026 FSR Cycles)",
+        "note": "Driven by retail & digital-backed credit growth"
+      },
+      {
+        "num": "~6.0%",
+        "label": "Net Financial Savings / GDP",
+        "note": "Recovered as households balanced debt with assets"
+      }
+    ]
+  },
+  "who": {
+    "eyebrow": "BORROWER QUALITY",
+    "title": "Who Actually Took On the New Debt?",
+    "points": [
+      {
+        "t": "Skewed Toward Prime & Above Borrowers",
+        "b": "RBI’s FSR notes bulk of retail expansion sits with higher-rated credit profiles."
+      },
+      {
+        "t": "Asset-Backed Housing Leads Value",
+        "b": "Mortgages build long-term housing equity, unlike pure consumption borrowing."
+      },
+      {
+        "t": "Watch Pocket: Small Unsecured Personal Loans",
+        "b": "Sub-₹50,000 digital personal loans drew RBI risk-weight tightening."
+      }
+    ]
+  },
+  "peers": {
+    "eyebrow": "GLOBAL CALIBRATION",
+    "title": "Why Denominator Context Changes the Headline",
+    "bars": [
+      {
+        "country": "India (Mar 2025 FSR)",
+        "pct": 41.3,
+        "disp": "41.3% GDP"
+      },
+      {
+        "country": "India (2026 Trend)",
+        "pct": 45.9,
+        "disp": "~45.9% GDP"
+      },
+      {
+        "country": "Peer Emerging & Major Economies",
+        "pct": 75.0,
+        "disp": "60%–100%+ GDP"
+      }
+    ],
+    "note": "India’s debt-to-GDP sits materially below major advanced & many emerging markets—though the speed of growth matters."
+  },
+  "split": {
+    "eyebrow": "GOOD DEBT VS. RISKY DEBT",
+    "title": "Not All Household Loans Carry Equal Risk",
+    "left": {
+      "tag": "PRODUCTIVE / SECURED",
+      "items": [
+        "Home loans & Loans Against Property",
+        "MSME working-capital loans",
+        "Vehicle & gold-backed credit"
+      ]
+    },
+    "right": {
+      "tag": "WATCHLIST / UNSECURED",
+      "items": [
+        "Repeat small-ticket digital personal loans",
+        "Revolving credit card balances",
+        "Leveraged F&O speculation"
+      ]
+    }
+  },
+  "rbi_action": {
+    "eyebrow": "REGULATORY GUARDRAILS",
+    "title": "How RBI Pre-Emptively Stepped In",
+    "items": [
+      {
+        "title": "Higher Risk Weights on Unsecured Credit",
+        "body": "Forced banks & NBFCs to hold extra capital buffers against consumer loans."
+      },
+      {
+        "title": "Stricter Digital Lending Guidelines",
+        "body": "Required transparent Key Fact Statements (KFS) & direct bank-to-borrower flows."
+      }
+    ]
+  },
+  "claims": {
+    "eyebrow": "CLAIM-BY-CLAIM LEDGER",
+    "title": "Checking 3 Viral Social Media Lines",
+    "rows": [
+      {
+        "claim": "“Debt is growing faster than GDP”",
+        "status": "TRUE",
+        "note": "Moved from ~41.3% toward ~45.9% of GDP."
+      },
+      {
+        "claim": "“Savings vanished completely”",
+        "status": "FALSE",
+        "note": "Net financial savings recovered near ~6% of GDP."
+      },
+      {
+        "claim": "“India equals US/China debt”",
+        "status": "FALSE",
+        "note": "Major peers carry far higher household debt ratios."
+      }
+    ]
+  },
+  "verdict_summary": {
+    "eyebrow": "HOW TO READ HEADLINES",
+    "title": "Separate Growth Rate From Crisis Threshold",
+    "points": [
+      "Check whether the loan buys an asset (home) or funds monthly survival",
+      "Watch small-ticket delinquency ratios, not just total outstanding credit",
+      "Track household net wealth (financial + physical assets minus debt)"
+    ]
+  },
+  "closing": {
+    "eyebrow": "AUDIT VERDICT & SOURCES",
+    "title": "Verify the Ratio Before Sharing Panic",
+    "takeaway": "India’s household debt rose toward ~45.9% of GDP—warranting careful monitoring in unsecured loans, not alarmist comparisons to 80%+ global peers.",
+    "sources": [
+      "Reserve Bank of India (RBI) — Financial Stability Reports (Dec 2025 & 2026 Cycles)",
+      "Parliament / Sansad Replies & Macro Indicators Data (2025–26)"
+    ],
+    "cta": "Save this fact-check · Share to counter viral half-truths"
+  },
+  "extra_slides": []
+}

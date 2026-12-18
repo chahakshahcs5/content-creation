@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" lang="en" data-pptx-page-role="content" font-family="Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="22%" r="74%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="60%" stop-color="#FAF3E5" />
+      <stop offset="100%" stop-color="#F2E6CE" />
+    </radialGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#0F2342" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#warmGlow)" />
+  <path id="deco_ribbon_1" data-pptx-role="decoration" d="M 0 0 L 420 0 C 310 68 185 110 0 165 Z" fill="#E8540D" fill-opacity="0.10" />
+  <path id="deco_ribbon_2" data-pptx-role="decoration" d="M 0 110 C 170 72 295 40 390 0 L 460 0 C 345 84 195 140 0 198 Z" fill="#137A2A" fill-opacity="0.09" />
+
+  <g id="header_brand" data-pptx-bounds="48 34 984 58">
+    <g transform="translate(48 42)" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="7" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="13" cy="13" r="5.2" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="20" cy="6" r="1.6" fill="#0F2342" />
+    </g>
+    <text x="86" y="64" font-size="24" font-weight="700" fill="#0F2342" letter-spacing="0.4">an.indian.lens</text>
+    <line x1="48" y1="78" x2="116" y2="78" stroke="#E8540D" stroke-width="3.5" />
+    <line x1="116" y1="78" x2="184" y2="78" stroke="#D5CBB8" stroke-width="3.5" />
+    <line x1="184" y1="78" x2="252" y2="78" stroke="#137A2A" stroke-width="3.5" />
+    <rect x="903" y="38" width="129" height="40" rx="20" fill="#FFFDF9" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="967" y="64" font-size="18" font-weight="800" fill="#0F2342" text-anchor="middle" letter-spacing="0.8">05 / 10</text>
+  </g>
+
+  <g id="page_title" data-pptx-bounds="56 106 968 140">
+    <text x="56" y="134" font-size="19" font-weight="700" fill="#B83B08" letter-spacing="1.6">LAYOUT • WINNERS / LOSERS</text>
+    <text x="56" y="192" font-size="44" font-weight="800" fill="#0F2342">Winners and losers</text>
+    <text x="56" y="234" font-size="23" font-weight="500" fill="#334155">Who gained, who paid, and why</text>
+  </g>
+
+  <g id="gains_column" data-pptx-bounds="56 264 452 494">
+    <polygon points="56,318 72,318 64,300" fill="#137A2A" />
+    <text x="84" y="320" font-size="26" font-weight="800" fill="#116924">Gains</text>
+    <text x="508" y="330" font-size="72" font-weight="800" fill="#137A2A" fill-opacity="0.14" text-anchor="end">+</text>
+    <line x1="56" y1="346" x2="508" y2="346" stroke="#137A2A" stroke-width="2.5" />
+
+    <rect x="56" y="362" width="452" height="96" fill="#137A2A" fill-opacity="0.05" />
+    <text x="56" y="400" font-size="18" font-weight="800" fill="#116924">01</text>
+    <text x="104" y="400" font-size="22" font-weight="700" fill="#0F2342">Label one</text>
+    <text x="104" y="428" font-size="18" font-weight="500" fill="#475569">One line on why this moved up</text>
+    <text x="508" y="400" font-size="22" font-weight="800" fill="#116924" text-anchor="end">+12</text>
+
+    <line x1="56" y1="470" x2="508" y2="470" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="56" y="508" font-size="18" font-weight="800" fill="#8A8272">02</text>
+    <text x="104" y="508" font-size="22" font-weight="700" fill="#0F2342">Label two</text>
+    <text x="104" y="536" font-size="18" font-weight="500" fill="#475569">One line on the gain it made</text>
+    <text x="508" y="508" font-size="22" font-weight="800" fill="#116924" text-anchor="end">+8</text>
+
+    <line x1="56" y1="566" x2="508" y2="566" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="56" y="604" font-size="18" font-weight="800" fill="#8A8272">03</text>
+    <text x="104" y="604" font-size="22" font-weight="700" fill="#0F2342">Label three</text>
+    <text x="104" y="632" font-size="18" font-weight="500" fill="#475569">One line on the shift behind it</text>
+    <text x="508" y="604" font-size="22" font-weight="800" fill="#116924" text-anchor="end">+5</text>
+
+    <line x1="56" y1="662" x2="508" y2="662" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="56" y="700" font-size="18" font-weight="800" fill="#8A8272">04</text>
+    <text x="104" y="700" font-size="22" font-weight="700" fill="#0F2342">Label four</text>
+    <text x="104" y="728" font-size="18" font-weight="500" fill="#475569">One line on the small upside</text>
+    <text x="508" y="700" font-size="22" font-weight="800" fill="#116924" text-anchor="end">+2</text>
+    <line x1="56" y1="758" x2="508" y2="758" stroke="#D5CBB8" stroke-width="1.5" />
+  </g>
+
+  <g id="column_divider" data-pptx-bounds="532 340 16 420">
+    <line x1="540" y1="340" x2="540" y2="758" stroke="#0F2342" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="2 8" />
+  </g>
+
+  <g id="pays_column" data-pptx-bounds="572 264 452 494">
+    <polygon points="572,300 588,300 580,318" fill="#E8540D" />
+    <text x="600" y="320" font-size="26" font-weight="800" fill="#0F2342">Pays</text>
+    <text x="1024" y="330" font-size="72" font-weight="800" fill="#E8540D" fill-opacity="0.16" text-anchor="end">−</text>
+    <line x1="572" y1="346" x2="1024" y2="346" stroke="#0F2342" stroke-width="2.5" />
+
+    <rect x="572" y="362" width="452" height="96" fill="#0F2342" fill-opacity="0.045" />
+    <text x="572" y="400" font-size="18" font-weight="800" fill="#B83B08">01</text>
+    <text x="620" y="400" font-size="22" font-weight="700" fill="#0F2342">Label one</text>
+    <text x="620" y="428" font-size="18" font-weight="500" fill="#475569">One line on what it cost</text>
+    <text x="1024" y="400" font-size="22" font-weight="800" fill="#B83B08" text-anchor="end">−9</text>
+
+    <line x1="572" y1="470" x2="1024" y2="470" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="572" y="508" font-size="18" font-weight="800" fill="#8A8272">02</text>
+    <text x="620" y="508" font-size="22" font-weight="700" fill="#0F2342">Label two</text>
+    <text x="620" y="536" font-size="18" font-weight="500" fill="#475569">One line on the trade-off</text>
+    <text x="1024" y="508" font-size="22" font-weight="800" fill="#B83B08" text-anchor="end">−6</text>
+
+    <line x1="572" y1="566" x2="1024" y2="566" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="572" y="604" font-size="18" font-weight="800" fill="#8A8272">03</text>
+    <text x="620" y="604" font-size="22" font-weight="700" fill="#0F2342">Label three</text>
+    <text x="620" y="632" font-size="18" font-weight="500" fill="#475569">One line on the pressure</text>
+    <text x="1024" y="604" font-size="22" font-weight="800" fill="#B83B08" text-anchor="end">−4</text>
+
+    <line x1="572" y1="662" x2="1024" y2="662" stroke="#EFE7D8" stroke-width="1.5" />
+    <text x="572" y="700" font-size="18" font-weight="800" fill="#8A8272">04</text>
+    <text x="620" y="700" font-size="22" font-weight="700" fill="#0F2342">Label four</text>
+    <text x="620" y="728" font-size="18" font-weight="500" fill="#475569">One line on the downside</text>
+    <text x="1024" y="700" font-size="22" font-weight="800" fill="#B83B08" text-anchor="end">−2</text>
+    <line x1="572" y1="758" x2="1024" y2="758" stroke="#D5CBB8" stroke-width="1.5" />
+  </g>
+
+  <g id="net_strip" data-pptx-bounds="56 800 968 120">
+    <rect x="56" y="800" width="968" height="120" rx="16" fill="#0F2342" />
+    <text x="88" y="842" font-size="18" font-weight="800" fill="#F5D08A" letter-spacing="1.8">NET</text>
+    <text x="88" y="884" font-size="20" font-weight="500" fill="#FFFFFF">Label - one line on the balance</text>
+    <text x="992" y="874" font-size="40" font-weight="800" fill="#F5D08A" text-anchor="end">42%</text>
+    <rect x="888" y="892" width="32" height="4" fill="#E8540D" />
+    <rect x="920" y="892" width="32" height="4" fill="#FAF5EB" />
+    <rect x="952" y="892" width="32" height="4" fill="#137A2A" />
+  </g>
+
+  <g id="source_note" data-pptx-bounds="56 1176 340 30">
+    <text x="56" y="1196" font-size="18" font-weight="500" fill="#475569">Sample source - Organisation name</text>
+  </g>
+
+  <g id="footer_bar" data-pptx-bounds="0 1288 1080 62">
+    <rect x="0" y="1288" width="1080" height="62" fill="#0F2342" />
+    <rect x="0" y="1288" width="360" height="4" fill="#E8540D" />
+    <rect x="360" y="1288" width="360" height="4" fill="#FAF5EB" />
+    <rect x="720" y="1288" width="360" height="4" fill="#137A2A" />
+    <text x="540" y="1327" font-size="19" font-weight="700" fill="#FAF5EB" text-anchor="middle" letter-spacing="2.1">INDIAN LENS • EXPLAINED</text>
+  </g>
+</svg>

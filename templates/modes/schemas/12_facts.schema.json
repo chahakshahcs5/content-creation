@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "mode_label": "FACTS",
+    "issue_code": "FACT SHEET 12",
+    "footer_text": "VERIFIED CLAIMS ONLY  ·  FACTS",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  CITE FACTS"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "tag": "ISRO · IN-SPACe · SPACE POLICY",
+    "title": "8 Verified Facts About India’s Space Ecosystem",
+    "subtitle": "From orbital docking to hundreds of private startups — discrete, source-backed milestones without hype.",
+    "hero_badge": "4TH NATION IN ORBITAL DOCKING"
+  },
+  "facts": [
+    {
+      "num": "01",
+      "headline": "India Became the 4th Nation to Master Space Docking",
+      "stat": "4TH GLOBALLY",
+      "body": "ISRO’s SpaDeX mission (PSLV-C60) docked two 220-kg satellites—Chaser SDX01 and Target SDX02—and tested in-space power transfer.",
+      "source": "ISRO / PIB Official Releases"
+    },
+    {
+      "num": "02",
+      "headline": "Twin Satellites Weigh 220 Kilograms Each",
+      "stat": "220 KG × 2",
+      "body": "Instead of building expensive multi-ton demonstrators, ISRO tested autonomous rendezvous at compact low-cost mass.",
+      "source": "ISRO SpaDeX Mission Specs"
+    },
+    {
+      "num": "03",
+      "headline": "Docking Unlocks India’s Future Space Station",
+      "stat": "BAS 2035",
+      "body": "Multi-module assembly for the Bharatiya Antariksh Station and lunar sample-return missions both depend on docking.",
+      "source": "ISRO / PIB"
+    },
+    {
+      "num": "04",
+      "headline": "Private Space Startups Surged Past Hundreds of Ventures",
+      "stat": "100s ACTIVE",
+      "body": "Following the 2023 Indian Space Policy and IN-SPACe opening, startups now build private rockets, engines & payloads.",
+      "source": "IN-SPACe / DD News"
+    },
+    {
+      "num": "05",
+      "headline": "Private Rockets Have Reached Suborbital Launch Pads",
+      "stat": "SKYROOT & AGNIKUL",
+      "body": "Homegrown firms like Skyroot Aerospace and Agnikul Cosmos have proven indigenous private propulsion milestones.",
+      "source": "IN-SPACe / PIB"
+    },
+    {
+      "num": "06",
+      "headline": "IN-SPACe Acts as Single-Window Regulator & Enabler",
+      "stat": "OPEN ACCESS",
+      "body": "Private companies can now lease ISRO launch pads, tracking networks & test rigs rather than building from scratch.",
+      "source": "Indian Space Policy 2023"
+    },
+    {
+      "num": "07",
+      "headline": "Space Data Now Powers Agriculture, Tolling & Disasters",
+      "stat": "CIVIL DPI",
+      "body": "NavIC & Earth-observation satellites monitor crop stress, cyclone tracks, urban sprawl & highway corridors.",
+      "source": "ISRO / MoES / MoRTH"
+    },
+    {
+      "num": "08",
+      "headline": "Cost-Efficiency Remains ISRO’s Defining Advantage",
+      "stat": "FRUGAL TECH",
+      "body": "Modular launches and high reuse of proven PSLV/LVM3 architectures keep mission budgets globally competitive.",
+      "source": "ISRO Annual Reports"
+    }
+  ],
+  "closing": {
+    "eyebrow": "VERIFIED SOURCES & RECAP",
+    "title": "Public Milestones, Zero Speculation",
+    "takeaway": "India’s space leap blends state orbital milestones like SpaDeX with an expanding private startup ecosystem enabled by IN-SPACe.",
+    "sources": [
+      "ISRO Official Mission Pages — SpaDeX (SDX01/SDX02) & Bharatiya Antariksh Station",
+      "Press Information Bureau (PIB) & DD News — IN-SPACe Ecosystem Briefings"
+    ],
+    "cta": "Save this fact sheet · Share with science & tech lovers"
+  },
+  "extra_slides": []
+}

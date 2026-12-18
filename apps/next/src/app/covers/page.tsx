@@ -1,0 +1,435 @@
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  Image as ImageIcon,
+  Plus,
+  Sparkles,
+  Trash2,
+  Download,
+  SlidersHorizontal,
+  Loader2,
+  ArrowRight,
+} from 'lucide-react';
+import {
+  BUILTIN_COVERS,
+  BUILTIN_THEMES,
+  CATEGORIES,
+  KEYWORDS,
+  buildTopicPayload,
+} from '@/lib/studio/catalog';
+import { resolveAspectSpec } from '@/lib/studio/aspects';
+import { resolveThemeTokens } from '@/lib/studio/themes';
+import { renderCoverSvg } from '@/lib/studio/svg-builder';
+import { generateExportBlob, triggerBlobDownload } from '@/lib/studio/exporter';
+import {
+  deleteCustomCover,
+  fetchStudioCovers,
+  fetchStudioThemes,
+} from '@/lib/studio/api';
+import { SvgCanvas } from '@/components/studio/SvgCanvas';
+import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
+import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
+import type {
+  AspectSpec,
+  BrandThemeRecord,
+  CategorySlug,
+  CoverStyleKey,
+  CoverTemplateRecord,
+  ExportFormat,
+  KeywordSlug,
+} from '@/types/studio';
+
+const PER_PAGE = 18;
+
+export default function CoversExplorePage() {
+  const [covers, setCovers] = useState<CoverTemplateRecord[]>(BUILTIN_COVERS);
+  const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
+  const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
+  const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
+  const [styleFilter, setStyleFilter] = useState<'all' | CoverStyleKey>('all');
+  const [liveTopic, setLiveTopic] = useState('');
+  const [liveKicker, setLiveKicker] = useState('');
+  const [liveSubtitle, setLiveSubtitle] = useState('');
+  const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
+  const [themeKey, setThemeKey] = useState('warm-parchment');
+  const [showRatioBar, setShowRatioBar] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [exportingKey, setExportingKey] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+
+  const loadData = useCallback(async () => {
+    const [covRes, thmRes] = await Promise.allSettled([fetchStudioCovers(), fetchStudioThemes()]);
+    if (covRes.status === 'fulfilled' && covRes.value.length > 0) {
+      setCovers(covRes.value);
+    }
+    if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) {
+      setThemes(thmRes.value);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const activeTheme = useMemo(
+    () => themes.find((t) => t.brand_key === themeKey) || themes[0] || BUILTIN_THEMES[0],
+    [themes, themeKey]
+  );
+
+  const tokens = useMemo(
+    () =>
+      resolveThemeTokens({
+        theme: activeTheme,
+        hasCustomBgImage: Boolean(activeTheme.cover_bg_url || activeTheme.slide_bg_url),
+        backgroundEnabled: true,
+      }),
+    [activeTheme]
+  );
+
+  const filtered = useMemo(() => {
+    return covers.filter((c) => {
+      if (categoryFilter !== 'all' && c.category_slug !== categoryFilter) return false;
+      if (keywordFilter !== 'all' && c.keyword_slug !== keywordFilter) return false;
+      if (styleFilter !== 'all' && c.style_key !== styleFilter) return false;
+      return true;
+    });
+  }, [covers, categoryFilter, keywordFilter, styleFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+  const buildCoverPreview = (cov: CoverTemplateRecord) => {
+    const payload = buildTopicPayload({
+      keywordSlug: cov.keyword_slug,
+      topic: liveTopic.trim() || undefined,
+      slideCount: 10,
+      includeCover: true,
+    });
+    if (payload.cover) {
+      if (liveKicker.trim()) payload.cover.kicker = liveKicker.trim();
+      if (liveSubtitle.trim()) payload.cover.subtitle = liveSubtitle.trim();
+    }
+    const svg = renderCoverSvg({
+      payload,
+      aspect,
+      tokens,
+      coverStyle: cov.style_key === 'custom' ? 'hero' : cov.style_key,
+      branding: {
+        brandingEnabled: true,
+        backgroundEnabled: true,
+        brandHandle: activeTheme.handle || '@content.studio',
+        brandName: activeTheme.brand_name || 'Content Studio',
+        brandLogoUrl: activeTheme.logo_url || null,
+        polarity: activeTheme.polarity,
+      },
+      bgDataUri: activeTheme.cover_bg_url || activeTheme.slide_bg_url || null,
+      customCoverUri: cov.is_custom && cov.image_url ? cov.image_url : null,
+      customCoverOverlay: true,
+      slideNum: 1,
+      totalSlides: 10,
+    });
+    return { payload, svg };
+  };
+
+  const handleQuickExport = async (cov: CoverTemplateRecord, fmt: ExportFormat) => {
+    const key = `${cov.slug}:${fmt}`;
+    try {
+      setExportingKey(key);
+      const { payload, svg } = buildCoverPreview(cov);
+      const { blob, fileName } = await generateExportBlob({
+        svgs: [svg],
+        payload,
+        aspect,
+        format: fmt,
+        fileBaseName: `${cov.slug}_cover`,
+      });
+      triggerBlobDownload(blob, fileName);
+    } finally {
+      setExportingKey(null);
+    }
+  };
+
+  const handleDelete = async (cov: CoverTemplateRecord) => {
+    if (!cov.id || !cov.is_custom) return;
+    if (!confirm(`Delete custom cover "${cov.name}"?`)) return;
+    await deleteCustomCover(cov.id);
+    await loadData();
+  };
+
+  return (
+    <>
+      <div className="space-y-6">
+        <section className="rounded-3xl border border-stone-200/90 dark:border-white/10 bg-white dark:bg-white/[0.03] p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
+                <ImageIcon className="w-3.5 h-3.5" />
+                <span>Explore Covers · All 37 Keywords × 3 Styles ({covers.length})</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Dynamic Cover Pages &amp; Custom Cover Studio
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                Type your topic below to preview every keyword&apos;s cover dynamically in real time across any aspect ratio or theme — or upload your own custom cover design. Covers remain completely optional when generating PPT decks.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setUploadOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 shadow-sm shrink-0 self-start"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Upload Custom Cover</span>
+            </button>
+          </div>
+        </section>
+
+        {/* Live Dynamic Topic Preview Bar */}
+        <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
+                Dynamic Topic Headline (Updates All Covers Live)
+              </label>
+              <input
+                type="text"
+                value={liveTopic}
+                onChange={(e) => setLiveTopic(e.target.value)}
+                placeholder="e.g. How India's Digital Rupee Scales in 2026"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              />
+            </div>
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
+                Custom Kicker (Optional)
+              </label>
+              <input
+                type="text"
+                value={liveKicker}
+                onChange={(e) => setLiveKicker(e.target.value)}
+                placeholder="e.g. SPECIAL FIELD BRIEF"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              />
+            </div>
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
+                Custom Subtitle (Optional)
+              </label>
+              <input
+                type="text"
+                value={liveSubtitle}
+                onChange={(e) => setLiveSubtitle(e.target.value)}
+                placeholder="Concise summary line beneath title..."
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={categoryFilter}
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value as 'all' | CategorySlug);
+                  setKeywordFilter('all');
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">All Categories</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={keywordFilter}
+                onChange={(e) => {
+                  setKeywordFilter(e.target.value as 'all' | KeywordSlug);
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">All 37 Keywords</option>
+                {KEYWORDS.map((k) => (
+                  <option key={k.slug} value={k.slug}>
+                    {k.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={styleFilter}
+                onChange={(e) => {
+                  setStyleFilter(e.target.value as 'all' | CoverStyleKey);
+                  setPage(1);
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                <option value="all">All Styles</option>
+                <option value="hero">Hero Visual</option>
+                <option value="split">Editorial Split</option>
+                <option value="spotlight">Spotlight Hook</option>
+                <option value="custom">Custom Uploaded</option>
+              </select>
+
+              <select
+                value={themeKey}
+                onChange={(e) => setThemeKey(e.target.value)}
+                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+              >
+                {themes.map((t) => (
+                  <option key={t.brand_key} value={t.brand_key}>
+                    Theme: {t.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowRatioBar((s) => !s)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Ratio: {aspect.ratioText}</span>
+            </button>
+          </div>
+
+          {showRatioBar && (
+            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
+              <AspectRatioPicker value={aspect} onChange={setAspect} compact />
+            </div>
+          )}
+        </section>
+
+        {/* Pagination Top */}
+        <div className="flex items-center justify-between text-xs text-slate-600 dark:text-zinc-400">
+          <span>
+            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> covers
+          </span>
+          {totalPages > 1 && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="px-3 py-1 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
+              >
+                Prev
+              </button>
+              <span className="font-bold">
+                Page {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="px-3 py-1 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Cover Cards */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pageItems.map((cov) => {
+            const { svg } = buildCoverPreview(cov);
+            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${activeTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}`;
+
+            return (
+              <div
+                key={cov.slug}
+                className="glass-card rounded-3xl overflow-hidden flex flex-col justify-between"
+              >
+                <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between gap-2">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-stone-200 dark:border-white/10">
+                    {cov.style_key}
+                  </span>
+                  {cov.is_custom && (
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-indigo-600 text-white">
+                      Custom Upload
+                    </span>
+                  )}
+                </div>
+                <div className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 flex justify-center">
+                  <div className={aspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
+                    <SvgCanvas svg={svg} aspect={aspect} />
+                  </div>
+                </div>
+
+                <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
+                      <span>{cov.keyword_name}</span>
+                      <span className="text-slate-400 dark:text-zinc-500">{cov.style_key}</span>
+                    </div>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white mt-0.5">
+                      {cov.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
+                      {cov.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1">
+                      {(['png', 'pdf', 'pptx'] as const).map((fmt) => {
+                        const busy = exportingKey === `${cov.slug}:${fmt}`;
+                        return (
+                          <button
+                            key={fmt}
+                            type="button"
+                            disabled={Boolean(exportingKey)}
+                            onClick={() => handleQuickExport(cov, fmt)}
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold uppercase bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-200 disabled:opacity-50"
+                          >
+                            {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
+                            <span>{fmt}</span>
+                          </button>
+                        );
+                      })}
+                      {cov.is_custom && cov.id && (
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(cov)}
+                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <Link
+                      href={studioUrl}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Use Cover</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </section>
+      </div>
+
+      <CoverUploadModal
+        open={uploadOpen}
+        defaultKeyword={keywordFilter === 'all' ? 'explainer' : keywordFilter}
+        onClose={() => setUploadOpen(false)}
+        onCreated={() => loadData()}
+      />
+    </>
+  );
+}

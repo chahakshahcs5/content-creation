@@ -6,6 +6,7 @@ from core.config import settings
 from routes.health import router as health_router
 from routes.instagram import router as instagram_router
 from routes.process import router as process_router
+from routes.studio import router as studio_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -54,6 +55,7 @@ app.add_middleware(VercelPathRewriteMiddleware)
 app.include_router(health_router)
 app.include_router(instagram_router)
 app.include_router(process_router)
+app.include_router(studio_router)
 
 @app.get("/")
 @app.get("/api")

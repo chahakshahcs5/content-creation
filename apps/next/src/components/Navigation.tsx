@@ -3,7 +3,19 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Instagram, LayoutDashboard, PlusCircle, History, Settings, Sun, Moon } from 'lucide-react';
+import {
+  Instagram,
+  LayoutDashboard,
+  LayoutGrid,
+  Sparkles,
+  Palette,
+  Image as ImageIcon,
+  PlusCircle,
+  History,
+  Settings,
+  Sun,
+  Moon,
+} from 'lucide-react';
 import { fetchStatus } from '../lib/api-client';
 import { SystemStatus } from '../types';
 
@@ -34,8 +46,12 @@ export const Navigation: React.FC = () => {
 
   const navLinks = [
     { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/create', label: 'Create', icon: PlusCircle },
-    { href: '/posts', label: 'Drafts & Posts', icon: History },
+    { href: '/gallery', label: 'Gallery', icon: LayoutGrid },
+    { href: '/studio', label: 'Studio', icon: Sparkles },
+    { href: '/themes', label: 'Themes', icon: Palette },
+    { href: '/covers', label: 'Covers', icon: ImageIcon },
+    { href: '/posts', label: 'Posts', icon: History },
+    { href: '/create', label: 'Upload', icon: PlusCircle },
     { href: '/settings', label: 'Settings', icon: Settings },
   ];
 
@@ -60,7 +76,7 @@ export const Navigation: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5">
+        <nav className="hidden lg:flex items-center gap-0.5 bg-stone-100/90 dark:bg-zinc-900/70 p-1 rounded-xl border border-stone-200/80 dark:border-white/5 shrink-0">
           {navLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -68,13 +84,13 @@ export const Navigation: React.FC = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm border border-stone-200/80 dark:border-white/10'
                     : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 hover:bg-white/60 dark:hover:bg-white/5'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-rose-600 dark:text-pink-400' : 'text-slate-400 dark:text-zinc-500'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-rose-600 dark:text-pink-400' : 'text-slate-400 dark:text-zinc-500'}`} />
                 <span>{link.label}</span>
               </Link>
             );
@@ -84,7 +100,7 @@ export const Navigation: React.FC = () => {
         {/* Right Status, Theme Switcher & CTA */}
         <div className="flex items-center gap-2.5">
           {status && (
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white dark:bg-zinc-900/80 border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 shadow-sm">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border bg-white dark:bg-zinc-900/80 border-stone-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 shadow-sm shrink-0">
               <span
                 className={`w-2 h-2 rounded-full ${
                   status.instagramConnected
@@ -111,33 +127,32 @@ export const Navigation: React.FC = () => {
           </button>
 
           <Link
-            href="/create"
-            className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-gradient-to-r dark:from-pink-500 dark:to-purple-600 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
+            href="/studio"
+            className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-gradient-to-r dark:from-pink-500 dark:to-purple-600 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0"
           >
-            <PlusCircle className="w-4 h-4" />
-            <span className="hidden sm:inline">New Post</span>
+            <Sparkles className="w-4 h-4" />
+            <span className="hidden sm:inline">Open Studio</span>
           </Link>
         </div>
       </div>
 
-      {/* Compact Mobile Navigation */}
-      <nav className="md:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 grid grid-cols-4 gap-1 bg-white/85 dark:bg-zinc-950/75">
+      {/* Compact Mobile & Tablet Scrollable Navigation */}
+      <nav className="lg:hidden border-t border-stone-200/70 dark:border-white/5 px-2 py-1.5 flex items-center gap-1 overflow-x-auto bg-white/85 dark:bg-zinc-950/75">
         {navLinks.map((link) => {
           const Icon = link.icon;
           const isActive = pathname === link.href;
-          const mobileLabel = link.label === 'Drafts & Posts' ? 'Posts' : link.label;
           return (
             <Link
               key={link.href}
               href={link.href}
-              className={`flex flex-col items-center justify-center gap-0.5 px-1.5 py-1.5 min-h-[44px] rounded-xl text-[11px] font-semibold transition-colors whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'bg-rose-50 dark:bg-pink-500/15 text-rose-700 dark:text-pink-300'
                   : 'text-slate-600 dark:text-zinc-400'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span>{mobileLabel}</span>
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{link.label}</span>
             </Link>
           );
         })}

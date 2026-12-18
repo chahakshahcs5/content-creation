@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "mode_label": "STATISTICS",
+    "issue_code": "SURVEY 10",
+    "footer_text": "OFFICIAL AGGREGATES  ·  STATISTICS",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  CHECK SOURCE"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "tag": "MoSPI · MONTHLY PLFS BULLETIN",
+    "title": "Inside India’s Women Workforce Numbers",
+    "subtitle": "Female Labour Force Participation hit ~36.1% overall in late 2026 — here is what rural vs urban survey stats reveal.",
+    "kpis": [
+      {
+        "v": "36.1%",
+        "l": "All-India Female LFPR (15+ yrs)"
+      },
+      {
+        "v": "40.8%",
+        "l": "Rural Female LFPR"
+      },
+      {
+        "v": "26.4%",
+        "l": "Urban Female LFPR"
+      }
+    ]
+  },
+  "methodology": {
+    "eyebrow": "DENOMINATOR CHECK",
+    "title": "What LFPR Actually Measures (And What It Doesn’t)",
+    "def_formula": "LFPR = (Working + Actively Seeking Work) ÷ Population Aged 15+",
+    "notes": [
+      "MoSPI now releases monthly PLFS bulletins using Current Weekly Status (CWS).",
+      "Includes self-employed, unpaid family farm helpers & salaried workers.",
+      "Does NOT directly equal formal salaried corporate jobs."
+    ]
+  },
+  "dumbbell": {
+    "eyebrow": "RURAL VS. URBAN GAP",
+    "title": "Why Rural Women’s Participation Leads Urban Cities",
+    "rural": 40.8,
+    "urban": 26.4,
+    "all": 36.1,
+    "explain": "A 14.4 percentage-point gap: rural women participate heavily in agriculture and livestock, whereas urban formal childcare, transit safety & salaried openings constrain city participation."
+  },
+  "unemployment": {
+    "eyebrow": "UNEMPLOYMENT RATE",
+    "title": "Overall Unemployment Dipped Toward ~4.7%",
+    "headline": "4.7%",
+    "sub": "Overall unemployment rate in late 2026 PLFS CWS readings",
+    "bullets": [
+      "Headline unemployment stays low because self-employment absorbs workers",
+      "Quality of earnings & salaried hours matter more than joblessness alone"
+    ]
+  },
+  "sectors": {
+    "eyebrow": "WHERE WOMEN WORK",
+    "title": "Self-Employment Dominates Over Regular Salaries",
+    "rows": [
+      {
+        "cat": "Own-Account & Unpaid Family Work",
+        "note": "Largest share of rural female LFPR expansion (farm & dairy)."
+      },
+      {
+        "cat": "Regular Salaried / Wage Jobs",
+        "note": "Concentrated in urban services, education, health & tech."
+      },
+      {
+        "cat": "Casual Labour",
+        "note": "Construction & seasonal farm work with lower income stability."
+      }
+    ]
+  },
+  "urban_barriers": {
+    "eyebrow": "THE 26.4% URBAN BOTTLENECK",
+    "title": "Three Measurable Barriers in Indian Cities",
+    "items": [
+      {
+        "num": "01",
+        "title": "Unpaid Care Burden",
+        "body": "Lack of affordable crèches pushes skilled women out post-motherhood."
+      },
+      {
+        "num": "02",
+        "title": "Safe Last-Mile Transit",
+        "body": "Commute safety & night-shift rules narrow shift availability."
+      },
+      {
+        "num": "03",
+        "title": "Mid-Career Re-entry",
+        "body": "Few structured returnship pathways after family breaks."
+      }
+    ]
+  },
+  "drivers": {
+    "eyebrow": "POSITIVE SIGNALS",
+    "title": "What Is Lifting Participation Gradually",
+    "points": [
+      {
+        "name": "Higher Secondary & STEM Enrolment",
+        "desc": "Younger cohorts bring stronger digital & vocational readiness."
+      },
+      {
+        "name": "Self-Help Groups & Micro-Credit",
+        "desc": "SHG bank linkages and AA/ULI credit formalize rural enterprises."
+      },
+      {
+        "name": "Flexible & Hybrid White-Collar Work",
+        "desc": "GCC & digital services expand urban female corporate roles."
+      }
+    ]
+  },
+  "caveats": {
+    "eyebrow": "STATISTICAL CAVEAT",
+    "title": "How to Read Monthly vs. Annual PLFS Data",
+    "items": [
+      {
+        "t": "CWS vs. Usual Status",
+        "b": "Monthly bulletins track a 7-day Current Weekly Status window; annual PLFS covers full-year Usual Status."
+      },
+      {
+        "t": "Seasonal Farm Swings",
+        "b": "Sowing and harvest months visibly shift rural female labour figures."
+      }
+    ]
+  },
+  "policy": {
+    "eyebrow": "WHAT MOVES THE NEEDLE NEXT",
+    "title": "Turning Participation Into Paid, Salaried Careers",
+    "items": [
+      "Scale affordable urban childcare & safe public buses/metros",
+      "Shift rural self-employment into higher-margin FPO & food-processing chains",
+      "Track gender wage parity & formal EPFO enrollment alongside headline LFPR"
+    ]
+  },
+  "closing": {
+    "eyebrow": "STATISTICS RECAP & SOURCES",
+    "title": "Read the Denominator, Not Just the Headline",
+    "takeaway": "Female LFPR climbing to ~36.1% is progress—yet unlocking urban salaried roles (currently 26.4% LFPR) is India’s next big growth lever.",
+    "sources": [
+      "Ministry of Statistics & Programme Implementation (MoSPI) — Monthly PLFS Bulletins (2026)",
+      "DD India / PIB — Labour Force & Unemployment Rate Updates"
+    ],
+    "cta": "Save this data brief · Share for informed policy debate"
+  },
+  "extra_slides": []
+}

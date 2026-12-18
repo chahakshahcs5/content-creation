@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" lang="en" data-pptx-page-role="content" font-family="Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="22%" r="74%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="60%" stop-color="#FAF3E5" />
+      <stop offset="100%" stop-color="#F2E6CE" />
+    </radialGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#0F2342" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#warmGlow)" />
+  <path id="deco_ribbon_1" data-pptx-role="decoration" d="M 0 0 L 420 0 C 310 68 185 110 0 165 Z" fill="#E8540D" fill-opacity="0.10" />
+  <path id="deco_ribbon_2" data-pptx-role="decoration" d="M 0 110 C 170 72 295 40 390 0 L 460 0 C 345 84 195 140 0 198 Z" fill="#137A2A" fill-opacity="0.09" />
+
+  <g id="header_brand" data-pptx-bounds="48 34 984 58">
+    <g transform="translate(48 42)" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="7" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="13" cy="13" r="5.2" stroke="#0F2342" stroke-width="2.2" />
+      <circle cx="20" cy="6" r="1.6" fill="#0F2342" />
+    </g>
+    <text x="86" y="64" font-size="24" font-weight="700" fill="#0F2342" letter-spacing="0.4">an.indian.lens</text>
+    <line x1="48" y1="78" x2="116" y2="78" stroke="#E8540D" stroke-width="3.5" />
+    <line x1="116" y1="78" x2="184" y2="78" stroke="#D5CBB8" stroke-width="3.5" />
+    <line x1="184" y1="78" x2="252" y2="78" stroke="#137A2A" stroke-width="3.5" />
+    <rect x="903" y="38" width="129" height="40" rx="20" fill="#FFFDF9" stroke="#D5CBB8" stroke-width="1.5" />
+    <text x="967" y="64" font-size="18" font-weight="800" fill="#0F2342" text-anchor="middle" letter-spacing="0.8">05 / 10</text>
+  </g>
+
+  <g id="page_title" data-pptx-bounds="56 106 968 140">
+    <text x="56" y="134" font-size="19" font-weight="700" fill="#B83B08" letter-spacing="1.6">LAYOUT • DONUT SHARE</text>
+    <text x="56" y="192" font-size="44" font-weight="800" fill="#0F2342">Share of the whole</text>
+    <text x="56" y="234" font-size="23" font-weight="500" fill="#334155">Four parts, one total, read at a glance</text>
+  </g>
+
+  <g id="donut_chart" data-pptx-bounds="104 464 452 510">
+    <circle cx="330" cy="690" r="214" fill="none" stroke="#0F2342" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="2 8" />
+    <line x1="330" y1="464" x2="330" y2="476" stroke="#0F2342" stroke-opacity="0.3" stroke-width="1.5" />
+    <line x1="544" y1="690" x2="556" y2="690" stroke="#0F2342" stroke-opacity="0.3" stroke-width="1.5" />
+    <line x1="330" y1="904" x2="330" y2="916" stroke="#0F2342" stroke-opacity="0.3" stroke-width="1.5" />
+    <line x1="104" y1="690" x2="116" y2="690" stroke="#0F2342" stroke-opacity="0.3" stroke-width="1.5" />
+
+    <circle cx="330" cy="690" r="170" fill="none" stroke="#E8540D" stroke-width="64" stroke-dasharray="448.62 619.52" transform="rotate(-90 330 690)" />
+    <circle cx="330" cy="690" r="170" fill="none" stroke="#0F2342" stroke-width="64" stroke-dasharray="288.40 779.74" stroke-dashoffset="-448.62" transform="rotate(-90 330 690)" />
+    <circle cx="330" cy="690" r="170" fill="none" stroke="#137A2A" stroke-width="64" stroke-dasharray="202.95 865.19" stroke-dashoffset="-737.02" transform="rotate(-90 330 690)" />
+    <circle cx="330" cy="690" r="170" fill="none" stroke="#B9AF9C" stroke-width="64" stroke-dasharray="128.18 939.96" stroke-dashoffset="-939.97" transform="rotate(-90 330 690)" />
+
+    <text x="330" y="696" font-size="56" font-weight="800" fill="#0F2342" text-anchor="middle">42%</text>
+    <text x="330" y="730" font-size="18" font-weight="600" fill="#475569" text-anchor="middle">Largest share</text>
+    <text x="330" y="952" font-size="18" font-weight="700" fill="#6B7280" text-anchor="middle" letter-spacing="1.8">FOUR PARTS • ONE TOTAL</text>
+  </g>
+
+  <g id="donut_legend" data-pptx-bounds="660 480 364 390">
+    <text x="660" y="500" font-size="18" font-weight="800" fill="#475569" letter-spacing="1.6">SHARE OF TOTAL</text>
+    <line x1="660" y1="520" x2="1024" y2="520" stroke="#D5CBB8" stroke-width="1.5" />
+
+    <circle cx="668" cy="573" r="7" fill="#E8540D" />
+    <text x="694" y="580" font-size="20" font-weight="600" fill="#253041">Label one</text>
+    <text x="1024" y="580" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">42%</text>
+    <rect x="694" y="592" width="240" height="4" rx="2" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="694" y="592" width="101" height="4" rx="2" fill="#E8540D" />
+
+    <circle cx="668" cy="663" r="7" fill="#0F2342" />
+    <text x="694" y="670" font-size="20" font-weight="600" fill="#253041">Label two</text>
+    <text x="1024" y="670" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">27%</text>
+    <rect x="694" y="682" width="240" height="4" rx="2" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="694" y="682" width="65" height="4" rx="2" fill="#0F2342" />
+
+    <circle cx="668" cy="753" r="7" fill="#137A2A" />
+    <text x="694" y="760" font-size="20" font-weight="600" fill="#253041">Label three</text>
+    <text x="1024" y="760" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">19%</text>
+    <rect x="694" y="772" width="240" height="4" rx="2" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="694" y="772" width="46" height="4" rx="2" fill="#137A2A" />
+
+    <circle cx="668" cy="843" r="7" fill="#B9AF9C" />
+    <text x="694" y="850" font-size="20" font-weight="600" fill="#253041">Label four</text>
+    <text x="1024" y="850" font-size="24" font-weight="800" fill="#0F2342" text-anchor="end">12%</text>
+    <rect x="694" y="862" width="240" height="4" rx="2" fill="#0F2342" fill-opacity="0.1" />
+    <rect x="694" y="862" width="29" height="4" rx="2" fill="#B9AF9C" />
+  </g>
+
+  <g id="chart_note" data-pptx-bounds="56 1100 968 60">
+    <line x1="56" y1="1100" x2="1024" y2="1100" stroke="#E2D8C6" stroke-width="1.5" />
+    <text x="56" y="1140" font-size="18" font-weight="500" fill="#64748B">Sample source - Organisation name</text>
+    <text x="1024" y="1140" font-size="18" font-weight="700" fill="#8A8272" text-anchor="end" letter-spacing="1.4">VALUES ROUNDED</text>
+  </g>
+
+  <g id="footer_bar" data-pptx-bounds="0 1288 1080 62">
+    <rect x="0" y="1288" width="1080" height="62" fill="#0F2342" />
+    <rect x="0" y="1288" width="360" height="4" fill="#E8540D" />
+    <rect x="360" y="1288" width="360" height="4" fill="#FAF5EB" />
+    <rect x="720" y="1288" width="360" height="4" fill="#137A2A" />
+    <text x="540" y="1327" font-size="19" font-weight="700" fill="#FAF5EB" text-anchor="middle" letter-spacing="2.1">INDIAN LENS • EXPLAINED</text>
+  </g>
+</svg>

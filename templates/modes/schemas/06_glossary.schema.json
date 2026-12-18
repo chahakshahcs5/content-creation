@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "mode_label": "GLOSSARY",
+    "issue_code": "LEXICON 06",
+    "footer_text": "SWIPE TO DECODE  ·  GLOSSARY",
+    "closing_footer_text": "SAVE  ·  SHARE  ·  LEARN"
+  },
+  "background": {
+    "slide_bg": "",
+    "cover_bg": "",
+    "theme": "auto"
+  },
+  "cover": {
+    "kicker": "Tech Lexicon · IndiaAI & Semiconductor Edition",
+    "title": "8 AI & Chip Terms Everyone Mixes Up",
+    "subtitle": "Decode GPUs, Fabs, OSAT, 3nm, HBM, and Sovereign Compute with zero buzzword fluff.",
+    "index_pills": [
+      "01 GPU vs NPU",
+      "02 Foundry / Fab",
+      "03 OSAT / ATMP",
+      "04 3nm Node",
+      "05 HBM Stack",
+      "06 LLM vs SLM",
+      "07 Train vs Infer",
+      "08 Sovereign Cloud"
+    ]
+  },
+  "terms": [
+    {
+      "num": "01",
+      "term": "GPU vs. NPU",
+      "pron": "[gee-pee-yoo] · compute engine",
+      "icon": "cpu",
+      "definition": "A GPU crunches thousands of parallel math tasks to train big AI models; an NPU runs compact AI efficiently on your phone or laptop battery.",
+      "contrast": "Don’t confuse with CPU — CPUs run sequential OS logic, not massive matrix math.",
+      "india": "IndiaAI Mission scaled shared GPU capacity past 45,000+ units by mid-2026."
+    },
+    {
+      "num": "02",
+      "term": "Foundry / Fab",
+      "pron": "[fawn-dree] · fabrication plant",
+      "icon": "building",
+      "definition": "An ultra-clean factory that prints microscopic circuits onto pure silicon wafers using extreme lithography.",
+      "contrast": "Don’t confuse with chip design — design houses write blueprints; fabs manufacture wafers.",
+      "india": "India Semiconductor Mission approved Tata-PSMC commercial fab in Dholera, Gujarat."
+    },
+    {
+      "num": "03",
+      "term": "OSAT / ATMP",
+      "pron": "[oh-sat] · assembly & test",
+      "icon": "layers",
+      "definition": "Outsourced Semiconductor Assembly & Test plants slice finished silicon wafers into single chips, encase them, and stress-test every pin.",
+      "contrast": "Don’t confuse with front-end fabs — OSAT is lower-capex back-end packaging, crucial for supply chains.",
+      "india": "Micron (Sanand) & Tata-TSAT (Assam) are among India’s 12+ approved ISM units."
+    },
+    {
+      "num": "04",
+      "term": "3nm Process Node",
+      "pron": "[three-nanometer] · transistor scale",
+      "icon": "target",
+      "definition": "A shorthand generation tag for ultra-dense chip blueprints packing billions of tiny transistors for higher speed at lower power.",
+      "contrast": "Don’t take ‘3nm’ literally — it’s a marketing node name, not one exact physical gate width.",
+      "india": "India inaugurated advanced 3nm chip design centers in Noida and Bengaluru."
+    },
+    {
+      "num": "05",
+      "term": "HBM (High Bandwidth Memory)",
+      "pron": "[aitch-bee-em] · stacked memory",
+      "icon": "activity",
+      "definition": "Memory chips stacked vertically like skyscrapers right beside an AI GPU so data feeds at terabytes per second.",
+      "contrast": "Don’t confuse with laptop RAM — standard DDR memory is far too slow for frontier AI GPUs.",
+      "india": "HBM supply bottlenecks often limit AI server rollouts globally more than GPUs alone."
+    },
+    {
+      "num": "06",
+      "term": "LLM vs. SLM",
+      "pron": "[es-el-em] · compact AI",
+      "icon": "book",
+      "definition": "Large Language Models use hundreds of billions of parameters for broad tasks; Small Language Models are lean, fast, and tailored for specific jobs.",
+      "contrast": "Bigger isn’t always smarter — SLMs run cheaper and faster for regional languages & banking.",
+      "india": "IndiaAI Mission backs indigenous Large Multimodal & Small Language Models across Indian tongues."
+    },
+    {
+      "num": "07",
+      "term": "Training vs. Inference",
+      "pron": "[in-fer-ens] · running AI",
+      "icon": "bolt",
+      "definition": "Training teaches a model patterns from huge datasets once; Inference is every single prompt you run afterward.",
+      "contrast": "Inference dominates lifetime cloud bills once millions of users query a model daily.",
+      "india": "IndiaAI Compute Portal offers subsidized GPU access (e.g. ₹65/hr) to startups."
+    },
+    {
+      "num": "08",
+      "term": "Sovereign Compute",
+      "pron": "[sov-rin] · domestic AI stack",
+      "icon": "shield",
+      "definition": "Domestic GPU clusters, datasets, and foundational models hosted inside national borders under local privacy & strategic rules.",
+      "contrast": "Not about banning global tools — it ensures domestic startups aren’t locked out of compute.",
+      "india": "Backed by India’s ₹10,300+ Cr IndiaAI Mission & ₹76,000 Cr Semiconductor framework."
+    }
+  ],
+  "closing": {
+    "eyebrow": "POCKET REFERENCE INDEX",
+    "title": "All 8 Terms on One Saveable Page",
+    "sources": [
+      "Press Information Bureau (PIB) — IndiaAI Mission Compute & 3nm Design Updates",
+      "India Semiconductor Mission (ISM / MeitY) — Approved Projects & Outlay"
+    ],
+    "cta": "Save this glossary · Share with tech & finance friends"
+  },
+  "extra_slides": []
+}
