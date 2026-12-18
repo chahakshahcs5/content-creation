@@ -17,9 +17,9 @@ import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
 import {
   PaletteSwatchEditor,
-  buildColorQueryString,
   type PaletteColorOverrides,
 } from './PaletteSwatchEditor';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
 import { COVER_STYLES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg-builder';
@@ -134,10 +134,16 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
   };
 
   const hasCustomColors = Object.values(colorOverrides).some(Boolean);
-  const colorQs = buildColorQueryString(colorOverrides);
-  const studioHref = `/studio?theme=${theme.brand_key}&keyword=${keywordSlug}&coverStyle=${coverStyle}&aspect=${aspect.key}${
-    colorQs ? `&${colorQs}` : ''
-  }`;
+  const studioHref = buildStudioUrl({
+    kind: viewMode === 'infographic' ? 'infographic' : 'ppt',
+    theme: theme.brand_key,
+    keyword: keywordSlug,
+    coverStyle,
+    brandingEnabled,
+    aspect,
+    slideIdx: viewMode === 'deck' ? safeIdx : 0,
+    colors: colorOverrides,
+  });
 
   const quickSlides = [
     { label: 'Cover', idx: 0 },

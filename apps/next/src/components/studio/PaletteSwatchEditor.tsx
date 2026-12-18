@@ -193,25 +193,25 @@ export const PaletteSwatchEditor: React.FC<PaletteSwatchEditorProps> = ({
             <label
               key={slot.key}
               title={slot.hint}
-              className={`relative flex items-center gap-2 px-2.5 py-2 rounded-xl border cursor-pointer transition-all bg-white dark:bg-zinc-950 ${
+              className={`relative flex flex-col justify-between gap-1.5 px-2.5 py-2 rounded-xl border cursor-pointer transition-all bg-white dark:bg-zinc-950 ${
                 isChanged
                   ? 'border-rose-500 ring-1 ring-rose-500/30'
                   : 'border-stone-200 dark:border-white/10 hover:border-stone-300'
               }`}
             >
-              <span
-                className="w-7 h-7 rounded-lg border border-black/15 shrink-0 flex items-center justify-center text-[11px] font-black"
-                style={{ backgroundColor: val, color: fg }}
-              >
-                {slot.isFont ? 'Aa' : ''}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-700 dark:text-zinc-200 truncate">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span
+                  className="w-5 h-5 rounded-md border border-black/15 shrink-0 flex items-center justify-center text-[9px] font-black"
+                  style={{ backgroundColor: val, color: fg }}
+                >
+                  {slot.isFont ? 'Aa' : ''}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-tight text-slate-700 dark:text-zinc-200 leading-none whitespace-nowrap">
                   {slot.shortLabel}
                 </span>
-                <span className="block text-[10px] font-mono text-slate-500 dark:text-zinc-400 uppercase truncate">
-                  {val}
-                </span>
+              </div>
+              <span className="block text-[10px] font-mono text-slate-500 dark:text-zinc-400 uppercase leading-none">
+                {val}
               </span>
               <input
                 type="color"

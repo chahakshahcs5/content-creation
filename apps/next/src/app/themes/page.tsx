@@ -28,9 +28,9 @@ import { ThemeUploadModal } from '@/components/studio/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/ThemePreviewModal';
 import {
   PaletteSwatchEditor,
-  buildColorQueryString,
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type { BrandThemeRecord, KeywordSlug } from '@/types/studio';
 
 export default function ThemesExplorePage() {
@@ -271,10 +271,14 @@ export default function ThemesExplorePage() {
               inkOverride: ov.ink || null,
               backgroundEnabled: true,
             });
-            const colorQs = buildColorQueryString(ov);
-            const studioThemeHref = `/studio?theme=${th.brand_key}${
-              keywordFilter !== 'all' ? `&keyword=${keywordFilter}` : ''
-            }${colorQs ? `&${colorQs}` : ''}`;
+            const studioThemeHref = buildStudioUrl({
+              kind: previewMode === 'infographic' ? 'infographic' : 'ppt',
+              theme: th.brand_key,
+              keyword: keywordFilter === 'all' ? undefined : keywordFilter,
+              brandingEnabled: showBranding,
+              aspect: previewAspect,
+              colors: ov,
+            });
             const branding = {
               brandingEnabled: showBranding,
               backgroundEnabled: true,

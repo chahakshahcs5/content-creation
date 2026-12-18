@@ -10,9 +10,9 @@ import { ExportMenu } from './ExportMenu';
 import { ThemePicker } from './ThemePicker';
 import {
   PaletteSwatchEditor,
-  buildColorQueryString,
   type PaletteColorOverrides,
 } from './PaletteSwatchEditor';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
 import {
   BUILTIN_THEMES,
   COVER_STYLES,
@@ -158,12 +158,19 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
   };
 
   const hasCustomColors = Object.values(colorOverrides).some(Boolean);
-  const colorQs = buildColorQueryString(colorOverrides);
-  const studioHref = `/studio?keyword=${cover.keyword_slug}&coverStyle=${styleKey}&theme=${resolvedTheme.brand_key}&aspect=${aspect.key}${
-    topicText.trim() ? `&topic=${encodeURIComponent(topicText.trim())}` : ''
-  }${cover.image_url ? `&customCover=${encodeURIComponent(cover.image_url)}` : ''}${
-    colorQs ? `&${colorQs}` : ''
-  }`;
+  const studioHref = buildStudioUrl({
+    kind: 'ppt',
+    keyword: cover.keyword_slug,
+    coverMode: cover.is_custom && cover.image_url ? 'custom' : 'dynamic',
+    coverStyle: styleKey,
+    customCover: cover.is_custom && cover.image_url ? cover.image_url : null,
+    theme: resolvedTheme.brand_key,
+    aspect,
+    topic: topicText,
+    kicker: kickerText,
+    subtitle: subtitleText,
+    colors: colorOverrides,
+  });
 
   const editionBadge = getKeywordEditionBadge(cover.keyword_slug, styleKey);
 

@@ -37,9 +37,9 @@ import { CoverUploadModal } from '@/components/studio/CoverUploadModal';
 import { CoverPreviewModal } from '@/components/studio/CoverPreviewModal';
 import {
   PaletteSwatchEditor,
-  buildColorQueryString,
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -409,9 +409,20 @@ export default function CoversExplorePage() {
               cov.keyword_slug,
               cov.style_key === 'custom' ? 'hero' : cov.style_key
             );
-            const colorQs = buildColorQueryString(mergedColors);
             const hasCustomColors = Object.values(mergedColors).some(Boolean);
-            const studioUrl = `/studio?kind=ppt&keyword=${cov.keyword_slug}&coverStyle=${cov.style_key === 'custom' ? 'hero' : cov.style_key}${cov.is_custom && cov.image_url ? `&customCover=${encodeURIComponent(cov.image_url)}` : ''}&theme=${cardTheme.brand_key}&aspect=${aspect.key}${liveTopic.trim() ? `&topic=${encodeURIComponent(liveTopic.trim())}` : ''}${colorQs ? `&${colorQs}` : ''}`;
+            const studioUrl = buildStudioUrl({
+              kind: 'ppt',
+              keyword: cov.keyword_slug,
+              coverMode: cov.is_custom && cov.image_url ? 'custom' : 'dynamic',
+              coverStyle: cov.style_key === 'custom' ? 'hero' : cov.style_key,
+              customCover: cov.is_custom && cov.image_url ? cov.image_url : null,
+              theme: cardTheme.brand_key,
+              aspect,
+              topic: liveTopic,
+              kicker: liveKicker,
+              subtitle: liveSubtitle,
+              colors: mergedColors,
+            });
 
             return (
               <div

@@ -33,6 +33,7 @@ import {
   buildColorQueryString,
   type PaletteColorOverrides,
 } from '@/components/studio/PaletteSwatchEditor';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -599,7 +600,15 @@ export default function GalleryPage() {
                     </button>
 
                     <Link
-                      href={`/studio?kind=${tpl.kind}&keyword=${tpl.keyword_slug}&variant=${tpl.variant_key}&theme=${cardTheme.brand_key}&aspect=${previewAspect.key}${colorQs ? `&${colorQs}` : ''}`}
+                      href={buildStudioUrl({
+                        kind: tpl.kind,
+                        keyword: tpl.keyword_slug,
+                        variant: tpl.variant_key,
+                        theme: cardTheme.brand_key,
+                        aspect: previewAspect,
+                        slideCount: tpl.kind === 'ppt' ? tpl.default_slide_count || 10 : undefined,
+                        colors: mergedColors,
+                      })}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
                     >
                       <Layers className="w-3.5 h-3.5" />
@@ -644,6 +653,12 @@ export default function GalleryPage() {
         initialThemeKey={activeModalState?.themeKey}
         initialAspect={previewAspect}
         initialColorOverrides={activeModalState?.colors}
+        onColorsChange={(slug, next) =>
+          setCardColorOverrides((prev) => ({
+            ...prev,
+            [slug]: next,
+          }))
+        }
         onClose={() => setActiveModalState(null)}
       />
     </>

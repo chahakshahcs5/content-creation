@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ASPECT_PRESETS, resolveAspectSpec } from '@/lib/studio/aspects';
 import type { AspectRatioPreset, AspectSpec } from '@/types/studio';
 import { Maximize, SlidersHorizontal } from 'lucide-react';
@@ -20,6 +20,13 @@ export const AspectRatioPicker: React.FC<AspectRatioPickerProps> = ({
   const [customW, setCustomW] = useState<string>(String(value.width));
   const [customH, setCustomH] = useState<string>(String(value.height));
   const [ratioText, setRatioText] = useState<string>(value.ratioText);
+
+  useEffect(() => {
+    setCustomW(String(value.width));
+    setCustomH(String(value.height));
+    setRatioText(value.ratioText);
+    if (value.key === 'custom') setShowCustom(true);
+  }, [value.key, value.width, value.height, value.ratioText]);
 
   const applyCustomPixels = () => {
     const w = parseInt(customW, 10);

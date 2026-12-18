@@ -11,6 +11,7 @@ import {
   Layers,
   EyeOff,
   Download,
+  Type,
 } from 'lucide-react';
 import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
@@ -18,17 +19,18 @@ import { ExportMenu } from './ExportMenu';
 import { ThemePicker } from './ThemePicker';
 import {
   PaletteSwatchEditor,
-  buildColorQueryString,
   type PaletteColorOverrides,
 } from './PaletteSwatchEditor';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
-import { buildTopicPayload, BUILTIN_THEMES } from '@/lib/studio/catalog';
+import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildTopicPayload, BUILTIN_THEMES, COVER_STYLES } from '@/lib/studio/catalog';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderDeckSvgs, renderInfographicSvg } from '@/lib/studio/svg-builder';
 import type {
   AspectSpec,
   BrandThemeRecord,
   CoverMode,
+  CoverStyleKey,
   TemplateRecord,
 } from '@/types/studio';
 
@@ -38,6 +40,7 @@ interface TemplatePreviewModalProps {
   initialThemeKey?: string;
   initialAspect?: AspectSpec;
   initialColorOverrides?: PaletteColorOverrides;
+  onColorsChange?: (templateSlug: string, next: PaletteColorOverrides) => void;
   onClose: () => void;
 }
 
@@ -47,6 +50,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   initialThemeKey,
   initialAspect,
   initialColorOverrides,
+  onColorsChange,
   onClose,
 }) => {
   const [slideIdx, setSlideIdx] = useState(0);
@@ -54,7 +58,9 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
   const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
   const [selectedThemeKey, setSelectedThemeKey] = useState<string>('warm-parchment');
   const [coverMode, setCoverMode] = useState<CoverMode>('dynamic');
+  const [coverStyle, setCoverStyle] = useState<CoverStyleKey>('hero');
   const [brandingEnabled, setBrandingEnabled] = useState(true);
+  const [topicText, setTopicText] = useState('');
   const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
 
   useEffect(() => {
@@ -63,6 +69,11 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
         initialThemeKey || template.recommended_themes?.[0] || 'warm-parchment'
       );
       if (initialAspect) setAspect(initialAspect);
+      setSlideCount(Math.max(10, Math.min(20, template.default_slide_count || 10)));
+      setCoverMode('dynamic');
+      setCoverStyle('hero');
+      setBrandingEnabled(true);
+      setTopicText('');
       setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
       setSlideIdx(0);
     }
@@ -77,6 +88,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
     if (!template) return { payload: null, svgs: [] };
     const p = buildTopicPayload({
       keywordSlug: template.keyword_slug,
+      topic: topicText.trim() || undefined,
       slideCount: template.kind === 'ppt' ? slideCount : 10,
       includeCover: coverMode !== 'none',
       variantKey: template.variant_key,
@@ -122,13 +134,13 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             tokens,
             variantKey: template.variant_key,
             coverMode,
-            coverStyle: 'hero',
+            coverStyle,
             branding,
             bgDataUri: activeTheme.slide_bg_url || null,
             coverBgDataUri: activeTheme.cover_bg_url || activeTheme.slide_bg_url || null,
           });
     return { payload: p, svgs: rendered };
-  }, [template, slideCount, coverMode, activeTheme, aspect, brandingEnabled, colorOverrides]);
+  }, [template, topicText, slideCount, coverMode, coverStyle, activeTheme, aspect, brandingEnabled, colorOverrides]);
 
   if (!template || !payload) return null;
   const safeIdx = Math.min(slideIdx, Math.max(0, svgs.length - 1));
@@ -138,8 +150,26 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
     template.schema_spec.pptxPublicUrl.startsWith('http')
       ? template.schema_spec.pptxPublicUrl
       : null;
-  const colorQs = buildColorQueryString(colorOverrides);
-  const studioHref = `/studio?kind=${template.kind}&keyword=${template.keyword_slug}&variant=${template.variant_key}&theme=${activeTheme.brand_key}&aspect=${aspect.key}${colorQs ? `&${colorQs}` : ''}`;
+
+  const handleColorChange = (next: PaletteColorOverrides) => {
+    setColorOverrides(next);
+    onColorsChange?.(template.slug, next);
+  };
+
+  const studioHref = buildStudioUrl({
+    kind: template.kind,
+    keyword: template.keyword_slug,
+    variant: template.variant_key,
+    theme: activeTheme.brand_key,
+    aspect,
+    slideCount: template.kind === 'ppt' ? slideCount : undefined,
+    coverMode: template.kind === 'ppt' ? coverMode : undefined,
+    coverStyle: template.kind === 'ppt' && coverMode !== 'none' ? coverStyle : undefined,
+    brandingEnabled,
+    topic: topicText.trim() || undefined,
+    slideIdx: safeIdx,
+    colors: colorOverrides,
+  });
 
   return createPortal(
     <div
@@ -232,6 +262,20 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               </button>
             </div>
 
+            {/* Optional Custom Topic Override */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center gap-1.5">
+                <Type className="w-3.5 h-3.5" /> Custom Topic / Title (Optional)
+              </label>
+              <input
+                type="text"
+                value={topicText}
+                onChange={(e) => setTopicText(e.target.value)}
+                placeholder={`Default sample: ${payload.topic}`}
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+              />
+            </div>
+
             {/* Aspect Ratio Test */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 block">
@@ -294,6 +338,34 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               </div>
             )}
 
+            {/* Cover Style selector when PPT cover is included */}
+            {template.kind === 'ppt' && coverMode !== 'none' && (
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 block">
+                  Cover Edition Layout
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {COVER_STYLES.map((cs) => (
+                    <button
+                      key={cs.key}
+                      type="button"
+                      onClick={() => {
+                        setCoverStyle(cs.key);
+                        setSlideIdx(0);
+                      }}
+                      className={`px-2.5 py-1 rounded-xl text-xs font-semibold border transition-all ${
+                        coverStyle === cs.key
+                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
+                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10 hover:bg-stone-100 dark:hover:bg-zinc-900'
+                      }`}
+                    >
+                      {cs.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Theme / Background Switcher */}
             <ThemePicker
               themes={themes}
@@ -311,7 +383,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
               <PaletteSwatchEditor
                 basePalette={activeTheme.palette}
                 overrides={colorOverrides}
-                onChange={setColorOverrides}
+                onChange={handleColorChange}
                 mode="panel"
                 title="Colors Used & Font Color (Applies Across PPT / Infographic)"
               />

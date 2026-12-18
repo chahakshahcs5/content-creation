@@ -93,83 +93,180 @@ const SLIDE_LAYOUT_OPTIONS: Array<{ value: SlideLayoutType; label: string }> = [
   { value: 'big_index', label: 'Big Number Index' },
 ];
 
+interface ParsedStudioParams {
+  projectId: string;
+  kind: ProjectKind;
+  keywordSlug: KeywordSlug;
+  variantKey: string;
+  themeKey: string;
+  aspect: AspectSpec;
+  slideCount: number;
+  coverMode: CoverMode;
+  coverStyle: CoverStyleKey;
+  customCoverUrl: string;
+  brandingEnabled: boolean;
+  topicInput: string;
+  slideIdx: number;
+  colors: PaletteColorOverrides;
+  payload: StudioPayload;
+}
+
+function parseStudioQueryParams(sp: { get: (k: string) => string | null }): ParsedStudioParams {
+  const qProjectId = sp.get('projectId') || '';
+  const rawKind = sp.get('kind') as ProjectKind | null;
+  const kind: ProjectKind =
+    rawKind && ['ppt', 'infographic', 'cover'].includes(rawKind) ? rawKind : 'ppt';
+
+  const rawKw = sp.get('keyword') as KeywordSlug | null;
+  const keywordSlug: KeywordSlug =
+    rawKw && KEYWORDS.some((k) => k.slug === rawKw) ? rawKw : 'explainer';
+
+  const qVariant = sp.get('variant');
+  const variantKey =
+    qVariant || (kind === 'infographic' ? 'broadsheet' : 'editorial-signature');
+
+  const themeKey =
+    sp.get('theme') ||
+    KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes?.[0] ||
+    'warm-parchment';
+
+  const qAspect = sp.get('aspect') || '4:5';
+  const qAspectW = Number(sp.get('aspectW')) || null;
+  const qAspectH = Number(sp.get('aspectH')) || null;
+  const aspect = resolveAspectSpec(
+    qAspect,
+    qAspect === 'custom' && qAspectW ? qAspectW : null,
+    qAspect === 'custom' && qAspectH ? qAspectH : null
+  );
+
+  const rawSlides = Number(sp.get('slides'));
+  const slideCount =
+    Number.isFinite(rawSlides) && rawSlides >= 10 && rawSlides <= 20
+      ? Math.round(rawSlides)
+      : 10;
+
+  const customCoverUrl = sp.get('customCover') || '';
+  const rawCoverStyle = sp.get('coverStyle') as CoverStyleKey | null;
+  const coverStyle: CoverStyleKey =
+    rawCoverStyle &&
+    ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(rawCoverStyle)
+      ? rawCoverStyle
+      : 'hero';
+
+  const rawCoverMode = sp.get('coverMode');
+  const coverMode: CoverMode =
+    rawCoverMode === 'none'
+      ? 'none'
+      : customCoverUrl || rawCoverMode === 'custom'
+      ? 'custom'
+      : 'dynamic';
+
+  const brandingEnabled = sp.get('branding') !== '0';
+  const topicInput = sp.get('topic') || '';
+  const qKicker = sp.get('kicker') || '';
+  const qSubtitle = sp.get('subtitle') || '';
+
+  const qBgColor = sp.get('bgColor') || '';
+  const qAccent = sp.get('accent') || '';
+  const qSecondary = sp.get('secondary') || '';
+  const qGold = sp.get('gold') || '';
+  const qFontColor = sp.get('fontColor') || '';
+  const colors: PaletteColorOverrides = {
+    ...(qBgColor ? { canvasBg: qBgColor } : {}),
+    ...(qAccent ? { accent: qAccent } : {}),
+    ...(qSecondary ? { secondary: qSecondary } : {}),
+    ...(qGold ? { gold: qGold } : {}),
+    ...(qFontColor ? { ink: qFontColor } : {}),
+  };
+
+  const payload = buildTopicPayload({
+    keywordSlug,
+    topic: topicInput.trim() || undefined,
+    slideCount,
+    includeCover: coverMode !== 'none',
+    variantKey,
+  });
+  if (payload.cover) {
+    payload.cover = {
+      ...payload.cover,
+      style: coverStyle,
+      ...(qKicker.trim() ? { kicker: qKicker.trim() } : {}),
+      ...(qSubtitle.trim() ? { subtitle: qSubtitle.trim() } : {}),
+    };
+  }
+  if (qSubtitle.trim()) {
+    payload.infographic = {
+      ...payload.infographic,
+      subtitle: qSubtitle.trim(),
+    };
+  }
+
+  const expectedMaxIdx =
+    kind === 'ppt' ? (coverMode !== 'none' ? 1 : 0) + payload.slides.length : 0;
+  const rawSlideIdx = parseInt(sp.get('slide') || '0', 10);
+  const slideIdx = Number.isFinite(rawSlideIdx)
+    ? Math.max(0, Math.min(rawSlideIdx, expectedMaxIdx))
+    : 0;
+
+  return {
+    projectId: qProjectId,
+    kind,
+    keywordSlug,
+    variantKey,
+    themeKey,
+    aspect,
+    slideCount,
+    coverMode,
+    coverStyle,
+    customCoverUrl,
+    brandingEnabled,
+    topicInput,
+    slideIdx,
+    colors,
+    payload,
+  };
+}
+
 function StudioWorkspace() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const initKind = (searchParams.get('kind') as ProjectKind) || 'ppt';
-  const initKeyword = (searchParams.get('keyword') as KeywordSlug) || 'explainer';
-  const initVariant = searchParams.get('variant') || (initKind === 'infographic' ? 'broadsheet' : 'editorial-signature');
+  const initialParsed = parseStudioQueryParams(searchParams);
+  const initProjectId = initialParsed.projectId;
   const initThemeParam = searchParams.get('theme');
-  const initTheme =
-    initThemeParam ||
-    KEYWORDS.find((k) => k.slug === initKeyword)?.recommendedThemes?.[0] ||
-    'warm-parchment';
-  const initAspect = searchParams.get('aspect') || '4:5';
-  const initCoverStyle = (searchParams.get('coverStyle') as CoverStyleKey) || 'hero';
-  const initCustomCover = searchParams.get('customCover') || '';
-  const initTopic = searchParams.get('topic') || '';
-  const initProjectId = searchParams.get('projectId') || '';
-  const initBgColor = searchParams.get('bgColor') || '';
-  const initAccent = searchParams.get('accent') || '';
-  const initSecondary = searchParams.get('secondary') || '';
-  const initGold = searchParams.get('gold') || '';
-  const initFontColor = searchParams.get('fontColor') || '';
 
-  const [kind, setKind] = useState<ProjectKind>(
-    ['ppt', 'infographic', 'cover'].includes(initKind) ? initKind : 'ppt'
-  );
-  const [keywordSlug, setKeywordSlug] = useState<KeywordSlug>(
-    KEYWORDS.some((k) => k.slug === initKeyword) ? initKeyword : 'explainer'
-  );
-  const [variantKey, setVariantKey] = useState<string>(initVariant);
-  const [topicInput, setTopicInput] = useState<string>(initTopic);
+  const [kind, setKind] = useState<ProjectKind>(initialParsed.kind);
+  const [keywordSlug, setKeywordSlug] = useState<KeywordSlug>(initialParsed.keywordSlug);
+  const [variantKey, setVariantKey] = useState<string>(initialParsed.variantKey);
+  const [topicInput, setTopicInput] = useState<string>(initialParsed.topicInput);
   const [notesInput, setNotesInput] = useState<string>('');
-  const [slideCount, setSlideCount] = useState<number>(10);
-  const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec(initAspect));
+  const [slideCount, setSlideCount] = useState<number>(initialParsed.slideCount);
+  const [aspect, setAspect] = useState<AspectSpec>(() => initialParsed.aspect);
 
   // Cover options (optional)
-  const [coverMode, setCoverMode] = useState<CoverMode>(initCustomCover ? 'custom' : 'dynamic');
-  const [coverStyle, setCoverStyle] = useState<CoverStyleKey>(
-    ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(initCoverStyle)
-      ? initCoverStyle
-      : 'hero'
-  );
-  const [customCoverUrl, setCustomCoverUrl] = useState<string>(initCustomCover);
+  const [coverMode, setCoverMode] = useState<CoverMode>(initialParsed.coverMode);
+  const [coverStyle, setCoverStyle] = useState<CoverStyleKey>(initialParsed.coverStyle);
+  const [customCoverUrl, setCustomCoverUrl] = useState<string>(initialParsed.customCoverUrl);
   const [customCoverOverlay, setCustomCoverOverlay] = useState<boolean>(true);
   const [separateCoverColors, setSeparateCoverColors] = useState<boolean>(false);
   const [coverColors, setCoverColors] = useState<PaletteColorOverrides>({});
 
   // Branding & Theme/Background options (optional)
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
-  const [themeKey, setThemeKey] = useState<string>(initTheme);
+  const [themeKey, setThemeKey] = useState<string>(initialParsed.themeKey);
   const [backgroundEnabled, setBackgroundEnabled] = useState<boolean>(true);
-  const [brandingEnabled, setBrandingEnabled] = useState<boolean>(true);
+  const [brandingEnabled, setBrandingEnabled] = useState<boolean>(initialParsed.brandingEnabled);
   const [brandHandle, setBrandHandle] = useState<string>('@content.studio');
   const [brandName, setBrandName] = useState<string>('Content Studio');
   const [brandLogoUrl, setBrandLogoUrl] = useState<string>('');
   const [customBgUrl, setCustomBgUrl] = useState<string>('');
   const [polarity, setPolarity] = useState<ThemePolarity>('auto');
-  const [deckColors, setDeckColors] = useState<PaletteColorOverrides>(() => ({
-    ...(initBgColor ? { canvasBg: initBgColor } : {}),
-    ...(initAccent ? { accent: initAccent } : {}),
-    ...(initSecondary ? { secondary: initSecondary } : {}),
-    ...(initGold ? { gold: initGold } : {}),
-    ...(initFontColor ? { ink: initFontColor } : {}),
-  }));
+  const [deckColors, setDeckColors] = useState<PaletteColorOverrides>(() => initialParsed.colors);
   const [scrimOpacity, setScrimOpacity] = useState<number>(0.22);
 
   // Payload & Editor state
-  const [payload, setPayload] = useState<StudioPayload>(() =>
-    buildTopicPayload({
-      keywordSlug: initKeyword,
-      topic: initTopic || undefined,
-      slideCount: 10,
-      includeCover: true,
-      variantKey: initVariant,
-    })
-  );
-  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
+  const [payload, setPayload] = useState<StudioPayload>(() => initialParsed.payload);
+  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(initialParsed.slideIdx);
   const [editorTab, setEditorTab] = useState<'topic' | 'slides' | 'brand' | 'json' | 'saved'>('topic');
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [jsonText, setJsonText] = useState<string>('');
@@ -181,7 +278,7 @@ function StudioWorkspace() {
   const [savingDb, setSavingDb] = useState<boolean>(false);
   const [publishing, setPublishing] = useState<boolean>(false);
   const [banner, setBanner] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
-  const syncedQueryRef = useRef<string>('');
+  const syncedQueryRef = useRef<string>(searchParams.toString());
 
   // Keep workspace synchronized when navigated via static shell or client Link query params
   useEffect(() => {
@@ -192,71 +289,21 @@ function StudioWorkspace() {
     const pId = searchParams.get('projectId') || '';
     if (pId) return;
 
-    const qKind = searchParams.get('kind') as ProjectKind | null;
-    const qKeyword = searchParams.get('keyword') as KeywordSlug | null;
-    const qVariant = searchParams.get('variant');
-    const qTheme = searchParams.get('theme');
-    const qAspect = searchParams.get('aspect');
-    const qCoverStyle = searchParams.get('coverStyle') as CoverStyleKey | null;
-    const qCustomCover = searchParams.get('customCover');
-    const qTopic = searchParams.get('topic');
-    const qBgColor = searchParams.get('bgColor') || '';
-    const qAccent = searchParams.get('accent') || '';
-    const qSecondary = searchParams.get('secondary') || '';
-    const qGold = searchParams.get('gold') || '';
-    const qFontColor = searchParams.get('fontColor') || '';
-
-    const resolvedKind: ProjectKind =
-      qKind && ['ppt', 'infographic', 'cover'].includes(qKind) ? qKind : kind;
-    const resolvedKeyword: KeywordSlug =
-      qKeyword && KEYWORDS.some((k) => k.slug === qKeyword) ? qKeyword : keywordSlug;
-    const resolvedVariant =
-      qVariant ||
-      (resolvedKind === 'infographic'
-        ? variantKey.includes('broadsheet') || variantKey.includes('bento') || variantKey.includes('split')
-          ? variantKey
-          : 'broadsheet'
-        : variantKey);
-
-    if (qKind && ['ppt', 'infographic', 'cover'].includes(qKind)) setKind(qKind);
-    if (qKeyword && KEYWORDS.some((k) => k.slug === qKeyword)) setKeywordSlug(qKeyword);
-    if (qVariant) setVariantKey(qVariant);
-    if (qTheme) setThemeKey(qTheme);
-    if (qAspect) setAspect(resolveAspectSpec(qAspect));
-    if (
-      qCoverStyle &&
-      ['hero', 'split', 'spotlight', 'masthead', 'monograph', 'blueprint'].includes(qCoverStyle)
-    ) {
-      setCoverStyle(qCoverStyle);
-    }
-    if (qCustomCover) {
-      setCustomCoverUrl(qCustomCover);
-      setCoverMode('custom');
-    } else if (qCoverStyle) {
-      setCoverMode('dynamic');
-    }
-    if (qTopic !== null) setTopicInput(qTopic);
-
-    setDeckColors({
-      ...(qBgColor ? { canvasBg: qBgColor } : {}),
-      ...(qAccent ? { accent: qAccent } : {}),
-      ...(qSecondary ? { secondary: qSecondary } : {}),
-      ...(qGold ? { gold: qGold } : {}),
-      ...(qFontColor ? { ink: qFontColor } : {}),
-    });
-
-    if (qKeyword || qTopic || qVariant) {
-      const nextPayload = buildTopicPayload({
-        keywordSlug: resolvedKeyword,
-        topic: qTopic || undefined,
-        slideCount,
-        includeCover: coverMode !== 'none',
-        variantKey: resolvedVariant,
-      });
-      setPayload(nextPayload);
-      setActiveSlideIdx(0);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const parsed = parseStudioQueryParams(searchParams);
+    setKind(parsed.kind);
+    setKeywordSlug(parsed.keywordSlug);
+    setVariantKey(parsed.variantKey);
+    setThemeKey(parsed.themeKey);
+    setAspect(parsed.aspect);
+    setSlideCount(parsed.slideCount);
+    setCoverMode(parsed.coverMode);
+    setCoverStyle(parsed.coverStyle);
+    setCustomCoverUrl(parsed.customCoverUrl);
+    setBrandingEnabled(parsed.brandingEnabled);
+    setTopicInput(parsed.topicInput);
+    setDeckColors(parsed.colors);
+    setPayload(parsed.payload);
+    setActiveSlideIdx(parsed.slideIdx);
   }, [searchParams]);
 
   const loadWorkspaceData = useCallback(async () => {
