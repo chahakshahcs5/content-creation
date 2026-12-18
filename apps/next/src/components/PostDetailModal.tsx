@@ -332,7 +332,7 @@ export const PostDetailModal: React.FC<Props> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-5xl h-[92dvh] md:h-auto md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row overscroll-contain"
+        className="relative w-full max-w-7xl h-[92dvh] md:h-auto md:max-h-[92vh] bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl border border-stone-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col md:flex-row overscroll-contain"
       >
         {/* Mobile Sticky Header & Tabs */}
         <div className="md:hidden shrink-0 border-b border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 px-4 pt-3 pb-2.5 space-y-2.5">
