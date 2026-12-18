@@ -3,10 +3,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { Palette, RotateCcw, Sparkles, Type, X } from 'lucide-react';
+import { RotateCcw, Sparkles, Type, X } from 'lucide-react';
 import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
+import { ThemePicker } from './ThemePicker';
 import {
   PaletteSwatchEditor,
   buildColorQueryString,
@@ -295,29 +296,21 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
               </div>
             </div>
 
-            {/* Theme Selector */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5" /> Base Theme / Background
-              </label>
-              <select
-                value={themeKey}
-                onChange={(e) => {
-                  setThemeKey(e.target.value);
-                  handleColorChange({});
-                }}
-                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-200"
-              >
-                <option value="auto">
-                  Auto Recommended ({resolvedTheme.name})
-                </option>
-                {themes.map((th) => (
-                  <option key={th.brand_key} value={th.brand_key}>
-                    {th.name} ({th.polarity})
-                  </option>
-                ))}
-              </select>
-            </div>
+            {/* Visual Theme & Background Switcher */}
+            <ThemePicker
+              themes={themes}
+              value={themeKey}
+              allowAuto
+              autoResolvedTheme={resolvedTheme}
+              recommendedKeys={
+                KEYWORDS.find((k) => k.slug === cover.keyword_slug)?.recommendedThemes || []
+              }
+              title="Base Theme / Background"
+              onChange={(nextKey) => {
+                setThemeKey(nextKey);
+                handleColorChange({});
+              }}
+            />
 
             {/* Live Palette & Font Customization */}
             <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10">

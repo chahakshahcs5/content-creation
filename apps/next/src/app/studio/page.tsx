@@ -53,6 +53,7 @@ import {
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/AspectRatioPicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
+import { ThemePicker } from '@/components/studio/ThemePicker';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -1462,21 +1463,20 @@ function StudioWorkspace() {
                   </div>
                 </div>
 
-                <select
+                <ThemePicker
+                  themes={themes}
                   value={themeKey}
-                  onChange={(e) => {
-                    setThemeKey(e.target.value);
+                  recommendedKeys={
+                    KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
+                  }
+                  title="Selected Theme Preset"
+                  compactQuickCount={4}
+                  onChange={(nextKey) => {
+                    setThemeKey(nextKey);
                     setCustomBgUrl('');
                     setDeckColors({});
                   }}
-                  className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                >
-                  {themes.map((th) => (
-                    <option key={th.brand_key} value={th.brand_key}>
-                      {th.name} ({th.polarity})
-                    </option>
-                  ))}
-                </select>
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-stone-300 dark:border-white/15 cursor-pointer bg-stone-50 dark:bg-zinc-950/60 text-xs font-bold">

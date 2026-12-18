@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Sparkles,
   X,
-  Palette,
   Layers,
   EyeOff,
   Download,
@@ -16,6 +15,7 @@ import {
 import { SvgCanvas } from './SvgCanvas';
 import { AspectRatioPicker } from './AspectRatioPicker';
 import { ExportMenu } from './ExportMenu';
+import { ThemePicker } from './ThemePicker';
 import {
   PaletteSwatchEditor,
   buildColorQueryString,
@@ -295,37 +295,16 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
             )}
 
             {/* Theme / Background Switcher */}
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400 flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5" /> Preview With Any Theme / Background
-              </label>
-              <div className="flex gap-1.5 overflow-x-auto pb-1">
-                {themes.map((th) => {
-                  const active = th.brand_key === activeTheme.brand_key;
-                  return (
-                    <button
-                      key={th.brand_key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedThemeKey(th.brand_key);
-                        setColorOverrides({});
-                      }}
-                      className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold shrink-0 flex items-center gap-1.5 transition-all ${
-                        active
-                          ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-pink-500/15 dark:text-pink-300'
-                          : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300'
-                      }`}
-                    >
-                      <span
-                        className="w-3 h-3 rounded-full border border-black/15"
-                        style={{ background: th.palette.canvasBg }}
-                      />
-                      <span>{th.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <ThemePicker
+              themes={themes}
+              value={activeTheme.brand_key}
+              recommendedKeys={template.recommended_themes || []}
+              title="Preview With Any Theme / Background"
+              onChange={(nextKey) => {
+                setSelectedThemeKey(nextKey);
+                setColorOverrides({});
+              }}
+            />
 
             {/* Active Colors Used & Live Override Editor */}
             <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10">
