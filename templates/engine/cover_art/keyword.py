@@ -1,0 +1,559 @@
+"""Keyword-bespoke cover atmosphere and interactive-style SVG artwork for all 37 keywords."""
+
+from __future__ import annotations
+
+import html
+import math
+from typing import Any, Dict, List
+
+
+from .shared import _e, _trunc
+
+def render_keyword_cover_art(
+    *,
+    payload: Dict[str, Any],
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    pal: Dict[str, str],
+    s: float,
+) -> str:
+    slug = payload.get("keywordSlug", "explainer")
+    info = payload.get("infographic") or {}
+    pillars = list(info.get("pillars") or [])
+    steps = list(info.get("steps") or [])
+    bars = list(info.get("bars") or [])
+    left_col = info.get("leftColumn") or {"heading": "Legacy", "points": []}
+    right_col = info.get("rightColumn") or {"heading": "Target", "points": []}
+    cov_metrics = (payload.get("cover") or {}).get("metrics") or [{"value": "100%"}]
+    hero_m = info.get("heroMetric") or {"value": cov_metrics[0].get("value", "100%"), "label": payload.get("topic", "")}
+    cx, cy = x + w / 2, y + h / 2
+    gap = max(8.0, 12.0 * s)
+    f1 = max(14.0, 19.0 * s)
+    f2 = max(16.0, 23.0 * s)
+    f0 = max(13.0, 17.0 * s)
+
+    def card(rx: float, ry: float, rw: float, rh: float, fill: str = "", stroke: str = "", sw: float = 1.8, radius: int = 14) -> str:
+        fc = fill or pal["surfaceBg"]
+        sc = stroke or pal["surfaceBorder"]
+        return f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{rw:.1f}" height="{rh:.1f}" rx="{radius}" fill="{_e(fc)}" stroke="{_e(sc)}" stroke-width="{sw}"/>'
+
+    def txt(content: str, tx: float, ty: float, sz: float, fill: str = "", wt: int = 700, anchor: str = "start", serif: bool = False) -> str:
+        fc = fill or pal["ink"]
+        ff = "Georgia, 'Times New Roman', serif" if serif else "Segoe UI, system-ui, sans-serif"
+        return f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="{sz:.1f}" font-weight="{wt}" fill="{_e(fc)}" text-anchor="{anchor}" font-family="{ff}">{_e(content)}</text>'
+
+    if slug == "explainer":
+        items = (steps or pillars)[:3]
+        rh = (h - gap * 2) / max(1, len(items))
+        out = []
+        for i, it in enumerate(items):
+            ry = y + i * (rh + gap)
+            ox = x + i * (14 * s)
+            rw = w - i * (14 * s)
+            mid = i == 1
+            if i > 0:
+                out.append(f'<line x1="{x + 30*s:.1f}" y1="{ry - gap:.1f}" x2="{ox + 30*s:.1f}" y2="{ry:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>')
+            out.append(card(ox, ry, rw, rh, pal["accent"] if mid else pal["surfaceBg"], pal["accent"] if mid else pal["surfaceBorder"]))
+            out.append(f'<circle cx="{ox + 30*s:.1f}" cy="{ry + rh/2:.1f}" r="{17*s:.1f}" fill="{_e("#FFFFFF" if mid else pal["accent"])}"/>')
+            out.append(txt(it.get("code") or f"0{i+1}", ox + 30*s, ry + rh/2 + 6*s, f1, pal["accent"] if mid else "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(it.get("title", ""), max(10, int((rw - 72*s) / (f2 * 0.56)))), ox + 58*s, ry + rh*0.44, f2, "#FFFFFF" if mid else pal["inkStrong"], 800))
+            out.append(txt(_trunc(it.get("body", ""), max(12, int((rw - 72*s) / (f0 * 0.52)))), ox + 58*s, ry + rh*0.77, f0, "#FFFFFF" if mid else pal["muted"], 500))
+        return "".join(out)
+
+    if slug == "what-is-this":
+        items = pillars[:3]
+        out = [
+            card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 18),
+            f'<rect x="{x + 18*s:.1f}" y="{y + 14*s:.1f}" width="{182*s:.1f}" height="{30*s:.1f}" rx="15" fill="{_e(pal["accent"])}"/>',
+            txt("NOUN / CONCEPT", x + 109*s, y + 34*s, f0, "#FFFFFF", 900, "middle"),
+            txt(_trunc(f"/{payload.get('keywordName', 'term').lower()}/", 22), x + w - 18*s, y + 36*s, f1, pal["muted"], 600, "end", True),
+            f'<line x1="{x + 18*s:.1f}" y1="{y + 56*s:.1f}" x2="{x + w - 18*s:.1f}" y2="{y + 56*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>',
+        ]
+        row_h = (h - 70 * s) / max(1, len(items))
+        for idx, p in enumerate(items):
+            ry = y + 62 * s + idx * row_h
+            out.append(f'<circle cx="{x + 28*s:.1f}" cy="{ry + row_h*0.45:.1f}" r="{6*s:.1f}" fill="{_e(pal["secondary"])}"/>')
+            out.append(txt(_trunc(f'{p.get("title","")}: {p.get("body","")}', max(16, int((w - 58*s) / (f1 * 0.52)))), x + 46*s, ry + row_h*0.52, f1, pal["ink"], 600))
+        return "".join(out)
+
+    if slug == "how-it-works":
+        items = (steps or pillars)[:4]
+        cw = (w - gap * 3) / 4
+        nh = min(h * 0.72, 165 * s)
+        ny = cy - nh / 2
+        out = []
+        for idx, st in enumerate(items):
+            nx = x + idx * (cw + gap)
+            is_final = idx == len(items) - 1
+            if idx < len(items) - 1:
+                out.append(f'<line x1="{nx + cw:.1f}" y1="{cy:.1f}" x2="{nx + cw + gap:.1f}" y2="{cy:.1f}" stroke="{_e(pal["accent"])}" stroke-width="3"/>')
+            out.append(card(nx, ny, cw, nh, pal["accent"] if is_final else pal["surfaceBg"], pal["accent"] if is_final else pal["secondary"], 2, 14))
+            out.append(f'<circle cx="{nx + cw/2:.1f}" cy="{ny + 28*s:.1f}" r="{14*s:.1f}" fill="{_e("#FFFFFF" if is_final else pal["accent"])}"/>')
+            out.append(txt(str(idx + 1), nx + cw/2, ny + 33*s, f1 * 0.9, pal["accent"] if is_final else "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(st.get("title", ""), max(8, int(cw / (f1 * 0.6)))), nx + cw/2, ny + nh*0.62, f1 * 0.95, "#FFFFFF" if is_final else pal["inkStrong"], 800, "middle"))
+            out.append(txt(_trunc(st.get("tag") or "STEP", 9), nx + cw/2, ny + nh*0.84, f0, "#FFFFFF" if is_final else pal["muted"], 700, "middle"))
+        return "".join(out)
+
+    if slug == "simplified":
+        items = pillars[:3]
+        bw = (w - 56 * s - gap * 2) / 3
+        by, bh = y + 48 * s, h - 68 * s
+        out = [
+            f'<rect x="{x + 14*s:.1f}" y="{y + 12*s:.1f}" width="{w - 28*s:.1f}" height="{h - 24*s:.1f}" rx="24" fill="{_e(pal["secondary"])}" fill-opacity="0.16" transform="rotate(-1.8 {cx:.1f} {cy:.1f})"/>',
+            card(x + 10*s, y + 6*s, w - 20*s, h - 12*s, pal["surfaceBg"], pal["accent"], 2.2, 22),
+            txt("EXPLAINED WITH ZERO JARGON", cx, y + 34*s, f1 * 0.85, pal["accent"], 900, "middle"),
+        ]
+        for idx, p in enumerate(items):
+            bx = x + 28 * s + idx * (bw + gap)
+            out.append(card(bx, by, bw, bh, pal.get("canvasBgAlt", pal["canvasBg"]), pal["surfaceBorder"], 1.5, 16))
+            out.append(txt(f"0{idx+1}", bx + bw/2, by + bh*0.36, f2 * 1.4, pal["accent"], 900, "middle"))
+            out.append(txt(_trunc(p.get("title", ""), max(10, int(bw / (f1 * 0.56)))), bx + bw/2, by + bh*0.72, f1 * 0.9, pal["inkStrong"], 700, "middle"))
+        return "".join(out)
+
+    if slug == "knowledge":
+        items = pillars[:2]
+        initial = str(payload.get("topic") or "K").strip()[:1].upper() or "K"
+        out = [
+            card(x, y, w, h, pal["surfaceBg"], pal["ink"], 2, 10),
+            f'<rect x="{x + 16*s:.1f}" y="{y + 16*s:.1f}" width="{48*s:.1f}" height="{48*s:.1f}" rx="6" fill="{_e(pal["accent"])}"/>',
+            txt(initial, x + 40*s, y + 50*s, 30*s, "#FFFFFF", 900, "middle", True),
+            txt("EVERGREEN FOUNDATION BRIEF", x + 78*s, y + 36*s, f1 * 0.9, pal["accent"], 900),
+            txt(_trunc(hero_m.get("label", ""), 38), x + 78*s, y + 56*s, f1 * 0.9, pal["muted"], 600, "start", True),
+        ]
+        bw = (w - 40 * s) / 2
+        by = y + 76 * s
+        for idx, p in enumerate(items):
+            bx = x + 16 * s + idx * (bw + 8 * s)
+            out.append(card(bx, by, bw, h - 92*s, pal["canvasBg"], pal["hairline"], 1.2, 8))
+            out.append(txt(_trunc(p.get("title", ""), max(10, int(bw / (f1 * 0.55)))), bx + 12*s, by + 26*s, f1, pal["inkStrong"], 800, "start", True))
+            out.append(txt(_trunc(p.get("body", ""), max(14, int(bw / (f1 * 0.45)))), bx + 12*s, by + 50*s, f1 * 0.86, pal["body"], 500))
+        return "".join(out)
+
+    if slug in ("glossary", "cheat-sheet"):
+        items = pillars[:4]
+        if slug == "cheat-sheet":
+            cw, ch = (w - 28 * s - gap) / 2, (h - 46 * s - gap) / 2
+            out = [
+                card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2, 14),
+                f'<polygon points="{x + w - 34*s:.1f},{y:.1f} {x + w:.1f},{y + 34*s:.1f} {x + w - 34*s:.1f},{y + 34*s:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.3"/>',
+                txt("ONE-PAGE REFERENCE MATRIX", x + 16*s, y + 26*s, f1 * 0.85, pal["accent"], 900),
+            ]
+            for idx, p in enumerate(items):
+                bx = x + 14 * s + (idx % 2) * (cw + gap)
+                by = y + 38 * s + (idx // 2) * (ch + gap)
+                out.append(card(bx, by, cw, ch, pal["canvasBg"], pal["hairline"], 1.2, 8))
+                out.append(txt(_trunc(p.get("title", ""), max(10, int((cw - 18*s)/(f1*0.52)))), bx + 10*s, by + ch*0.44, f1 * 0.92, pal["inkStrong"], 800))
+                out.append(txt(_trunc(p.get("body", ""), max(12, int((cw - 18*s)/(f1*0.46)))), bx + 10*s, by + ch*0.78, f1 * 0.8, pal["muted"], 500))
+            return "".join(out)
+        cw, ch = (w - gap) / 2, (h - gap) / 2
+        out = []
+        for idx, p in enumerate(items):
+            bx = x + (idx % 2) * (cw + gap)
+            by = y + (idx // 2) * (ch + gap)
+            out.append(card(bx, by, cw, ch, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 14))
+            out.append(f'<rect x="{bx + 12*s:.1f}" y="{by + 12*s:.1f}" width="{26*s:.1f}" height="{26*s:.1f}" rx="6" fill="{_e(pal["accent"] if idx % 2 == 0 else pal["secondary"])}"/>')
+            out.append(txt(["A", "B", "C", "D"][idx], bx + 25*s, by + 30*s, f1 * 0.95, "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(p.get("title", ""), max(10, int((cw - 56*s)/(f1*0.54)))), bx + 46*s, by + 30*s, f1, pal["inkStrong"], 800))
+            out.append(txt(_trunc(p.get("body", ""), max(12, int((cw - 24*s)/(f1*0.46)))), bx + 12*s, by + ch*0.72, f1 * 0.84, pal["muted"], 500))
+        return "".join(out)
+
+    if slug == "faq":
+        q1 = (pillars[0].get("title", "") if pillars else "How does it work?")
+        a1 = (pillars[0].get("body", "") if pillars else hero_m.get("label", ""))
+        q2 = (pillars[1].get("title", "") if len(pillars) > 1 else "What to check?")
+        bh = (h - gap * 2) / 3
+        return "".join([
+            card(x, y, w * 0.82, bh, pal["surfaceBg"], pal["accent"], 2, 18),
+            txt("Q1:", x + 16*s, y + bh*0.58, f2, pal["accent"], 900),
+            txt(_trunc(q1 if q1.endswith("?") else q1 + "?", int((w*0.74)/(f1*0.52))), x + 52*s, y + bh*0.58, f1, pal["inkStrong"], 700),
+            card(x + w*0.14, y + bh + gap, w*0.86, bh, pal["accent"], pal["accent"], 2, 18),
+            txt("A:", x + w*0.14 + 16*s, y + bh + gap + bh*0.58, f2, "#FFFFFF", 900),
+            txt(_trunc(a1, int((w*0.74)/(f1*0.5))), x + w*0.14 + 44*s, y + bh + gap + bh*0.58, f1, "#FFFFFF", 600),
+            card(x, y + (bh + gap)*2, w*0.76, bh, pal["surfaceBg"], pal["surfaceBorder"], 1.5, 18),
+            txt("Q2:", x + 16*s, y + (bh + gap)*2 + bh*0.58, f2, pal["secondary"], 900),
+            txt(_trunc(q2 if q2.endswith("?") else q2 + "?", int((w*0.66)/(f1*0.52))), x + 52*s, y + (bh + gap)*2 + bh*0.58, f1, pal["ink"], 700),
+        ])
+
+    if slug == "data":
+        vals = (bars or [{"label": "Q1", "pct": 38, "display": "38%"}, {"label": "Q2", "pct": 56, "display": "56%"}, {"label": "Q3", "pct": 74, "display": "74%"}, {"label": "Q4", "pct": 95, "display": "95%"}])[:4]
+        base_y, max_h = y + h * 0.82, h * 0.58
+        col_w = (w - 40 * s) / max(1, len(vals))
+        pts, bp = [], []
+        for i, b in enumerate(vals):
+            bw = min(54 * s, col_w * 0.58)
+            bx = x + 20 * s + i * col_w + (col_w - bw) / 2
+            pct = max(15.0, min(100.0, float(b.get("pct", 50)))) / 100.0
+            bh = max_h * pct
+            pts.append(f"{bx + bw/2:.1f},{base_y - bh - 10*s:.1f}")
+            col = pal["accent"] if i == len(vals) - 1 else pal["secondary"]
+            op = "1" if i == len(vals) - 1 else "0.65"
+            bp.append(f'<rect x="{bx:.1f}" y="{base_y - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="7" fill="{_e(col)}" fill-opacity="{op}"/>')
+            bp.append(txt(_trunc(b.get("display", ""), 10), bx + bw/2, base_y - bh - 16*s, f1*0.88, pal["inkStrong"], 900, "middle"))
+            bp.append(txt(_trunc(b.get("label", ""), 11), bx + bw/2, base_y + 20*s, f0, pal["muted"], 600, "middle"))
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16),
+            f'<line x1="{x + 18*s:.1f}" y1="{base_y:.1f}" x2="{x + w - 18*s:.1f}" y2="{base_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="2"/>',
+            "".join(bp),
+            f'<polyline points="{" ".join(pts)}" fill="none" stroke="{_e(pal["inkStrong"])}" stroke-width="2.5" stroke-dasharray="5 4"/>',
+        ])
+
+    if slug == "statistics":
+        pct = max(12.0, min(96.0, float((bars[0].get("pct", 72) if bars else 72))))
+        filled = round((pct / 100.0) * 40)
+        gw = w * 0.52
+        cx0, cy0 = gw / 10.0, (h - 32 * s) / 4.0
+        dots = []
+        for i in range(40):
+            dx = x + 18 * s + (i % 10) * cx0 + cx0 * 0.4
+            dy = y + 18 * s + (i // 10) * cy0 + cy0 * 0.45
+            dots.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{min(cx0, cy0)*0.32:.1f}" fill="{_e(pal["accent"] if i < filled else pal["surfaceBorder"])}"/>')
+        rx = x + w * 0.76
+        rr = min(w * 0.16, h * 0.32)
+        circ = 2 * math.pi * rr
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16),
+            "".join(dots),
+            f'<circle cx="{rx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="none" stroke="{_e(pal["surfaceBorder"])}" stroke-width="{12*s:.1f}"/>',
+            f'<circle cx="{rx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-width="{12*s:.1f}" stroke-dasharray="{circ*pct/100:.1f} {circ:.1f}" transform="rotate(-90 {rx:.1f} {cy:.1f})"/>',
+            txt(_trunc(hero_m.get("value", ""), 9), rx, cy + 6*s, f2 * 1.15, pal["inkStrong"], 900, "middle"),
+        ])
+
+    if slug == "analytical":
+        s1 = (steps[0].get("title", "Driver A") if steps else "Primary Driver")
+        s2 = (steps[1].get("title", "Driver B") if len(steps) > 1 else "Structural Shift")
+        lw, rx, rw = w * 0.42, x + w * 0.58, w * 0.42
+        return "".join([
+            f'<path d="M{x + lw:.1f} {y + h*0.25:.1f} L{cx:.1f} {cy:.1f} L{rx:.1f} {cy:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="3"/>',
+            f'<path d="M{x + lw:.1f} {y + h*0.75:.1f} L{cx:.1f} {cy:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-width="3"/>',
+            card(x, y + 6*s, lw, h * 0.4, pal["surfaceBg"], pal["accent"], 1.8, 12),
+            txt("DRIVER A", x + 12*s, y + 26*s, f1 * 0.78, pal["accent"], 900),
+            txt(_trunc(s1, int(lw/(f1*0.55))), x + 12*s, y + h*0.29, f1 * 0.92, pal["inkStrong"], 700),
+            card(x, y + h*0.54, lw, h * 0.4, pal["surfaceBg"], pal["secondary"], 1.8, 12),
+            txt("DRIVER B", x + 12*s, y + h*0.54 + 20*s, f1 * 0.78, pal["secondary"], 900),
+            txt(_trunc(s2, int(lw/(f1*0.55))), x + 12*s, y + h*0.83, f1 * 0.92, pal["inkStrong"], 700),
+            card(rx, y + h*0.18, rw, h * 0.64, pal["accent"], pal["accent"], 2, 16),
+            txt("NET OUTCOME", rx + rw/2, y + h*0.38, f1 * 0.8, "#FFFFFF", 800, "middle"),
+            txt(_trunc(hero_m.get("value", ""), 12), rx + rw/2, y + h*0.62, f2 * 1.4, "#FFFFFF", 900, "middle"),
+        ])
+
+    if slug == "facts":
+        items = pillars[:3]
+        rh = (h - gap * 2) / max(1, len(items))
+        out = []
+        for i, it in enumerate(items):
+            ry = y + i * (rh + gap)
+            out.append(card(x, ry, w, rh, pal["surfaceBg"], pal["secondary"], 1.6, 12))
+            out.append(f'<circle cx="{x + 26*s:.1f}" cy="{ry + rh/2:.1f}" r="{13*s:.1f}" fill="#059669"/>')
+            out.append(txt("✓", x + 26*s, ry + rh/2 + 5*s, f1, "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(it.get("title", ""), int((w - 60*s)/(f1*0.55))), x + 48*s, ry + rh*0.46, f1, pal["inkStrong"], 800))
+            out.append(txt(_trunc(it.get("body", ""), int((w - 60*s)/(f1*0.48))), x + 48*s, ry + rh*0.78, f1 * 0.86, pal["muted"], 500))
+        return "".join(out)
+
+    if slug == "myth-vs-fact":
+        myth = (left_col.get("points") or [pillars[0].get("title", "Misconception") if pillars else "Myth"])[0]
+        fact = (right_col.get("points") or [pillars[1].get("title", "Reality") if len(pillars) > 1 else "Fact"])[0]
+        bw = (w - gap) / 2
+        return "".join([
+            card(x, y, bw, h, pal["surfaceBg"], "#EF4444", 2.4, 16),
+            f'<rect x="{x + 12*s:.1f}" y="{y + 12*s:.1f}" width="{96*s:.1f}" height="{28*s:.1f}" rx="14" fill="#EF4444"/>',
+            txt("✗ MYTH", x + 60*s, y + 31*s, f0, "#FFFFFF", 900, "middle"),
+            txt(_trunc(myth, int((bw - 24*s)/(f1*0.54))), x + 14*s, y + h*0.56, f1, pal["inkStrong"], 700),
+            f'<line x1="{x + 14*s:.1f}" y1="{y + h*0.54:.1f}" x2="{x + bw - 14*s:.1f}" y2="{y + h*0.54:.1f}" stroke="#EF4444" stroke-opacity="0.55" stroke-width="2"/>',
+            card(x + bw + gap, y, bw, h, pal["surfaceBg"], "#10B981", 2.4, 16),
+            f'<rect x="{x + bw + gap + 12*s:.1f}" y="{y + 12*s:.1f}" width="{96*s:.1f}" height="{28*s:.1f}" rx="14" fill="#059669"/>',
+            txt("✓ FACT", x + bw + gap + 60*s, y + 31*s, f0, "#FFFFFF", 900, "middle"),
+            txt(_trunc(fact, int((bw - 24*s)/(f1*0.52))), x + bw + gap + 14*s, y + h*0.56, f1, pal["inkStrong"], 800),
+        ])
+
+    if slug == "fact-check":
+        r = min(w * 0.36, h * 0.62)
+        gy = y + h * 0.72
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2, 16),
+            f'<path d="M{cx - r:.1f} {gy:.1f} A{r:.1f} {r:.1f} 0 0 1 {cx + r:.1f} {gy:.1f}" fill="none" stroke="{_e(pal["surfaceBorder"])}" stroke-width="{18*s:.1f}" stroke-linecap="round"/>',
+            f'<path d="M{cx + r*0.3:.1f} {gy - r*0.94:.1f} A{r:.1f} {r:.1f} 0 0 1 {cx + r:.1f} {gy:.1f}" fill="none" stroke="#10B981" stroke-width="{18*s:.1f}" stroke-linecap="round"/>',
+            f'<line x1="{cx:.1f}" y1="{gy:.1f}" x2="{cx + r*0.62:.1f}" y2="{gy - r*0.58:.1f}" stroke="{_e(pal["accent"])}" stroke-width="5" stroke-linecap="round"/>',
+            f'<circle cx="{cx:.1f}" cy="{gy:.1f}" r="{9*s:.1f}" fill="{_e(pal["inkStrong"])}"/>',
+            txt("CLAIM AUDIT: VERIFIED", cx, y + h*0.9, f1, "#059669", 900, "middle"),
+        ])
+
+    if slug == "one-number-decoded":
+        top_h = h * 0.54
+        low_h = h - top_h - gap
+        cw = (w - gap) / 2
+        return "".join([
+            card(x, y, w, top_h, pal["accent"], pal["accent"], 2, 16),
+            txt(_trunc(hero_m.get("value", ""), 14), cx, y + top_h*0.62, max(30.0, 52.0*s), "#FFFFFF", 900, "middle"),
+            txt(_trunc(hero_m.get("label", ""), 42), cx, y + top_h*0.86, f1*0.85, "#FFFFFF", 600, "middle"),
+            card(x, y + top_h + gap, cw, low_h, pal["surfaceBg"], "#10B981", 1.8, 12),
+            txt("WHAT IT COUNTS", x + 12*s, y + top_h + gap + 22*s, f1*0.78, "#059669", 900),
+            txt(_trunc((left_col.get("points") or ["Official base"])[0], int((cw - 24*s)/(f1*0.5))), x + 12*s, y + top_h + gap + low_h*0.72, f1*0.9, pal["ink"], 600),
+            card(x + cw + gap, y + top_h + gap, cw, low_h, pal["surfaceBg"], "#EF4444", 1.8, 12),
+            txt("WHAT IT HIDES", x + cw + gap + 12*s, y + top_h + gap + 22*s, f1*0.78, "#EF4444", 900),
+            txt(_trunc((right_col.get("points") or ["Caveats"])[0], int((cw - 24*s)/(f1*0.5))), x + cw + gap + 12*s, y + top_h + gap + low_h*0.72, f1*0.9, pal["ink"], 600),
+        ])
+
+    if slug == "paradox":
+        b1 = bars[0] if bars else {"label": "Metric A", "display": "92%"}
+        b2 = bars[1] if len(bars) > 1 else {"label": "Metric B", "display": "18%"}
+        cw = w * 0.42
+        return "".join([
+            card(x, y + 10*s, cw, h - 20*s, pal["surfaceBg"], pal["secondary"], 2.2, 16),
+            txt(_trunc(b1.get("display", ""), 10), x + cw/2, y + h*0.48, f2*1.6, pal["secondary"], 900, "middle"),
+            txt(_trunc(b1.get("label", ""), 18), x + cw/2, y + h*0.74, f1*0.85, pal["body"], 700, "middle"),
+            f'<polygon points="{cx:.1f},{cy - 26*s:.1f} {cx + 26*s:.1f},{cy:.1f} {cx:.1f},{cy + 26*s:.1f} {cx - 26*s:.1f},{cy:.1f}" fill="{_e(pal["accent"])}"/>',
+            txt("VS", cx, cy + 5*s, f1*0.88, "#FFFFFF", 900, "middle"),
+            card(x + w - cw, y + 10*s, cw, h - 20*s, pal["surfaceBg"], pal["accent"], 2.2, 16),
+            txt(_trunc(b2.get("display", ""), 10), x + w - cw/2, y + h*0.48, f2*1.6, pal["accent"], 900, "middle"),
+            txt(_trunc(b2.get("label", ""), 18), x + w - cw/2, y + h*0.74, f1*0.85, pal["body"], 700, "middle"),
+        ])
+
+    if slug == "ranking-top-n":
+        items = (bars or [{"label": p.get("title", ""), "display": f"#{i+1}"} for i, p in enumerate(pillars)])[:3]
+        pw = (w - gap * 2) / 3
+        base = y + h * 0.9
+        out = []
+        for slot, r_idx in enumerate((1, 0, 2)):
+            item = items[r_idx] if r_idx < len(items) else (items[0] if items else {"label": ""})
+            px = x + slot * (pw + gap)
+            ph = h * (0.72 if r_idx == 0 else (0.54 if r_idx == 1 else 0.40))
+            win = r_idx == 0
+            out.append(f'<rect x="{px:.1f}" y="{base - ph:.1f}" width="{pw:.1f}" height="{ph:.1f}" rx="12" fill="{_e(pal["accent"] if win else pal["surfaceBg"])}" stroke="{_e(pal["accent"] if win else pal["surfaceBorder"])}" stroke-width="2"/>')
+            out.append(txt(f"#{r_idx + 1}", px + pw/2, base - ph + 28*s, f2*1.25, "#FFFFFF" if win else pal["accent"], 900, "middle"))
+            out.append(txt(_trunc(item.get("label", ""), max(8, int(pw/(f1*0.56)))), px + pw/2, base - 16*s, f1*0.82, "#FFFFFF" if win else pal["inkStrong"], 700, "middle"))
+        return "".join(out)
+
+    if slug in ("comparison", "winners-losers", "before-after", "counterpoint"):
+        bw = (w - gap) / 2
+        if slug == "winners-losers":
+            return "".join([
+                card(x, y, bw, h, pal["surfaceBg"], "#059669", 2.2, 16),
+                txt("▲ WINNERS", x + 14*s, y + 28*s, f1*0.88, "#059669", 900),
+                txt(_trunc((left_col.get("points") or [""])[0], int((bw - 24*s)/(f1*0.52))), x + 14*s, y + h*0.56, f1*0.92, pal["inkStrong"], 700),
+                card(x + bw + gap, y, bw, h, pal["surfaceBg"], "#DC2626", 2.2, 16),
+                txt("▼ LOSERS", x + bw + gap + 14*s, y + 28*s, f1*0.88, "#DC2626", 900),
+                txt(_trunc((right_col.get("points") or [""])[0], int((bw - 24*s)/(f1*0.52))), x + bw + gap + 14*s, y + h*0.56, f1*0.92, pal["inkStrong"], 700),
+            ])
+        if slug == "before-after":
+            return "".join([
+                card(x, y + 6*s, w*0.43, h - 12*s, pal["canvasBg"], pal["muted"], 1.8, 14),
+                txt("BEFORE", x + 14*s, y + 32*s, f1*0.85, pal["muted"], 900),
+                txt(_trunc((left_col.get("points") or [left_col.get("heading", "")])[0], int((w*0.43 - 24*s)/(f1*0.5))), x + 14*s, cy + 12*s, f1*0.92, pal["body"], 600),
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{18*s:.1f}" fill="{_e(pal["accent"])}"/>',
+                txt("→", cx, cy + 6*s, f2*1.1, "#FFFFFF", 900, "middle"),
+                card(x + w*0.57, y + 6*s, w*0.43, h - 12*s, pal["surfaceBg"], pal["accent"], 2.5, 14),
+                txt("AFTER", x + w*0.57 + 14*s, y + 32*s, f1*0.85, pal["accent"], 900),
+                txt(_trunc((right_col.get("points") or [right_col.get("heading", "")])[0], int((w*0.43 - 24*s)/(f1*0.5))), x + w*0.57 + 14*s, cy + 12*s, f1*0.92, pal["inkStrong"], 800),
+            ])
+        if slug == "counterpoint":
+            return "".join([
+                card(x, y, bw, h, pal["surfaceBg"], pal["hairline"], 1.8, 14),
+                txt("MAINSTREAM CLAIM", x + 12*s, y + 28*s, f1*0.78, pal["muted"], 900),
+                txt(_trunc((left_col.get("points") or [left_col.get("heading", "")])[0], int((bw - 24*s)/(f1*0.52))), x + 12*s, cy + 10*s, f1*0.92, pal["ink"], 600, "start", True),
+                card(x + bw + gap, y, bw, h, pal["accent"], pal["accent"], 2, 14),
+                txt("COUNTERPOINT", x + bw + gap + 12*s, y + 28*s, f1*0.78, "#FFFFFF", 900),
+                txt(_trunc((right_col.get("points") or [right_col.get("heading", "")])[0], int((bw - 24*s)/(f1*0.52))), x + bw + gap + 12*s, cy + 10*s, f1*0.92, "#FFFFFF", 800, "start", True),
+            ])
+        return "".join([
+            card(x, y, bw, h, pal["surfaceBg"], pal["accent"], 2, 16),
+            txt(_trunc(left_col.get("heading", "Option A"), 18), x + 14*s, y + 30*s, f1, pal["accent"], 900),
+            txt(_trunc((left_col.get("points") or [""])[0], int((bw - 24*s)/(f1*0.52))), x + 14*s, y + h*0.58, f1*0.9, pal["ink"], 600),
+            card(x + bw + gap, y, bw, h, pal["surfaceBg"], pal["secondary"], 2, 16),
+            txt(_trunc(right_col.get("heading", "Option B"), 18), x + bw + gap + 14*s, y + 30*s, f1, pal["secondary"], 900),
+            txt(_trunc((right_col.get("points") or [""])[0], int((bw - 24*s)/(f1*0.52))), x + bw + gap + 14*s, y + h*0.58, f1*0.9, pal["ink"], 600),
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{17*s:.1f}" fill="{_e(pal["inkStrong"])}"/>',
+            txt("VS", cx, cy + 5*s, f1*0.85, "#FFFFFF", 900, "middle"),
+        ])
+
+    if slug == "timeline":
+        items = (steps or pillars)[:4]
+        x1, x2 = x + 28 * s, x + w - 28 * s
+        out = [card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16), f'<line x1="{x1:.1f}" y1="{cy:.1f}" x2="{x2:.1f}" y2="{cy:.1f}" stroke="{_e(pal["accent"])}" stroke-width="3.5" stroke-dasharray="6 5"/>']
+        for idx, st in enumerate(items):
+            px = x1 + (x2 - x1) * (idx / max(1, len(items) - 1))
+            above = idx % 2 == 0
+            out.append(f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{12*s:.1f}" fill="{_e(pal["secondary"] if idx == len(items) - 1 else pal["accent"])}" stroke="{_e(pal["surfaceBg"])}" stroke-width="3"/>')
+            out.append(txt(_trunc(st.get("code") or f"T{idx+1}", 8), px, cy - 22*s if above else cy + 32*s, f1*0.82, pal["accent"], 900, "middle"))
+            out.append(txt(_trunc(st.get("title", ""), 13), px, cy - 40*s if above else cy + 50*s, f1*0.8, pal["inkStrong"], 700, "middle"))
+        return "".join(out)
+
+    if slug == "then-vs-now":
+        xl, xr = x + w * 0.16, x + w * 0.84
+        b0 = bars[0] if bars else {"display": hero_m.get("value", "")}
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16),
+            f'<line x1="{xl:.1f}" y1="{y + 34*s:.1f}" x2="{xl:.1f}" y2="{y + h - 18*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="2"/>',
+            f'<line x1="{xr:.1f}" y1="{y + 34*s:.1f}" x2="{xr:.1f}" y2="{y + h - 18*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="2"/>',
+            txt("THEN", xl, y + 24*s, f1*0.85, pal["muted"], 900, "middle"),
+            txt("NOW", xr, y + 24*s, f1*0.85, pal["accent"], 900, "middle"),
+            f'<line x1="{xl:.1f}" y1="{y + h*0.72:.1f}" x2="{xr:.1f}" y2="{y + h*0.36:.1f}" stroke="{_e(pal["accent"])}" stroke-width="4"/>',
+            f'<circle cx="{xl:.1f}" cy="{y + h*0.72:.1f}" r="{7*s:.1f}" fill="{_e(pal["muted"])}"/>',
+            f'<circle cx="{xr:.1f}" cy="{y + h*0.36:.1f}" r="{9*s:.1f}" fill="{_e(pal["accent"])}"/>',
+            txt(_trunc(b0.get("display", ""), 14), cx, y + h*0.25, f2, pal["inkStrong"], 900, "middle"),
+        ])
+
+    if slug == "roadmap":
+        items = (steps or pillars)[:3]
+        out = [
+            card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 16),
+            f'<path d="M{x + 28*s:.1f} {y + h*0.78:.1f} Q{cx:.1f} {y + h*0.65:.1f} {x + w - 28*s:.1f} {y + h*0.24:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="4" stroke-linecap="round"/>',
+        ]
+        for idx, st in enumerate(items):
+            t = idx / max(1, len(items) - 1)
+            px = x + 36 * s + (w - 72 * s) * t
+            py = y + h * (0.76 - t * 0.5)
+            anch = "start" if idx == 0 else ("end" if idx == len(items) - 1 else "middle")
+            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{10*s:.1f}" fill="{_e(pal["secondary"] if idx == len(items) - 1 else pal["accent"])}" stroke="{_e(pal["surfaceBg"])}" stroke-width="3"/>')
+            out.append(txt(_trunc(st.get("title", ""), 15), px, py - 18*s, f1*0.85, pal["inkStrong"], 800, anch))
+        return "".join(out)
+
+    if slug in ("state-of-play", "insights", "why-it-matters"):
+        rc = min(w * 0.16, h * 0.34)
+        rx = x + rc + 24 * s
+        items = (bars if slug == "state-of-play" else pillars)[:3]
+        out = [card(x, y, w, h, pal["surfaceBg"], pal["secondary"] if slug == "state-of-play" else pal["accent"], 2, 16)]
+        for mul in (1.0, 0.62, 0.25):
+            out.append(f'<circle cx="{rx:.1f}" cy="{cy:.1f}" r="{rc*mul:.1f}" fill="{"none" if mul > 0.3 else _e(pal["accent"])}" stroke="{_e(pal["secondary"] if slug == "state-of-play" else pal["accent"])}" stroke-width="2.5"/>')
+        for idx, it in enumerate(items):
+            ry = y + 20 * s + idx * ((h - 28 * s) / 3)
+            label = it.get("label") or it.get("title") or ""
+            out.append(txt(f"• {_trunc(label, max(12, int((w - rc*2 - 64*s)/(f1*0.55))))}", rx + rc + 20*s, ry + 18*s, f1*0.92, pal["inkStrong"], 700))
+        return "".join(out)
+
+    if slug == "case-study":
+        items = pillars[:3]
+        out = [
+            f'<path d="M{x:.1f} {y:.1f} L{x + 130*s:.1f} {y:.1f} L{x + 150*s:.1f} {y + 20*s:.1f} L{x + w:.1f} {y + 20*s:.1f} L{x + w:.1f} {y + h:.1f} L{x:.1f} {y + h:.1f} Z" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="2.2"/>',
+            txt("CASE #01", x + 14*s, y + 15*s, f1*0.78, pal["accent"], 900),
+        ]
+        for idx, p in enumerate(items):
+            ry = y + 36 * s + idx * ((h - 46 * s) / 3)
+            out.append(txt(f"• {_trunc(p.get('title', ''), int((w - 32*s)/(f1*0.52)))}", x + 16*s, ry + 16*s, f1*0.92, pal["inkStrong"], 700, "start", True))
+        return "".join(out)
+
+    if slug == "profile":
+        words = [w0 for w0 in str((payload.get("cover") or {}).get("title") or payload.get("topic") or "PR").split() if w0]
+        initials = "".join(w0[0].upper() for w0 in words[:2]) or "PR"
+        r = min(w * 0.16, h * 0.34)
+        px = x + r + 24 * s
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 10),
+            f'<circle cx="{px:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.14" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>',
+            txt(initials, px, cy + 10*s, f2*1.6, pal["accent"], 900, "middle", True),
+            txt(_trunc(hero_m.get("value", ""), 22), px + r + 20*s, cy - 10*s, f2*1.15, pal["inkStrong"], 900, "start", True),
+            txt(_trunc(hero_m.get("label", ""), 34), px + r + 20*s, cy + 18*s, f1*0.9, pal["body"], 500, "start", True),
+        ])
+
+    if slug == "quote":
+        qt = (payload.get("cover") or {}).get("title") or payload.get("topic", "")
+        return "".join([
+            card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 14),
+            f'<rect x="{x + 16*s:.1f}" y="{y + 18*s:.1f}" width="5" height="{h - 36*s:.1f}" rx="2.5" fill="{_e(pal["accent"])}"/>',
+            txt(f'“{_trunc(qt, int((w - 58*s)/(f1*0.54)))}”', x + 36*s, cy - 4*s, f2*0.96, pal["inkStrong"], 700, "start", True),
+            txt(f'— {_trunc(hero_m.get("value", ""), 34)}', x + 36*s, cy + 28*s, f1*0.88, pal["accent"], 700),
+        ])
+
+    if slug == "deep-dive":
+        layers = (steps or pillars)[:3]
+        rh = (h - gap * 2) / max(1, len(layers))
+        out = []
+        for idx, it in enumerate(layers):
+            ry = y + idx * (rh + gap)
+            inset = idx * 14 * s
+            last = idx == len(layers) - 1
+            out.append(card(x + inset, ry, w - inset*2, rh, pal["accent"] if last else pal["surfaceBg"], pal["accent"], 1.8, 12))
+            out.append(txt(["SURFACE", "MECHANISM", "BEDROCK"][idx], x + inset + 14*s, ry + rh*0.6, f1*0.8, "#FFFFFF" if last else pal["accent"], 900))
+            out.append(txt(_trunc(it.get("title", ""), int((w - inset*2 - 110*s)/(f1*0.54))), x + inset + 98*s, ry + rh*0.6, f1*0.92, "#FFFFFF" if last else pal["inkStrong"], 700))
+        return "".join(out)
+
+    if slug == "policy-primer":
+        items = (steps or pillars)[:3]
+        cw = (w - gap * 2) / 3
+        ped_h = 26 * s
+        out = [f'<polygon points="{cx:.1f},{y:.1f} {x + w:.1f},{y + ped_h:.1f} {x:.1f},{y + ped_h:.1f}" fill="{_e(pal["accent"])}"/>']
+        for idx, p in enumerate(items):
+            bx = x + idx * (cw + gap)
+            by = y + ped_h + 8 * s
+            out.append(card(bx, by, cw, h - ped_h - 8*s, pal["surfaceBg"], pal["accent"], 1.8, 8))
+            out.append(txt(_trunc(p.get("tag") or f"0{idx+1}", 12), bx + cw/2, by + 26*s, f1*0.78, pal["accent"], 900, "middle"))
+            out.append(txt(_trunc(p.get("title", ""), max(8, int((cw - 14*s)/(f1*0.54)))), bx + cw/2, by + (h - ped_h)*0.58, f1*0.88, pal["inkStrong"], 700, "middle", True))
+        return "".join(out)
+
+    if slug in ("budget-breakdown", "cost-of-x"):
+        items = bars[:4]
+        colors = [pal["accent"], pal["secondary"], pal.get("gold", pal["ink"]), pal["muted"]]
+        if slug == "cost-of-x":
+            out = [
+                card(x + w*0.08, y, w*0.84, h, pal["surfaceBg"], pal["accent"], 2, 10),
+                txt("ITEMIZED COST RECEIPT", cx, y + 26*s, f1*0.8, pal["accent"], 900, "middle"),
+                f'<line x1="{x + w*0.14:.1f}" y1="{y + 36*s:.1f}" x2="{x + w*0.86:.1f}" y2="{y + 36*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-dasharray="4 4"/>',
+            ]
+            for idx, b in enumerate(items[:3]):
+                ry = y + 58 * s + idx * ((h - 70 * s) / 3)
+                out.append(txt(_trunc(b.get("label", ""), 22), x + w*0.14, ry, f1*0.88, pal["body"], 600))
+                out.append(txt(_trunc(b.get("display", ""), 10), x + w*0.86, ry, f1*0.9, pal["inkStrong"], 900, "end"))
+            return "".join(out)
+        total_pct = max(1.0, sum(max(10.0, float(b.get("pct", 25))) for b in items))
+        cur_x = x
+        out = [card(x, y, w, h, pal["surfaceBg"], pal["surfaceBorder"], 1.8, 14)]
+        for idx, b in enumerate(items):
+            sw = (w * max(10.0, float(b.get("pct", 25)))) / total_pct
+            out.append(f'<rect x="{cur_x:.1f}" y="{y + 8*s:.1f}" width="{max(4.0, sw - 3):.1f}" height="{24*s:.1f}" rx="6" fill="{_e(colors[idx % len(colors)])}"/>')
+            cur_x += sw
+        for idx, b in enumerate(items[:3]):
+            ry = y + 48 * s + idx * ((h - 54 * s) / 3)
+            out.append(f'<circle cx="{x + 14*s:.1f}" cy="{ry + 12*s:.1f}" r="{5*s:.1f}" fill="{_e(colors[idx % len(colors)])}"/>')
+            out.append(txt(_trunc(b.get("label", ""), 24), x + 28*s, ry + 16*s, f1*0.9, pal["ink"], 600))
+            out.append(txt(_trunc(b.get("display", ""), 12), x + w - 12*s, ry + 16*s, f1*0.9, pal["inkStrong"], 900, "end"))
+        return "".join(out)
+
+    if slug == "checklist":
+        items = (steps or pillars)[:3]
+        rh = (h - 24 * s) / max(1, len(items))
+        out = [card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2, 14)]
+        for idx, st in enumerate(items):
+            ry = y + 14 * s + idx * rh
+            fill_box = pal["secondary"] if idx < 2 else "none"
+            out.append(f'<rect x="{x + 16*s:.1f}" y="{ry + 6*s:.1f}" width="{22*s:.1f}" height="{22*s:.1f}" rx="6" fill="{_e(fill_box)}" stroke="{_e(pal["secondary"])}" stroke-width="2"/>')
+            if idx < 2:
+                out.append(txt("✓", x + 27*s, ry + 22*s, f1*0.9, "#FFFFFF", 900, "middle"))
+            out.append(txt(_trunc(st.get("title", ""), int((w - 56*s)/(f1*0.54))), x + 48*s, ry + 22*s, f1*0.94, pal["inkStrong"], 700))
+        return "".join(out)
+
+    if slug == "map":
+        items = pillars[:3]
+        pts = [(x + w*0.22, y + h*0.34), (x + w*0.54, y + h*0.62), (x + w*0.78, y + h*0.32)]
+        out = [
+            card(x, y, w, h, pal["surfaceBg"], pal["secondary"], 1.8, 16),
+            f'<polygon points="{x + w*0.12:.1f},{y + h*0.45:.1f} {x + w*0.36:.1f},{y + h*0.16:.1f} {x + w*0.84:.1f},{y + h*0.22:.1f} {x + w*0.9:.1f},{y + h*0.72:.1f} {x + w*0.48:.1f},{y + h*0.84:.1f} {x + w*0.18:.1f},{y + h*0.74:.1f}" fill="{_e(pal.get("canvasBgAlt", pal["canvasBg"]))}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>',
+            f'<path d="M{pts[0][0]:.1f} {pts[0][1]:.1f} Q{cx:.1f} {y + 18*s:.1f} {pts[2][0]:.1f} {pts[2][1]:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="2.5" stroke-dasharray="6 4"/>',
+            f'<line x1="{pts[0][0]:.1f}" y1="{pts[0][1]:.1f}" x2="{pts[1][0]:.1f}" y2="{pts[1][1]:.1f}" stroke="{_e(pal["secondary"])}" stroke-width="2.5"/>',
+        ]
+        for idx, (px, py) in enumerate(pts):
+            lbl = items[idx].get("title", f"Hub {idx+1}") if idx < len(items) else f"Hub {idx+1}"
+            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{8*s:.1f}" fill="{_e(pal["accent"])}" stroke="#FFFFFF" stroke-width="2.5"/>')
+            out.append(txt(_trunc(lbl, 12), px, py + 22*s, f1*0.78, pal["inkStrong"], 800, "middle"))
+        return "".join(out)
+
+    if slug == "quiz":
+        items = pillars[:4]
+        opt_w, opt_h = (w - 28 * s - gap) / 2, (h - 46 * s - gap) / 2
+        out = [
+            card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2.2, 16),
+            txt("TEST YOUR KNOWLEDGE", x + 16*s, y + 28*s, f0, pal["accent"], 900),
+        ]
+        for idx, p in enumerate(items):
+            bx = x + 14 * s + (idx % 2) * (opt_w + gap)
+            by = y + 38 * s + (idx // 2) * (opt_h + gap)
+            hit = idx == 1
+            out.append(card(bx, by, opt_w, opt_h, pal["accent"] if hit else pal["canvasBg"], pal["accent"] if hit else pal["surfaceBorder"], 1.5, 10))
+            out.append(txt(f'{["A","B","C","D"][idx]}. {_trunc(p.get("title",""), max(8, int((opt_w - 36*s)/(f1*0.54))))}', bx + 12*s, by + opt_h*0.62, f1*0.88, "#FFFFFF" if hit else pal["inkStrong"], 800))
+        return "".join(out)
+
+    return "".join([
+        card(x, y, w, h, pal["surfaceBg"], pal["accent"], 2, 16),
+        txt(_trunc(hero_m.get("value", ""), 16), cx, cy, f2*1.6, pal["accent"], 900, "middle"),
+        txt(_trunc(hero_m.get("label", ""), 38), cx, cy + 28*s, f1, pal["body"], 600, "middle"),
+    ])
