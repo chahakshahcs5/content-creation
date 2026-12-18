@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { RotateCcw, Sparkles, Type, X } from 'lucide-react';
+import { Maximize2, Minimize2, RotateCcw, Sparkles, Type, X } from 'lucide-react';
 import { SvgCanvas } from '../SvgCanvas';
 import { AspectRatioPicker } from '../pickers/AspectRatioPicker';
 import { ExportMenu } from '../ExportMenu';
@@ -61,6 +61,7 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
   const [kickerText, setKickerText] = useState('');
   const [subtitleText, setSubtitleText] = useState('');
   const [colorOverrides, setColorOverrides] = useState<PaletteColorOverrides>({});
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     if (!cover) return;
@@ -183,7 +184,11 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-6xl max-h-[92dvh] bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row"
+        className={`${
+          isFullscreen
+            ? 'w-[98vw] max-w-none h-[96dvh] max-h-[96dvh]'
+            : 'w-full max-w-6xl max-h-[92dvh]'
+        } bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-white/10 shadow-2xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row`}
       >
         {/* Sticky Mobile Header */}
         <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-3 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-stone-200 dark:border-white/10">
@@ -224,7 +229,7 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
           </div>
 
           <div className="flex-1 flex items-center justify-center min-h-[220px] sm:min-h-[260px] py-2">
-            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-xl' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
+            <div className={aspect.orientation === 'landscape' ? 'w-full max-w-2xl' : isFullscreen ? 'w-full max-w-[420px] sm:max-w-[520px]' : 'w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px]'}>
               <SvgCanvas svg={svg} aspect={aspect} />
             </div>
           </div>
@@ -257,14 +262,25 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
                   {cover.description}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close cover preview"
-                className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen((f) => !f)}
+                  aria-label={isFullscreen ? 'Exit fullscreen preview' : 'Fullscreen preview'}
+                  title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+                  className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900"
+                >
+                  {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close cover preview"
+                  className="p-2 rounded-full bg-stone-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
             <p className="lg:hidden text-xs text-slate-600 dark:text-zinc-400">
               {cover.description}

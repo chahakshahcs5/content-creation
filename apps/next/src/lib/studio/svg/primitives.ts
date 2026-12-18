@@ -485,6 +485,8 @@ export function renderBackdrop(
     parts.push(`<ellipse cx="${Math.round(w * 0.5)}" cy="${Math.round(h * 0.24)}" rx="${Math.round(w * 0.58)}" ry="${Math.round(h * 0.42)}" fill="${esc(altBg)}" fill-opacity="0.52"/>`);
   }
 
+  const patternStart = parts.length;
+
   if (backgroundEnabled) {
     if (bgUri) {
       parts.push(`<image href="${esc(bgUri)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`);
@@ -751,6 +753,23 @@ export function renderBackdrop(
       parts.push(`<path d="M0 ${Math.round(h * 0.3)} L${Math.round(w * 0.2)} ${Math.round(h * 0.26)} L${Math.round(w * 0.4)} ${Math.round(h * 0.32)} L${Math.round(w * 0.6)} ${Math.round(h * 0.24)} L${Math.round(w * 0.8)} ${Math.round(h * 0.3)} L${w} ${Math.round(h * 0.22)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.18" stroke-width="2"/>`);
     }
   }
+  // Per-theme variation: same pattern composition renders at a different scale
+  // and vertical offset for each theme, so no two themes look like recolors.
+  if (backgroundEnabled && !bgUri && patternStart < parts.length) {
+    const seed = tokens.patternSeed || 0;
+    const sx = 1 + (seed % 3) * 0.07;
+    const sy = 1 + ((seed >> 3) % 3) * 0.05;
+    const shiftY = (((seed >> 6) % 3) - 1) * h * 0.02;
+    const cx = w / 2;
+    const cy = h / 2;
+    const inner = parts.slice(patternStart).join('');
+    parts.splice(
+      patternStart,
+      parts.length - patternStart,
+      `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${(-cx).toFixed(1)} ${(-cy + shiftY).toFixed(1)})">${inner}</g>`
+    );
+  }
+
   return parts.join('');
 }
 

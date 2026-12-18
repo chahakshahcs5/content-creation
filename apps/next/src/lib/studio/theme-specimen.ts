@@ -2,7 +2,6 @@ import type { AspectSpec, BrandThemeRecord, BrandingConfig } from '@/types/studi
 import { resolveThemeTokens } from './themes';
 import {
   esc,
-  fontFamilyFor,
   renderBackdrop,
   renderChrome,
   renderStyledCard,
@@ -23,8 +22,8 @@ export interface ThemeSpecimenOptions {
 }
 
 /**
- * Renders the theme itself - background composition, chrome, card treatment,
- * typography and palette - with no PPT/topic content on top.
+ * Renders the theme itself - background composition, chrome and card treatment -
+ * with no content copy or typography specimen. Pure atmosphere.
  */
 export function renderThemeSpecimenSvg({
   theme,
@@ -59,25 +58,21 @@ export function renderThemeSpecimenSvg({
     h,
     tokens,
     branding,
-    sectionLabel: 'THEME SPECIMEN',
-    counterText: `${theme.polarity.toUpperCase()} · ${(theme.style_family || 'editorial').toUpperCase()}`,
-    footerText: `${theme.brand_key} · ${aspect.ratioText}`,
+    sectionLabel: (theme.style_family || 'editorial').toUpperCase(),
+    counterText: theme.polarity.toUpperCase(),
+    footerText: theme.brand_key,
   });
 
   const parts: string[] = [];
-  const tFont = fontFamilyFor('title', tokens);
-  const bFont = fontFamilyFor('body', tokens);
-  const lFont = fontFamilyFor('label', tokens);
-
-  const zoneTop = chrome.topY + 18 * s;
+  const zoneTop = chrome.topY + 20 * s;
   const zoneH = Math.max(180, chrome.botY - zoneTop);
-  const cardX = padX;
-  const cardW = w - 2 * padX;
-  const cardH = zoneH * 0.58;
 
+  // Main card silhouette - shows the theme's card style with no text inside
+  const cardW = (w - 2 * padX) * 0.68;
+  const cardH = zoneH * 0.56;
   parts.push(
     renderStyledCard({
-      x: cardX,
+      x: padX,
       y: zoneTop,
       w: cardW,
       h: cardH,
@@ -91,82 +86,34 @@ export function renderThemeSpecimenSvg({
     })
   );
 
-  const ix = cardX + 30 * s;
-  const iy = zoneTop + 34 * s;
+  // Floating accent tile - shows the surface treatment at a second scale
+  const tileW = (w - 2 * padX) * 0.26;
+  const tileH = zoneH * 0.24;
   parts.push(
-    `<text x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.muted)}" letter-spacing="1.6" font-family="${lFont}">TYPE SPECIMEN · ${esc((theme.style_family || 'editorial').toUpperCase())}</text>`
+    renderStyledCard({
+      x: w - padX - tileW,
+      y: zoneTop + cardH * 0.58,
+      w: tileW,
+      h: tileH,
+      rx: 14,
+      strokeColor: pal.accent,
+      strokeWidth: 1.4,
+      accentBarColor: pal.secondary,
+      pal,
+      tokens,
+      s,
+    })
   );
 
-  const aaSize = Math.max(64, Math.min(cardH * 0.40, 150 * s));
-  const aaY = zoneTop + cardH * 0.58;
-  parts.push(
-    `<text x="${ix.toFixed(1)}" y="${aaY.toFixed(1)}" font-size="${aaSize.toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="${tFont}">Aa</text>`
-  );
-
-  // Type scale column on the right of the big Aa
-  const colX = cardX + cardW * 0.42;
-  const rows: Array<{ label: string; font: string; size: number }> = [
-    { label: 'TITLE', font: tFont, size: Math.max(30, 44 * s) },
-    { label: 'BODY', font: bFont, size: Math.max(22, 30 * s) },
-    { label: 'LABEL', font: lFont, size: Math.max(17, 22 * s) },
-  ];
-  rows.forEach((row, idx) => {
-    const ry = zoneTop + cardH * (0.34 + idx * 0.2);
+  // Palette dots - colors only, no labels
+  const dots = [pal.canvasBg, pal.surfaceBg, pal.inkStrong, pal.accent, pal.secondary, pal.gold || pal.accent];
+  const dotR = Math.max(7, 11 * s);
+  const dotGap = dotR * 2.6;
+  dots.forEach((color, idx) => {
     parts.push(
-      `<text x="${colX.toFixed(1)}" y="${(ry - row.size * 0.55).toFixed(1)}" font-size="${Math.max(9, 11 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${row.label}</text>`
-    );
-    parts.push(
-      `<text x="${colX.toFixed(1)}" y="${ry.toFixed(1)}" font-size="${row.size.toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${row.font}">Aa Bb 0123</text>`
-    );
-  });
-
-  // Theme identity inside the card bottom
-  const nameY = zoneTop + cardH - 46 * s;
-  parts.push(
-    `<text x="${ix.toFixed(1)}" y="${nameY.toFixed(1)}" font-size="${Math.max(20, 28 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(theme.name)}</text>`
-  );
-  parts.push(
-    `<text x="${ix.toFixed(1)}" y="${(nameY + 24 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="600" fill="${esc(pal.body)}" font-family="${bFont}">${esc(
-      (theme.description || '').length > 96
-        ? `${(theme.description || '').slice(0, 95)}…`
-        : theme.description || ''
-    )}</text>`
-  );
-
-  // Palette chips
-  const palY = zoneTop + cardH + 30 * s;
-  const chips: Array<{ color: string; label: string }> = [
-    { color: pal.canvasBg, label: 'BG' },
-    { color: pal.surfaceBg, label: 'SURFACE' },
-    { color: pal.inkStrong, label: 'INK' },
-    { color: pal.accent, label: 'PRIMARY' },
-    { color: pal.secondary, label: 'SECOND' },
-    { color: pal.gold || pal.accent, label: 'HIGHLIGHT' },
-  ];
-  const chipGap = 10 * s;
-  const chipW = (cardW - chipGap * (chips.length - 1)) / chips.length;
-  const chipH = Math.max(30, 44 * s);
-  chips.forEach((chip, idx) => {
-    const cx = cardX + idx * (chipW + chipGap);
-    parts.push(
-      `<rect x="${cx.toFixed(1)}" y="${palY.toFixed(1)}" width="${chipW.toFixed(1)}" height="${chipH.toFixed(1)}" rx="8" fill="${esc(chip.color)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1"/>`
-    );
-    parts.push(
-      `<text x="${cx.toFixed(1)}" y="${(palY + chipH + 15 * s).toFixed(1)}" font-size="${Math.max(9, 10.5 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="Segoe UI, sans-serif">${chip.label} · ${esc(chip.color.toUpperCase())}</text>`
+      `<circle cx="${(padX + dotR + idx * dotGap).toFixed(1)}" cy="${(zoneTop + cardH + 40 * s).toFixed(1)}" r="${dotR.toFixed(1)}" fill="${esc(color)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1"/>`
     );
   });
-
-  // Config strip
-  const cfgY = palY + chipH + 46 * s;
-  const cfgText = [
-    `PATTERN ${String(tokens.pattern || 'none').toUpperCase()}`,
-    `CHROME ${String(tokens.chromeStyle || 'classic').toUpperCase()}`,
-    `CARD ${String(tokens.cardStyle || 'rounded').toUpperCase()}`,
-    `FONT ${String(tokens.fontStyle || 'modern-sans').toUpperCase()}`,
-  ].join('  ·  ');
-  parts.push(
-    `<text x="${padX.toFixed(1)}" y="${cfgY.toFixed(1)}" font-size="${Math.max(10, 12 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.muted)}" letter-spacing="1" font-family="${lFont}">${esc(cfgText)}</text>`
-  );
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${backdrop}${parts.join('')}${chrome.svg}</svg>`;
 }

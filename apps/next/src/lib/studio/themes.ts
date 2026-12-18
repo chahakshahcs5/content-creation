@@ -14,10 +14,20 @@ export interface ResolvedThemeTokens {
   hasInkOverride?: boolean;
   palette: ThemePalette;
   pattern: NonNullable<ThemeConfigSpec['pattern']>;
+  patternSeed: number;
   chromeStyle: ThemeChromeStyle;
   cardStyle: ThemeCardStyle;
   fontStyle: ThemeFontStyle;
   scrimOpacity: number;
+}
+
+function stableSeed(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
 }
 
 function parseHex(hex: string): [number, number, number] | null {
@@ -222,6 +232,7 @@ export function resolveThemeTokens(options: {
     hasInkOverride,
     palette: pal,
     pattern: cfg.pattern || 'radial-swoosh',
+    patternSeed: stableSeed(theme.brand_key || ''),
     chromeStyle: cfg.chromeStyle || 'classic',
     cardStyle: cfg.cardStyle || 'rounded',
     fontStyle: cfg.fontStyle || 'modern-sans',

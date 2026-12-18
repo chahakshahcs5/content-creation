@@ -142,8 +142,17 @@ def resolve_theme_tokens(
         "has_ink_override": has_ink_override,
         "palette": pal,
         "pattern": cfg.get("pattern", "radial-swoosh"),
+        "pattern_seed": _stable_seed(str(preset.get("brand_key", ""))),
         "chrome_style": cfg.get("chromeStyle", "classic"),
         "card_style": cfg.get("cardStyle", "rounded"),
         "font_style": cfg.get("fontStyle", "modern-sans"),
         "scrimOpacity": float(cfg.get("scrimOpacity", 0.2)),
     }
+
+
+def _stable_seed(text: str) -> int:
+    h = 2166136261
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 16777619) & 0xFFFFFFFF
+    return h

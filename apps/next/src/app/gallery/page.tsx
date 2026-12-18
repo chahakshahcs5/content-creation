@@ -25,6 +25,7 @@ import {
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
+import { renderThemeSpecimenSvg } from '@/lib/studio/theme-specimen';
 import {
   renderCoverSvg,
   renderInfographicSvg,
@@ -447,19 +448,7 @@ export default function ShowcaseGalleryPage() {
   };
 
   const renderThemeThumb = (th: BrandThemeRecord): string => {
-    const kwSlug = ((th.recommended_keywords || [])[0] as KeywordSlug) || 'explainer';
-    const payload = buildTopicPayload({ keywordSlug: kwSlug, slideCount: 10, includeCover: true });
-    const tokens = tokensForTheme(th, Boolean(th.slide_bg_url));
-    return renderInnerSlideSvg({
-      payload,
-      slide: payload.slides[0],
-      aspect,
-      tokens,
-      slideNum: 2,
-      totalSlides: 10,
-      branding: brandingForTheme(th),
-      bgDataUri: th.slide_bg_url || null,
-    });
+    return renderThemeSpecimenSvg({ theme: th, aspect });
   };
 
   const renderCoverThumb = (cov: CoverTemplateRecord): string => {

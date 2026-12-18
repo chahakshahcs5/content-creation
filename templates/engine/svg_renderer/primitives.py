@@ -395,6 +395,8 @@ def _render_backdrop(
         parts.append(f'<rect width="{w}" height="{h}" fill="{_e(pal["canvasBg"])}"/>')
         parts.append(f'<ellipse cx="{int(w*0.5)}" cy="{int(h*0.24)}" rx="{int(w*0.58)}" ry="{int(h*0.42)}" fill="{_e(alt_bg)}" fill-opacity="0.52"/>')
 
+    pattern_start = len(parts)
+
     if background_enabled:
         if bg_data_uri:
             parts.append(f'<image href="{_e(bg_data_uri)}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>')
@@ -619,6 +621,19 @@ def _render_backdrop(
             for i, f in enumerate(eq_heights):
                 parts.append(f'<rect x="{int(i*bw + bw*0.2)}" y="{int(h - h*f)}" width="{int(bw*0.6)}" height="{int(h*f)}" fill="{_e(pal["accent"] if i % 3 == 0 else pal["secondary"])}" fill-opacity="0.1"/>')
             parts.append(f'<path d="M0 {int(h*0.3)} L{int(w*0.2)} {int(h*0.26)} L{int(w*0.4)} {int(h*0.32)} L{int(w*0.6)} {int(h*0.24)} L{int(w*0.8)} {int(h*0.3)} L{w} {int(h*0.22)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.18" stroke-width="2"/>')
+
+    # Per-theme variation: same pattern composition renders at a different scale
+    # and vertical offset for each theme, so no two themes look like recolors.
+    if background_enabled and not bg_data_uri and pattern_start < len(parts):
+        seed = int(tokens.get("pattern_seed") or 0)
+        sx = 1 + (seed % 3) * 0.07
+        sy = 1 + ((seed >> 3) % 3) * 0.05
+        shift_y = (((seed >> 6) % 3) - 1) * h * 0.02
+        cx, cy = w / 2, h / 2
+        inner = "".join(parts[pattern_start:])
+        parts = parts[:pattern_start] + [
+            f'<g transform="translate({cx:.1f} {cy:.1f}) scale({sx:.3f} {sy:.3f}) translate({-cx:.1f} {-cy + shift_y:.1f})">{inner}</g>'
+        ]
 
     return "".join(parts)
 
