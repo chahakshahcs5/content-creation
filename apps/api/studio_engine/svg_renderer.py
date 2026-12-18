@@ -46,6 +46,118 @@ def _tspans(lines: List[str], x: float, y: float, line_h: float, font_size: floa
     return "".join(parts)
 
 
+def _font_family(role: str, tokens: Dict[str, Any]) -> str:
+    fs = tokens.get("font_style") or "modern-sans"
+    if fs == "editorial-serif" and role == "title":
+        return "Georgia, 'Liberation Serif', 'DejaVu Serif', serif"
+    if fs == "tech-mono" and role in ("title", "label"):
+        return "Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace"
+    return "Segoe UI, Plus Jakarta Sans, system-ui, sans-serif"
+
+
+def _title_char_factor(tokens: Dict[str, Any]) -> float:
+    fs = tokens.get("font_style") or "modern-sans"
+    if fs == "tech-mono":
+        return 0.62
+    if fs == "editorial-serif":
+        return 0.57
+    return 0.56
+
+
+def _render_styled_card(
+    *,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    rx: float = 18.0,
+    stroke_color: str,
+    stroke_width: float = 2.0,
+    accent_bar_color: Optional[str] = None,
+    top_bar: bool = False,
+    pal: Dict[str, str],
+    tokens: Dict[str, Any],
+    s: float,
+) -> str:
+    bar_col = accent_bar_color or pal["accent"]
+    cs = tokens.get("card_style") or "rounded"
+    is_dark = bool(tokens.get("is_dark", False))
+
+    if cs == "brutalist-shadow":
+        off = 6.5 * s
+        ink_stroke = bar_col if is_dark else pal["inkStrong"]
+        tb = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{8*s:.1f}" fill="{_e(bar_col)}"/>' if top_bar else ""
+        return (
+            f'<rect x="{x + off:.1f}" y="{y + off:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="{_e(ink_stroke)}"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="{_e(pal["surfaceBg"])}" stroke="{_e(ink_stroke)}" stroke-width="2.4"/>'
+            + tb
+        )
+
+    if cs == "glass-frost":
+        rr = max(rx, 20.0)
+        spec_op = "0.26" if is_dark else "0.88"
+        tb = f'<rect x="{x + 14*s:.1f}" y="{y + 1.5:.1f}" width="{w * 0.36:.1f}" height="5" rx="2.5" fill="{_e(bar_col)}"/>' if top_bar else ""
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rr:.1f}" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.78" stroke="{_e(stroke_color)}" stroke-width="1.8"/>'
+            f'<line x1="{x + rr:.1f}" y1="{y + 1.5:.1f}" x2="{x + w - rr:.1f}" y2="{y + 1.5:.1f}" stroke="#FFFFFF" stroke-opacity="{spec_op}" stroke-width="2.2"/>'
+            + tb
+        )
+
+    if cs == "editorial-flat":
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="{_e(pal["surfaceBg"])}" fill-opacity="0.56"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(3.0, 4*s):.1f}" fill="{_e(bar_col)}"/>'
+            f'<line x1="{x:.1f}" y1="{y + h:.1f}" x2="{x + w:.1f}" y2="{y + h:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>'
+        )
+
+    if cs == "left-accent-bar":
+        bw = max(6.0, 8.5 * s)
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="12" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.4"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="4" fill="{_e(bar_col)}"/>'
+        )
+
+    if cs == "notebook-ruled":
+        step = max(22.0, 28.0 * s)
+        rules: List[str] = []
+        ly = y + step
+        while ly < y + h - 8 * s:
+            rules.append(f'<line x1="{x + 8*s:.1f}" y1="{ly:.1f}" x2="{x + w - 8*s:.1f}" y2="{ly:.1f}"/>')
+            ly += step
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="1.6"/>'
+            f'<g stroke="{_e(pal["hairline"])}" stroke-opacity="0.32" stroke-width="1">{"".join(rules)}</g>'
+            f'<line x1="{x + 12*s:.1f}" y1="{y + 6*s:.1f}" x2="{x + 12*s:.1f}" y2="{y + h - 6*s:.1f}" stroke="{_e(bar_col)}" stroke-opacity="0.42" stroke-width="1.8"/>'
+        )
+
+    if cs == "ticket-notch":
+        inset = 8.0 * s
+        nr = max(6.0, 8.0 * s)
+        mid_y = y + h * 0.5
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="12" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="1.6"/>'
+            f'<rect x="{x + inset:.1f}" y="{y + inset:.1f}" width="{w - 2*inset:.1f}" height="{h - 2*inset:.1f}" rx="8" fill="none" stroke="{_e(bar_col)}" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="7 5"/>'
+            f'<circle cx="{x:.1f}" cy="{mid_y:.1f}" r="{nr:.1f}" fill="{_e(pal["canvasBg"])}"/>'
+            f'<circle cx="{x + w:.1f}" cy="{mid_y:.1f}" r="{nr:.1f}" fill="{_e(pal["canvasBg"])}"/>'
+        )
+
+    if cs == "double-frame":
+        inset = 7.0 * s
+        fgold = pal.get("gold") or bar_col
+        tb = f'<rect x="{x + inset:.1f}" y="{y:.1f}" width="{w - 2*inset:.1f}" height="{5*s:.1f}" fill="{_e(bar_col)}"/>' if top_bar else ""
+        return (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="1.9"/>'
+            f'<rect x="{x + inset:.1f}" y="{y + inset:.1f}" width="{w - 2*inset:.1f}" height="{h - 2*inset:.1f}" rx="2" fill="none" stroke="{_e(fgold)}" stroke-opacity="0.72" stroke-width="1.2"/>'
+            + tb
+        )
+
+    tb = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="8" rx="4" fill="{_e(bar_col)}"/>' if top_bar else ""
+    return (
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="{stroke_width}"/>'
+        + tb
+    )
+
+
 def _short_svg_id(seed: str) -> str:
     h_val = 2166136261
     for ch in seed:
@@ -122,11 +234,11 @@ def _sanitize_svg_for_raster(svg: str) -> str:
 
 
 def _render_soft_radial_glow(cx: float, cy: float, max_r: float, col_hex: str, peak_opacity: float) -> str:
-    rings = (1.0, 0.89, 0.78, 0.67, 0.56, 0.45, 0.34, 0.24, 0.14)
-    step_op = peak_opacity / len(rings)
+    count = 22
+    step_op = peak_opacity / count
     return "".join(
-        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * f:.1f}" fill="{_e(col_hex)}" fill-opacity="{step_op:.3f}"/>'
-        for f in rings
+        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max_r * (1.0 - i * (0.88 / count)):.1f}" fill="{_e(col_hex)}" fill-opacity="{step_op:.4f}"/>'
+        for i in range(count)
     )
 
 
@@ -262,6 +374,23 @@ def _render_backdrop(
     if background_enabled and not bg_data_uri and pattern in ("aurora-mesh", "warm-gradient-wash"):
         parts.append(f'<rect width="{w}" height="{h}" fill="{_e(pal["canvasBg"])}"/>')
         parts.append(_render_linear_band_rect(0, 0, w, h, 0, pal["canvasBg"], alt_bg, None, pattern == "aurora-mesh"))
+    elif not background_enabled or pattern in (
+        "notebook-grid",
+        "risograph-grain",
+        "newspaper-columns",
+        "split-duotone",
+        "architect-draft",
+        "ticket-stub",
+        "mosaic-checker",
+        "comic-halftone",
+        "terminal-scan",
+        "kinetic-stripe",
+        "memphis-play",
+        "zen-waves",
+        "gradient-mesh-aura",
+        "none",
+    ):
+        parts.append(f'<rect width="{w}" height="{h}" fill="{_e(pal["canvasBg"])}"/>')
     else:
         parts.append(f'<rect width="{w}" height="{h}" fill="{_e(pal["canvasBg"])}"/>')
         parts.append(f'<ellipse cx="{int(w*0.5)}" cy="{int(h*0.24)}" rx="{int(w*0.58)}" ry="{int(h*0.42)}" fill="{_e(alt_bg)}" fill-opacity="0.52"/>')
@@ -341,6 +470,105 @@ def _render_backdrop(
         elif pattern == "diagonal-mesh":
             parts.append(f'<polygon points="0,0 {int(w*0.5)},0 0,{int(h*0.35)}" fill="{_e(pal["accent"])}" fill-opacity="0.12"/>')
             parts.append(f'<polygon points="{w},{h} {int(w*0.55)},{h} {w},{int(h*0.65)}" fill="{_e(pal["secondary"])}" fill-opacity="0.12"/>')
+        elif pattern == "split-duotone":
+            bh = int(h * 0.27)
+            parts.append(f'<rect x="0" y="0" width="{w}" height="{bh}" fill="{_e(pal["accent"])}" fill-opacity="0.14"/>')
+            parts.append(f'<rect x="0" y="{bh}" width="{w}" height="4" fill="{_e(pal["accent"])}" fill-opacity="0.75"/>')
+            parts.append(f'<rect x="0" y="{int(h*0.82)}" width="{int(w*0.35)}" height="{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.12"/>')
+        elif pattern == "notebook-grid":
+            step = max(32, int(min(w, h) / 22))
+            lines = [f'<line x1="0" y1="{gy}" x2="{w}" y2="{gy}"/>' for gy in range(step, h, step)]
+            parts.append(f'<g stroke="{_e(pal["surfaceBorder"])}" stroke-opacity="0.45" stroke-width="1">{"".join(lines)}</g>')
+            mx = max(24, int(w * 0.03))
+            parts.append(f'<line x1="{mx}" y1="0" x2="{mx}" y2="{h}" stroke="{_e(pal["accent"])}" stroke-opacity="0.42" stroke-width="2"/>')
+            for f in (0.2, 0.5, 0.8):
+                parts.append(f'<circle cx="{int(mx*0.48)}" cy="{int(h*f)}" r="{max(4.5, int(min(w, h)*0.008))}" fill="{_e(pal["canvasBg"])}" stroke="{_e(pal["hairline"])}" stroke-width="1.4"/>')
+        elif pattern == "retro-sunburst":
+            m = min(w, h)
+            sx, sy, sr = int(w * 0.82), int(h * 0.19), int(m * 0.19)
+            parts.append(f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{_e(pal["accent"])}" fill-opacity="0.22"/>')
+            for idx, f in enumerate((0.25, 0.45, 0.65, 0.82)):
+                yc = int(sy - sr + sr * 2 * f)
+                parts.append(f'<rect x="{sx - sr - 4}" y="{yc}" width="{sr*2 + 8}" height="{max(3, idx*2 + 2)}" fill="{_e(pal["canvasBg"])}" fill-opacity="0.9"/>')
+            parts.append(f'<path d="M0 {int(h*0.84)} Q{int(w*0.5)} {int(h*0.77)} {w} {int(h*0.86)} L{w} {h} L0 {h} Z" fill="{_e(pal["secondary"])}" fill-opacity="0.14"/>')
+        elif pattern == "memphis-play":
+            m = min(w, h)
+            parts.append(f'<circle cx="{int(w*0.9)}" cy="{int(h*0.12)}" r="{int(m*0.06)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.35" stroke-width="5"/>')
+            parts.append(f'<polygon points="{int(w*0.06)},{int(h*0.16)} {int(w*0.13)},{int(h*0.13)} {int(w*0.1)},{int(h*0.21)}" fill="{_e(pal.get("gold", pal["accent"]))}" fill-opacity="0.45"/>')
+            parts.append(f'<circle cx="{int(w*0.11)}" cy="{int(h*0.82)}" r="{int(m*0.045)}" fill="{_e(pal["secondary"])}" fill-opacity="0.24"/>')
+            parts.append(f'<rect x="{int(w*0.84)}" y="{int(h*0.81)}" width="{int(m*0.08)}" height="{int(m*0.022)}" rx="8" fill="{_e(pal["accent"])}" fill-opacity="0.36" transform="rotate(-22 {int(w*0.88)} {int(h*0.82)})"/>')
+            parts.append(f'<path d="M{int(w*0.72)} {int(h*0.07)} l16 14 l16 -14 l16 14 l16 -14" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.38" stroke-width="3.5" stroke-linecap="round"/>')
+        elif pattern == "botanical-arches":
+            m = min(w, h)
+            parts.append(f'<path d="M0 0 C{int(w*0.26)} {int(h*0.04)} {int(w*0.34)} {int(h*0.16)} {int(w*0.12)} {int(h*0.28)} C{int(w*0.02)} {int(h*0.18)} 0 {int(h*0.1)} 0 0 Z" fill="{_e(pal["accent"])}" fill-opacity="0.16"/>')
+            parts.append(f'<path d="M{w} {h} C{int(w*0.74)} {int(h*0.94)} {int(w*0.68)} {int(h*0.82)} {int(w*0.88)} {int(h*0.7)} C{int(w*0.97)} {int(h*0.8)} {w} {int(h*0.9)} {w} {h} Z" fill="{_e(pal["secondary"])}" fill-opacity="0.16"/>')
+            parts.append(f'<circle cx="{int(w*0.92)}" cy="{int(h*0.14)}" r="{int(m*0.14)}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.18" stroke-width="1.6"/>')
+        elif pattern == "newspaper-columns":
+            parts.append(f'<rect x="0" y="0" width="{w}" height="8" fill="{_e(pal["ink"])}"/>')
+            parts.append(f'<rect x="0" y="13" width="{w}" height="2" fill="{_e(pal["ink"])}" fill-opacity="0.5"/>')
+            for f in (0.34, 0.66):
+                parts.append(f'<line x1="{int(w*f)}" y1="24" x2="{int(w*f)}" y2="{h - 24}" stroke="{_e(pal["hairline"])}" stroke-opacity="0.32" stroke-width="1"/>')
+        elif pattern == "terminal-scan":
+            lines = [f'<line x1="0" y1="{gy}" x2="{w}" y2="{gy}"/>' for gy in range(8, h, 10)]
+            parts.append(f'<g stroke="{_e(pal["accent"])}" stroke-opacity="0.065" stroke-width="1">{"".join(lines)}</g>')
+            m, t_len = int(min(w, h) * 0.025), int(min(w, h) * 0.035)
+            parts.append(f'<path d="M{m} {m + t_len} L{m} {m} L{m + t_len} {m} M{w - m - t_len} {m} L{w - m} {m} L{w - m} {m + t_len} M{m} {h - m - t_len} L{m} {h - m} L{m + t_len} {h - m} M{w - m - t_len} {h - m} L{w - m} {h - m} L{w - m} {h - m - t_len}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.35" stroke-width="2"/>')
+        elif pattern == "gradient-mesh-aura":
+            m = min(w, h)
+            parts.append(_render_soft_radial_glow(w * 0.14, h * 0.12, m * 0.62, pal["accent"], 0.42))
+            parts.append(_render_soft_radial_glow(w * 0.88, h * 0.22, m * 0.52, pal["secondary"], 0.34))
+            parts.append(_render_soft_radial_glow(w * 0.72, h * 0.88, m * 0.65, pal.get("gold", pal["accent"]), 0.30))
+        elif pattern == "mosaic-checker":
+            sz = max(18, int(min(w, h) / 36))
+            tiles = []
+            for i in range(math.ceil(w / sz)):
+                if i % 2 == 0:
+                    tiles.append(f'<rect x="{i*sz}" y="0" width="{sz}" height="{sz}" fill="{_e(pal["accent"])}" fill-opacity="0.22"/>')
+                else:
+                    tiles.append(f'<rect x="{i*sz}" y="{sz}" width="{sz}" height="{sz}" fill="{_e(pal["secondary"])}" fill-opacity="0.16"/>')
+            parts.append("".join(tiles))
+        elif pattern == "kinetic-stripe":
+            parts.append(f'<polygon points="{int(w*0.68)},0 {int(w*0.8)},0 {int(w*0.52)},{h} {int(w*0.4)},{h}" fill="{_e(pal["accent"])}" fill-opacity="0.09"/>')
+            parts.append(f'<polygon points="{int(w*0.84)},0 {int(w*0.91)},0 {int(w*0.63)},{h} {int(w*0.56)},{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.09"/>')
+        elif pattern == "ticket-stub":
+            m = int(min(w, h) * 0.025)
+            parts.append(f'<rect x="{m}" y="{m}" width="{w - 2*m}" height="{h - 2*m}" rx="14" fill="none" stroke="{_e(pal["hairline"])}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="8 6"/>')
+        elif pattern == "zen-waves":
+            m = min(w, h)
+            for idx, f in enumerate((0.24, 0.34, 0.44)):
+                sc = pal["accent"] if idx % 2 == 0 else pal["secondary"]
+                parts.append(f'<circle cx="{int(w*0.86)}" cy="{int(h*0.9)}" r="{int(m*f)}" fill="none" stroke="{_e(sc)}" stroke-opacity="0.14" stroke-width="1.6"/>')
+            parts.append(f'<circle cx="{int(w*0.14)}" cy="{int(h*0.12)}" r="{int(m*0.12)}" fill="{_e(pal["accent"])}" fill-opacity="0.10"/>')
+        elif pattern == "architect-draft":
+            step = max(40, int(min(w, h) / 16))
+            lines = [f'<line x1="{gx}" y1="0" x2="{gx}" y2="{h}"/>' for gx in range(0, w, step)]
+            lines.extend(f'<line x1="0" y1="{gy}" x2="{w}" y2="{gy}"/>' for gy in range(0, h, step))
+            parts.append(f'<g stroke="{_e(pal["accent"])}" stroke-opacity="0.08" stroke-width="1">{"".join(lines)}</g>')
+            ticks = [f'<line x1="{tx}" y1="0" x2="{tx}" y2="{12 if tx % 70 == 0 else 6}"/>' for tx in range(20, w - 20, 14)]
+            parts.append(f'<g stroke="{_e(pal["accent"])}" stroke-opacity="0.45" stroke-width="1.2">{"".join(ticks)}</g>')
+        elif pattern == "risograph-grain":
+            m = min(w, h)
+            parts.append(f'<rect x="{int(w*0.74)}" y="0" width="{int(w*0.26)}" height="{int(h*0.2)}" fill="{_e(pal["accent"])}" fill-opacity="0.16"/>')
+            parts.append(f'<circle cx="{int(w*0.85)}" cy="{int(h*0.16)}" r="{int(m*0.1)}" fill="{_e(pal["secondary"])}" fill-opacity="0.18"/>')
+            parts.append(f'<rect x="0" y="{int(h*0.78)}" width="{int(w*0.22)}" height="{int(h*0.22)}" fill="{_e(pal.get("gold", pal["accent"]))}" fill-opacity="0.18"/>')
+        elif pattern == "comic-halftone":
+            m = min(w, h)
+            dots = []
+            for r in range(6):
+                for c in range(7):
+                    rad = max(1.5, (6.5 - r * 0.8) * (m / 1080.0))
+                    dots.append(f'<circle cx="{w - 28 - c*22}" cy="{24 + r*22}" r="{rad:.1f}"/>')
+                    dots.append(f'<circle cx="{28 + c*22}" cy="{h - 24 - r*22}" r="{rad:.1f}"/>')
+            parts.append(f'<g fill="{_e(pal["accent"])}" fill-opacity="0.24">{"".join(dots)}</g>')
+            parts.append(f'<rect x="14" y="14" width="{w - 28}" height="{h - 28}" fill="none" stroke="{_e(pal["ink"])}" stroke-opacity="0.35" stroke-width="2.5"/>')
+        elif pattern == "celestial-orbit":
+            m = min(w, h)
+            cx, cy = int(w * 0.5), int(h * 0.45)
+            for idx, f in enumerate((0.36, 0.52)):
+                parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{int(m*f)}" ry="{int(m*f*0.65)}" fill="none" stroke="{_e(pal.get("gold", pal["accent"]))}" stroke-opacity="{0.22 if idx==0 else 0.14}" stroke-width="1.4" transform="rotate(-18 {cx} {cy})"/>')
+            for fx, fy in ((0.14, 0.14), (0.88, 0.18), (0.82, 0.84), (0.16, 0.82)):
+                sx, sy = int(w * fx), int(h * fy)
+                parts.append(f'<path d="M{sx} {sy - 9} L{sx + 2.5} {sy - 2.5} L{sx + 9} {sy} L{sx + 2.5} {sy + 2.5} L{sx} {sy + 9} L{sx - 2.5} {sy + 2.5} L{sx - 9} {sy} L{sx - 2.5} {sy - 2.5} Z" fill="{_e(pal.get("gold", pal["accent"]))}" fill-opacity="0.52"/>')
 
     return "".join(parts)
 
@@ -369,6 +597,10 @@ def _render_chrome(
 
     parts: List[str] = []
     top_y = pad_x * 0.65
+    cs = tokens.get("chrome_style") or "classic"
+    is_dark = bool(tokens.get("is_dark", False))
+    lbl_font = _font_family("label", tokens)
+
     if not hide_top:
         header_h = max(40.0, 46.0 * s)
         left_x = pad_x
@@ -378,23 +610,113 @@ def _render_chrome(
             left_x += logo_sz + 12.0 * s
 
         lbl = f"{section_label}  ·  {brand_handle or brand_name}".strip(" ·")
-        parts.append(f'<text x="{left_x:.1f}" y="{top_y + 20 * s:.1f}" font-size="{max(16, 22 * s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">{_e(lbl)}</text>')
-        if counter_text:
-            parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 20 * s:.1f}" font-size="{max(16, 22 * s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(counter_text)}</text>')
-        line_y = top_y + header_h - 6 * s
-        parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
-        content_top = line_y + max(18.0, 22.0 * s)
+        if cs == "pill-float":
+            pw = min(w * 0.62, max(180 * s, len(lbl) * 11.5 * s + 34 * s))
+            parts.append(f'<rect x="{left_x:.1f}" y="{top_y - 4*s:.1f}" width="{pw:.1f}" height="{32*s:.1f}" rx="16" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.4"/>')
+            parts.append(f'<text x="{left_x + 16*s:.1f}" y="{top_y + 17*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="0.9" font-family="{lbl_font}">{_e(lbl)}</text>')
+            if counter_text:
+                cw = max(76 * s, len(counter_text) * 12 * s + 24 * s)
+                parts.append(f'<rect x="{w - pad_x - cw:.1f}" y="{top_y - 4*s:.1f}" width="{cw:.1f}" height="{32*s:.1f}" rx="16" fill="{_e(pal["accent"])}"/>')
+                parts.append(f'<text x="{w - pad_x - cw/2:.1f}" y="{top_y + 17*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="{_e(_contrast_text_on(pal["accent"]))}" text-anchor="middle" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            content_top = top_y + header_h + 8 * s
+        elif cs == "brutalist-box":
+            bx_w = min(w * 0.64, max(180 * s, len(lbl) * 11.5 * s + 26 * s))
+            sc = pal["accent"] if is_dark else pal["inkStrong"]
+            parts.append(f'<rect x="{left_x + 4*s:.1f}" y="{top_y - 2*s:.1f}" width="{bx_w:.1f}" height="{30*s:.1f}" rx="2" fill="{_e(sc)}"/>')
+            parts.append(f'<rect x="{left_x:.1f}" y="{top_y - 6*s:.1f}" width="{bx_w:.1f}" height="{30*s:.1f}" rx="2" fill="{_e(pal["surfaceBg"])}" stroke="{_e(sc)}" stroke-width="2"/>')
+            parts.append(f'<text x="{left_x + 12*s:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" letter-spacing="0.8" font-family="{lbl_font}">{_e(lbl)}</text>')
+            if counter_text:
+                parts.append(f'<rect x="{w - pad_x - 88*s:.1f}" y="{top_y - 6*s:.1f}" width="{88*s:.1f}" height="{30*s:.1f}" rx="2" fill="{_e(pal["accent"])}" stroke="{_e(sc)}" stroke-width="2"/>')
+                parts.append(f'<text x="{w - pad_x - 44*s:.1f}" y="{top_y + 15*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="900" fill="{_e(_contrast_text_on(pal["accent"]))}" text-anchor="middle" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            line_y = top_y + header_h - 4 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(sc)}" stroke-width="2.5"/>')
+            content_top = line_y + max(18.0, 22.0 * s)
+        elif cs == "terminal-hud":
+            dr = max(4.0, 5.5 * s)
+            for di, c in enumerate((pal["accent"], pal.get("gold") or pal["secondary"], pal["secondary"])):
+                parts.append(f'<circle cx="{left_x + dr + di*dr*3:.1f}" cy="{top_y + 12*s:.1f}" r="{dr:.1f}" fill="{_e(c)}"/>')
+            parts.append(f'<text x="{left_x + dr*10:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="700" fill="{_e(pal["accent"])}" font-family="{lbl_font}">// {_e(lbl)}</text>')
+            if counter_text:
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" text-anchor="end" font-family="{lbl_font}">[{_e(counter_text)}]</text>')
+            line_y = top_y + header_h - 6 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["accent"])}" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>')
+            content_top = line_y + max(18.0, 22.0 * s)
+        elif cs == "magazine-masthead":
+            lt = top_y - 8 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{lt:.1f}" x2="{w - pad_x:.1f}" y2="{lt:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2.6"/>')
+            parts.append(f'<text x="{left_x:.1f}" y="{top_y + 20*s:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.4" font-family="Georgia, \'Liberation Serif\', serif">{_e(lbl)}</text>')
+            if counter_text:
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 20*s:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" text-anchor="end" font-family="Georgia, \'Liberation Serif\', serif">No. {_e(counter_text)}</text>')
+            line_y = top_y + header_h - 6 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["ink"])}" stroke-width="1.2"/>')
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y + 4:.1f}" x2="{w - pad_x:.1f}" y2="{line_y + 4:.1f}" stroke="{_e(pal.get("gold") or pal["hairline"])}" stroke-width="1"/>')
+            content_top = line_y + max(20.0, 24.0 * s)
+        elif cs == "ribbon-split":
+            rw = min(w * 0.56, max(170 * s, len(section_label) * 12.5 * s + 34 * s))
+            parts.append(f'<rect x="{left_x:.1f}" y="{top_y - 6*s:.1f}" width="{rw:.1f}" height="{32*s:.1f}" rx="6" fill="{_e(pal["accent"])}"/>')
+            parts.append(f'<text x="{left_x + 14*s:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="900" fill="{_e(_contrast_text_on(pal["accent"]))}" letter-spacing="1.2" font-family="{lbl_font}">{_e(section_label)}</text>')
+            if brand_handle:
+                parts.append(f'<text x="{left_x + rw + 14*s:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" font-family="{lbl_font}">{_e(brand_handle)}</text>')
+            if counter_text:
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 16*s:.1f}" font-size="{max(16, 22*s):.1f}" font-weight="900" fill="{_e(pal["ink"])}" text-anchor="end" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            line_y = top_y + header_h - 4 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+            content_top = line_y + max(18.0, 22.0 * s)
+        elif cs == "minimal-clean":
+            parts.append(f'<text x="{left_x:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="700" fill="{_e(pal["muted"])}" letter-spacing="1.6" font-family="{lbl_font}">{_e(lbl)}</text>')
+            if counter_text:
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 18*s:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" text-anchor="end" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            line_y = top_y + header_h - 10 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-opacity="0.55" stroke-width="1"/>')
+            content_top = line_y + max(18.0, 22.0 * s)
+        else:
+            parts.append(f'<text x="{left_x:.1f}" y="{top_y + 20 * s:.1f}" font-size="{max(16, 22 * s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.1" font-family="{lbl_font}">{_e(lbl)}</text>')
+            if counter_text:
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{top_y + 20 * s:.1f}" font-size="{max(16, 22 * s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" text-anchor="end" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            line_y = top_y + header_h - 6 * s
+            parts.append(f'<line x1="{pad_x:.1f}" y1="{line_y:.1f}" x2="{w - pad_x:.1f}" y2="{line_y:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+            content_top = line_y + max(18.0, 22.0 * s)
     else:
         content_top = pad_x * 0.9
 
-    # Watermark-safe footer centered cleanly away from bottom-right corner
     footer_h = max(50.0, 60.0 * s)
     footer_y = h - footer_h
+    f_label = footer_text or brand_name or brand_handle
+
+    if cs == "pill-float":
+        cap_w = min(w - pad_x * 2, max(280 * s, len(f_label) * 12.5 * s + 56 * s))
+        cap_h = max(38.0, 44.0 * s)
+        cap_x, cap_y = (w - cap_w) / 2, h - cap_h - 12 * s
+        parts.append(f'<rect x="{cap_x:.1f}" y="{cap_y:.1f}" width="{cap_w:.1f}" height="{cap_h:.1f}" rx="{cap_h/2:.1f}" fill="{_e(pal["footerBg"])}" stroke="{_e(pal["accent"])}" stroke-opacity="0.55" stroke-width="1.5"/>')
+        parts.append(f'<text x="{w/2:.1f}" y="{cap_y + cap_h*0.64:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="800" fill="{_e(pal["footerInk"])}" text-anchor="middle" letter-spacing="1.6" font-family="{lbl_font}">{_e(f_label)}</text>')
+        return "".join(parts), content_top, cap_y - max(14.0, 18.0 * s)
+
+    if cs == "minimal-clean":
+        bar_y = h - max(42.0, 48.0 * s)
+        half_w = (w - 2 * pad_x) * 0.5
+        parts.append(f'<line x1="{pad_x:.1f}" y1="{bar_y:.1f}" x2="{pad_x + half_w:.1f}" y2="{bar_y:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2"/>')
+        parts.append(f'<line x1="{pad_x + half_w:.1f}" y1="{bar_y:.1f}" x2="{w - pad_x:.1f}" y2="{bar_y:.1f}" stroke="{_e(pal["secondary"])}" stroke-width="2"/>')
+        parts.append(f'<text x="{w/2:.1f}" y="{bar_y + 26*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="{_e(pal["ink"])}" fill-opacity="0.72" text-anchor="middle" letter-spacing="2.2" font-family="{lbl_font}">{_e(f_label)}</text>')
+        return "".join(parts), content_top, bar_y - max(14.0, 18.0 * s)
+
+    if cs == "brutalist-box":
+        sc = pal["accent"] if is_dark else pal["inkStrong"]
+        parts.append(f'<rect x="{pad_x:.1f}" y="{footer_y + 4*s:.1f}" width="{w - 2*pad_x:.1f}" height="{footer_h - 12*s:.1f}" rx="3" fill="{_e(pal["footerBg"])}" stroke="{_e(sc)}" stroke-width="2.5"/>')
+        parts.append(f'<rect x="{pad_x:.1f}" y="{footer_y + 4*s:.1f}" width="{14*s:.1f}" height="{footer_h - 12*s:.1f}" fill="{_e(pal["accent"])}"/>')
+        parts.append(f'<text x="{w/2:.1f}" y="{footer_y + footer_h*0.6:.1f}" font-size="{max(15, 20*s):.1f}" font-weight="900" fill="{_e(pal["footerInk"])}" text-anchor="middle" letter-spacing="1.8" font-family="{lbl_font}">{_e(f_label)}</text>')
+        return "".join(parts), content_top, footer_y - max(16.0, 20.0 * s)
+
+    if cs == "terminal-hud":
+        parts.append(f'<rect x="0" y="{footer_y:.1f}" width="{w}" height="{footer_h:.1f}" fill="{_e(pal["footerBg"])}"/>')
+        parts.append(f'<line x1="0" y1="{footer_y:.1f}" x2="{w}" y2="{footer_y:.1f}" stroke="{_e(pal["accent"])}" stroke-width="2"/>')
+        parts.append(f'<text x="{pad_x:.1f}" y="{footer_y + footer_h*0.64:.1f}" font-size="{max(14, 18*s):.1f}" font-weight="700" fill="{_e(pal["footerInk"])}" letter-spacing="1.2" font-family="{lbl_font}">$ {_e(f_label)}</text>')
+        parts.append(f'<text x="{w - pad_x:.1f}" y="{footer_y + footer_h*0.64:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="700" fill="{_e(pal["secondary"])}" text-anchor="end" font-family="{lbl_font}">READY</text>')
+        return "".join(parts), content_top, footer_y - max(18.0, 22.0 * s)
+
     parts.append(f'<rect x="0" y="{footer_y:.1f}" width="{w}" height="{footer_h:.1f}" fill="{_e(pal["footerBg"])}"/>')
     parts.append(f'<rect x="0" y="{footer_y:.1f}" width="{w*0.5:.1f}" height="4" fill="{_e(pal["accent"])}"/>')
     parts.append(f'<rect x="{w*0.5:.1f}" y="{footer_y:.1f}" width="{w*0.5:.1f}" height="4" fill="{_e(pal["secondary"])}"/>')
-    f_label = footer_text or brand_name or brand_handle
-    parts.append(f'<text x="{w / 2:.1f}" y="{footer_y + footer_h * 0.65:.1f}" font-size="{max(15, 20 * s):.1f}" font-weight="800" fill="{_e(pal["footerInk"])}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">{_e(f_label)}</text>')
+    parts.append(f'<text x="{w / 2:.1f}" y="{footer_y + footer_h * 0.65:.1f}" font-size="{max(15, 20 * s):.1f}" font-weight="800" fill="{_e(pal["footerInk"])}" text-anchor="middle" letter-spacing="1.8" font-family="{lbl_font}">{_e(f_label)}</text>')
 
     return "".join(parts), content_top, footer_y - max(18.0, 22.0 * s)
 
@@ -497,7 +819,8 @@ def render_cover_svg(
     vibe = get_keyword_vibe(slug)
     comp = vibe.get("composition", "hero-editorial")
     badge_tag = get_keyword_edition_badge(slug, cover_style)
-    title_font_attr = 'font-family="Georgia, \'Times New Roman\', serif"' if vibe["serifTitle"] else ""
+    fs = tokens.get("font_style") or "modern-sans"
+    title_font_attr = f'font-family="{_font_family("title", tokens)}"' if fs != "modern-sans" else ('font-family="Georgia, \'Times New Roman\', serif"' if vibe["serifTitle"] else "")
 
     if custom_cover_uri and not custom_cover_overlay:
         return (
@@ -900,14 +1223,18 @@ def render_inner_slide_svg(
     usable_w = w - 2 * pad_x
     cur_y = top_y + 10 * s
     parts: List[str] = []
+    t_font = _font_family("title", tokens)
+    l_font = _font_family("label", tokens)
+    t_attr = f'font-family="{t_font}"'
+    c_factor = _title_char_factor(tokens)
 
     eyebrow = slide.get("eyebrow", payload["keywordName"].upper())
-    parts.append(f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" letter-spacing="1.8" font-family="Segoe UI, sans-serif">{_e(eyebrow)}</text>')
+    parts.append(f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" letter-spacing="1.8" font-family="{l_font}">{_e(eyebrow)}</text>')
     t_size = max(32.0, 48.0 * s)
     cur_y += t_size * 0.96 + 10 * s
 
-    t_lines = _wrap(slide.get("title", ""), max(18, int(usable_w / (t_size * 0.56))), max_lines=2)
-    parts.append(_tspans(t_lines, pad_x, cur_y, t_size * 1.12, t_size, pal["inkStrong"], weight=900))
+    t_lines = _wrap(slide.get("title", ""), max(16, int(usable_w / (t_size * c_factor))), max_lines=2)
+    parts.append(_tspans(t_lines, pad_x, cur_y, t_size * 1.12, t_size, pal["inkStrong"], weight=900, extra_attrs=t_attr))
     cur_y += max(0, len(t_lines) - 1) * t_size * 1.12 + 32 * s
 
     sub = slide.get("subtitle", "")
@@ -926,8 +1253,8 @@ def render_inner_slide_svg(
         row_h = rem_h / max(1, len(bars))
         for i, b in enumerate(bars):
             ry = cur_y + i * row_h + 6 * s
-            parts.append(f'<text x="{pad_x:.1f}" y="{ry + 22*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" font-family="Segoe UI, sans-serif">{_e(b.get("label",""))}</text>')
-            parts.append(f'<text x="{w - pad_x:.1f}" y="{ry + 22*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(b.get("display",""))}</text>')
+            parts.append(f'<text x="{pad_x:.1f}" y="{ry + 22*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" font-family="{l_font}">{_e(b.get("label",""))}</text>')
+            parts.append(f'<text x="{w - pad_x:.1f}" y="{ry + 22*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" font-family="{t_font}">{_e(b.get("display",""))}</text>')
             bar_y = ry + 36 * s
             bar_h = max(16.0, min(26.0, row_h * 0.28))
             pct = max(6, min(100, int(b.get("pct", 50))))
@@ -942,9 +1269,8 @@ def render_inner_slide_svg(
             cw = (usable_w - gap) / 2
             cols = [(pad_x, left, pal["accent"]), (pad_x + cw + gap, right, pal["secondary"])]
             for cx, col_data, badge_col in cols:
-                parts.append(f'<rect x="{cx:.1f}" y="{cur_y:.1f}" width="{cw:.1f}" height="{rem_h:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
-                parts.append(f'<rect x="{cx:.1f}" y="{cur_y:.1f}" width="{cw:.1f}" height="8" rx="4" fill="{_e(badge_col)}"/>')
-                parts.append(f'<text x="{cx + 22*s:.1f}" y="{cur_y + 46*s:.1f}" font-size="{max(22, 28*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="Segoe UI, sans-serif">{_e(col_data.get("heading",""))}</text>')
+                parts.append(_render_styled_card(x=cx, y=cur_y, w=cw, h=rem_h, rx=18, stroke_color=pal["surfaceBorder"], accent_bar_color=badge_col, top_bar=True, pal=pal, tokens=tokens, s=s))
+                parts.append(f'<text x="{cx + 22*s:.1f}" y="{cur_y + 46*s:.1f}" font-size="{max(22, 28*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="{t_font}">{_e(col_data.get("heading",""))}</text>')
                 py = cur_y + 88 * s
                 for pt in col_data.get("points", [])[:4]:
                     lines = _wrap(f"• {pt}", max(17, int((cw - 44 * s) / (23 * s * 0.52))), max_lines=2)
@@ -954,8 +1280,8 @@ def render_inner_slide_svg(
             ch = (rem_h - gap) / 2
             for idx, (col_data, badge_col) in enumerate([(left, pal["accent"]), (right, pal["secondary"])]):
                 ry = cur_y + idx * (ch + gap)
-                parts.append(f'<rect x="{pad_x:.1f}" y="{ry:.1f}" width="{usable_w:.1f}" height="{ch:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
-                parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{ry + 42*s:.1f}" font-size="{max(22, 28*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="Segoe UI, sans-serif">{_e(col_data.get("heading",""))}</text>')
+                parts.append(_render_styled_card(x=pad_x, y=ry, w=usable_w, h=ch, rx=18, stroke_color=pal["surfaceBorder"], accent_bar_color=badge_col, pal=pal, tokens=tokens, s=s))
+                parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{ry + 42*s:.1f}" font-size="{max(22, 28*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="{t_font}">{_e(col_data.get("heading",""))}</text>')
                 py = ry + 84 * s
                 for pt in col_data.get("points", [])[:3]:
                     lines = _wrap(f"• {pt}", max(24, int((usable_w - 48 * s) / (23 * s * 0.52))), max_lines=2)
@@ -963,8 +1289,8 @@ def render_inner_slide_svg(
                     py += len(lines) * 30 * s + 16 * s
     elif layout == "hero_stat" and slide.get("heroValue"):
         box_h = rem_h * 0.44
-        parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{usable_w:.1f}" height="{box_h:.1f}" rx="20" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="2.5"/>')
-        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.46:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="Segoe UI, sans-serif">{_e(slide["heroValue"])}</text>')
+        parts.append(_render_styled_card(x=pad_x, y=cur_y, w=usable_w, h=box_h, rx=20, stroke_color=pal["accent"], stroke_width=2.5, accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
+        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.46:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(slide["heroValue"])}</text>')
         hl = _wrap(slide.get("heroLabel", ""), 36, 2)
         parts.append(_tspans(hl, w / 2, cur_y + box_h * 0.72, 32 * s, max(20, 27 * s), pal["body"], weight=600, anchor="middle"))
         items = list(slide.get("items") or [])[:3]
@@ -973,7 +1299,7 @@ def render_inner_slide_svg(
             cw = usable_w / len(items)
             for idx, it in enumerate(items):
                 ix = pad_x + idx * cw
-                parts.append(f'<text x="{ix + 10*s:.1f}" y="{iy + 26*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(it.get("title",""))}</text>')
+                parts.append(f'<text x="{ix + 10*s:.1f}" y="{iy + 26*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
                 blines = _wrap(it.get("body", ""), max(15, int((cw - 20 * s) / (22 * s * 0.54))), 3)
                 parts.append(_tspans(blines, ix + 10 * s, iy + 62 * s, 28 * s, max(17, 22 * s), pal["body"], weight=500))
     else:
@@ -990,20 +1316,20 @@ def render_inner_slide_svg(
                 r_i = idx // cols
                 bx = pad_x + c_i * (cw + gap)
                 by = cur_y + r_i * (ch + gap)
-                parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
-                parts.append(f'<text x="{bx + 20*s:.1f}" y="{by + 44*s:.1f}" font-size="{max(26, 38*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(it.get("code", f"0{idx+1}"))}</text>')
-                parts.append(f'<text x="{bx + 20*s:.1f}" y="{by + 82*s:.1f}" font-size="{max(21, 27*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(it.get("title",""))}</text>')
-                blines = _wrap(it.get("body", ""), max(15, int((cw - 40 * s) / (23 * s * 0.52))), 3)
-                parts.append(_tspans(blines, bx + 20 * s, by + 116 * s, 29 * s, max(18, 24 * s), pal["body"], weight=500))
+                parts.append(_render_styled_card(x=bx, y=by, w=cw, h=ch, rx=18, stroke_color=pal["surfaceBorder"], accent_bar_color=pal["accent"] if idx % 2 == 0 else pal["secondary"], pal=pal, tokens=tokens, s=s))
+                parts.append(f'<text x="{bx + 22*s:.1f}" y="{by + 44*s:.1f}" font-size="{max(26, 38*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{l_font}">{_e(it.get("code", f"0{idx+1}"))}</text>')
+                parts.append(f'<text x="{bx + 22*s:.1f}" y="{by + 82*s:.1f}" font-size="{max(21, 27*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
+                blines = _wrap(it.get("body", ""), max(15, int((cw - 44 * s) / (23 * s * 0.52))), 3)
+                parts.append(_tspans(blines, bx + 22 * s, by + 116 * s, 29 * s, max(18, 24 * s), pal["body"], weight=500))
         else:
             row_h = rem_h / max(1, len(items))
             for idx, it in enumerate(items):
                 ry = cur_y + idx * row_h
                 if idx > 0:
                     parts.append(f'<line x1="{pad_x:.1f}" y1="{ry:.1f}" x2="{w - pad_x:.1f}" y2="{ry:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
-                parts.append(f'<text x="{pad_x:.1f}" y="{ry + 48*s:.1f}" font-size="{max(28, 44*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(it.get("code", f"0{idx+1}"))}</text>')
+                parts.append(f'<text x="{pad_x:.1f}" y="{ry + 48*s:.1f}" font-size="{max(28, 44*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{l_font}">{_e(it.get("code", f"0{idx+1}"))}</text>')
                 tx = pad_x + 80 * s
-                parts.append(f'<text x="{tx:.1f}" y="{ry + 38*s:.1f}" font-size="{max(22, 29*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(it.get("title",""))}</text>')
+                parts.append(f'<text x="{tx:.1f}" y="{ry + 38*s:.1f}" font-size="{max(22, 29*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
                 blines = _wrap(it.get("body", ""), max(22, int((usable_w - 88 * s) / (24 * s * 0.52))), 3)
                 parts.append(_tspans(blines, tx, ry + 74 * s, 30 * s, max(19, 24 * s), pal["body"], weight=500))
 
@@ -1045,13 +1371,15 @@ def render_closing_slide_svg(
     cl = payload["closing"]
     usable_w = w - 2 * pad_x
     cur_y = top_y + 18 * s
+    t_font = _font_family("title", tokens)
+    l_font = _font_family("label", tokens)
     parts: List[str] = [
-        f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" letter-spacing="1.8" font-family="Segoe UI, sans-serif">{_e(cl.get("eyebrow", "KEY TAKEAWAY"))}</text>'
+        f'<text x="{pad_x:.1f}" y="{cur_y:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" letter-spacing="1.8" font-family="{l_font}">{_e(cl.get("eyebrow", "KEY TAKEAWAY"))}</text>'
     ]
     t_sz = max(32.0, 48.0 * s)
     cur_y += t_sz * 0.98 + 10 * s
-    t_lines = _wrap(cl.get("title", ""), max(18, int(usable_w / (t_sz * 0.56))), 2)
-    parts.append(_tspans(t_lines, pad_x, cur_y, t_sz * 1.12, t_sz, pal["inkStrong"], weight=900))
+    t_lines = _wrap(cl.get("title", ""), max(18, int(usable_w / (t_sz * _title_char_factor(tokens)))), 2)
+    parts.append(_tspans(t_lines, pad_x, cur_y, t_sz * 1.12, t_sz, pal["inkStrong"], weight=900, extra_attrs=f'font-family="{t_font}"'))
     cur_y += max(0, len(t_lines) - 1) * t_sz * 1.12 + 26 * s
 
     parts.append(f'<line x1="{pad_x:.1f}" y1="{cur_y:.1f}" x2="{w - pad_x:.1f}" y2="{cur_y:.1f}" stroke="{_e(pal["ink"])}" stroke-width="2.5"/>')
@@ -1191,13 +1519,15 @@ def render_infographic_svg(
     usable_w = w - 2 * pad_x
     cur_y = top_y + 6 * s
     parts: List[str] = []
+    t_font = _font_family("title", tokens)
+    l_font = _font_family("label", tokens)
 
     # Title band
     t_sz = max(30.0, 44.0 * s)
     sub_sz = max(17.0, 23.0 * s)
     cur_y += t_sz * 0.92
-    t_lines = _wrap(info.get("title", payload["topic"]), max(18, int(usable_w / (t_sz * 0.56))), 2)
-    parts.append(_tspans(t_lines, pad_x, cur_y, t_sz * 1.12, t_sz, pal["inkStrong"], weight=900))
+    t_lines = _wrap(info.get("title", payload["topic"]), max(18, int(usable_w / (t_sz * _title_char_factor(tokens)))), 2)
+    parts.append(_tspans(t_lines, pad_x, cur_y, t_sz * 1.12, t_sz, pal["inkStrong"], weight=900, extra_attrs=f'font-family="{t_font}"'))
     cur_y += max(0, len(t_lines) - 1) * t_sz * 1.12 + sub_sz * 1.25 + 12 * s
     s_lines = _wrap(info.get("subtitle", ""), max(28, int(usable_w / (sub_sz * 0.5))), 2)
     parts.append(_tspans(s_lines, pad_x, cur_y, sub_sz * 1.28, sub_sz, pal["body"], weight=500))
@@ -1227,11 +1557,11 @@ def render_infographic_svg(
             else _contrast_text_on(pal["accent"])
         )
         parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{left_w:.1f}" height="{top_h:.1f}" rx="16" fill="{_e(pal["accent"])}"/>')
-        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + top_h*0.46:.1f}" font-size="{max(32, 50*s):.1f}" font-weight="900" fill="{_e(bento_ink)}" font-family="Segoe UI, sans-serif">{_e(hero.get("value",""))}</text>')
+        parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + top_h*0.46:.1f}" font-size="{max(32, 50*s):.1f}" font-weight="900" fill="{_e(bento_ink)}" font-family="{t_font}">{_e(hero.get("value",""))}</text>')
         hl = _wrap(hero.get("label", ""), max(14, int((left_w - 40*s) / (21*s*0.52))), 2)
         parts.append(_tspans(hl, pad_x + 20*s, cur_y + top_h*0.72, 25*s, max(16, 21*s), bento_ink, weight=600))
 
-        parts.append(f'<rect x="{pad_x + left_w + gap:.1f}" y="{cur_y:.1f}" width="{right_w:.1f}" height="{top_h:.1f}" rx="16" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="2"/>')
+        parts.append(_render_styled_card(x=pad_x + left_w + gap, y=cur_y, w=right_w, h=top_h, rx=16, stroke_color=pal["surfaceBorder"], accent_bar_color=pal["secondary"], pal=pal, tokens=tokens, s=s))
         parts.append(_motif_diagram(info.get("visualType", "flow"), pad_x + left_w + gap + 10*s, cur_y + 10*s, right_w - 20*s, top_h - 20*s, pal))
 
         mid_y = cur_y + top_h + gap
@@ -1240,17 +1570,17 @@ def render_infographic_svg(
         for idx, p in enumerate(pillars):
             bx = pad_x + (idx % 2) * (cw + gap)
             by = mid_y + (idx // 2) * (ch + gap)
-            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
-            parts.append(f'<text x="{bx + 16*s:.1f}" y="{by + 34*s:.1f}" font-size="{max(17, 23*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(p.get("title",""))}</text>')
-            pl = _wrap(p.get("body", ""), max(16, int((cw - 32*s) / (20*s*0.52))), 2)
-            parts.append(_tspans(pl, bx + 16*s, by + 64*s, 25*s, max(16, 20*s), pal["body"], weight=500))
+            parts.append(_render_styled_card(x=bx, y=by, w=cw, h=ch, rx=14, stroke_color=pal["surfaceBorder"], stroke_width=1.5, accent_bar_color=pal["accent"] if idx % 2 == 0 else pal["secondary"], pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{bx + 18*s:.1f}" y="{by + 34*s:.1f}" font-size="{max(17, 23*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{t_font}">{_e(p.get("title",""))}</text>')
+            pl = _wrap(p.get("body", ""), max(16, int((cw - 36*s) / (20*s*0.52))), 2)
+            parts.append(_tspans(pl, bx + 18*s, by + 64*s, 25*s, max(16, 20*s), pal["body"], weight=500))
 
         low_y = mid_y + mid_h + gap
-        parts.append(f'<rect x="{pad_x:.1f}" y="{low_y:.1f}" width="{usable_w:.1f}" height="{low_h:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
+        parts.append(_render_styled_card(x=pad_x, y=low_y, w=usable_w, h=low_h, rx=14, stroke_color=pal["surfaceBorder"], stroke_width=1.5, pal=pal, tokens=tokens, s=s))
         bw = usable_w / max(1, len(bars))
         for idx, b in enumerate(bars):
             bx = pad_x + idx * bw + 14 * s
-            parts.append(f'<text x="{bx:.1f}" y="{low_y + low_h*0.42:.1f}" font-size="{max(19, 26*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(b.get("display",""))}</text>')
+            parts.append(f'<text x="{bx:.1f}" y="{low_y + low_h*0.42:.1f}" font-size="{max(19, 26*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(b.get("display",""))}</text>')
             bl = _wrap(b.get("label", ""), max(12, int((bw - 24*s) / (18*s*0.54))), 2)
             parts.append(_tspans(bl, bx, low_y + low_h*0.68, 21*s, max(14, 18*s), pal["muted"], weight=600))
     else:
@@ -1258,8 +1588,8 @@ def render_infographic_svg(
         if is_land or variant_key == "split":
             left_w = usable_w * (0.44 if is_land else 0.46)
             right_w = usable_w - left_w - gap
-            parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{left_w:.1f}" height="{body_h:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="2"/>')
-            parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + 56*s:.1f}" font-size="{max(34, 54*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(hero.get("value",""))}</text>')
+            parts.append(_render_styled_card(x=pad_x, y=cur_y, w=left_w, h=body_h, rx=18, stroke_color=pal["accent"], accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{pad_x + 20*s:.1f}" y="{cur_y + 56*s:.1f}" font-size="{max(34, 54*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{t_font}">{_e(hero.get("value",""))}</text>')
             hl = _wrap(hero.get("label", ""), max(15, int((left_w - 40*s) / (22*s*0.52))), 3)
             parts.append(_tspans(hl, pad_x + 20*s, cur_y + 90*s, 27*s, max(17, 22*s), pal["body"], weight=600))
             parts.append(_motif_diagram(info.get("visualType", "flow"), pad_x + 14*s, cur_y + body_h*0.44, left_w - 28*s, body_h*0.50, pal))
@@ -1268,15 +1598,15 @@ def render_infographic_svg(
             row_h = body_h / max(1, len(pillars))
             for idx, p in enumerate(pillars):
                 ry = cur_y + idx * row_h
-                parts.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{right_w:.1f}" height="{row_h - 10*s:.1f}" rx="14" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.5"/>')
-                parts.append(f'<text x="{rx + 18*s:.1f}" y="{ry + 34*s:.1f}" font-size="{max(18, 24*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(p.get("code",""))} · {_e(p.get("title",""))}</text>')
-                pl = _wrap(p.get("body", ""), max(18, int((right_w - 36*s) / (20*s*0.52))), 2)
-                parts.append(_tspans(pl, rx + 18*s, ry + 64*s, 25*s, max(16, 20*s), pal["body"], weight=500))
+                parts.append(_render_styled_card(x=rx, y=ry, w=right_w, h=row_h - 10*s, rx=14, stroke_color=pal["surfaceBorder"], stroke_width=1.5, accent_bar_color=pal["accent"] if idx % 2 == 0 else pal["secondary"], pal=pal, tokens=tokens, s=s))
+                parts.append(f'<text x="{rx + 20*s:.1f}" y="{ry + 34*s:.1f}" font-size="{max(18, 24*s):.1f}" font-weight="900" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(p.get("code",""))} · {_e(p.get("title",""))}</text>')
+                pl = _wrap(p.get("body", ""), max(18, int((right_w - 40*s) / (20*s*0.52))), 2)
+                parts.append(_tspans(pl, rx + 20*s, ry + 64*s, 25*s, max(16, 20*s), pal["body"], weight=500))
         else:
             # Classic vertical broadsheet
             hero_h = body_h * 0.25
-            parts.append(f'<rect x="{pad_x:.1f}" y="{cur_y:.1f}" width="{usable_w:.1f}" height="{hero_h:.1f}" rx="18" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["accent"])}" stroke-width="2"/>')
-            parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{cur_y + hero_h*0.46:.1f}" font-size="{max(38, 60*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(hero.get("value",""))}</text>')
+            parts.append(_render_styled_card(x=pad_x, y=cur_y, w=usable_w, h=hero_h, rx=18, stroke_color=pal["accent"], accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
+            parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{cur_y + hero_h*0.46:.1f}" font-size="{max(38, 60*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{t_font}">{_e(hero.get("value",""))}</text>')
             hl = _wrap(hero.get("label", ""), 34, 2)
             parts.append(_tspans(hl, pad_x + 24*s, cur_y + hero_h*0.74, 27*s, max(17, 23*s), pal["body"], weight=600))
 
@@ -1287,8 +1617,8 @@ def render_infographic_svg(
                 ry = mid_y + idx * row_h
                 if idx > 0:
                     parts.append(f'<line x1="{pad_x:.1f}" y1="{ry:.1f}" x2="{w - pad_x:.1f}" y2="{ry:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
-                parts.append(f'<text x="{pad_x:.1f}" y="{ry + 36*s:.1f}" font-size="{max(22, 30*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="Segoe UI, sans-serif">{_e(p.get("code", f"0{idx+1}"))}</text>')
-                parts.append(f'<text x="{pad_x + 64*s:.1f}" y="{ry + 32*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(p.get("title",""))}</text>')
+                parts.append(f'<text x="{pad_x:.1f}" y="{ry + 36*s:.1f}" font-size="{max(22, 30*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" font-family="{l_font}">{_e(p.get("code", f"0{idx+1}"))}</text>')
+                parts.append(f'<text x="{pad_x + 64*s:.1f}" y="{ry + 32*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(p.get("title",""))}</text>')
                 pl = _wrap(p.get("body", ""), max(26, int((usable_w - 72*s) / (21*s*0.52))), 2)
                 parts.append(_tspans(pl, pad_x + 64*s, ry + 60*s, 26*s, max(17, 21*s), pal["body"], weight=500))
 
@@ -1298,8 +1628,8 @@ def render_infographic_svg(
             for idx, b in enumerate(bars):
                 by = bar_y + idx * bh_row
                 pct = max(8, min(100, int(b.get("pct", 50))))
-                parts.append(f'<text x="{pad_x:.1f}" y="{by + 18*s:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" font-family="Segoe UI, sans-serif">{_e(b.get("label",""))}</text>')
-                parts.append(f'<text x="{w - pad_x:.1f}" y="{by + 18*s:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" font-family="Segoe UI, sans-serif">{_e(b.get("display",""))}</text>')
+                parts.append(f'<text x="{pad_x:.1f}" y="{by + 18*s:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="700" fill="{_e(pal["ink"])}" font-family="{l_font}">{_e(b.get("label",""))}</text>')
+                parts.append(f'<text x="{w - pad_x:.1f}" y="{by + 18*s:.1f}" font-size="{max(16, 21*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="end" font-family="{t_font}">{_e(b.get("display",""))}</text>')
                 parts.append(f'<rect x="{pad_x:.1f}" y="{by + 28*s:.1f}" width="{usable_w:.1f}" height="{max(12, 16*s):.1f}" rx="7" fill="{_e(pal["surfaceBorder"])}"/>')
                 parts.append(f'<rect x="{pad_x:.1f}" y="{by + 28*s:.1f}" width="{usable_w*(pct/100.0):.1f}" height="{max(12, 16*s):.1f}" rx="7" fill="{_e(pal["accent"] if idx%2==0 else pal["secondary"])}"/>')
 

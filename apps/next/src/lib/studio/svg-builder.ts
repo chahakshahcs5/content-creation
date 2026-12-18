@@ -53,6 +53,132 @@ function wrapLines(text: string, maxChars: number, maxLines = 3): string[] {
   return lines;
 }
 
+function fontFamilyFor(role: 'title' | 'label' | 'body', tokens: ResolvedThemeTokens): string {
+  const fs = tokens.fontStyle || 'modern-sans';
+  if (fs === 'editorial-serif' && role === 'title') {
+    return "Georgia, 'Liberation Serif', 'DejaVu Serif', serif";
+  }
+  if (fs === 'tech-mono' && (role === 'title' || role === 'label')) {
+    return "Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace";
+  }
+  return "Segoe UI, Plus Jakarta Sans, system-ui, sans-serif";
+}
+
+function titleCharFactor(tokens: ResolvedThemeTokens): number {
+  if (tokens.fontStyle === 'tech-mono') return 0.62;
+  if (tokens.fontStyle === 'editorial-serif') return 0.57;
+  return 0.56;
+}
+
+function renderStyledCard(opts: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rx?: number;
+  strokeColor: string;
+  strokeWidth?: number;
+  accentBarColor?: string;
+  topBar?: boolean;
+  pal: ResolvedThemeTokens['palette'];
+  tokens: ResolvedThemeTokens;
+  s: number;
+}): string {
+  const {
+    x,
+    y,
+    w,
+    h,
+    rx = 18,
+    strokeColor,
+    strokeWidth = 2,
+    accentBarColor,
+    topBar = false,
+    pal,
+    tokens,
+    s,
+  } = opts;
+  const barCol = accentBarColor || pal.accent;
+  const cs = tokens.cardStyle || 'rounded';
+
+  if (cs === 'brutalist-shadow') {
+    const off = 6.5 * s;
+    const inkStroke = tokens.isDark ? barCol : pal.inkStrong;
+    return (
+      `<rect x="${(x + off).toFixed(1)}" y="${(y + off).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${esc(inkStroke)}"/>` +
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${esc(pal.surfaceBg)}" stroke="${esc(inkStroke)}" stroke-width="2.4"/>` +
+      (topBar ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(8 * s).toFixed(1)}" fill="${esc(barCol)}"/>` : '')
+    );
+  }
+
+  if (cs === 'glass-frost') {
+    const rr = Math.max(rx, 20);
+    const specCol = tokens.isDark ? '#FFFFFF' : '#FFFFFF';
+    const specOp = tokens.isDark ? '0.26' : '0.88';
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rr}" fill="${esc(pal.surfaceBg)}" fill-opacity="0.78" stroke="${esc(strokeColor)}" stroke-width="1.8"/>` +
+      `<line x1="${(x + rr).toFixed(1)}" y1="${(y + 1.5).toFixed(1)}" x2="${(x + w - rr).toFixed(1)}" y2="${(y + 1.5).toFixed(1)}" stroke="${specCol}" stroke-opacity="${specOp}" stroke-width="2.2"/>` +
+      (topBar ? `<rect x="${(x + 14 * s).toFixed(1)}" y="${(y + 1.5).toFixed(1)}" width="${(w * 0.36).toFixed(1)}" height="5" rx="2.5" fill="${esc(barCol)}"/>` : '')
+    );
+  }
+
+  if (cs === 'editorial-flat') {
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${esc(pal.surfaceBg)}" fill-opacity="0.56"/>` +
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(3, 4 * s).toFixed(1)}" fill="${esc(barCol)}"/>` +
+      `<line x1="${x.toFixed(1)}" y1="${(y + h).toFixed(1)}" x2="${(x + w).toFixed(1)}" y2="${(y + h).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`
+    );
+  }
+
+  if (cs === 'left-accent-bar') {
+    const bw = Math.max(6, 8.5 * s);
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="12" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.4"/>` +
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${esc(barCol)}"/>`
+    );
+  }
+
+  if (cs === 'notebook-ruled') {
+    const step = Math.max(22, 28 * s);
+    const rules: string[] = [];
+    for (let ly = y + step; ly < y + h - 8 * s; ly += step) {
+      rules.push(`<line x1="${(x + 8 * s).toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(x + w - 8 * s).toFixed(1)}" y2="${ly.toFixed(1)}"/>`);
+    }
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="8" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="1.6"/>` +
+      `<g stroke="${esc(pal.hairline)}" stroke-opacity="0.32" stroke-width="1">${rules.join('')}</g>` +
+      `<line x1="${(x + 12 * s).toFixed(1)}" y1="${(y + 6 * s).toFixed(1)}" x2="${(x + 12 * s).toFixed(1)}" y2="${(y + h - 6 * s).toFixed(1)}" stroke="${esc(barCol)}" stroke-opacity="0.42" stroke-width="1.8"/>`
+    );
+  }
+
+  if (cs === 'ticket-notch') {
+    const inset = 8 * s;
+    const nr = Math.max(6, 8 * s);
+    const midY = y + h * 0.5;
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="12" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="1.6"/>` +
+      `<rect x="${(x + inset).toFixed(1)}" y="${(y + inset).toFixed(1)}" width="${(w - 2 * inset).toFixed(1)}" height="${(h - 2 * inset).toFixed(1)}" rx="8" fill="none" stroke="${esc(barCol)}" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="7 5"/>` +
+      `<circle cx="${x.toFixed(1)}" cy="${midY.toFixed(1)}" r="${nr.toFixed(1)}" fill="${esc(pal.canvasBg)}"/>` +
+      `<circle cx="${(x + w).toFixed(1)}" cy="${midY.toFixed(1)}" r="${nr.toFixed(1)}" fill="${esc(pal.canvasBg)}"/>`
+    );
+  }
+
+  if (cs === 'double-frame') {
+    const inset = 7 * s;
+    const frameGold = pal.gold || barCol;
+    return (
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="1.9"/>` +
+      `<rect x="${(x + inset).toFixed(1)}" y="${(y + inset).toFixed(1)}" width="${(w - 2 * inset).toFixed(1)}" height="${(h - 2 * inset).toFixed(1)}" rx="2" fill="none" stroke="${esc(frameGold)}" stroke-opacity="0.72" stroke-width="1.2"/>` +
+      (topBar ? `<rect x="${(x + inset).toFixed(1)}" y="${y.toFixed(1)}" width="${(w - 2 * inset).toFixed(1)}" height="${(5 * s).toFixed(1)}" fill="${esc(barCol)}"/>` : '')
+    );
+  }
+
+  return (
+    `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="${strokeWidth}"/>` +
+    (topBar ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="8" rx="4" fill="${esc(barCol)}"/>` : '')
+  );
+}
+
 function tspans(
   lines: string[],
   x: number,
@@ -151,11 +277,14 @@ function sanitizeSvgForRaster(svg: string): string {
 }
 
 function renderSoftRadialGlow(cx: number, cy: number, maxR: number, colHex: string, peakOpacity: number): string {
-  const rings = [1.0, 0.89, 0.78, 0.67, 0.56, 0.45, 0.34, 0.24, 0.14];
-  const stepOp = (peakOpacity / rings.length).toFixed(3);
-  return rings
-    .map((f) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(maxR * f).toFixed(1)}" fill="${esc(colHex)}" fill-opacity="${stepOp}"/>`)
-    .join('');
+  const count = 22;
+  const stepOp = (peakOpacity / count).toFixed(4);
+  const out: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const f = 1.0 - i * (0.88 / count);
+    out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(maxR * f).toFixed(1)}" fill="${esc(colHex)}" fill-opacity="${stepOp}"/>`);
+  }
+  return out.join('');
 }
 
 function renderLinearBandRect(
@@ -346,6 +475,26 @@ function renderBackdrop(
   if (backgroundEnabled && !bgUri && (pattern === 'aurora-mesh' || pattern === 'warm-gradient-wash')) {
     parts.push(`<rect width="${w}" height="${h}" fill="${esc(pal.canvasBg)}"/>`);
     parts.push(renderLinearBandRect(0, 0, w, h, 0, pal.canvasBg, altBg, undefined, pattern === 'aurora-mesh'));
+  } else if (
+    !backgroundEnabled ||
+    [
+      'notebook-grid',
+      'risograph-grain',
+      'newspaper-columns',
+      'split-duotone',
+      'architect-draft',
+      'ticket-stub',
+      'mosaic-checker',
+      'comic-halftone',
+      'terminal-scan',
+      'kinetic-stripe',
+      'memphis-play',
+      'zen-waves',
+      'gradient-mesh-aura',
+      'none',
+    ].includes(pattern)
+  ) {
+    parts.push(`<rect width="${w}" height="${h}" fill="${esc(pal.canvasBg)}"/>`);
   } else {
     parts.push(`<rect width="${w}" height="${h}" fill="${esc(pal.canvasBg)}"/>`);
     parts.push(`<ellipse cx="${Math.round(w * 0.5)}" cy="${Math.round(h * 0.24)}" rx="${Math.round(w * 0.58)}" ry="${Math.round(h * 0.42)}" fill="${esc(altBg)}" fill-opacity="0.52"/>`);
@@ -439,6 +588,123 @@ function renderBackdrop(
     } else if (pattern === 'diagonal-mesh') {
       parts.push(`<polygon points="0,0 ${Math.round(w * 0.5)},0 0,${Math.round(h * 0.35)}" fill="${esc(pal.accent)}" fill-opacity="0.12"/>`);
       parts.push(`<polygon points="${w},${h} ${Math.round(w * 0.55)},${h} ${w},${Math.round(h * 0.65)}" fill="${esc(pal.secondary)}" fill-opacity="0.12"/>`);
+    } else if (pattern === 'split-duotone') {
+      const bandH = Math.round(h * 0.27);
+      parts.push(`<rect x="0" y="0" width="${w}" height="${bandH}" fill="${esc(pal.accent)}" fill-opacity="0.14"/>`);
+      parts.push(`<rect x="0" y="${bandH}" width="${w}" height="4" fill="${esc(pal.accent)}" fill-opacity="0.75"/>`);
+      parts.push(`<rect x="0" y="${Math.round(h * 0.82)}" width="${Math.round(w * 0.35)}" height="${h}" fill="${esc(pal.secondary)}" fill-opacity="0.12"/>`);
+    } else if (pattern === 'notebook-grid') {
+      const step = Math.max(32, Math.round(Math.min(w, h) / 22));
+      const lines: string[] = [];
+      for (let gy = step; gy < h; gy += step) lines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}"/>`);
+      parts.push(`<g stroke="${esc(pal.surfaceBorder)}" stroke-opacity="0.45" stroke-width="1">${lines.join('')}</g>`);
+      const marginX = Math.max(24, Math.round(w * 0.03));
+      parts.push(`<line x1="${marginX}" y1="0" x2="${marginX}" y2="${h}" stroke="${esc(pal.accent)}" stroke-opacity="0.42" stroke-width="2"/>`);
+      [0.2, 0.5, 0.8].forEach((f) => {
+        parts.push(`<circle cx="${Math.round(marginX * 0.48)}" cy="${Math.round(h * f)}" r="${Math.max(4.5, Math.round(Math.min(w, h) * 0.008))}" fill="${esc(pal.canvasBg)}" stroke="${esc(pal.hairline)}" stroke-width="1.4"/>`);
+      });
+    } else if (pattern === 'retro-sunburst') {
+      const m = Math.min(w, h);
+      const sx = Math.round(w * 0.82);
+      const sy = Math.round(h * 0.19);
+      const sr = Math.round(m * 0.19);
+      parts.push(`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${esc(pal.accent)}" fill-opacity="0.22"/>`);
+      [0.25, 0.45, 0.65, 0.82].forEach((f, idx) => {
+        const yCut = Math.round(sy - sr + sr * 2 * f);
+        parts.push(`<rect x="${sx - sr - 4}" y="${yCut}" width="${sr * 2 + 8}" height="${Math.max(3, idx * 2 + 2)}" fill="${esc(pal.canvasBg)}" fill-opacity="0.9"/>`);
+      });
+      parts.push(`<path d="M0 ${Math.round(h * 0.84)} Q${Math.round(w * 0.5)} ${Math.round(h * 0.77)} ${w} ${Math.round(h * 0.86)} L${w} ${h} L0 ${h} Z" fill="${esc(pal.secondary)}" fill-opacity="0.14"/>`);
+    } else if (pattern === 'memphis-play') {
+      const m = Math.min(w, h);
+      parts.push(`<circle cx="${Math.round(w * 0.9)}" cy="${Math.round(h * 0.12)}" r="${Math.round(m * 0.06)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.35" stroke-width="5"/>`);
+      parts.push(`<polygon points="${Math.round(w * 0.06)},${Math.round(h * 0.16)} ${Math.round(w * 0.13)},${Math.round(h * 0.13)} ${Math.round(w * 0.1)},${Math.round(h * 0.21)}" fill="${esc(pal.gold || pal.accent)}" fill-opacity="0.45"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.11)}" cy="${Math.round(h * 0.82)}" r="${Math.round(m * 0.045)}" fill="${esc(pal.secondary)}" fill-opacity="0.24"/>`);
+      parts.push(`<rect x="${Math.round(w * 0.84)}" y="${Math.round(h * 0.81)}" width="${Math.round(m * 0.08)}" height="${Math.round(m * 0.022)}" rx="8" fill="${esc(pal.accent)}" fill-opacity="0.36" transform="rotate(-22 ${Math.round(w * 0.88)} ${Math.round(h * 0.82)})"/>`);
+      parts.push(`<path d="M${Math.round(w * 0.72)} ${Math.round(h * 0.07)} l16 14 l16 -14 l16 14 l16 -14" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.38" stroke-width="3.5" stroke-linecap="round"/>`);
+    } else if (pattern === 'botanical-arches') {
+      const m = Math.min(w, h);
+      parts.push(`<path d="M0 0 C${Math.round(w * 0.26)} ${Math.round(h * 0.04)} ${Math.round(w * 0.34)} ${Math.round(h * 0.16)} ${Math.round(w * 0.12)} ${Math.round(h * 0.28)} C${Math.round(w * 0.02)} ${Math.round(h * 0.18)} 0 ${Math.round(h * 0.1)} 0 0 Z" fill="${esc(pal.accent)}" fill-opacity="0.16"/>`);
+      parts.push(`<path d="M${w} ${h} C${Math.round(w * 0.74)} ${Math.round(h * 0.94)} ${Math.round(w * 0.68)} ${Math.round(h * 0.82)} ${Math.round(w * 0.88)} ${Math.round(h * 0.7)} C${Math.round(w * 0.97)} ${Math.round(h * 0.8)} ${w} ${Math.round(h * 0.9)} ${w} ${h} Z" fill="${esc(pal.secondary)}" fill-opacity="0.16"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.92)}" cy="${Math.round(h * 0.14)}" r="${Math.round(m * 0.14)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.18" stroke-width="1.6"/>`);
+    } else if (pattern === 'newspaper-columns') {
+      parts.push(`<rect x="0" y="0" width="${w}" height="8" fill="${esc(pal.ink)}"/>`);
+      parts.push(`<rect x="0" y="13" width="${w}" height="2" fill="${esc(pal.ink)}" fill-opacity="0.5"/>`);
+      [0.34, 0.66].forEach((f) => {
+        parts.push(`<line x1="${Math.round(w * f)}" y1="24" x2="${Math.round(w * f)}" y2="${h - 24}" stroke="${esc(pal.hairline)}" stroke-opacity="0.32" stroke-width="1"/>`);
+      });
+    } else if (pattern === 'terminal-scan') {
+      const lines: string[] = [];
+      for (let gy = 8; gy < h; gy += 10) lines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}"/>`);
+      parts.push(`<g stroke="${esc(pal.accent)}" stroke-opacity="0.065" stroke-width="1">${lines.join('')}</g>`);
+      const m = Math.round(Math.min(w, h) * 0.025);
+      const tLen = Math.round(Math.min(w, h) * 0.035);
+      parts.push(`<path d="M${m} ${m + tLen} L${m} ${m} L${m + tLen} ${m} M${w - m - tLen} ${m} L${w - m} ${m} L${w - m} ${m + tLen} M${m} ${h - m - tLen} L${m} ${h - m} L${m + tLen} ${h - m} M${w - m - tLen} ${h - m} L${w - m} ${h - m} L${w - m} ${h - m - tLen}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.35" stroke-width="2"/>`);
+    } else if (pattern === 'gradient-mesh-aura') {
+      const m = Math.min(w, h);
+      parts.push(renderSoftRadialGlow(w * 0.14, h * 0.12, m * 0.62, pal.accent, 0.42));
+      parts.push(renderSoftRadialGlow(w * 0.88, h * 0.22, m * 0.52, pal.secondary, 0.34));
+      parts.push(renderSoftRadialGlow(w * 0.72, h * 0.88, m * 0.65, pal.gold || pal.accent, 0.30));
+    } else if (pattern === 'mosaic-checker') {
+      const sz = Math.max(18, Math.round(Math.min(w, h) / 36));
+      const tiles: string[] = [];
+      for (let i = 0; i < Math.ceil(w / sz); i++) {
+        if (i % 2 === 0) tiles.push(`<rect x="${i * sz}" y="0" width="${sz}" height="${sz}" fill="${esc(pal.accent)}" fill-opacity="0.22"/>`);
+        else tiles.push(`<rect x="${i * sz}" y="${sz}" width="${sz}" height="${sz}" fill="${esc(pal.secondary)}" fill-opacity="0.16"/>`);
+      }
+      parts.push(tiles.join(''));
+    } else if (pattern === 'kinetic-stripe') {
+      parts.push(`<polygon points="${Math.round(w * 0.68)},0 ${Math.round(w * 0.8)},0 ${Math.round(w * 0.52)},${h} ${Math.round(w * 0.4)},${h}" fill="${esc(pal.accent)}" fill-opacity="0.09"/>`);
+      parts.push(`<polygon points="${Math.round(w * 0.84)},0 ${Math.round(w * 0.91)},0 ${Math.round(w * 0.63)},${h} ${Math.round(w * 0.56)},${h}" fill="${esc(pal.secondary)}" fill-opacity="0.09"/>`);
+    } else if (pattern === 'ticket-stub') {
+      const m = Math.round(Math.min(w, h) * 0.025);
+      parts.push(`<rect x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}" rx="14" fill="none" stroke="${esc(pal.hairline)}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="8 6"/>`);
+    } else if (pattern === 'zen-waves') {
+      const m = Math.min(w, h);
+      [0.24, 0.34, 0.44].forEach((f, idx) => {
+        parts.push(`<circle cx="${Math.round(w * 0.86)}" cy="${Math.round(h * 0.9)}" r="${Math.round(m * f)}" fill="none" stroke="${esc(idx % 2 === 0 ? pal.accent : pal.secondary)}" stroke-opacity="0.14" stroke-width="1.6"/>`);
+      });
+      parts.push(`<circle cx="${Math.round(w * 0.14)}" cy="${Math.round(h * 0.12)}" r="${Math.round(m * 0.12)}" fill="${esc(pal.accent)}" fill-opacity="0.10"/>`);
+    } else if (pattern === 'architect-draft') {
+      const step = Math.max(40, Math.round(Math.min(w, h) / 16));
+      const lines: string[] = [];
+      for (let gx = 0; gx < w; gx += step) lines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${h}"/>`);
+      for (let gy = 0; gy < h; gy += step) lines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}"/>`);
+      parts.push(`<g stroke="${esc(pal.accent)}" stroke-opacity="0.08" stroke-width="1">${lines.join('')}</g>`);
+      const ticks: string[] = [];
+      for (let tx = 20; tx < w - 20; tx += 14) {
+        const len = tx % 70 === 0 ? 12 : 6;
+        ticks.push(`<line x1="${tx}" y1="0" x2="${tx}" y2="${len}"/>`);
+      }
+      parts.push(`<g stroke="${esc(pal.accent)}" stroke-opacity="0.45" stroke-width="1.2">${ticks.join('')}</g>`);
+    } else if (pattern === 'risograph-grain') {
+      const m = Math.min(w, h);
+      parts.push(`<rect x="${Math.round(w * 0.74)}" y="0" width="${Math.round(w * 0.26)}" height="${Math.round(h * 0.2)}" fill="${esc(pal.accent)}" fill-opacity="0.16"/>`);
+      parts.push(`<circle cx="${Math.round(w * 0.85)}" cy="${Math.round(h * 0.16)}" r="${Math.round(m * 0.1)}" fill="${esc(pal.secondary)}" fill-opacity="0.18"/>`);
+      parts.push(`<rect x="0" y="${Math.round(h * 0.78)}" width="${Math.round(w * 0.22)}" height="${Math.round(h * 0.22)}" fill="${esc(pal.gold || pal.accent)}" fill-opacity="0.18"/>`);
+    } else if (pattern === 'comic-halftone') {
+      const m = Math.min(w, h);
+      const dots: string[] = [];
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 7; c++) {
+          const rad = Math.max(1.5, (6.5 - r * 0.8) * (m / 1080));
+          dots.push(`<circle cx="${w - 28 - c * 22}" cy="${24 + r * 22}" r="${rad.toFixed(1)}"/>`);
+          dots.push(`<circle cx="${28 + c * 22}" cy="${h - 24 - r * 22}" r="${rad.toFixed(1)}"/>`);
+        }
+      }
+      parts.push(`<g fill="${esc(pal.accent)}" fill-opacity="0.24">${dots.join('')}</g>`);
+      parts.push(`<rect x="14" y="14" width="${w - 28}" height="${h - 28}" fill="none" stroke="${esc(pal.ink)}" stroke-opacity="0.35" stroke-width="2.5"/>`);
+    } else if (pattern === 'celestial-orbit') {
+      const m = Math.min(w, h);
+      const cx = Math.round(w * 0.5);
+      const cy = Math.round(h * 0.45);
+      [0.36, 0.52].forEach((f, idx) => {
+        parts.push(`<ellipse cx="${cx}" cy="${cy}" rx="${Math.round(m * f)}" ry="${Math.round(m * f * 0.65)}" fill="none" stroke="${esc(pal.gold || pal.accent)}" stroke-opacity="${idx === 0 ? '0.22' : '0.14'}" stroke-width="1.4" transform="rotate(-18 ${cx} ${cy})"/>`);
+      });
+      [[0.14, 0.14], [0.88, 0.18], [0.82, 0.84], [0.16, 0.82]].forEach(([fx, fy]) => {
+        const sx = Math.round(w * fx);
+        const sy = Math.round(h * fy);
+        parts.push(`<path d="M${sx} ${sy - 9} L${sx + 2.5} ${sy - 2.5} L${sx + 9} ${sy} L${sx + 2.5} ${sy + 2.5} L${sx} ${sy + 9} L${sx - 2.5} ${sy + 2.5} L${sx - 9} ${sy} L${sx - 2.5} ${sy - 2.5} Z" fill="${esc(pal.gold || pal.accent)}" fill-opacity="0.52"/>`);
+      });
     }
   }
   return parts.join('');
@@ -466,6 +732,8 @@ function renderChrome(options: {
   const parts: string[] = [];
   const topY = padX * 0.65;
   let contentTop = padX * 0.9;
+  const cs = tokens.chromeStyle || 'classic';
+  const lblFont = fontFamilyFor('label', tokens);
 
   if (!hideTop) {
     const headerH = Math.max(40, 46 * s);
@@ -476,22 +744,128 @@ function renderChrome(options: {
       leftX += logoSz + 12 * s;
     }
     const labelStr = [sectionLabel, branding.brandHandle || branding.brandName].filter(Boolean).join(' · ');
-    parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.1" font-family="Segoe UI, sans-serif">${esc(labelStr)}</text>`);
-    if (counterText) {
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(counterText)}</text>`);
+
+    if (cs === 'pill-float') {
+      const pillW = Math.min(w * 0.62, Math.max(180 * s, labelStr.length * 11.5 * s + 34 * s));
+      parts.push(`<rect x="${leftX.toFixed(1)}" y="${(topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.4"/>`);
+      parts.push(`<text x="${(leftX + 16 * s).toFixed(1)}" y="${(topY + 17 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="0.9" font-family="${lblFont}">${esc(labelStr)}</text>`);
+      if (counterText) {
+        const cw = Math.max(76 * s, counterText.length * 12 * s + 24 * s);
+        parts.push(`<rect x="${(w - padX - cw).toFixed(1)}" y="${(topY - 4 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(pal.accent)}"/>`);
+        parts.push(`<text x="${(w - padX - cw / 2).toFixed(1)}" y="${(topY + 17 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(contrastTextOn(pal.accent))}" text-anchor="middle" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      contentTop = topY + headerH + 8 * s;
+    } else if (cs === 'brutalist-box') {
+      const bxW = Math.min(w * 0.64, Math.max(180 * s, labelStr.length * 11.5 * s + 26 * s));
+      const strokeCol = tokens.isDark ? pal.accent : pal.inkStrong;
+      parts.push(`<rect x="${(leftX + 4 * s).toFixed(1)}" y="${(topY - 2 * s).toFixed(1)}" width="${bxW.toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="2" fill="${esc(strokeCol)}"/>`);
+      parts.push(`<rect x="${leftX.toFixed(1)}" y="${(topY - 6 * s).toFixed(1)}" width="${bxW.toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="2" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeCol)}" stroke-width="2"/>`);
+      parts.push(`<text x="${(leftX + 12 * s).toFixed(1)}" y="${(topY + 15 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" letter-spacing="0.8" font-family="${lblFont}">${esc(labelStr)}</text>`);
+      if (counterText) {
+        parts.push(`<rect x="${(w - padX - 88 * s).toFixed(1)}" y="${(topY - 6 * s).toFixed(1)}" width="${(88 * s).toFixed(1)}" height="${(30 * s).toFixed(1)}" rx="2" fill="${esc(pal.accent)}" stroke="${esc(strokeCol)}" stroke-width="2"/>`);
+        parts.push(`<text x="${(w - padX - 44 * s).toFixed(1)}" y="${(topY + 15 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="900" fill="${esc(contrastTextOn(pal.accent))}" text-anchor="middle" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      const lineY = topY + headerH - 4 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(strokeCol)}" stroke-width="2.5"/>`);
+      contentTop = lineY + Math.max(18, 22 * s);
+    } else if (cs === 'terminal-hud') {
+      const dotR = Math.max(4, 5.5 * s);
+      [pal.accent, pal.gold || pal.secondary, pal.secondary].forEach((c, di) => {
+        parts.push(`<circle cx="${(leftX + dotR + di * dotR * 3).toFixed(1)}" cy="${(topY + 12 * s).toFixed(1)}" r="${dotR.toFixed(1)}" fill="${esc(c)}"/>`);
+      });
+      const txLeft = leftX + dotR * 10;
+      parts.push(`<text x="${txLeft.toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.accent)}" font-family="${lblFont}">// ${esc(labelStr)}</text>`);
+      if (counterText) {
+        parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" text-anchor="end" font-family="${lblFont}">[${esc(counterText)}]</text>`);
+      }
+      const lineY = topY + headerH - 6 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>`);
+      contentTop = lineY + Math.max(18, 22 * s);
+    } else if (cs === 'magazine-masthead') {
+      const lineTop = topY - 8 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineTop.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineTop.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2.6"/>`);
+      parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.4" font-family="Georgia, 'Liberation Serif', serif">${esc(labelStr)}</text>`);
+      if (counterText) {
+        parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" text-anchor="end" font-family="Georgia, 'Liberation Serif', serif">No. ${esc(counterText)}</text>`);
+      }
+      const lineY = topY + headerH - 6 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="1.2"/>`);
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${(lineY + 4).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(lineY + 4).toFixed(1)}" stroke="${esc(pal.gold || pal.hairline)}" stroke-width="1"/>`);
+      contentTop = lineY + Math.max(20, 24 * s);
+    } else if (cs === 'ribbon-split') {
+      const rw = Math.min(w * 0.56, Math.max(170 * s, sectionLabel.length * 12.5 * s + 34 * s));
+      parts.push(`<rect x="${leftX.toFixed(1)}" y="${(topY - 6 * s).toFixed(1)}" width="${rw.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="6" fill="${esc(pal.accent)}"/>`);
+      parts.push(`<text x="${(leftX + 14 * s).toFixed(1)}" y="${(topY + 16 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="900" fill="${esc(contrastTextOn(pal.accent))}" letter-spacing="1.2" font-family="${lblFont}">${esc(sectionLabel)}</text>`);
+      if (branding.brandHandle) {
+        parts.push(`<text x="${(leftX + rw + 14 * s).toFixed(1)}" y="${(topY + 16 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" font-family="${lblFont}">${esc(branding.brandHandle)}</text>`);
+      }
+      if (counterText) {
+        parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 16 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.ink)}" text-anchor="end" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      const lineY = topY + headerH - 4 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+      contentTop = lineY + Math.max(18, 22 * s);
+    } else if (cs === 'minimal-clean') {
+      parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.muted)}" letter-spacing="1.6" font-family="${lblFont}">${esc(labelStr)}</text>`);
+      if (counterText) {
+        parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 18 * s).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" text-anchor="end" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      const lineY = topY + headerH - 10 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-opacity="0.55" stroke-width="1"/>`);
+      contentTop = lineY + Math.max(18, 22 * s);
+    } else {
+      parts.push(`<text x="${leftX.toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.1" font-family="${lblFont}">${esc(labelStr)}</text>`);
+      if (counterText) {
+        parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(topY + 20 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" text-anchor="end" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      const lineY = topY + headerH - 6 * s;
+      parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
+      contentTop = lineY + Math.max(18, 22 * s);
     }
-    const lineY = topY + headerH - 6 * s;
-    parts.push(`<line x1="${padX.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
-    contentTop = lineY + Math.max(18, 22 * s);
   }
 
   const footerH = Math.max(50, 60 * s);
   const footerY = h - footerH;
+  const fLabel = footerText || branding.brandName || branding.brandHandle;
+
+  if (cs === 'pill-float') {
+    const capW = Math.min(w - padX * 2, Math.max(280 * s, fLabel.length * 12.5 * s + 56 * s));
+    const capH = Math.max(38, 44 * s);
+    const capX = (w - capW) / 2;
+    const capY = h - capH - 12 * s;
+    parts.push(`<rect x="${capX.toFixed(1)}" y="${capY.toFixed(1)}" width="${capW.toFixed(1)}" height="${capH.toFixed(1)}" rx="${(capH / 2).toFixed(1)}" fill="${esc(pal.footerBg)}" stroke="${esc(pal.accent)}" stroke-opacity="0.55" stroke-width="1.5"/>`);
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(capY + capH * 0.64).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="1.6" font-family="${lblFont}">${esc(fLabel)}</text>`);
+    return { svg: parts.join(''), topY: contentTop, botY: capY - Math.max(14, 18 * s) };
+  }
+
+  if (cs === 'minimal-clean') {
+    const barY = h - Math.max(42, 48 * s);
+    parts.push(`<line x1="${padX.toFixed(1)}" y1="${barY.toFixed(1)}" x2="${(padX + (w - 2 * padX) * 0.5).toFixed(1)}" y2="${barY.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
+    parts.push(`<line x1="${(padX + (w - 2 * padX) * 0.5).toFixed(1)}" y1="${barY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${barY.toFixed(1)}" stroke="${esc(pal.secondary)}" stroke-width="2"/>`);
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(barY + 26 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.ink)}" fill-opacity="0.72" text-anchor="middle" letter-spacing="2.2" font-family="${lblFont}">${esc(fLabel)}</text>`);
+    return { svg: parts.join(''), topY: contentTop, botY: barY - Math.max(14, 18 * s) };
+  }
+
+  if (cs === 'brutalist-box') {
+    const strokeCol = tokens.isDark ? pal.accent : pal.inkStrong;
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${(footerY + 4 * s).toFixed(1)}" width="${(w - 2 * padX).toFixed(1)}" height="${(footerH - 12 * s).toFixed(1)}" rx="3" fill="${esc(pal.footerBg)}" stroke="${esc(strokeCol)}" stroke-width="2.5"/>`);
+    parts.push(`<rect x="${padX.toFixed(1)}" y="${(footerY + 4 * s).toFixed(1)}" width="${(14 * s).toFixed(1)}" height="${(footerH - 12 * s).toFixed(1)}" fill="${esc(pal.accent)}"/>`);
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(footerY + footerH * 0.6).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="1.8" font-family="${lblFont}">${esc(fLabel)}</text>`);
+    return { svg: parts.join(''), topY: contentTop, botY: footerY - Math.max(16, 20 * s) };
+  }
+
+  if (cs === 'terminal-hud') {
+    parts.push(`<rect x="0" y="${footerY.toFixed(1)}" width="${w}" height="${footerH.toFixed(1)}" fill="${esc(pal.footerBg)}"/>`);
+    parts.push(`<line x1="0" y1="${footerY.toFixed(1)}" x2="${w}" y2="${footerY.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
+    parts.push(`<text x="${padX.toFixed(1)}" y="${(footerY + footerH * 0.64).toFixed(1)}" font-size="${Math.max(14, 18 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.footerInk)}" letter-spacing="1.2" font-family="${lblFont}">$ ${esc(fLabel)}</text>`);
+    parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(footerY + footerH * 0.64).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.secondary)}" text-anchor="end" font-family="${lblFont}">READY</text>`);
+    return { svg: parts.join(''), topY: contentTop, botY: footerY - Math.max(18, 22 * s) };
+  }
+
   parts.push(`<rect x="0" y="${footerY.toFixed(1)}" width="${w}" height="${footerH.toFixed(1)}" fill="${esc(pal.footerBg)}"/>`);
   parts.push(`<rect x="0" y="${footerY.toFixed(1)}" width="${(w * 0.5).toFixed(1)}" height="4" fill="${esc(pal.accent)}"/>`);
   parts.push(`<rect x="${(w * 0.5).toFixed(1)}" y="${footerY.toFixed(1)}" width="${(w * 0.5).toFixed(1)}" height="4" fill="${esc(pal.secondary)}"/>`);
-  const fLabel = footerText || branding.brandName || branding.brandHandle;
-  parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(footerY + footerH * 0.65).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="1.8" font-family="Segoe UI, sans-serif">${esc(fLabel)}</text>`);
+  parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(footerY + footerH * 0.65).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" letter-spacing="1.8" font-family="${lblFont}">${esc(fLabel)}</text>`);
 
   return { svg: parts.join(''), topY: contentTop, botY: footerY - Math.max(18, 22 * s) };
 }
@@ -618,7 +992,12 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
   const vibe = getKeywordVibe(payload.keywordSlug);
   const comp = vibe.composition || 'hero-editorial';
   const badgeTag = getKeywordEditionBadge(payload.keywordSlug, coverStyle);
-  const titleFontAttr = vibe.serifTitle ? `font-family="Georgia, 'Times New Roman', serif"` : '';
+  const titleFontAttr =
+    tk.fontStyle && tk.fontStyle !== 'modern-sans'
+      ? `font-family="${fontFamilyFor('title', tk)}"`
+      : vibe.serifTitle
+      ? `font-family="Georgia, 'Times New Roman', serif"`
+      : '';
 
   if (customCoverUri && !customCoverOverlay) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><image href="${esc(customCoverUri)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
@@ -1359,13 +1738,17 @@ export function renderInnerSlideSvg(
   const usableW = w - 2 * padX;
   let curY = chrome.topY + 12 * s;
   const parts: string[] = [];
+  const tFont = fontFamilyFor('title', tokens);
+  const lFont = fontFamilyFor('label', tokens);
+  const tAttr = `font-family="${tFont}"`;
+  const cFactor = titleCharFactor(tokens);
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(slide.eyebrow || payload.keywordName.toUpperCase())}</text>`);
+  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="${lFont}">${esc(slide.eyebrow || payload.keywordName.toUpperCase())}</text>`);
   const tSize = Math.max(30, 48 * s);
   curY += tSize * 0.96 + 10 * s;
 
-  const tLines = wrapLines(slide.title, Math.max(16, usableW / (tSize * 0.56)), 2);
-  parts.push(tspans(tLines, padX, curY, tSize * 1.12, tSize, pal.inkStrong, 900));
+  const tLines = wrapLines(slide.title, Math.max(16, usableW / (tSize * cFactor)), 2);
+  parts.push(tspans(tLines, padX, curY, tSize * 1.12, tSize, pal.inkStrong, 900, 'start', tAttr));
   curY += Math.max(0, tLines.length - 1) * tSize * 1.12 + 32 * s;
 
   if (slide.subtitle) {
@@ -1383,8 +1766,8 @@ export function renderInnerSlideSvg(
     const rowH = remH / bars.length;
     bars.forEach((b, i) => {
       const ry = curY + i * rowH + 6 * s;
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="${lFont}">${esc(b.label)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(ry + 22 * s).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="${tFont}">${esc(b.display)}</text>`);
       const barY = ry + 32 * s;
       const barH = Math.max(14, Math.min(22, rowH * 0.28));
       const pct = Math.max(6, Math.min(100, b.pct));
@@ -1405,9 +1788,8 @@ export function renderInnerSlideSvg(
         { x: padX, data: left, col: pal.accent },
         { x: padX + cw + gap, data: right, col: pal.secondary },
       ].forEach(({ x: cx, data, col }) => {
-        parts.push(`<rect x="${cx.toFixed(1)}" y="${curY.toFixed(1)}" width="${cw.toFixed(1)}" height="${remH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-        parts.push(`<rect x="${cx.toFixed(1)}" y="${curY.toFixed(1)}" width="${cw.toFixed(1)}" height="8" rx="4" fill="${esc(col)}"/>`);
-        parts.push(`<text x="${(cx + 22 * s).toFixed(1)}" y="${(curY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
+        parts.push(renderStyledCard({ x: cx, y: curY, w: cw, h: remH, rx: 18, strokeColor: pal.surfaceBorder, accentBarColor: col, topBar: true, pal, tokens, s }));
+        parts.push(`<text x="${(cx + 22 * s).toFixed(1)}" y="${(curY + 46 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="${tFont}">${esc(data.heading)}</text>`);
         let py = curY + 86 * s;
         data.points.slice(0, 4).forEach((pt) => {
           const lines = wrapLines(`• ${pt}`, (cw - 44 * s) / (22 * s * 0.54), 2);
@@ -1422,8 +1804,8 @@ export function renderInnerSlideSvg(
         { data: right, col: pal.secondary },
       ].forEach(({ data, col }, idx) => {
         const ry = curY + idx * (ch + gap);
-        parts.push(`<rect x="${padX.toFixed(1)}" y="${ry.toFixed(1)}" width="${usableW.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-        parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(ry + 42 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="Segoe UI, sans-serif">${esc(data.heading)}</text>`);
+        parts.push(renderStyledCard({ x: padX, y: ry, w: usableW, h: ch, rx: 18, strokeColor: pal.surfaceBorder, accentBarColor: col, pal, tokens, s }));
+        parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(ry + 42 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="${tFont}">${esc(data.heading)}</text>`);
         let py = ry + 80 * s;
         data.points.slice(0, 3).forEach((pt) => {
           const lines = wrapLines(`• ${pt}`, (usableW - 48 * s) / (23 * s * 0.54), 2);
@@ -1434,8 +1816,8 @@ export function renderInnerSlideSvg(
     }
   } else if (slide.layout === 'hero_stat' && slide.heroValue) {
     const boxH = remH * 0.44;
-    parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="20" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2.5"/>`);
-    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.48).toFixed(1)}" font-size="${Math.max(48, 82 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="Segoe UI, sans-serif">${esc(slide.heroValue)}</text>`);
+    parts.push(renderStyledCard({ x: padX, y: curY, w: usableW, h: boxH, rx: 20, strokeColor: pal.accent, strokeWidth: 2.5, accentBarColor: pal.accent, pal, tokens, s }));
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(curY + boxH * 0.48).toFixed(1)}" font-size="${Math.max(48, 82 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(slide.heroValue)}</text>`);
     const hl = wrapLines(slide.heroLabel || '', 38, 2);
     parts.push(tspans(hl, w / 2, curY + boxH * 0.72, 30 * s, Math.max(19, 25 * s), pal.body, 600, 'middle'));
     const items = (slide.items || []).slice(0, 3);
@@ -1444,7 +1826,7 @@ export function renderInnerSlideSvg(
       const cw = usableW / items.length;
       items.forEach((it, idx) => {
         const ix = padX + idx * cw;
-        parts.push(`<text x="${(ix + 10 * s).toFixed(1)}" y="${(iy + 26 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
+        parts.push(`<text x="${(ix + 10 * s).toFixed(1)}" y="${(iy + 26 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(it.title)}</text>`);
         const bl = wrapLines(it.body, (cw - 20 * s) / (21 * s * 0.54), 3);
         parts.push(tspans(bl, ix + 10 * s, iy + 58 * s, 26 * s, Math.max(16, 21 * s), pal.body, 500));
       });
@@ -1460,11 +1842,11 @@ export function renderInnerSlideSvg(
       items.forEach((it, idx) => {
         const bx = padX + (idx % cols) * (cw + gap);
         const by = curY + Math.floor(idx / cols) * (ch + gap);
-        parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
-        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 44 * s).toFixed(1)}" font-size="${Math.max(24, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
-        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${(by + 82 * s).toFixed(1)}" font-size="${Math.max(19, 26 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, (cw - 40 * s) / (22 * s * 0.54), 3);
-        parts.push(tspans(bl, bx + 20 * s, by + 116 * s, 28 * s, Math.max(17, 22 * s), pal.body, 500));
+        parts.push(renderStyledCard({ x: bx, y: by, w: cw, h: ch, rx: 18, strokeColor: pal.surfaceBorder, accentBarColor: idx % 2 === 0 ? pal.accent : pal.secondary, pal, tokens, s }));
+        parts.push(`<text x="${(bx + 22 * s).toFixed(1)}" y="${(by + 44 * s).toFixed(1)}" font-size="${Math.max(24, 34 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${lFont}">${esc(it.code || `0${idx + 1}`)}</text>`);
+        parts.push(`<text x="${(bx + 22 * s).toFixed(1)}" y="${(by + 82 * s).toFixed(1)}" font-size="${Math.max(19, 26 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, (cw - 44 * s) / (22 * s * 0.54), 3);
+        parts.push(tspans(bl, bx + 22 * s, by + 116 * s, 28 * s, Math.max(17, 22 * s), pal.body, 500));
       });
     } else {
       const rowH = remH / Math.max(1, items.length);
@@ -1473,9 +1855,9 @@ export function renderInnerSlideSvg(
         if (idx > 0) {
           parts.push(`<line x1="${padX.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
         }
-        parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 48 * s).toFixed(1)}" font-size="${Math.max(26, 42 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(it.code || `0${idx + 1}`)}</text>`);
+        parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 48 * s).toFixed(1)}" font-size="${Math.max(26, 42 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${lFont}">${esc(it.code || `0${idx + 1}`)}</text>`);
         const tx = padX + 78 * s;
-        parts.push(`<text x="${tx.toFixed(1)}" y="${(ry + 38 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(it.title)}</text>`);
+        parts.push(`<text x="${tx.toFixed(1)}" y="${(ry + 38 * s).toFixed(1)}" font-size="${Math.max(20, 27 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(it.title)}</text>`);
         const bl = wrapLines(it.body, (usableW - 88 * s) / (23 * s * 0.54), 3);
         parts.push(tspans(bl, tx, ry + 72 * s, 29 * s, Math.max(17, 23 * s), pal.body, 500));
       });
@@ -1507,13 +1889,15 @@ export function renderClosingSlideSvg(opts: RenderOptions & { slideNum: number; 
   const usableW = w - 2 * padX;
   let curY = chrome.topY + 18 * s;
   const parts: string[] = [];
+  const tFont = fontFamilyFor('title', tokens);
+  const lFont = fontFamilyFor('label', tokens);
 
-  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="Segoe UI, sans-serif">${esc(cl.eyebrow)}</text>`);
+  parts.push(`<text x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" letter-spacing="1.6" font-family="${lFont}">${esc(cl.eyebrow)}</text>`);
   const tSz = Math.max(32, 52 * s);
   curY += tSz * 0.98 + 10 * s;
 
-  const tLines = wrapLines(cl.title, usableW / (tSz * 0.56), 2);
-  parts.push(tspans(tLines, padX, curY, tSz * 1.12, tSz, pal.inkStrong, 900));
+  const tLines = wrapLines(cl.title, usableW / (tSz * titleCharFactor(tokens)), 2);
+  parts.push(tspans(tLines, padX, curY, tSz * 1.12, tSz, pal.inkStrong, 900, 'start', `font-family="${tFont}"`));
   curY += Math.max(0, tLines.length - 1) * tSz * 1.12 + 24 * s;
 
   parts.push(`<line x1="${padX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${curY.toFixed(1)}" stroke="${esc(pal.ink)}" stroke-width="2.5"/>`);
@@ -1579,12 +1963,14 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
   const usableW = w - 2 * padX;
   let curY = chrome.topY + 6 * s;
   const parts: string[] = [];
+  const tFont = fontFamilyFor('title', tokens);
+  const lFont = fontFamilyFor('label', tokens);
 
   const tSz = Math.max(28, 42 * s);
   const subSz = Math.max(16, 21 * s);
   curY += tSz * 0.92;
-  const tLines = wrapLines(info.title || payload.topic, usableW / (tSz * 0.56), 2);
-  parts.push(tspans(tLines, padX, curY, tSz * 1.12, tSz, pal.inkStrong, 900));
+  const tLines = wrapLines(info.title || payload.topic, usableW / (tSz * titleCharFactor(tokens)), 2);
+  parts.push(tspans(tLines, padX, curY, tSz * 1.12, tSz, pal.inkStrong, 900, 'start', `font-family="${tFont}"`));
   curY += Math.max(0, tLines.length - 1) * tSz * 1.12 + subSz * 1.25 + 12 * s;
   const sLines = wrapLines(info.subtitle, usableW / (subSz * 0.52), 2);
   parts.push(tspans(sLines, padX, curY, subSz * 1.28, subSz, pal.body, 500));
@@ -1610,11 +1996,11 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
         ? pal.inkStrong
         : contrastTextOn(pal.accent);
     parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.accent)}"/>`);
-    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(30, 46 * s).toFixed(1)}" font-weight="900" fill="${esc(bentoInk)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + topH * 0.48).toFixed(1)}" font-size="${Math.max(30, 46 * s).toFixed(1)}" font-weight="900" fill="${esc(bentoInk)}" font-family="${tFont}">${esc(info.heroMetric.value)}</text>`);
     const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (19 * s * 0.53), 2);
     parts.push(tspans(hl, padX + 20 * s, curY + topH * 0.72, 23 * s, Math.max(15, 19 * s), bentoInk, 600));
 
-    parts.push(`<rect x="${(padX + leftW + gap).toFixed(1)}" y="${curY.toFixed(1)}" width="${rightW.toFixed(1)}" height="${topH.toFixed(1)}" rx="16" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="2"/>`);
+    parts.push(renderStyledCard({ x: padX + leftW + gap, y: curY, w: rightW, h: topH, rx: 16, strokeColor: pal.surfaceBorder, accentBarColor: pal.secondary, pal, tokens, s }));
     parts.push(renderMotifDiagram(info.visualType, padX + leftW + gap + 10 * s, curY + 10 * s, rightW - 20 * s, topH - 20 * s, pal));
 
     const midY = curY + topH + gap;
@@ -1623,26 +2009,26 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     pillars.forEach((p, idx) => {
       const bx = padX + (idx % 2) * (cw + gap);
       const by = midY + Math.floor(idx / 2) * (ch + gap);
-      parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
-      parts.push(`<text x="${(bx + 16 * s).toFixed(1)}" y="${(by + 32 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
-      const pl = wrapLines(p.body, (cw - 32 * s) / (18 * s * 0.54), 2);
-      parts.push(tspans(pl, bx + 16 * s, by + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
+      parts.push(renderStyledCard({ x: bx, y: by, w: cw, h: ch, rx: 14, strokeColor: pal.surfaceBorder, strokeWidth: 1.5, accentBarColor: idx % 2 === 0 ? pal.accent : pal.secondary, pal, tokens, s }));
+      parts.push(`<text x="${(bx + 18 * s).toFixed(1)}" y="${(by + 32 * s).toFixed(1)}" font-size="${Math.max(16, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${tFont}">${esc(p.title)}</text>`);
+      const pl = wrapLines(p.body, (cw - 36 * s) / (18 * s * 0.54), 2);
+      parts.push(tspans(pl, bx + 18 * s, by + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
     });
 
     const lowY = midY + midH + gap;
-    parts.push(`<rect x="${padX.toFixed(1)}" y="${lowY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${lowH.toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
+    parts.push(renderStyledCard({ x: padX, y: lowY, w: usableW, h: lowH, rx: 14, strokeColor: pal.surfaceBorder, strokeWidth: 1.5, pal, tokens, s }));
     const bw = usableW / Math.max(1, bars.length);
     bars.forEach((b, idx) => {
       const bx = padX + idx * bw + 14 * s;
-      parts.push(`<text x="${bx.toFixed(1)}" y="${(lowY + lowH * 0.42).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      parts.push(`<text x="${bx.toFixed(1)}" y="${(lowY + lowH * 0.42).toFixed(1)}" font-size="${Math.max(17, 23 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(b.display)}</text>`);
       const bl = wrapLines(b.label, (bw - 24 * s) / (16 * s * 0.54), 2);
       parts.push(tspans(bl, bx, lowY + lowH * 0.66, 20 * s, Math.max(13, 16 * s), pal.muted, 600));
     });
   } else if (isLand || variantKey === 'split') {
     const leftW = usableW * (isLand ? 0.44 : 0.46);
     const rightW = usableW - leftW - gap;
-    parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${leftW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
-    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + 54 * s).toFixed(1)}" font-size="${Math.max(32, 50 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    parts.push(renderStyledCard({ x: padX, y: curY, w: leftW, h: bodyH, rx: 18, strokeColor: pal.accent, strokeWidth: 2, accentBarColor: pal.accent, pal, tokens, s }));
+    parts.push(`<text x="${(padX + 20 * s).toFixed(1)}" y="${(curY + 54 * s).toFixed(1)}" font-size="${Math.max(32, 50 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${tFont}">${esc(info.heroMetric.value)}</text>`);
     const hl = wrapLines(info.heroMetric.label, (leftW - 40 * s) / (19 * s * 0.53), 3);
     parts.push(tspans(hl, padX + 20 * s, curY + 88 * s, 25 * s, Math.max(16, 19 * s), pal.body, 600));
     parts.push(renderMotifDiagram(info.visualType, padX + 14 * s, curY + bodyH * 0.44, leftW - 28 * s, bodyH * 0.5, pal));
@@ -1651,15 +2037,15 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     const rowH = bodyH / Math.max(1, pillars.length);
     pillars.forEach((p, idx) => {
       const ry = curY + idx * rowH;
-      parts.push(`<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rightW.toFixed(1)}" height="${(rowH - 10 * s).toFixed(1)}" rx="14" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.5"/>`);
-      parts.push(`<text x="${(rx + 18 * s).toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.code)} · ${esc(p.title)}</text>`);
-      const pl = wrapLines(p.body, (rightW - 36 * s) / (18 * s * 0.53), 2);
-      parts.push(tspans(pl, rx + 18 * s, ry + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
+      parts.push(renderStyledCard({ x: rx, y: ry, w: rightW, h: rowH - 10 * s, rx: 14, strokeColor: pal.surfaceBorder, strokeWidth: 1.5, accentBarColor: idx % 2 === 0 ? pal.accent : pal.secondary, pal, tokens, s }));
+      parts.push(`<text x="${(rx + 20 * s).toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(p.code)} · ${esc(p.title)}</text>`);
+      const pl = wrapLines(p.body, (rightW - 40 * s) / (18 * s * 0.53), 2);
+      parts.push(tspans(pl, rx + 20 * s, ry + 62 * s, 23 * s, Math.max(15, 18 * s), pal.body, 500));
     });
   } else {
     const heroH = bodyH * 0.25;
-    parts.push(`<rect x="${padX.toFixed(1)}" y="${curY.toFixed(1)}" width="${usableW.toFixed(1)}" height="${heroH.toFixed(1)}" rx="18" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.accent)}" stroke-width="2"/>`);
-    parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + heroH * 0.48).toFixed(1)}" font-size="${Math.max(36, 56 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(info.heroMetric.value)}</text>`);
+    parts.push(renderStyledCard({ x: padX, y: curY, w: usableW, h: heroH, rx: 18, strokeColor: pal.accent, strokeWidth: 2, accentBarColor: pal.accent, pal, tokens, s }));
+    parts.push(`<text x="${(padX + 24 * s).toFixed(1)}" y="${(curY + heroH * 0.48).toFixed(1)}" font-size="${Math.max(36, 56 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${tFont}">${esc(info.heroMetric.value)}</text>`);
     const hl = wrapLines(info.heroMetric.label, 38, 2);
     parts.push(tspans(hl, padX + 24 * s, curY + heroH * 0.76, 25 * s, Math.max(17, 21 * s), pal.body, 600));
 
@@ -1669,8 +2055,8 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
     pillars.forEach((p, idx) => {
       const ry = midY + idx * rowH;
       if (idx > 0) parts.push(`<line x1="${padX.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(20, 26 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="Segoe UI, sans-serif">${esc(p.code || `0${idx + 1}`)}</text>`);
-      parts.push(`<text x="${(padX + 58 * s).toFixed(1)}" y="${(ry + 30 * s).toFixed(1)}" font-size="${Math.max(18, 23 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(p.title)}</text>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(ry + 34 * s).toFixed(1)}" font-size="${Math.max(20, 26 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" font-family="${lFont}">${esc(p.code || `0${idx + 1}`)}</text>`);
+      parts.push(`<text x="${(padX + 58 * s).toFixed(1)}" y="${(ry + 30 * s).toFixed(1)}" font-size="${Math.max(18, 23 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="${tFont}">${esc(p.title)}</text>`);
       const pl = wrapLines(p.body, (usableW - 68 * s) / (19 * s * 0.53), 2);
       parts.push(tspans(pl, padX + 58 * s, ry + 58 * s, 23 * s, Math.max(16, 19 * s), pal.body, 500));
     });
@@ -1682,8 +2068,8 @@ export function renderInfographicSvg(opts: RenderOptions & { variantKey?: Infogr
       const by = barY + idx * bhRow;
       const pct = Math.max(8, Math.min(100, b.pct));
       const col = idx % 2 === 0 ? pal.accent : pal.secondary;
-      parts.push(`<text x="${padX.toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="Segoe UI, sans-serif">${esc(b.label)}</text>`);
-      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="Segoe UI, sans-serif">${esc(b.display)}</text>`);
+      parts.push(`<text x="${padX.toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(pal.ink)}" font-family="${lFont}">${esc(b.label)}</text>`);
+      parts.push(`<text x="${(w - padX).toFixed(1)}" y="${(by + 18 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(pal.accent)}" text-anchor="end" font-family="${tFont}">${esc(b.display)}</text>`);
       parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 26 * s).toFixed(1)}" width="${usableW.toFixed(1)}" height="${Math.max(12, 16 * s).toFixed(1)}" rx="7" fill="${esc(pal.surfaceBorder)}"/>`);
       parts.push(`<rect x="${padX.toFixed(1)}" y="${(by + 26 * s).toFixed(1)}" width="${(usableW * (pct / 100)).toFixed(1)}" height="${Math.max(12, 16 * s).toFixed(1)}" rx="7" fill="${esc(col)}"/>`);
     });

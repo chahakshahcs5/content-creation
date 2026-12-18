@@ -328,6 +328,16 @@ export default function ThemesExplorePage() {
                         {th.theme_config.pattern}
                       </span>
                     )}
+                    {th.theme_config?.cardStyle && th.theme_config.cardStyle !== 'rounded' && (
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/25">
+                        {th.theme_config.cardStyle}
+                      </span>
+                    )}
+                    {th.theme_config?.fontStyle && th.theme_config.fontStyle !== 'modern-sans' && (
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 border border-rose-200/70 dark:border-pink-500/25">
+                        {th.theme_config.fontStyle}
+                      </span>
+                    )}
                     {th.is_custom && (
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-indigo-600 text-white">
                         Custom Upload

@@ -1,6 +1,9 @@
 import type {
   BrandThemeRecord,
+  ThemeCardStyle,
+  ThemeChromeStyle,
   ThemeConfigSpec,
+  ThemeFontStyle,
   ThemePalette,
   ThemePolarity,
 } from '@/types/studio';
@@ -11,6 +14,9 @@ export interface ResolvedThemeTokens {
   hasInkOverride?: boolean;
   palette: ThemePalette;
   pattern: NonNullable<ThemeConfigSpec['pattern']>;
+  chromeStyle: ThemeChromeStyle;
+  cardStyle: ThemeCardStyle;
+  fontStyle: ThemeFontStyle;
   scrimOpacity: number;
 }
 
@@ -212,6 +218,9 @@ export function resolveThemeTokens(options: {
     hasInkOverride,
     palette: pal,
     pattern: cfg.pattern || 'radial-swoosh',
+    chromeStyle: cfg.chromeStyle || 'classic',
+    cardStyle: cfg.cardStyle || 'rounded',
+    fontStyle: cfg.fontStyle || 'modern-sans',
     scrimOpacity: scrimOverride ?? cfg.scrimOpacity ?? 0.2,
   };
 }

@@ -107,24 +107,70 @@ export interface ThemePalette {
   footerInk: string;
 }
 
+export type ThemePattern =
+  | 'radial-swoosh'
+  | 'blueprint-grid'
+  | 'orb-glow'
+  | 'swiss-dots'
+  | 'soft-arcs'
+  | 'masthead-lines'
+  | 'diagonal-mesh'
+  | 'aurora-mesh'
+  | 'warm-gradient-wash'
+  | 'bauhaus-blocks'
+  | 'topographic'
+  | 'cyber-grid'
+  | 'editorial-frame'
+  | 'halftone-wave'
+  | 'iso-diamonds'
+  | 'split-duotone'
+  | 'notebook-grid'
+  | 'retro-sunburst'
+  | 'memphis-play'
+  | 'botanical-arches'
+  | 'newspaper-columns'
+  | 'terminal-scan'
+  | 'gradient-mesh-aura'
+  | 'mosaic-checker'
+  | 'kinetic-stripe'
+  | 'ticket-stub'
+  | 'zen-waves'
+  | 'architect-draft'
+  | 'risograph-grain'
+  | 'comic-halftone'
+  | 'celestial-orbit'
+  | 'none';
+
+export type ThemeChromeStyle =
+  | 'classic'
+  | 'pill-float'
+  | 'minimal-clean'
+  | 'brutalist-box'
+  | 'magazine-masthead'
+  | 'terminal-hud'
+  | 'ribbon-split';
+
+export type ThemeCardStyle =
+  | 'rounded'
+  | 'brutalist-shadow'
+  | 'glass-frost'
+  | 'editorial-flat'
+  | 'left-accent-bar'
+  | 'notebook-ruled'
+  | 'ticket-notch'
+  | 'double-frame';
+
+export type ThemeFontStyle =
+  | 'modern-sans'
+  | 'editorial-serif'
+  | 'condensed-poster'
+  | 'tech-mono';
+
 export interface ThemeConfigSpec {
-  pattern?:
-    | 'radial-swoosh'
-    | 'blueprint-grid'
-    | 'orb-glow'
-    | 'swiss-dots'
-    | 'soft-arcs'
-    | 'masthead-lines'
-    | 'diagonal-mesh'
-    | 'aurora-mesh'
-    | 'warm-gradient-wash'
-    | 'bauhaus-blocks'
-    | 'topographic'
-    | 'cyber-grid'
-    | 'editorial-frame'
-    | 'halftone-wave'
-    | 'iso-diamonds'
-    | 'none';
+  pattern?: ThemePattern;
+  chromeStyle?: ThemeChromeStyle;
+  cardStyle?: ThemeCardStyle;
+  fontStyle?: ThemeFontStyle;
   scrimOpacity?: number;
 }
 

@@ -9,7 +9,14 @@ import { BUILTIN_THEMES, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { renderInnerSlideSvg } from '@/lib/studio/svg-builder';
 import { SvgCanvas } from './SvgCanvas';
-import type { BrandThemeRecord, ThemePolarity } from '@/types/studio';
+import type {
+  BrandThemeRecord,
+  ThemeCardStyle,
+  ThemeChromeStyle,
+  ThemeFontStyle,
+  ThemePattern,
+  ThemePolarity,
+} from '@/types/studio';
 
 interface ThemeUploadModalProps {
   open: boolean;
@@ -36,6 +43,10 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
   const [bgPreviewUrl, setBgPreviewUrl] = useState<string>('');
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreviewUrl, setLogoPreviewUrl] = useState<string>('');
+  const [pattern, setPattern] = useState<ThemePattern>('gradient-mesh-aura');
+  const [cardStyle, setCardStyle] = useState<ThemeCardStyle>('rounded');
+  const [chromeStyle, setChromeStyle] = useState<ThemeChromeStyle>('pill-float');
+  const [fontStyle, setFontStyle] = useState<ThemeFontStyle>('modern-sans');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,6 +66,13 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
         gold,
         ink: inkColor,
         inkStrong: inkColor,
+      },
+      theme_config: {
+        pattern: bgPreviewUrl ? 'none' : pattern,
+        cardStyle,
+        chromeStyle,
+        fontStyle,
+        scrimOpacity,
       },
     };
     const tokens = resolveThemeTokens({
@@ -86,7 +104,7 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       },
       bgDataUri: bgPreviewUrl || null,
     });
-  }, [name, handle, brandName, polarity, accent, secondary, gold, inkColor, canvasBg, scrimOpacity, bgPreviewUrl, logoPreviewUrl]);
+  }, [name, handle, brandName, polarity, accent, secondary, gold, inkColor, canvasBg, scrimOpacity, bgPreviewUrl, logoPreviewUrl, pattern, cardStyle, chromeStyle, fontStyle]);
 
   if (!open) return null;
 
@@ -153,7 +171,10 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
         logo_url: logoUrl,
         palette: finalPalette,
         theme_config: {
-          pattern: bgFile ? 'none' : 'radial-swoosh',
+          pattern: bgFile ? 'none' : pattern,
+          cardStyle,
+          chromeStyle,
+          fontStyle,
           scrimOpacity,
         },
         is_custom: true,
@@ -345,6 +366,88 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
           </div>
 
           <div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                  Card Look
+                </label>
+                <select
+                  value={cardStyle}
+                  onChange={(e) => setCardStyle(e.target.value as ThemeCardStyle)}
+                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                >
+                  <option value="rounded">Classic Rounded</option>
+                  <option value="brutalist-shadow">Brutalist Shadow</option>
+                  <option value="glass-frost">Frosted Glass</option>
+                  <option value="editorial-flat">Editorial Flat</option>
+                  <option value="left-accent-bar">Left Accent Bar</option>
+                  <option value="notebook-ruled">Notebook Ruled</option>
+                  <option value="ticket-notch">Ticket Notch</option>
+                  <option value="double-frame">Museum Double</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                  Header Chrome
+                </label>
+                <select
+                  value={chromeStyle}
+                  onChange={(e) => setChromeStyle(e.target.value as ThemeChromeStyle)}
+                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                >
+                  <option value="pill-float">Floating Pills</option>
+                  <option value="classic">Classic Bar</option>
+                  <option value="minimal-clean">Minimal Clean</option>
+                  <option value="brutalist-box">Brutalist Box</option>
+                  <option value="magazine-masthead">Masthead Rules</option>
+                  <option value="terminal-hud">Terminal HUD</option>
+                  <option value="ribbon-split">Ribbon Split</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                  Typography
+                </label>
+                <select
+                  value={fontStyle}
+                  onChange={(e) => setFontStyle(e.target.value as ThemeFontStyle)}
+                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                >
+                  <option value="modern-sans">Modern Sans</option>
+                  <option value="editorial-serif">Editorial Serif</option>
+                  <option value="condensed-poster">Poster Bold</option>
+                  <option value="tech-mono">Tech Mono</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600 dark:text-zinc-300 block mb-1">
+                  BG Texture
+                </label>
+                <select
+                  value={pattern}
+                  onChange={(e) => setPattern(e.target.value as ThemePattern)}
+                  className="w-full h-9 px-2 rounded-lg text-xs font-semibold bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                >
+                  <option value="gradient-mesh-aura">Aurora Aura</option>
+                  <option value="split-duotone">Split Color Block</option>
+                  <option value="notebook-grid">Ruled Notebook</option>
+                  <option value="retro-sunburst">Retro Sunburst</option>
+                  <option value="memphis-play">Memphis Confetti</option>
+                  <option value="newspaper-columns">Newsprint Cols</option>
+                  <option value="terminal-scan">Terminal CRT</option>
+                  <option value="risograph-grain">Risograph Print</option>
+                  <option value="comic-halftone">Comic Halftone</option>
+                  <option value="zen-waves">Zen Waves</option>
+                  <option value="celestial-orbit">Star Orbits</option>
+                  <option value="architect-draft">Drafting Ruler</option>
+                  <option value="botanical-arches">Botanical Arches</option>
+                  <option value="mosaic-checker">Mosaic Tiles</option>
+                  <option value="kinetic-stripe">Kinetic Stripes</option>
+                  <option value="ticket-stub">Ticket Stub</option>
+                  <option value="none">Clean Flat</option>
+                </select>
+              </div>
+            </div>
             <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-zinc-300 mb-1">
               <span>Contrast Scrim Over Image</span>
               <span>{Math.round(scrimOpacity * 100)}%</span>

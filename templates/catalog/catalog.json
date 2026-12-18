@@ -6301,6 +6301,9 @@
       },
       "theme_config": {
         "pattern": "radial-swoosh",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.12
       }
     },
@@ -6335,6 +6338,9 @@
       },
       "theme_config": {
         "pattern": "orb-glow",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.45
       }
     },
@@ -6368,7 +6374,10 @@
         "footerInk": "#FFF1E5"
       },
       "theme_config": {
-        "pattern": "masthead-lines",
+        "pattern": "newspaper-columns",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.08
       }
     },
@@ -6402,7 +6411,10 @@
         "footerInk": "#7DD3FC"
       },
       "theme_config": {
-        "pattern": "blueprint-grid",
+        "pattern": "architect-draft",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
         "scrimOpacity": 0.35
       }
     },
@@ -6437,6 +6449,9 @@
       },
       "theme_config": {
         "pattern": "soft-arcs",
+        "chromeStyle": "pill-float",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.1
       }
     },
@@ -6471,6 +6486,9 @@
       },
       "theme_config": {
         "pattern": "diagonal-mesh",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "condensed-poster",
         "scrimOpacity": 0.45
       }
     },
@@ -6505,6 +6523,9 @@
       },
       "theme_config": {
         "pattern": "swiss-dots",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.05
       }
     },
@@ -6538,7 +6559,10 @@
         "footerInk": "#FEF3C7"
       },
       "theme_config": {
-        "pattern": "radial-swoosh",
+        "pattern": "botanical-arches",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.1
       }
     },
@@ -6573,6 +6597,9 @@
       },
       "theme_config": {
         "pattern": "aurora-mesh",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.4
       }
     },
@@ -6607,6 +6634,9 @@
       },
       "theme_config": {
         "pattern": "soft-arcs",
+        "chromeStyle": "pill-float",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.1
       }
     },
@@ -6675,6 +6705,9 @@
       },
       "theme_config": {
         "pattern": "halftone-wave",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
         "scrimOpacity": 0.05
       }
     },
@@ -6708,7 +6741,10 @@
         "footerInk": "#A7F3D0"
       },
       "theme_config": {
-        "pattern": "blueprint-grid",
+        "pattern": "terminal-scan",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "tech-mono",
         "scrimOpacity": 0.4
       }
     },
@@ -6743,6 +6779,9 @@
       },
       "theme_config": {
         "pattern": "warm-gradient-wash",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.1
       }
     },
@@ -6777,6 +6816,9 @@
       },
       "theme_config": {
         "pattern": "topographic",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.38
       }
     },
@@ -6810,7 +6852,10 @@
         "footerInk": "#FBF9F4"
       },
       "theme_config": {
-        "pattern": "masthead-lines",
+        "pattern": "newspaper-columns",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.08
       }
     },
@@ -6947,6 +6992,9 @@
       },
       "theme_config": {
         "pattern": "none",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.0
       }
     },
@@ -6980,6 +7028,9 @@
       },
       "theme_config": {
         "pattern": "editorial-frame",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.09
       }
     },
@@ -7099,7 +7150,7 @@
       "palette": {
         "canvasBg": "#12082E",
         "canvasBgAlt": "#2A1263",
-        "surfaceBg": "rgba(28, 16, 72, 0.84)",
+        "surfaceBg": "#1C1048",
         "surfaceBorder": "rgba(167, 139, 250, 0.34)",
         "ink": "#F5F3FF",
         "inkStrong": "#FFFFFF",
@@ -7113,7 +7164,10 @@
         "footerInk": "#EDE9FE"
       },
       "theme_config": {
-        "pattern": "aurora-mesh",
+        "pattern": "gradient-mesh-aura",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
         "scrimOpacity": 0.32
       }
     },
@@ -7213,6 +7267,9 @@
       },
       "theme_config": {
         "pattern": "bauhaus-blocks",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
         "scrimOpacity": 0.26
       }
     },
@@ -7279,6 +7336,9 @@
       },
       "theme_config": {
         "pattern": "cyber-grid",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
         "scrimOpacity": 0.38
       }
     },
@@ -7312,6 +7372,9 @@
       },
       "theme_config": {
         "pattern": "bauhaus-blocks",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
         "scrimOpacity": 0.1
       }
     },
@@ -7345,6 +7408,1032 @@
       },
       "theme_config": {
         "pattern": "editorial-frame",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.1
+      }
+    },
+    {
+      "brand_key": "retro-brutalist-acid",
+      "name": "Acid Zine Brutalist",
+      "description": "High-energy print zine aesthetic with acid-lime hard drop shadows, thick inked boxes, and risograph grit.",
+      "style_family": "brutalist",
+      "polarity": "light",
+      "recommended_keywords": [
+        "myth-vs-fact",
+        "fact-check",
+        "paradox",
+        "counterpoint",
+        "quiz"
+      ],
+      "palette": {
+        "canvasBg": "#F4F1EA",
+        "canvasBgAlt": "#D9F99D",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#111827",
+        "ink": "#111827",
+        "inkStrong": "#030712",
+        "body": "#1F2937",
+        "muted": "#4B5563",
+        "accent": "#6D28D9",
+        "secondary": "#15803D",
+        "gold": "#84CC16",
+        "hairline": "#111827",
+        "footerBg": "#111827",
+        "footerInk": "#D9F99D"
+      },
+      "theme_config": {
+        "pattern": "risograph-grain",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "paper-notebook-journal",
+      "name": "Campus Ruled Notebook",
+      "description": "Ruled loose-leaf notebook paper with crimson margin rail, cobalt ballpoint headings, and handwritten warmth.",
+      "style_family": "notebook",
+      "polarity": "light",
+      "recommended_keywords": [
+        "glossary",
+        "faq",
+        "simplified",
+        "cheat-sheet",
+        "checklist"
+      ],
+      "palette": {
+        "canvasBg": "#FFFDF7",
+        "canvasBgAlt": "#EFF6FF",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#93C5FD",
+        "ink": "#1E3A8A",
+        "inkStrong": "#0F172A",
+        "body": "#1E40AF",
+        "muted": "#64748B",
+        "accent": "#DC2626",
+        "secondary": "#1D4ED8",
+        "gold": "#CA8A04",
+        "hairline": "#BFDBFE",
+        "footerBg": "#1E3A8A",
+        "footerInk": "#FFFDF7"
+      },
+      "theme_config": {
+        "pattern": "notebook-grid",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "notebook-ruled",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "tokyo-risograph-pop",
+      "name": "Tokyo Risograph Print",
+      "description": "Japanese screenprint magazine with vermilion & electric cobalt ink layers and chunky offset shadows.",
+      "style_family": "poster",
+      "polarity": "light",
+      "recommended_keywords": [
+        "how-it-works",
+        "ranking-top-n",
+        "comparison",
+        "what-is-this"
+      ],
+      "palette": {
+        "canvasBg": "#FBF5E9",
+        "canvasBgAlt": "#FCE7D2",
+        "surfaceBg": "#FFFDF8",
+        "surfaceBorder": "#1E293B",
+        "ink": "#172554",
+        "inkStrong": "#0F172A",
+        "body": "#1E293B",
+        "muted": "#475569",
+        "accent": "#EA580C",
+        "secondary": "#0284C7",
+        "gold": "#EAB308",
+        "hairline": "#CBD5E1",
+        "footerBg": "#172554",
+        "footerInk": "#FDE047"
+      },
+      "theme_config": {
+        "pattern": "risograph-grain",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "frosted-aurora-glass",
+      "name": "Glacier Aurora Glass",
+      "description": "Translucent ice-glass panels floating above soft arctic periwinkle and mint atmospheric blooms.",
+      "style_family": "glass",
+      "polarity": "light",
+      "recommended_keywords": [
+        "explainer",
+        "insights",
+        "roadmap",
+        "knowledge",
+        "state-of-play"
+      ],
+      "palette": {
+        "canvasBg": "#F0F5FF",
+        "canvasBgAlt": "#E0EAFF",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#C7D2FE",
+        "ink": "#1E1B4B",
+        "inkStrong": "#0F0D2E",
+        "body": "#312E81",
+        "muted": "#6366F1",
+        "accent": "#4F46E5",
+        "secondary": "#0D9488",
+        "gold": "#F59E0B",
+        "hairline": "#C7D2FE",
+        "footerBg": "#1E1B4B",
+        "footerInk": "#EEF2FF"
+      },
+      "theme_config": {
+        "pattern": "gradient-mesh-aura",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.1
+      }
+    },
+    {
+      "brand_key": "vintage-postage-ticket",
+      "name": "Vintage Dispatch Ticket",
+      "description": "Aged archive buff paper with perforated dispatch ticket cards, espresso ink, and burgundy seal accents.",
+      "style_family": "vintage",
+      "polarity": "light",
+      "recommended_keywords": [
+        "timeline",
+        "profile",
+        "case-study",
+        "quote",
+        "then-vs-now"
+      ],
+      "palette": {
+        "canvasBg": "#F3EBD8",
+        "canvasBgAlt": "#E7D9BC",
+        "surfaceBg": "#FAF5E8",
+        "surfaceBorder": "#A68A64",
+        "ink": "#2F2217",
+        "inkStrong": "#1B120B",
+        "body": "#4A3625",
+        "muted": "#7C624A",
+        "accent": "#9F1239",
+        "secondary": "#115E59",
+        "gold": "#B45309",
+        "hairline": "#C8B696",
+        "footerBg": "#2F2217",
+        "footerInk": "#F3EBD8"
+      },
+      "theme_config": {
+        "pattern": "ticket-stub",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.1
+      }
+    },
+    {
+      "brand_key": "dark-terminal-cli",
+      "name": "DevOps Matrix Console",
+      "description": "Dark developer CLI window with window dots, phosphor emerald telemetry, CRT scanlines, and mono labels.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "how-it-works",
+        "cheat-sheet",
+        "data",
+        "analytical",
+        "comparison"
+      ],
+      "palette": {
+        "canvasBg": "#070B0E",
+        "canvasBgAlt": "#0F171E",
+        "surfaceBg": "#0D151B",
+        "surfaceBorder": "#1E3A2F",
+        "ink": "#E2FBE9",
+        "inkStrong": "#FFFFFF",
+        "body": "#A7F3D0",
+        "muted": "#34D399",
+        "accent": "#22C55E",
+        "secondary": "#38BDF8",
+        "gold": "#FACC15",
+        "hairline": "#1E3A2F",
+        "footerBg": "#040608",
+        "footerInk": "#4ADE80"
+      },
+      "theme_config": {
+        "pattern": "terminal-scan",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.36
+      }
+    },
+    {
+      "brand_key": "synthwave-chrome-84",
+      "name": "Outrun Synthwave '84",
+      "description": "Midnight ultraviolet night horizon with retro sunset rings, hot laser magenta, and electric cyan chrome.",
+      "style_family": "bold",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "ranking-top-n",
+        "winners-losers",
+        "paradox",
+        "quiz"
+      ],
+      "palette": {
+        "canvasBg": "#130724",
+        "canvasBgAlt": "#280E4A",
+        "surfaceBg": "#1D0B36",
+        "surfaceBorder": "#9333EA",
+        "ink": "#FDF4FF",
+        "inkStrong": "#FFFFFF",
+        "body": "#F5D0FE",
+        "muted": "#D946EF",
+        "accent": "#FF2E93",
+        "secondary": "#00E5FF",
+        "gold": "#FBBF24",
+        "hairline": "#6B21A8",
+        "footerBg": "#090312",
+        "footerInk": "#00E5FF"
+      },
+      "theme_config": {
+        "pattern": "retro-sunburst",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.35
+      }
+    },
+    {
+      "brand_key": "bauhaus-primary-1923",
+      "name": "Weimar Bauhaus 1923",
+      "description": "Architectural modernist poster with two-tone split zone, cadmium red/cobalt/ochre blocks, and bold geometry.",
+      "style_family": "poster",
+      "polarity": "light",
+      "recommended_keywords": [
+        "what-is-this",
+        "explainer",
+        "before-after",
+        "comparison"
+      ],
+      "palette": {
+        "canvasBg": "#F4EFE6",
+        "canvasBgAlt": "#E2D7C5",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#171717",
+        "ink": "#171717",
+        "inkStrong": "#000000",
+        "body": "#262626",
+        "muted": "#525252",
+        "accent": "#D62828",
+        "secondary": "#1D4ED8",
+        "gold": "#F59E0B",
+        "hairline": "#262626",
+        "footerBg": "#171717",
+        "footerInk": "#F4EFE6"
+      },
+      "theme_config": {
+        "pattern": "split-duotone",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "zen-ink-sumi",
+      "name": "Kyoto Sumi-e Washi",
+      "description": "Calm handmade washi texture with delicate indigo ripple arcs, jade seal accents, and unboxed editorial poise.",
+      "style_family": "zen",
+      "polarity": "light",
+      "recommended_keywords": [
+        "quote",
+        "why-it-matters",
+        "simplified",
+        "knowledge",
+        "insights"
+      ],
+      "palette": {
+        "canvasBg": "#F6F5F0",
+        "canvasBgAlt": "#EAE7DC",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#D4D0C4",
+        "ink": "#1C1D1A",
+        "inkStrong": "#0A0B09",
+        "body": "#3A3C36",
+        "muted": "#6D7066",
+        "accent": "#3F624D",
+        "secondary": "#9A3412",
+        "gold": "#A16207",
+        "hairline": "#D6D3C9",
+        "footerBg": "#1C1D1A",
+        "footerInk": "#F6F5F0"
+      },
+      "theme_config": {
+        "pattern": "zen-waves",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "art-deco-gatsby",
+      "name": "Art Deco Velvet & Brass",
+      "description": "Opulent obsidian emerald canvas layered with champagne brass geometric filigree and double-inset museum cards.",
+      "style_family": "luxury",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "deep-dive",
+        "profile",
+        "quote",
+        "insights",
+        "budget-breakdown"
+      ],
+      "palette": {
+        "canvasBg": "#0A1A16",
+        "canvasBgAlt": "#122E27",
+        "surfaceBg": "#0F241F",
+        "surfaceBorder": "#C69C4E",
+        "ink": "#FAF4E4",
+        "inkStrong": "#FFFFFF",
+        "body": "#E6DBC1",
+        "muted": "#C9B890",
+        "accent": "#E5B85C",
+        "secondary": "#34D399",
+        "gold": "#FDE68A",
+        "hairline": "#8A6D35",
+        "footerBg": "#050E0C",
+        "footerInk": "#E5B85C"
+      },
+      "theme_config": {
+        "pattern": "iso-diamonds",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.32
+      }
+    },
+    {
+      "brand_key": "kinetic-sport-hud",
+      "name": "Matchday Kinetic HUD",
+      "description": "High-tempo broadcast slate with diagonal speed stripes, electric volt highlights, and split-ribbon headers.",
+      "style_family": "bold",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "ranking-top-n",
+        "winners-losers",
+        "before-after",
+        "comparison"
+      ],
+      "palette": {
+        "canvasBg": "#12151C",
+        "canvasBgAlt": "#1E2430",
+        "surfaceBg": "#1A1F29",
+        "surfaceBorder": "#334155",
+        "ink": "#F8FAFC",
+        "inkStrong": "#FFFFFF",
+        "body": "#CBD5E1",
+        "muted": "#94A3B8",
+        "accent": "#A3E635",
+        "secondary": "#38BDF8",
+        "gold": "#FACC15",
+        "hairline": "#334155",
+        "footerBg": "#090B0F",
+        "footerInk": "#A3E635"
+      },
+      "theme_config": {
+        "pattern": "kinetic-stripe",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.36
+      }
+    },
+    {
+      "brand_key": "pastel-memphis-play",
+      "name": "Memphis Confetti Studio",
+      "description": "Playful cream-apricot studio alive with Memphis geometry, coral punch cards, and tactile shadows.",
+      "style_family": "craft",
+      "polarity": "light",
+      "recommended_keywords": [
+        "quiz",
+        "faq",
+        "simplified",
+        "explainer",
+        "cheat-sheet"
+      ],
+      "palette": {
+        "canvasBg": "#FFF8F0",
+        "canvasBgAlt": "#FEF0D9",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#1E293B",
+        "ink": "#1E1B4B",
+        "inkStrong": "#0F172A",
+        "body": "#334155",
+        "muted": "#64748B",
+        "accent": "#F43F5E",
+        "secondary": "#0EA5E9",
+        "gold": "#F59E0B",
+        "hairline": "#CBD5E1",
+        "footerBg": "#1E1B4B",
+        "footerInk": "#FFF8F0"
+      },
+      "theme_config": {
+        "pattern": "memphis-play",
+        "chromeStyle": "pill-float",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "architectural-atelier",
+      "name": "CAD Drafting Atelier",
+      "description": "Warm architectural drafting vellum framed by edge millimeter ruler ticks, crosshairs, and notched spec boxes.",
+      "style_family": "blueprint",
+      "polarity": "light",
+      "recommended_keywords": [
+        "how-it-works",
+        "map",
+        "roadmap",
+        "cost-of-x",
+        "budget-breakdown"
+      ],
+      "palette": {
+        "canvasBg": "#F4F6F9",
+        "canvasBgAlt": "#E5EAF2",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#94A3B8",
+        "ink": "#0F2942",
+        "inkStrong": "#071829",
+        "body": "#1E3A5F",
+        "muted": "#475569",
+        "accent": "#0369A1",
+        "secondary": "#B45309",
+        "gold": "#D97706",
+        "hairline": "#CBD5E1",
+        "footerBg": "#0F2942",
+        "footerInk": "#F4F6F9"
+      },
+      "theme_config": {
+        "pattern": "architect-draft",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "botanical-herbarium",
+      "name": "Botanical Herbarium",
+      "description": "Pressed-flower archival paper with flowing organic leaf silhouettes, terracotta clay accents, and double borders.",
+      "style_family": "craft",
+      "polarity": "light",
+      "recommended_keywords": [
+        "knowledge",
+        "glossary",
+        "case-study",
+        "why-it-matters",
+        "timeline"
+      ],
+      "palette": {
+        "canvasBg": "#F8F4EC",
+        "canvasBgAlt": "#EAE3D2",
+        "surfaceBg": "#FFFDF8",
+        "surfaceBorder": "#B8C4AE",
+        "ink": "#1E3323",
+        "inkStrong": "#0F1E13",
+        "body": "#364A3B",
+        "muted": "#617565",
+        "accent": "#4D7C0F",
+        "secondary": "#C2410C",
+        "gold": "#CA8A04",
+        "hairline": "#D1D9C8",
+        "footerBg": "#1E3323",
+        "footerInk": "#F8F4EC"
+      },
+      "theme_config": {
+        "pattern": "botanical-arches",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "comic-pop-press",
+      "name": "Sunday Comic Zine",
+      "description": "Retro halftone print spray with bold black outlines, sky cyan & hot crimson panels, and snappy shadows.",
+      "style_family": "brutalist",
+      "polarity": "light",
+      "recommended_keywords": [
+        "myth-vs-fact",
+        "quiz",
+        "faq",
+        "paradox",
+        "counterpoint"
+      ],
+      "palette": {
+        "canvasBg": "#FFFCEB",
+        "canvasBgAlt": "#FEF08A",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#0F172A",
+        "ink": "#0F172A",
+        "inkStrong": "#020617",
+        "body": "#1E293B",
+        "muted": "#475569",
+        "accent": "#E11D48",
+        "secondary": "#0284C7",
+        "gold": "#FACC15",
+        "hairline": "#0F172A",
+        "footerBg": "#0F172A",
+        "footerInk": "#FEF08A"
+      },
+      "theme_config": {
+        "pattern": "comic-halftone",
+        "chromeStyle": "brutalist-box",
+        "cardStyle": "brutalist-shadow",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "terrazzo-studio-craft",
+      "name": "Mediterranean Terrazzo",
+      "description": "Sunlit limestone canvas trimmed with geometric mosaic tiles, terracotta arches, and Aegean cobalt highlights.",
+      "style_family": "craft",
+      "polarity": "light",
+      "recommended_keywords": [
+        "cost-of-x",
+        "comparison",
+        "map",
+        "case-study"
+      ],
+      "palette": {
+        "canvasBg": "#FBF7F0",
+        "canvasBgAlt": "#F2E9D8",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#E0D2BC",
+        "ink": "#1C2541",
+        "inkStrong": "#0B132B",
+        "body": "#3A445C",
+        "muted": "#6B7280",
+        "accent": "#D95D39",
+        "secondary": "#006D77",
+        "gold": "#E9C46A",
+        "hairline": "#D8CBB8",
+        "footerBg": "#1C2541",
+        "footerInk": "#FBF7F0"
+      },
+      "theme_config": {
+        "pattern": "mosaic-checker",
+        "chromeStyle": "pill-float",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "celestial-observatory",
+      "name": "Astronomical Star Chart",
+      "description": "Deep night observatory indigo engraved with brass orbital rings, compass stars, and museum serif typography.",
+      "style_family": "luxury",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "timeline",
+        "roadmap",
+        "deep-dive",
+        "knowledge",
+        "insights"
+      ],
+      "palette": {
+        "canvasBg": "#090D1D",
+        "canvasBgAlt": "#131C3A",
+        "surfaceBg": "#101730",
+        "surfaceBorder": "#D4AF37",
+        "ink": "#F8F4E6",
+        "inkStrong": "#FFFFFF",
+        "body": "#DFD9C4",
+        "muted": "#A9A188",
+        "accent": "#FBBF24",
+        "secondary": "#60A5FA",
+        "gold": "#FDE68A",
+        "hairline": "#334155",
+        "footerBg": "#040610",
+        "footerInk": "#FBBF24"
+      },
+      "theme_config": {
+        "pattern": "celestial-orbit",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.34
+      }
+    },
+    {
+      "brand_key": "nyt-sunday-broadsheet",
+      "name": "Sunday Literary Digest",
+      "description": "Ultra-crisp ivory newspaper broadsheet with double masthead rules, vertical column dividers, and borderless type.",
+      "style_family": "editorial",
+      "polarity": "light",
+      "recommended_keywords": [
+        "facts",
+        "analytical",
+        "fact-check",
+        "policy-primer",
+        "quote"
+      ],
+      "palette": {
+        "canvasBg": "#FAF9F5",
+        "canvasBgAlt": "#EFECE3",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#D1CFC7",
+        "ink": "#121212",
+        "inkStrong": "#000000",
+        "body": "#333333",
+        "muted": "#666666",
+        "accent": "#326891",
+        "secondary": "#8B2635",
+        "gold": "#B58900",
+        "hairline": "#C7C5BD",
+        "footerBg": "#121212",
+        "footerInk": "#FAF9F5"
+      },
+      "theme_config": {
+        "pattern": "newspaper-columns",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "obsidian-glass-ios",
+      "name": "Obsidian Spatial Glass",
+      "description": "Sleek dark obsidian canvas with translucent frosted widgets, electric indigo aura glow, and floating pills.",
+      "style_family": "glass",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "how-it-works",
+        "data",
+        "comparison",
+        "roadmap",
+        "state-of-play"
+      ],
+      "palette": {
+        "canvasBg": "#090B12",
+        "canvasBgAlt": "#141A2E",
+        "surfaceBg": "#161B2E",
+        "surfaceBorder": "#3B4261",
+        "ink": "#F8FAFC",
+        "inkStrong": "#FFFFFF",
+        "body": "#CBD5E1",
+        "muted": "#94A3B8",
+        "accent": "#818CF8",
+        "secondary": "#2DD4BF",
+        "gold": "#FBBF24",
+        "hairline": "#2D344E",
+        "footerBg": "#05060A",
+        "footerInk": "#E0E7FF"
+      },
+      "theme_config": {
+        "pattern": "gradient-mesh-aura",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.32
+      }
+    },
+    {
+      "brand_key": "chalkboard-academy",
+      "name": "Classroom Chalkboard",
+      "description": "Deep matte slate-green blackboard with warm ivory chalk lettering, ruled study notes, and yellow highlights.",
+      "style_family": "notebook",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "explainer",
+        "simplified",
+        "glossary",
+        "faq",
+        "quiz"
+      ],
+      "palette": {
+        "canvasBg": "#13261E",
+        "canvasBgAlt": "#1B352A",
+        "surfaceBg": "#183026",
+        "surfaceBorder": "#4D7C66",
+        "ink": "#F8FAF5",
+        "inkStrong": "#FFFFFF",
+        "body": "#E2E8DC",
+        "muted": "#A7C4B5",
+        "accent": "#FDE047",
+        "secondary": "#67E8F9",
+        "gold": "#FB923C",
+        "hairline": "#355E4B",
+        "footerBg": "#0B1812",
+        "footerInk": "#FDE047"
+      },
+      "theme_config": {
+        "pattern": "notebook-grid",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "notebook-ruled",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.25
+      }
+    },
+    {
+      "brand_key": "espresso-kraft-roast",
+      "name": "Artisan Kraft Ledger",
+      "description": "Tactile brown kraft cardboard canvas paired with espresso ink, burnt copper accents, and notched stamp boxes.",
+      "style_family": "vintage",
+      "polarity": "light",
+      "recommended_keywords": [
+        "cost-of-x",
+        "budget-breakdown",
+        "case-study",
+        "profile"
+      ],
+      "palette": {
+        "canvasBg": "#EAE0D0",
+        "canvasBgAlt": "#DDD0BA",
+        "surfaceBg": "#F7F2E8",
+        "surfaceBorder": "#A48D6D",
+        "ink": "#291B12",
+        "inkStrong": "#160D08",
+        "body": "#422C1E",
+        "muted": "#705642",
+        "accent": "#9A3412",
+        "secondary": "#166534",
+        "gold": "#B45309",
+        "hairline": "#BFA98B",
+        "footerBg": "#291B12",
+        "footerInk": "#EAE0D0"
+      },
+      "theme_config": {
+        "pattern": "ticket-stub",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.1
+      }
+    },
+    {
+      "brand_key": "split-monolith-red",
+      "name": "Swiss Monolith Scarlet",
+      "description": "High-contrast stark gallery white with bold scarlet color-block backdrop, borderless type, and ribbon chrome.",
+      "style_family": "poster",
+      "polarity": "light",
+      "recommended_keywords": [
+        "one-number-decoded",
+        "statistics",
+        "counterpoint",
+        "myth-vs-fact"
+      ],
+      "palette": {
+        "canvasBg": "#FFFFFF",
+        "canvasBgAlt": "#FEE2E2",
+        "surfaceBg": "#F8FAFC",
+        "surfaceBorder": "#CBD5E1",
+        "ink": "#0F172A",
+        "inkStrong": "#000000",
+        "body": "#334155",
+        "muted": "#64748B",
+        "accent": "#DC2626",
+        "secondary": "#0F172A",
+        "gold": "#D97706",
+        "hairline": "#CBD5E1",
+        "footerBg": "#DC2626",
+        "footerInk": "#FFFFFF"
+      },
+      "theme_config": {
+        "pattern": "split-duotone",
+        "chromeStyle": "ribbon-split",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "condensed-poster",
+        "scrimOpacity": 0.05
+      }
+    },
+    {
+      "brand_key": "coral-sunset-vapor",
+      "name": "California Apricot Aura",
+      "description": "Luminous warm peach-coral atmospheric aura with frosted daylight cards and floating rounded pill headers.",
+      "style_family": "glass",
+      "polarity": "light",
+      "recommended_keywords": [
+        "why-it-matters",
+        "before-after",
+        "then-vs-now",
+        "explainer"
+      ],
+      "palette": {
+        "canvasBg": "#FFF3EC",
+        "canvasBgAlt": "#FFE0CE",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#FDBA74",
+        "ink": "#3B1510",
+        "inkStrong": "#240A06",
+        "body": "#5C261E",
+        "muted": "#9A4A3E",
+        "accent": "#EA580C",
+        "secondary": "#BE185D",
+        "gold": "#D97706",
+        "hairline": "#FED7AA",
+        "footerBg": "#3B1510",
+        "footerInk": "#FFF3EC"
+      },
+      "theme_config": {
+        "pattern": "gradient-mesh-aura",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "cyber-amber-mainframe",
+      "name": "Amber CRT Mainframe",
+      "description": "Vintage monochrome amber phosphor terminal screen with CRT scanlines, dashed telemetry boxes, and mono font.",
+      "style_family": "tech",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "data",
+        "statistics",
+        "fact-check",
+        "cheat-sheet"
+      ],
+      "palette": {
+        "canvasBg": "#120D05",
+        "canvasBgAlt": "#211809",
+        "surfaceBg": "#1C1407",
+        "surfaceBorder": "#92400E",
+        "ink": "#FEF3C7",
+        "inkStrong": "#FFFBEB",
+        "body": "#FDE68A",
+        "muted": "#D97706",
+        "accent": "#F59E0B",
+        "secondary": "#FB7185",
+        "gold": "#FBBF24",
+        "hairline": "#78350F",
+        "footerBg": "#0A0702",
+        "footerInk": "#FBBF24"
+      },
+      "theme_config": {
+        "pattern": "terminal-scan",
+        "chromeStyle": "terminal-hud",
+        "cardStyle": "ticket-notch",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.35
+      }
+    },
+    {
+      "brand_key": "nordic-fjord-minimal",
+      "name": "Nordic Fjord Silence",
+      "description": "Whisper-quiet misty glacier canvas with spruce typography, tranquil ripple lines, and borderless open flow.",
+      "style_family": "zen",
+      "polarity": "light",
+      "recommended_keywords": [
+        "state-of-play",
+        "facts",
+        "policy-primer",
+        "comparison"
+      ],
+      "palette": {
+        "canvasBg": "#EEF3F5",
+        "canvasBgAlt": "#E0E9ED",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#C6D5DC",
+        "ink": "#0F2933",
+        "inkStrong": "#071A21",
+        "body": "#284652",
+        "muted": "#587480",
+        "accent": "#0E7490",
+        "secondary": "#047857",
+        "gold": "#B45309",
+        "hairline": "#C6D5DC",
+        "footerBg": "#0F2933",
+        "footerInk": "#EEF3F5"
+      },
+      "theme_config": {
+        "pattern": "zen-waves",
+        "chromeStyle": "minimal-clean",
+        "cardStyle": "editorial-flat",
+        "fontStyle": "modern-sans",
+        "scrimOpacity": 0.06
+      }
+    },
+    {
+      "brand_key": "royal-burgundy-crest",
+      "name": "Royal Wine Heritage",
+      "description": "Deep claret velvet background framed with antique gold double-inset museum rules and classic serif headlines.",
+      "style_family": "luxury",
+      "polarity": "dark",
+      "recommended_keywords": [
+        "quote",
+        "profile",
+        "deep-dive",
+        "paradox"
+      ],
+      "palette": {
+        "canvasBg": "#240812",
+        "canvasBgAlt": "#3B0D1E",
+        "surfaceBg": "#300A18",
+        "surfaceBorder": "#D4AF37",
+        "ink": "#FAF4EC",
+        "inkStrong": "#FFFFFF",
+        "body": "#F3DFDC",
+        "muted": "#FDA4AF",
+        "accent": "#FBBF24",
+        "secondary": "#34D399",
+        "gold": "#FDE68A",
+        "hairline": "#7F1D3A",
+        "footerBg": "#14040A",
+        "footerInk": "#FDE68A"
+      },
+      "theme_config": {
+        "pattern": "iso-diamonds",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "double-frame",
+        "fontStyle": "editorial-serif",
+        "scrimOpacity": 0.34
+      }
+    },
+    {
+      "brand_key": "hologram-y2k-silver",
+      "name": "Y2K Chrome Periwinkle",
+      "description": "Iridescent metallic cool silver with periwinkle/fuchsia Memphis geometry, frosted widgets, and pill UI.",
+      "style_family": "glass",
+      "polarity": "light",
+      "recommended_keywords": [
+        "ranking-top-n",
+        "winners-losers",
+        "quiz",
+        "how-it-works"
+      ],
+      "palette": {
+        "canvasBg": "#ECEFF7",
+        "canvasBgAlt": "#DCE3F5",
+        "surfaceBg": "#FFFFFF",
+        "surfaceBorder": "#A5B4FC",
+        "ink": "#1E1B4B",
+        "inkStrong": "#090826",
+        "body": "#312E81",
+        "muted": "#6366F1",
+        "accent": "#7C3AED",
+        "secondary": "#DB2777",
+        "gold": "#0EA5E9",
+        "hairline": "#C7D2FE",
+        "footerBg": "#1E1B4B",
+        "footerInk": "#E0E7FF"
+      },
+      "theme_config": {
+        "pattern": "memphis-play",
+        "chromeStyle": "pill-float",
+        "cardStyle": "glass-frost",
+        "fontStyle": "tech-mono",
+        "scrimOpacity": 0.08
+      }
+    },
+    {
+      "brand_key": "solar-desert-dunes",
+      "name": "Sahara Horizon Dunes",
+      "description": "Warm sunbaked ochre paper with rising horizon sunburst geometry, left accent bars, and editorial serif headings.",
+      "style_family": "warm",
+      "polarity": "light",
+      "recommended_keywords": [
+        "timeline",
+        "then-vs-now",
+        "before-after",
+        "case-study"
+      ],
+      "palette": {
+        "canvasBg": "#FDF2DC",
+        "canvasBgAlt": "#F9DFB2",
+        "surfaceBg": "#FFFDF7",
+        "surfaceBorder": "#E9BE78",
+        "ink": "#3D1D08",
+        "inkStrong": "#240E02",
+        "body": "#5E3213",
+        "muted": "#8F572C",
+        "accent": "#C2410C",
+        "secondary": "#0F766E",
+        "gold": "#D97706",
+        "hairline": "#E5C694",
+        "footerBg": "#3D1D08",
+        "footerInk": "#FDF2DC"
+      },
+      "theme_config": {
+        "pattern": "retro-sunburst",
+        "chromeStyle": "magazine-masthead",
+        "cardStyle": "left-accent-bar",
+        "fontStyle": "editorial-serif",
         "scrimOpacity": 0.1
       }
     }
