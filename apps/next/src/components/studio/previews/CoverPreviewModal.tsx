@@ -81,7 +81,8 @@ export const CoverPreviewModal: React.FC<CoverPreviewModalProps> = ({
     initialTopic,
     initialKicker,
     initialSubtitle,
-    initialColorOverrides,
+    // initialColorOverrides intentionally omitted: it is a fresh object every
+    // parent render and would reset the user's live selections.
   ]);
 
   const resolvedTheme = useMemo(() => {

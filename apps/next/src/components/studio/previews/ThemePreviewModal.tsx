@@ -56,7 +56,7 @@ export const ThemePreviewModal: React.FC<ThemePreviewModalProps> = ({
     if (!theme) return;
     setAspect(initialAspect);
     setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
-  }, [theme, initialAspect, initialColorOverrides]);
+  }, [theme, initialAspect]);
 
   const specimenSvg = useMemo(() => {
     if (!theme) return '';

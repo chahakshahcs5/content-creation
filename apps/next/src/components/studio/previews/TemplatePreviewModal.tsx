@@ -84,7 +84,7 @@ export const TemplatePreviewModal: React.FC<TemplatePreviewModalProps> = ({
       setColorOverrides(initialColorOverrides ? { ...initialColorOverrides } : {});
       setSlideIdx(0);
     }
-  }, [template, initialThemeKey, initialAspect, initialColorOverrides]);
+  }, [template, initialThemeKey, initialAspect]);
 
   const activeTheme = useMemo(
     () => themes.find((t) => t.brand_key === selectedThemeKey) || themes[0] || BUILTIN_THEMES[0],
