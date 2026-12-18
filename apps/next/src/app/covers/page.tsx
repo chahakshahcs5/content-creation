@@ -296,45 +296,6 @@ export default function CoversExplorePage() {
 
         {/* Live Dynamic Topic Preview Bar */}
         <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
-                Dynamic Topic Headline (Updates All Covers Live)
-              </label>
-              <input
-                type="text"
-                value={liveTopic}
-                onChange={(e) => setLiveTopic(e.target.value)}
-                placeholder="e.g. How India's Digital Rupee Scales in 2026"
-                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              />
-            </div>
-            <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
-                Custom Kicker (Optional)
-              </label>
-              <input
-                type="text"
-                value={liveKicker}
-                onChange={(e) => setLiveKicker(e.target.value)}
-                placeholder="e.g. SPECIAL FIELD BRIEF"
-                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              />
-            </div>
-            <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
-                Custom Subtitle (Optional)
-              </label>
-              <input
-                type="text"
-                value={liveSubtitle}
-                onChange={(e) => setLiveSubtitle(e.target.value)}
-                placeholder="Concise summary line beneath title..."
-                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-              />
-            </div>
-          </div>
-
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
