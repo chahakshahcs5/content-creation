@@ -281,10 +281,10 @@ function renderCoverTypographyStack(opts: {
 
   if (isCentered) {
     out.push(
-      `<line x1="${(tx - 84 * s).toFixed(1)}" y1="${divY.toFixed(1)}" x2="${(tx + 84 * s).toFixed(1)}" y2="${divY.toFixed(1)}" stroke="${esc(inks.rule)}" stroke-width="2"/>`
+      `<line x1="${(tx - 110 * s).toFixed(1)}" y1="${divY.toFixed(1)}" x2="${(tx + 110 * s).toFixed(1)}" y2="${divY.toFixed(1)}" stroke="${esc(inks.rule)}" stroke-opacity="0.35" stroke-width="1.5"/>`
     );
     out.push(
-      `<polygon points="${tx.toFixed(1)},${(divY - 5 * s).toFixed(1)} ${(tx + 5 * s).toFixed(1)},${divY.toFixed(1)} ${tx.toFixed(1)},${(divY + 5 * s).toFixed(1)} ${(tx - 5 * s).toFixed(1)},${divY.toFixed(1)}" fill="${esc(inks.rule)}"/>`
+      `<rect x="${(tx - 44 * s).toFixed(1)}" y="${(divY - 2.5 * s).toFixed(1)}" width="${(88 * s).toFixed(1)}" height="${(5 * s).toFixed(1)}" rx="2.5" fill="${esc(inks.rule)}"/>`
     );
   } else {
     out.push(
@@ -303,8 +303,7 @@ function renderCoverTypographyStack(opts: {
         subSize,
         inks.sub,
         500,
-        align,
-        isCentered ? 'font-style="italic"' : ''
+        align
       )
     );
   }
@@ -722,6 +721,7 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
       }));
 
       parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
         composition: comp,
         x: rightX,
         y: contentStartY + 18 * s,
@@ -729,12 +729,12 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         h: slabH - 80 * s,
         pal,
         s,
-        opacity: 0.94,
+        opacity: 0.96,
       }));
       parts.push(`<line x1="${rightX.toFixed(1)}" y1="${(contentStartY + slabH - 50 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(contentStartY + slabH - 50 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.5"/>`);
       parts.push(`<text x="${rightX.toFixed(1)}" y="${(contentStartY + slabH - 20 * s).toFixed(1)}" font-size="${Math.max(14, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.muted)}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">${esc(payload.keywordName.toUpperCase())} DECK</text>`);
     } else {
-      const slabH = availH * 0.74;
+      const slabH = availH * 0.68;
       const inPad = 40 * s;
       const textW = usableW - 2 * inPad;
       parts.push(renderLinearBandRect(padX, contentStartY, usableW, slabH, 28, baseStop, endStop, gId));
@@ -768,12 +768,22 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         },
       }));
 
-      const belowY = contentStartY + slabH + 28 * s;
-      const belowMid = belowY + (chrome.botY - belowY) * 0.46;
+      const belowY = contentStartY + slabH + 18 * s;
+      const belowH = Math.max(80 * s, chrome.botY - belowY - 8 * s);
+      const belowMid = belowY + belowH * 0.48;
       parts.push(`<text x="${padX.toFixed(1)}" y="${(belowMid - 8 * s).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">${esc(payload.categoryName.toUpperCase())}</text>`);
       parts.push(`<text x="${padX.toFixed(1)}" y="${(belowMid + 22 * s).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" font-family="Segoe UI, sans-serif">${esc(payload.keywordName)} Presentation</text>`);
-      parts.push(`<line x1="${(w - padX - 88 * s).toFixed(1)}" y1="${belowMid.toFixed(1)}" x2="${(w - padX - 18 * s).toFixed(1)}" y2="${belowMid.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-width="${(3.5 * s).toFixed(1)}" stroke-linecap="round"/>`);
-      parts.push(`<polyline points="${(w - padX - 30 * s).toFixed(1)},${(belowMid - 10 * s).toFixed(1)} ${(w - padX - 16 * s).toFixed(1)},${belowMid.toFixed(1)} ${(w - padX - 30 * s).toFixed(1)},${(belowMid + 10 * s).toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-width="${(3.5 * s).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: w - padX - usableW * 0.34,
+        y: belowY + 4 * s,
+        w: usableW * 0.34,
+        h: belowH - 8 * s,
+        pal,
+        s,
+        opacity: 0.94,
+      }));
     }
   } else if (coverStyle === 'spotlight') {
     const cardH = availH - 10 * s;
@@ -815,6 +825,7 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         },
       }));
       parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
         composition: comp,
         x: rightX,
         y: contentStartY + 44 * s,
@@ -822,28 +833,18 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         h: cardH - 88 * s,
         pal,
         s,
-        opacity: 0.9,
+        opacity: 0.94,
       }));
     } else {
-      parts.push(renderCoverAbstractArt({
-        composition: comp,
-        x: padX + usableW * 0.34,
-        y: contentStartY + cardH * 0.48,
-        w: usableW * 0.6,
-        h: cardH * 0.44,
-        pal,
-        s,
-        opacity: 0.16,
-      }));
       const textW = usableW - 2 * inPad;
-      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 64 * s, 40 * s, 4);
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 62 * s, 38 * s, 4);
       const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
       parts.push(renderCoverTypographyStack({
         x: padX + inPad,
         width: textW,
-        zoneTop: contentStartY + 52 * s,
-        zoneH: cardH - 132 * s,
-        vBias: 0.46,
+        zoneTop: contentStartY + 46 * s,
+        zoneH: cardH * 0.52,
+        vBias: 0.44,
         align: isCentered ? 'middle' : 'start',
         kickerText,
         titleLines: tLines,
@@ -862,6 +863,17 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
           sub: pal.body,
           rule: pal.gold || pal.accent,
         },
+      }));
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: padX + inPad,
+        y: contentStartY + cardH * 0.57,
+        w: textW,
+        h: cardH * 0.3,
+        pal,
+        s,
+        opacity: 0.85,
       }));
       const botMetaY = contentStartY + cardH - 36 * s;
       parts.push(`<line x1="${(padX + inPad).toFixed(1)}" y1="${(botMetaY - 26 * s).toFixed(1)}" x2="${(w - padX - inPad).toFixed(1)}" y2="${(botMetaY - 26 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);
@@ -902,6 +914,7 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         },
       }));
       parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
         composition: comp,
         x: rightX,
         y: contentStartY + 12 * s,
@@ -909,29 +922,19 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
         h: availH - 36 * s,
         pal,
         s,
-        opacity: 0.94,
+        opacity: 0.96,
       }));
     } else {
-      parts.push(renderCoverAbstractArt({
-        composition: comp,
-        x: padX + usableW * 0.28,
-        y: contentStartY + availH * 0.42,
-        w: usableW * 0.68,
-        h: availH * 0.46,
-        pal,
-        s,
-        opacity: 0.22,
-      }));
       const textW = usableW * (isCentered ? 0.9 : 0.92);
       const blockX = padX + (usableW - textW) / 2;
-      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 70 * s, 42 * s, 4);
+      const { lines: tLines, fontSize: tSz } = fitCoverHeadline(titleText, textW, 66 * s, 40 * s, 4);
       const sLines = wrapLines(subText, Math.max(20, Math.floor(textW / (subSize * 0.53))), 3);
       parts.push(renderCoverTypographyStack({
         x: isCentered ? blockX : padX,
         width: textW,
-        zoneTop: contentStartY,
-        zoneH: availH - 64 * s,
-        vBias: 0.44,
+        zoneTop: contentStartY + 8 * s,
+        zoneH: availH * 0.52,
+        vBias: 0.42,
         align: isCentered ? 'middle' : 'start',
         kickerText,
         titleLines: tLines,
@@ -950,6 +953,17 @@ export function renderCoverSvg(opts: RenderOptions & { slideNum?: number; totalS
           sub: pal.body,
           rule: pal.gold || pal.accent,
         },
+      }));
+      parts.push(renderCoverAbstractArt({
+        slug: payload.keywordSlug,
+        composition: comp,
+        x: padX + usableW * 0.06,
+        y: contentStartY + availH * 0.56,
+        w: usableW * 0.88,
+        h: availH * 0.34,
+        pal,
+        s,
+        opacity: 0.92,
       }));
       const sigY = chrome.botY - 18 * s;
       parts.push(`<line x1="${padX.toFixed(1)}" y1="${(sigY - 28 * s).toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${(sigY - 28 * s).toFixed(1)}" stroke="${esc(pal.hairline)}" stroke-width="1.2"/>`);

@@ -215,14 +215,14 @@ def _render_cover_typography_stack(
     div_y = title_bottom_y + div_gap_top
 
     if is_centered:
-        out.append(f'<line x1="{tx - 84*s:.1f}" y1="{div_y:.1f}" x2="{tx + 84*s:.1f}" y2="{div_y:.1f}" stroke="{_e(inks["rule"])}" stroke-width="2"/>')
-        out.append(f'<polygon points="{tx:.1f},{div_y - 5*s:.1f} {tx + 5*s:.1f},{div_y:.1f} {tx:.1f},{div_y + 5*s:.1f} {tx - 5*s:.1f},{div_y:.1f}" fill="{_e(inks["rule"])}"/>')
+        out.append(f'<line x1="{tx - 110*s:.1f}" y1="{div_y:.1f}" x2="{tx + 110*s:.1f}" y2="{div_y:.1f}" stroke="{_e(inks["rule"])}" stroke-opacity="0.35" stroke-width="1.5"/>')
+        out.append(f'<rect x="{tx - 44*s:.1f}" y="{div_y - 2.5*s:.1f}" width="{88*s:.1f}" height="{5*s:.1f}" rx="2.5" fill="{_e(inks["rule"])}"/>')
     else:
         out.append(f'<rect x="{tx:.1f}" y="{div_y:.1f}" width="{78*s:.1f}" height="{5*s:.1f}" rx="2.5" fill="{_e(inks["rule"])}"/>')
 
     if sub_lines:
         sub_y = div_y + div_h + sub_size * 0.52
-        out.append(_tspans(sub_lines, tx, sub_y, sub_line_h, sub_size, inks["sub"], weight=500, anchor=align, extra_attrs='font-style="italic"' if is_centered else ""))
+        out.append(_tspans(sub_lines, tx, sub_y, sub_line_h, sub_size, inks["sub"], weight=500, anchor=align))
 
     if show_track:
         bar_h = max(120 * s, stack_h)
@@ -565,12 +565,12 @@ def render_cover_svg(
                 inks={"kicker": on_slab_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": on_slab_ink, "sub": on_slab_ink, "rule": on_slab_ink},
             ))
             body_parts.append(render_cover_abstract_art(
-                composition=comp, x=right_x, y=content_start_y + 18 * s, w=right_w, h=slab_h - 80 * s, pal=pal, s=s, opacity=0.94
+                slug=slug, composition=comp, x=right_x, y=content_start_y + 18 * s, w=right_w, h=slab_h - 80 * s, pal=pal, s=s, opacity=0.96
             ))
             body_parts.append(f'<line x1="{right_x:.1f}" y1="{content_start_y + slab_h - 50*s:.1f}" x2="{w - pad_x:.1f}" y2="{content_start_y + slab_h - 50*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
             body_parts.append(f'<text x="{right_x:.1f}" y="{content_start_y + slab_h - 20*s:.1f}" font-size="{max(14, 17*s):.1f}" font-weight="800" fill="{_e(pal["muted"])}" letter-spacing="1.2" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"].upper())} DECK</text>')
         else:
-            slab_h = avail_h * 0.74
+            slab_h = avail_h * 0.68
             in_pad = 40 * s
             text_w = usable_w - 2 * in_pad
             body_parts.append(_render_linear_band_rect(pad_x, content_start_y, usable_w, slab_h, 28, base_stop, end_stop, g_id))
@@ -584,12 +584,14 @@ def render_cover_svg(
                 is_centered=is_centered, is_track=is_track, s=s,
                 inks={"kicker": on_slab_ink, "pillBg": slab_pill_bg, "pillBorder": slab_pill_border, "title": on_slab_ink, "sub": on_slab_ink, "rule": on_slab_ink},
             ))
-            below_y = content_start_y + slab_h + 28 * s
-            below_mid = below_y + (bot_y - below_y) * 0.46
+            below_y = content_start_y + slab_h + 18 * s
+            below_h = max(80.0 * s, bot_y - below_y - 8.0 * s)
+            below_mid = below_y + below_h * 0.48
             body_parts.append(f'<text x="{pad_x:.1f}" y="{below_mid - 8*s:.1f}" font-size="{max(13, 16*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="1.4" font-family="Segoe UI, sans-serif">{_e(payload["categoryName"].upper())}</text>')
             body_parts.append(f'<text x="{pad_x:.1f}" y="{below_mid + 22*s:.1f}" font-size="{max(18, 24*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="Segoe UI, sans-serif">{_e(payload["keywordName"])} Presentation</text>')
-            body_parts.append(f'<line x1="{w - pad_x - 88*s:.1f}" y1="{below_mid:.1f}" x2="{w - pad_x - 18*s:.1f}" y2="{below_mid:.1f}" stroke="{_e(pal["accent"])}" stroke-width="{3.5*s:.1f}" stroke-linecap="round"/>')
-            body_parts.append(f'<polyline points="{w - pad_x - 30*s:.1f},{below_mid - 10*s:.1f} {w - pad_x - 16*s:.1f},{below_mid:.1f} {w - pad_x - 30*s:.1f},{below_mid + 10*s:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-width="{3.5*s:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=w - pad_x - usable_w * 0.34, y=below_y + 4 * s, w=usable_w * 0.34, h=below_h - 8 * s, pal=pal, s=s, opacity=0.94
+            ))
     elif cover_style == "spotlight":
         card_h = avail_h - 10 * s
         in_pad = 42 * s
@@ -611,21 +613,21 @@ def render_cover_svg(
                 inks={"kicker": pal["accent"], "pillBg": pal["canvasBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["accent"]},
             ))
             body_parts.append(render_cover_abstract_art(
-                composition=comp, x=right_x, y=content_start_y + 44 * s, w=right_w, h=card_h - 88 * s, pal=pal, s=s, opacity=0.90
+                slug=slug, composition=comp, x=right_x, y=content_start_y + 44 * s, w=right_w, h=card_h - 88 * s, pal=pal, s=s, opacity=0.94
             ))
         else:
-            body_parts.append(render_cover_abstract_art(
-                composition=comp, x=pad_x + usable_w * 0.34, y=content_start_y + card_h * 0.48, w=usable_w * 0.60, h=card_h * 0.44, pal=pal, s=s, opacity=0.16
-            ))
             text_w = usable_w - 2 * in_pad
-            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 64 * s, 40 * s, 4)
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 62 * s, 38 * s, 4)
             s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
             body_parts.append(_render_cover_typography_stack(
-                x=pad_x + in_pad, width=text_w, zone_top=content_start_y + 52 * s, zone_h=card_h - 132 * s,
-                v_bias=0.46, align="middle" if is_centered else "start", kicker_text=kicker_text,
+                x=pad_x + in_pad, width=text_w, zone_top=content_start_y + 46 * s, zone_h=card_h * 0.52,
+                v_bias=0.44, align="middle" if is_centered else "start", kicker_text=kicker_text,
                 title_lines=t_lines, title_size=t_sz, title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
                 is_centered=is_centered, is_track=is_track, s=s,
                 inks={"kicker": pal["accent"], "pillBg": pal["canvasBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal.get("gold", pal["accent"])},
+            ))
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=pad_x + in_pad, y=content_start_y + card_h * 0.57, w=text_w, h=card_h * 0.30, pal=pal, s=s, opacity=0.85
             ))
             bot_meta_y = content_start_y + card_h - 36 * s
             body_parts.append(f'<line x1="{pad_x + in_pad:.1f}" y1="{bot_meta_y - 26*s:.1f}" x2="{w - pad_x - in_pad:.1f}" y2="{bot_meta_y - 26*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
@@ -646,22 +648,22 @@ def render_cover_svg(
                 inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal["accent"]},
             ))
             body_parts.append(render_cover_abstract_art(
-                composition=comp, x=right_x, y=content_start_y + 12 * s, w=right_w, h=avail_h - 36 * s, pal=pal, s=s, opacity=0.94
+                slug=slug, composition=comp, x=right_x, y=content_start_y + 12 * s, w=right_w, h=avail_h - 36 * s, pal=pal, s=s, opacity=0.96
             ))
         else:
-            body_parts.append(render_cover_abstract_art(
-                composition=comp, x=pad_x + usable_w * 0.28, y=content_start_y + avail_h * 0.42, w=usable_w * 0.68, h=avail_h * 0.46, pal=pal, s=s, opacity=0.22
-            ))
             text_w = usable_w * (0.90 if is_centered else 0.92)
             block_x = pad_x + (usable_w - text_w) / 2
-            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 70 * s, 42 * s, 4)
+            t_lines, t_sz = _fit_cover_headline(title_text, text_w, 66 * s, 40 * s, 4)
             s_lines = _wrap(sub_text, max(20, int(text_w / (sub_size * 0.53))), max_lines=3)
             body_parts.append(_render_cover_typography_stack(
-                x=block_x if is_centered else pad_x, width=text_w, zone_top=content_start_y, zone_h=avail_h - 64 * s,
-                v_bias=0.44, align="middle" if is_centered else "start", kicker_text=kicker_text,
+                x=block_x if is_centered else pad_x, width=text_w, zone_top=content_start_y + 8 * s, zone_h=avail_h * 0.52,
+                v_bias=0.42, align="middle" if is_centered else "start", kicker_text=kicker_text,
                 title_lines=t_lines, title_size=t_sz, title_font_attr=title_font_attr, sub_lines=s_lines, sub_size=sub_size,
                 is_centered=is_centered, is_track=is_track, s=s,
                 inks={"kicker": pal["accent"], "pillBg": pal["surfaceBg"], "pillBorder": pal["surfaceBorder"], "title": pal["inkStrong"], "sub": pal["body"], "rule": pal.get("gold", pal["accent"])},
+            ))
+            body_parts.append(render_cover_abstract_art(
+                slug=slug, composition=comp, x=pad_x + usable_w * 0.06, y=content_start_y + avail_h * 0.56, w=usable_w * 0.88, h=avail_h * 0.34, pal=pal, s=s, opacity=0.92
             ))
             sig_y = bot_y - 18 * s
             body_parts.append(f'<line x1="{pad_x:.1f}" y1="{sig_y - 28*s:.1f}" x2="{w - pad_x:.1f}" y2="{sig_y - 28*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.2"/>')
