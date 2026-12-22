@@ -25,6 +25,7 @@ import {
 } from '@/lib/api-client';
 import type { DashboardStats, Post } from '@/types';
 import { StatsCard } from '@/components/ui/StatsCard';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 import { PostCard } from '@/components/posts/PostCard';
 import { PostDetailModal } from '@/components/posts/PostDetailModal';
 import { COVER_STYLES } from '@/lib/studio/catalog';
@@ -39,6 +40,7 @@ const DEFAULT_STATS: DashboardStats['stats'] = {
 };
 
 export default function DashboardPage() {
+  const confirmDialog = useConfirm();
   const [stats, setStats] = useState<DashboardStats['stats']>(DEFAULT_STATS);
   const [recentPosts, setRecentPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,7 +75,13 @@ export default function DashboardPage() {
   }, [loadData]);
 
   const handlePublish = async (id: string) => {
-    if (!confirm('Publish this post to Instagram now?')) return;
+    const ok = await confirmDialog({
+      title: 'Publish to Instagram',
+      message: 'This post will be uploaded and published live to your Instagram account now.',
+      confirmLabel: 'Publish Now',
+      tone: 'primary',
+    });
+    if (!ok) return;
     try {
       setBusyId(id);
       setError(null);
@@ -100,7 +108,13 @@ export default function DashboardPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Delete this post permanently? This cannot be undone.')) return;
+    const ok = await confirmDialog({
+      title: 'Delete post permanently?',
+      message: 'This post and its uploaded slide media will be removed permanently. This cannot be undone.',
+      confirmLabel: 'Delete Post',
+      tone: 'danger',
+    });
+    if (!ok) return;
     try {
       setBusyId(id);
       setError(null);

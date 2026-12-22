@@ -30,6 +30,7 @@ import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker
 import { ThemeUploadModal } from '@/components/studio/uploads/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
 import { ModernSelect } from '@/components/ui/ModernSelect';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -40,6 +41,7 @@ import type { AspectSpec, BrandThemeRecord, KeywordSlug } from '@/types/studio';
 const PER_PAGE = 18;
 
 export default function ThemesExplorePage() {
+  const confirmDialog = useConfirm();
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
   const [polarityFilter, setPolarityFilter] = useState<'all' | 'light' | 'dark'>('all');
   const [styleFilter, setStyleFilter] = useState<string>('all');
@@ -170,7 +172,13 @@ export default function ThemesExplorePage() {
 
   const handleDelete = async (theme: BrandThemeRecord) => {
     if (!theme.id || !theme.is_custom) return;
-    if (!confirm(`Delete custom theme "${theme.name}"?`)) return;
+    const ok = await confirmDialog({
+      title: 'Delete custom theme?',
+      message: `Delete custom theme "${theme.name}"? This cannot be undone.`,
+      confirmLabel: 'Delete Theme',
+      tone: 'danger',
+    });
+    if (!ok) return;
     try {
       setBusyId(theme.id);
       await deleteCustomTheme(theme.id);

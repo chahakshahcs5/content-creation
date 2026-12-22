@@ -498,7 +498,7 @@ export const PostDetailModal: React.FC<Props> = ({
           } md:flex w-full md:w-[54%] p-4 sm:p-6 flex-col justify-between overflow-y-auto overscroll-contain space-y-5`}
         >
           <div className="space-y-4">
-            <div className="hidden md:flex flex-wrap items-center justify-between gap-2">
+            <div className="hidden md:flex flex-wrap items-center justify-between gap-2 pr-12">
               <PostStatusChip status={post.status} size="md" />
               <span className="text-xs text-slate-500 dark:text-zinc-400 font-mono">
                 {new Date(post.created_at).toLocaleString()}

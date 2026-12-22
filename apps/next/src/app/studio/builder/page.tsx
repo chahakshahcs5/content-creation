@@ -72,6 +72,7 @@ import { generateExportBlob } from '@/lib/studio/exporter';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 import { InteractiveSlideCanvas } from '@/components/studio/builder/InteractiveSlideCanvas';
 import {
   BlockInspector,
@@ -202,6 +203,7 @@ const SortableSlideThumb: React.FC<{
 
 function BlockBuilderWorkspace() {
   const router = useRouter();
+  const confirmDialog = useConfirm();
   const searchParams = useSearchParams();
   const editIdParam = searchParams.get('id');
   const recipeParam = searchParams.get('recipe');
@@ -1063,8 +1065,14 @@ function BlockBuilderWorkspace() {
                     <button
                       key={rec.id}
                       type="button"
-                      onClick={() => {
-                        if (!confirm(`Replace current slides with "${rec.name}"?`)) return;
+                      onClick={async () => {
+                        const ok = await confirmDialog({
+                          title: 'Replace current slides?',
+                          message: `Load "${rec.name}" and replace the slides currently on your canvas?`,
+                          confirmLabel: 'Replace Slides',
+                          tone: 'warning',
+                        });
+                        if (!ok) return;
                         const nextDoc = rec.build();
                         commitDoc(() => nextDoc);
                         setTemplateMeta((m) => ({ ...m, name: rec.name.replace(/\s*\(.*\)/, ''), description: rec.description }));

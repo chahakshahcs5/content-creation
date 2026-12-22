@@ -29,10 +29,12 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 import type { BlockTemplateRecord } from '@/types/blocks';
 import type { AspectSpec, BrandThemeRecord } from '@/types/studio';
 
 export default function TemplatesPage() {
+  const confirmDialog = useConfirm();
   const [templates, setTemplates] = useState<BlockTemplateRecord[]>([]);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
   const [loading, setLoading] = useState(true);
@@ -98,7 +100,14 @@ export default function TemplatesPage() {
   };
 
   const handleDelete = async (tpl: BlockTemplateRecord) => {
-    if (!tpl.id || !confirm(`Delete "${tpl.name}" permanently?`)) return;
+    if (!tpl.id) return;
+    const ok = await confirmDialog({
+      title: 'Delete template permanently?',
+      message: `Delete "${tpl.name}" from your Block Template Library? This cannot be undone.`,
+      confirmLabel: 'Delete Template',
+      tone: 'danger',
+    });
+    if (!ok) return;
     await deleteBlockTemplate(tpl.id);
     await loadAll();
   };

@@ -40,6 +40,7 @@ import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModa
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { SIGNATURE_COVER_STYLE_KEYS } from '@/components/studio/pickers/CoverLayoutPicker';
 import { ModernSelect } from '@/components/ui/ModernSelect';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
@@ -58,6 +59,7 @@ import type {
 const PER_PAGE = 18;
 
 export default function CoversExplorePage() {
+  const confirmDialog = useConfirm();
   const [covers, setCovers] = useState<CoverTemplateRecord[]>(BUILTIN_COVERS);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
   const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
@@ -258,7 +260,13 @@ export default function CoversExplorePage() {
 
   const handleDelete = async (cov: CoverTemplateRecord) => {
     if (!cov.id || !cov.is_custom) return;
-    if (!confirm(`Delete custom cover "${cov.name}"?`)) return;
+    const ok = await confirmDialog({
+      title: 'Delete custom cover?',
+      message: `Delete custom cover "${cov.name}"? This cannot be undone.`,
+      confirmLabel: 'Delete Cover',
+      tone: 'danger',
+    });
+    if (!ok) return;
     await deleteCustomCover(cov.id);
     await loadData();
   };

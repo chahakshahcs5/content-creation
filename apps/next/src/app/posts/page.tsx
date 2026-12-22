@@ -29,6 +29,7 @@ import type { Post, PostStatus, PostType } from '@/types';
 import { PostCard } from '@/components/posts/PostCard';
 import { PostDetailModal } from '@/components/posts/PostDetailModal';
 import { ModernSelect } from '@/components/ui/ModernSelect';
+import { useConfirm } from '@/components/ui/ConfirmModal';
 
 type StatusFilter = 'ALL' | PostStatus;
 type TypeFilter = 'ALL' | PostType;
@@ -85,6 +86,7 @@ function pageItems(current: number, total: number): (number | 'gap')[] {
 
 function PostsGalleryContent() {
   const router = useRouter();
+  const confirmDialog = useConfirm();
   const searchParams = useSearchParams();
 
   const initialStatusParam = searchParams.get('status')?.toUpperCase() as StatusFilter | undefined;
@@ -225,7 +227,13 @@ function PostsGalleryContent() {
   };
 
   const handlePublish = async (id: string) => {
-    if (!confirm('Publish this post to Instagram now?')) return;
+    const ok = await confirmDialog({
+      title: 'Publish to Instagram',
+      message: 'This post will be uploaded and published live to your Instagram account now.',
+      confirmLabel: 'Publish Now',
+      tone: 'primary',
+    });
+    if (!ok) return;
     try {
       setBusyId(id);
       setError(null);
@@ -252,7 +260,13 @@ function PostsGalleryContent() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Delete this post permanently? This cannot be undone.')) return;
+    const ok = await confirmDialog({
+      title: 'Delete post permanently?',
+      message: 'This post and its uploaded slide media will be removed permanently. This cannot be undone.',
+      confirmLabel: 'Delete Post',
+      tone: 'danger',
+    });
+    if (!ok) return;
     try {
       setBusyId(id);
       setError(null);
