@@ -112,31 +112,40 @@ def render_inner_slide_svg(
             for idx, (col_data, badge_col) in enumerate([(left, pal["accent"]), (right, pal["secondary"])]):
                 ry = cur_y + idx * (ch + gap)
                 parts.append(_render_styled_card(x=pad_x, y=ry, w=usable_w, h=ch, rx=18, stroke_color=pal["surfaceBorder"], accent_bar_color=badge_col, pal=pal, tokens=tokens, s=s))
-                parts.append(f'<text x="{pad_x + 24*s:.1f}" y="{ry + 42*s:.1f}" font-size="{max(22, 28*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="{t_font}">{_e(col_data.get("heading",""))}</text>')
-                py = ry + 84 * s
-                for pt in col_data.get("points", [])[:3]:
-                    lines = _wrap(f"• {pt}", max(24, int((usable_w - 48 * s) / (23 * s * 0.52))), max_lines=2)
-                    parts.append(_tspans(lines, pad_x + 24 * s, py, 29 * s, max(19, 24 * s), pal["body"], weight=600))
-                    py += len(lines) * 30 * s + 16 * s
+                parts.append(f'<text x="{pad_x + 30*s:.1f}" y="{ry + 58*s:.1f}" font-size="{max(24, 30*s):.1f}" font-weight="900" fill="{_e(badge_col)}" font-family="{t_font}">{_e(col_data.get("heading",""))}</text>')
+                parts.append(f'<line x1="{pad_x + 30*s:.1f}" y1="{ry + 78*s:.1f}" x2="{pad_x + usable_w - 30*s:.1f}" y2="{ry + 78*s:.1f}" stroke="{_e(pal["hairline"])}" stroke-width="1.5"/>')
+                pts = list(col_data.get("points", []))[:3]
+                py = ry + 124 * s
+                step_gap = max(24 * s, (ch - 140 * s) / max(1, len(pts)))
+                for pt in pts:
+                    lines = _wrap(f"• {pt}", max(24, int((usable_w - 60 * s) / (25 * s * 0.52))), max_lines=3)
+                    parts.append(_tspans(lines, pad_x + 30 * s, py, 33 * s, max(20, 26 * s), pal["body"], weight=600))
+                    py += max(step_gap, len(lines) * 33 * s + 18 * s)
     elif layout == "hero_stat" and slide.get("heroValue"):
-        box_h = rem_h * 0.44
+        box_h = rem_h * 0.42
         gold_col = pal.get("gold", pal["secondary"])
         parts.append(_render_styled_card(x=pad_x, y=cur_y, w=usable_w, h=box_h, rx=20, stroke_color=pal["accent"], stroke_width=2.5, accent_bar_color=pal["accent"], pal=pal, tokens=tokens, s=s))
-        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.45:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(slide["heroValue"])}</text>')
-        parts.append(f'<rect x="{w/2 - 42*s:.1f}" y="{cur_y + box_h*0.54:.1f}" width="{84*s:.1f}" height="{4.5*s:.1f}" rx="2.5" fill="{_e(gold_col)}"/>')
-        hl = _wrap(slide.get("heroLabel", ""), 36, 2)
-        parts.append(_tspans(hl, w / 2, cur_y + box_h * 0.72, 32 * s, max(20, 27 * s), pal["body"], weight=600, anchor="middle"))
+        parts.append(f'<text x="{w/2:.1f}" y="{cur_y + box_h*0.40:.1f}" font-size="{max(52, 86*s):.1f}" font-weight="900" fill="{_e(pal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(slide["heroValue"])}</text>')
+        parts.append(f'<rect x="{w/2 - 42*s:.1f}" y="{cur_y + box_h*0.49:.1f}" width="{84*s:.1f}" height="{4.5*s:.1f}" rx="2.5" fill="{_e(gold_col)}"/>')
+        hl_sz = max(20.0, 24.0 * s)
+        hl = _wrap(slide.get("heroLabel", ""), max(28, int((usable_w - 84 * s) / (hl_sz * 0.52))), 3)
+        parts.append(_tspans(hl, w / 2, cur_y + box_h * 0.65, hl_sz * 1.32, hl_sz, pal["body"], weight=600, anchor="middle"))
         items = list(slide.get("items") or [])[:3]
         if items:
-            iy = cur_y + box_h + 24 * s
-            cw = usable_w / len(items)
+            iy = cur_y + box_h + 28 * s
+            gap = 24 * s
+            cw = (usable_w - gap * (len(items) - 1)) / len(items)
             bar_cols = [pal["accent"], pal["secondary"], gold_col]
             for idx, it in enumerate(items):
-                ix = pad_x + idx * cw
-                parts.append(f'<rect x="{ix + 10*s:.1f}" y="{iy - 2*s:.1f}" width="{42*s:.1f}" height="{4.5*s:.1f}" rx="2.5" fill="{_e(bar_cols[idx % len(bar_cols)])}"/>')
-                parts.append(f'<text x="{ix + 10*s:.1f}" y="{iy + 26*s:.1f}" font-size="{max(19, 25*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
-                blines = _wrap(it.get("body", ""), max(15, int((cw - 20 * s) / (22 * s * 0.54))), 3)
-                parts.append(_tspans(blines, ix + 10 * s, iy + 62 * s, 28 * s, max(17, 22 * s), pal["body"], weight=500))
+                ix = pad_x + idx * (cw + gap)
+                title_sz = max(19.0, 23.0 * s)
+                body_sz = max(18.0, 21.0 * s)
+                parts.append(f'<rect x="{ix:.1f}" y="{iy:.1f}" width="{46*s:.1f}" height="{5*s:.1f}" rx="2.5" fill="{_e(bar_cols[idx % len(bar_cols)])}"/>')
+                tlines = _wrap(it.get("title", ""), max(12, int(cw / (title_sz * 0.54))), 2)
+                parts.append(_tspans(tlines, ix, iy + 32 * s, title_sz * 1.2, title_sz, pal["inkStrong"], weight=800, extra_attrs=f'font-family="{t_font}"'))
+                body_y = iy + 32 * s + len(tlines) * title_sz * 1.2 + 12 * s
+                blines = _wrap(it.get("body", ""), max(14, int(cw / (body_sz * 0.52))), 7)
+                parts.append(_tspans(blines, ix, body_y, body_sz * 1.32, body_sz, pal["body"], weight=500))
     else:
         # Clean numbered rows / grid adapting to variant_key & orientation
         items = list(slide.get("items") or [])[:4]
@@ -156,6 +165,27 @@ def render_inner_slide_svg(
                 parts.append(f'<text x="{bx + 22*s:.1f}" y="{by + 82*s:.1f}" font-size="{max(21, 27*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" font-family="{t_font}">{_e(it.get("title",""))}</text>')
                 blines = _wrap(it.get("body", ""), max(15, int((cw - 44 * s) / (23 * s * 0.52))), 3)
                 parts.append(_tspans(blines, bx + 22 * s, by + 116 * s, 29 * s, max(18, 24 * s), pal["body"], weight=500))
+        elif len(items) == 2 and layout == "editorial_split":
+            gap = 26 * s
+            ch = (rem_h - gap) / 2
+            hero_tag = slide.get("heroValue", "")
+            for idx, it in enumerate(items):
+                ry = cur_y + idx * (ch + gap)
+                accent_c = pal["accent"] if idx == 0 else pal["secondary"]
+                parts.append(_render_styled_card(x=pad_x, y=ry, w=usable_w, h=ch, rx=20, stroke_color=pal["surfaceBorder"], accent_bar_color=accent_c, pal=pal, tokens=tokens, s=s))
+                parts.append(f'<text x="{pad_x + 34*s:.1f}" y="{ry + 62*s:.1f}" font-size="{max(32, 46*s):.1f}" font-weight="900" fill="{_e(accent_c)}" font-family="{l_font}">{_e(it.get("code", f"0{idx+1}"))}</text>')
+                if idx == 0 and hero_tag:
+                    tw = max(140 * s, (len(hero_tag) * 12.5 + 36) * s)
+                    px = pad_x + usable_w - tw - 30 * s
+                    parts.append(f'<rect x="{px:.1f}" y="{ry + 28*s:.1f}" width="{tw:.1f}" height="{40*s:.1f}" rx="{20*s:.1f}" fill="{_e(pal["canvasBg"])}" stroke="{_e(accent_c)}" stroke-width="1.5"/>')
+                    parts.append(f'<text x="{px + tw/2:.1f}" y="{ry + 55*s:.1f}" font-size="{max(17, 19*s):.1f}" font-weight="800" fill="{_e(accent_c)}" text-anchor="middle" font-family="{l_font}">{_e(hero_tag)}</text>')
+                it_t_sz = max(24.0, 30.0 * s)
+                tlines = _wrap(it.get("title", ""), max(18, int((usable_w - 68 * s) / (it_t_sz * 0.54))), 2)
+                parts.append(_tspans(tlines, pad_x + 34 * s, ry + 114 * s, it_t_sz * 1.18, it_t_sz, pal["inkStrong"], weight=800, extra_attrs=f'font-family="{t_font}"'))
+                by_start = ry + 114 * s + len(tlines) * it_t_sz * 1.18 + 16 * s
+                b_sz = max(21.0, 26.0 * s)
+                blines = _wrap(it.get("body", ""), max(22, int((usable_w - 68 * s) / (b_sz * 0.52))), 5)
+                parts.append(_tspans(blines, pad_x + 34 * s, by_start, b_sz * 1.38, b_sz, pal["body"], weight=500))
         else:
             row_h = rem_h / max(1, len(items))
             for idx, it in enumerate(items):

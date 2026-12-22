@@ -97,6 +97,11 @@ export function buildTopicPayload(options: {
   const neededInner = clampedSlides - (includeCover ? 2 : 1);
   const motif = kw.visualMotif;
 
+  const topicIsQuestion = /^(how|what|why|when|where|who|is|are|can)\s/i.test(cleanTopic);
+  const contextTitle = topicIsQuestion ? 'The Headline Number Behind the Story' : `Why ${cleanTopic} Stands Out`;
+  const pillarsTitle = cleanTopic.length <= 28 ? `Four Core Pillars of ${cleanTopic}` : 'Four Core Building Blocks';
+  const flowTitle = cleanTopic.length <= 28 && !topicIsQuestion ? `Tracing ${cleanTopic}` : 'How It Unfolds Step by Step';
+
   let inner: SlideData[] =
     existingPayload?.slides && existingPayload.slides.length > 0
       ? existingPayload.slides.map((s) => ({ ...s }))
@@ -105,7 +110,7 @@ export function buildTopicPayload(options: {
             id: 's-context',
             layout: 'hero_stat',
             eyebrow: 'THE ANCHOR NUMBER',
-            title: `Why ${cleanTopic} Stands Out`,
+            title: contextTitle,
             subtitle: cover?.subtitle || sample.cover.subtitle,
             heroValue: sample.heroMetric.value,
             heroLabel: sample.heroMetric.label,
@@ -115,7 +120,7 @@ export function buildTopicPayload(options: {
             id: 's-pillars',
             layout: 'kpi_grid',
             eyebrow: 'CORE BREAKDOWN',
-            title: `Four Building Blocks of ${kw.name}`,
+            title: pillarsTitle,
             subtitle: kw.description,
             items: pillars.slice(0, 4),
           },
@@ -146,7 +151,7 @@ export function buildTopicPayload(options: {
                 ? 'quiz_question'
                 : 'process_flow',
             eyebrow: motif === 'quiz' ? 'CHALLENGE QUESTIONS' : 'STEP-BY-STEP FLOW',
-            title: motif === 'quiz' ? 'Test Yourself Before Peeking' : `Tracing ${cleanTopic}`,
+            title: motif === 'quiz' ? 'Test Yourself Before Peeking' : flowTitle,
             items: steps.slice(0, 4),
           },
           {
@@ -167,29 +172,33 @@ export function buildTopicPayload(options: {
               pct: b.pct,
             })),
           },
-          ...pillars.map((p, idx) => ({
-            id: `s-pillar-${idx + 1}`,
-            layout: (
-              motif === 'quote' && idx === 0
-                ? 'quote_pull'
-                : motif === 'paradox' && idx === 0
-                ? 'paradox_clash'
-                : motif === 'quiz' && idx === 0
-                ? 'quiz_answer'
-                : 'editorial_split'
-            ) as SlideData['layout'],
-            eyebrow: `DEEP LENS 0${idx + 1}`,
-            title: p.title,
-            subtitle: p.body,
-            heroValue: p.tag || `0${idx + 1}`,
-            heroLabel: kw.name,
-            items: [
-              { code: '01', title: 'Core Signal', body: p.body },
-              { code: '02', title: 'Operational Context', body: steps[idx % steps.length].body },
-            ],
-            leftColumn: { ...sample.leftColumn },
-            rightColumn: { ...sample.rightColumn },
-          })),
+          ...pillars.map((p, idx) => {
+            const stepCtx = steps[idx % steps.length];
+            const tagLabel = p.tag || kw.name;
+            return {
+              id: `s-pillar-${idx + 1}`,
+              layout: (
+                motif === 'quote' && idx === 0
+                  ? 'quote_pull'
+                  : motif === 'paradox' && idx === 0
+                  ? 'paradox_clash'
+                  : motif === 'quiz' && idx === 0
+                  ? 'quiz_answer'
+                  : 'editorial_split'
+              ) as SlideData['layout'],
+              eyebrow: `DEEP LENS 0${idx + 1}`,
+              title: p.title,
+              subtitle: `Pillar ${idx + 1} of ${pillars.length} · ${tagLabel}`,
+              heroValue: tagLabel,
+              heroLabel: kw.name,
+              items: [
+                { code: '01', title: 'How It Works', body: p.body },
+                { code: '02', title: stepCtx.title, body: stepCtx.body },
+              ],
+              leftColumn: { ...sample.leftColumn },
+              rightColumn: { ...sample.rightColumn },
+            };
+          }),
         ];
 
   let padIdx = 0;

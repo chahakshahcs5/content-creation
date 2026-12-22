@@ -380,8 +380,9 @@ def _render_theme_accent(w: int, h: int, pal: Dict[str, Any], seed: int) -> str:
         out.append(f'<rect x="0" y="{band_y + m * 0.012:.1f}" width="{w * 0.36:.1f}" height="{m * 0.003:.1f}" fill="{_e(pal["secondary"])}" fill-opacity="0.3"/>')
     elif kind == 3:
         radius = m * (0.07 + ((seed >> 4) % 3) * 0.02)
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.22" stroke-width="{sw:.1f}"/>')
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius * 0.55:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.2" stroke-width="{sw:.1f}" stroke-dasharray="3 4"/>')
+        cx_edge = w * 0.98 if right else w * 0.02
+        out.append(f'<circle cx="{cx_edge:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.15" stroke-width="{sw:.1f}"/>')
+        out.append(f'<circle cx="{cx_edge:.1f}" cy="{y:.1f}" r="{radius * 0.55:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.13" stroke-width="{sw:.1f}" stroke-dasharray="3 4"/>')
     elif kind == 4:
         dx = m * 0.16
         out.append(f'<polygon points="{x:.1f},0 {x + dx:.1f},0 {x - dx:.1f},{h} {x:.1f},{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.07"/>')
