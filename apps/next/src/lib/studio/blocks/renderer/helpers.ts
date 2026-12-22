@@ -93,7 +93,7 @@ export function renderSurfaceShell(ctx: BlockRenderCtx): {
   const rx = Math.min(bpal.radius * s, Math.min(w, h) * 0.45);
   const pad = bpal.bg === null && bpal.border === null
     ? Math.max(2, 6 * s * bpal.padScale)
-    : Math.max(10, Math.min(28, 22 * s * bpal.padScale, w * 0.08, h * 0.14));
+    : Math.max(14, Math.min(34, 28 * s * bpal.padScale, w * 0.085, h * 0.14));
 
   let defs = '';
   let shell = '';
@@ -121,6 +121,9 @@ export function renderSurfaceShell(ctx: BlockRenderCtx): {
     if (bpal.shadowOffset > 0) {
       const off = bpal.shadowOffset * s;
       shell += `<rect x="${(x + off).toFixed(1)}" y="${(y + off).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${esc(bpal.shadowColor)}"/>`;
+    } else if (!tokens.isDark && bpal.bg !== null && bpal.fillOpacity >= 1) {
+      shell += `<rect x="${x.toFixed(1)}" y="${(y + 6 * s).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(1)}" fill="#0F172A" fill-opacity="0.06"/>`;
+      shell += `<rect x="${x.toFixed(1)}" y="${(y + 2.5 * s).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(1)}" fill="#0F172A" fill-opacity="0.04"/>`;
     }
     let fillAttr = 'none';
     if (bpal.bg !== null) {
@@ -153,7 +156,8 @@ export function renderSurfaceShell(ctx: BlockRenderCtx): {
   if (bpal.accentBar === 'top' && !bpal.useThemeCard) {
     shell += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(4, 6 * s).toFixed(1)}" rx="2" fill="${esc(bpal.accent)}"/>`;
   } else if (bpal.accentBar === 'left') {
-    shell += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4, 7 * s).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${esc(bpal.accent)}"/>`;
+    const bw = Math.max(7, 10 * s);
+    shell += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${(bw * 0.5).toFixed(1)}" fill="${esc(bpal.accent)}"/>`;
   } else if (bpal.accentBar === 'bottom') {
     shell += `<rect x="${x.toFixed(1)}" y="${(y + h - Math.max(4, 6 * s)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(4, 6 * s).toFixed(1)}" rx="2" fill="${esc(bpal.accent)}"/>`;
   }
@@ -163,9 +167,9 @@ export function renderSurfaceShell(ctx: BlockRenderCtx): {
   return {
     defs,
     svg: shell,
-    ix: x + pad + (bpal.accentBar === 'left' ? 8 * s : 0),
+    ix: x + pad + (bpal.accentBar === 'left' ? 12 * s : 0),
     iy: y + pad + headerOffset,
-    iw: Math.max(24, w - 2 * pad - (bpal.accentBar === 'left' ? 8 * s : 0)),
+    iw: Math.max(24, w - 2 * pad - (bpal.accentBar === 'left' ? 12 * s : 0)),
     ih: Math.max(24, h - 2 * pad - headerOffset),
   };
 }
@@ -186,20 +190,20 @@ export function renderBlockHeading(
   const parts: string[] = [];
   let y = iy;
   if (heading) {
-    const fz = Math.max(15, Math.min(26 * s, iw * 0.065));
+    const fz = Math.max(19, Math.min(28 * s, iw * 0.068));
     y += fz * 0.88;
-    const lines = wrapLines(heading, Math.max(14, iw / (fz * 0.56)), 1);
+    const lines = wrapLines(heading, Math.max(14, iw / (fz * 0.55)), 1);
     parts.push(tspans(lines, ix, y, fz * 1.15, fz, bpal.fg, 800, 'start', `font-family="${tFont}"`));
-    y += fz * 0.35;
+    y += fz * 0.36;
   }
   if (subtitle) {
-    const sfz = Math.max(12, Math.min(18 * s, iw * 0.045));
-    y += sfz * 0.95;
+    const sfz = Math.max(14, Math.min(20 * s, iw * 0.048));
+    y += sfz * 0.92;
     const slines = wrapLines(subtitle, Math.max(18, iw / (sfz * 0.52)), 1);
-    parts.push(tspans(slines, ix, y, sfz * 1.2, sfz, bpal.muted, 600, 'start', `font-family="${lFont}"`));
+    parts.push(tspans(slines, ix, y, sfz * 1.2, sfz, bpal.muted, 500, 'start', `font-family="${lFont}"`));
     y += sfz * 0.45;
   }
-  return { svg: parts.join(''), nextY: y + Math.max(4, 10 * s) };
+  return { svg: parts.join(''), nextY: y + Math.max(8, 14 * s) };
 }
 
 export function renderMiniIcon(name: string, cx: number, cy: number, r: number, stroke: string): string {

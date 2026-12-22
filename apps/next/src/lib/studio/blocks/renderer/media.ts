@@ -299,14 +299,14 @@ export function renderMediaOrSocialBlock(ctx: BlockRenderCtx): string {
       parts.push(`<rect x="${bx.toFixed(1)}" y="${(iy + ih * 0.28).toFixed(1)}" width="${bw.toFixed(1)}" height="${(46 * s).toFixed(1)}" rx="23" fill="${esc(bpal.fg)}"/>`);
       parts.push(`<text x="${(bx + bw / 2).toFixed(1)}" y="${(iy + ih * 0.28 + 23 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.fg))}" text-anchor="middle" dominant-baseline="middle">${esc(handle)}</text>`);
     } else {
-      parts.push(`<text x="${cx.toFixed(1)}" y="${(iy + ih * 0.3).toFixed(1)}" font-size="${Math.max(18, Math.min(28 * s, ih * 0.22)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(title)}</text>`);
-      if (sub) parts.push(tspans(wrapLines(sub, Math.max(18, iw / (15 * s * 0.54)), 2), cx, iy + ih * 0.54, 20 * s, Math.max(12, 15 * s), bpal.body, 600, 'middle'));
-      const pw = Math.min(126 * s, (iw - 24 * s) / Math.max(1, actions.length));
-      const startX = cx - (pw * actions.length + 10 * s * (actions.length - 1)) / 2;
+      parts.push(`<text x="${cx.toFixed(1)}" y="${(iy + ih * 0.28).toFixed(1)}" font-size="${Math.max(24, Math.min(34 * s, ih * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(title)}</text>`);
+      if (sub) parts.push(tspans(wrapLines(sub, Math.max(18, iw / (19 * s * 0.5)), 2), cx, iy + ih * 0.52, 24 * s, Math.max(16, 19.5 * s), bpal.body, 600, 'middle'));
+      const pw = Math.min(168 * s, (iw - 32 * s) / Math.max(1, actions.length));
+      const startX = cx - (pw * actions.length + 14 * s * (actions.length - 1)) / 2;
       actions.forEach((act, i) => {
-        const ax = startX + i * (pw + 10 * s);
-        parts.push(`<rect x="${ax.toFixed(1)}" y="${(iy + ih * 0.72).toFixed(1)}" width="${pw.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(bpal.fg)}" fill-opacity="${i === 0 ? '1' : '0.18'}"/>`);
-        parts.push(`<text x="${(ax + pw / 2).toFixed(1)}" y="${(iy + ih * 0.72 + 16 * s).toFixed(1)}" font-size="${Math.max(10, 12.5 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? autoInkFor(bpal.fg) : bpal.fg)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">${esc(act.toUpperCase())}</text>`);
+        const ax = startX + i * (pw + 14 * s);
+        parts.push(`<rect x="${ax.toFixed(1)}" y="${(iy + ih * 0.69).toFixed(1)}" width="${pw.toFixed(1)}" height="${(42 * s).toFixed(1)}" rx="21" fill="${esc(bpal.fg)}" fill-opacity="${i === 0 ? '1' : '0.18'}"/>`);
+        parts.push(`<text x="${(ax + pw / 2).toFixed(1)}" y="${(iy + ih * 0.69 + 21.5 * s).toFixed(1)}" font-size="${Math.max(13, 15.5 * s).toFixed(1)}" font-weight="900" fill="${esc(i === 0 ? autoInkFor(bpal.fg) : bpal.fg)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">${esc(act.toUpperCase())}</text>`);
       });
     }
   }
@@ -394,18 +394,19 @@ export function renderMediaOrSocialBlock(ctx: BlockRenderCtx): string {
     const headline = str(d.title, 'Open Infrastructure Cuts Unit Costs Across Small Merchants');
     const excerpt = str(d.body, '“What once required expensive terminals now runs on a printed sticker and any basic phone.”');
 
-    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" letter-spacing="1.6" font-family="Georgia, serif">${esc(pub.toUpperCase())}</text>`);
-    parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(10, 12.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="end" font-family="${lFont}">${esc(date)}</text>`);
-    parts.push(`<line x1="${ix.toFixed(1)}" y1="${(iy + 32 * s).toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${(iy + 32 * s).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-width="2"/>`);
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(14, 16.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" letter-spacing="1.6" font-family="${lFont}">${esc(pub.toUpperCase())}</text>`);
+    parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(13, 15.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="end" font-family="${lFont}">${esc(date)}</text>`);
+    parts.push(`<line x1="${ix.toFixed(1)}" y1="${(iy + 34 * s).toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${(iy + 34 * s).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.25" stroke-width="1.8"/>`);
 
-    const hSz = Math.max(18, Math.min(28 * s, ih * 0.16));
-    const hLines = wrapLines(headline, Math.max(14, iw / (hSz * 0.54)), 3);
-    parts.push(tspans(hLines, ix, iy + 32 * s + hSz * 1.15, hSz * 1.2, hSz, bpal.fg, 900, 'start', 'font-family="Georgia, serif"'));
-    const exY = iy + 32 * s + hSz * 1.15 + hLines.length * hSz * 1.2 + 8 * s;
+    const hSz = Math.max(22, Math.min(31 * s, ih * 0.2));
+    const hLines = wrapLines(headline, Math.max(14, iw / (hSz * 0.52)), 2);
+    parts.push(tspans(hLines, ix, iy + 36 * s + hSz * 1.15, hSz * 1.2, hSz, bpal.fg, 900, 'start', `font-family="${tFont}"`));
+    const exY = iy + 36 * s + hSz * 1.15 + hLines.length * hSz * 1.2 + 8 * s;
+    const exSz = Math.max(16, Math.min(20 * s, ih * 0.14));
     if (v === 'highlighted-quote') {
-      parts.push(`<rect x="${ix.toFixed(1)}" y="${(exY - 16 * s).toFixed(1)}" width="${iw.toFixed(1)}" height="${Math.max(30, iy + ih - exY + 12 * s).toFixed(1)}" rx="6" fill="${esc(bpal.gold)}" fill-opacity="0.24"/>`);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${(exY - 12 * s).toFixed(1)}" width="${iw.toFixed(1)}" height="${Math.max(36, iy + ih - exY + 8 * s).toFixed(1)}" rx="10" fill="${esc(bpal.gold)}" fill-opacity="0.2"/>`);
     }
-    parts.push(tspans(wrapLines(excerpt, Math.max(16, (iw - 12 * s) / (15 * s * 0.54)), 3), ix + (v === 'highlighted-quote' ? 10 * s : 0), exY + 4 * s, 21 * s, Math.max(12, 15.5 * s), bpal.body, 600, 'start', 'font-family="Georgia, serif" font-style="italic"'));
+    parts.push(tspans(wrapLines(excerpt, Math.max(16, (iw - 20 * s) / (exSz * 0.5)), 2), ix + (v === 'highlighted-quote' ? 14 * s : 0), exY + exSz * 0.9, exSz * 1.28, exSz, bpal.body, 600, 'start', `font-family="${lFont}"`));
   }
 
   return `<defs>${shell.defs}</defs>${shell.svg}<g clip-path="url(#${ctx.clipId})">${parts.join('')}</g>`;

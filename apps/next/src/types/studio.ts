@@ -157,6 +157,7 @@ export type ThemePattern =
 
 export type ThemeChromeStyle =
   | 'classic'
+  | 'editorial-lens'
   | 'pill-float'
   | 'minimal-clean'
   | 'brutalist-box'

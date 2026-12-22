@@ -304,4 +304,32 @@ export const TYPOGRAPHY_BLOCKS: BlockSpec[] = [
     bindingSuggestions: ['sources'],
     tags: ['legend', 'key', 'footnote', 'annotation'],
   },
+  {
+    type: 'mini_card_stack',
+    category: 'typography',
+    name: 'Mini Card Stack',
+    shortDesc: '2–4 crisp stacked takeaway cards',
+    wave: 'A',
+    defaultSpan: 6,
+    minSpan: 4,
+    defaultHeightWeight: 2.6,
+    defaultVariant: 'clean-elevation',
+    defaultLook: 'editorial-open',
+    variants: [
+      { key: 'clean-elevation', label: 'Soft Cards', description: 'Individually elevated white cards with colored kickers.' },
+      { key: 'left-accent', label: 'Accent Stripe', description: 'Mini cards accented with bold colored left bars.' },
+    ],
+    fields: [
+      { key: 'items', label: 'Mini Cards (2–4)', type: 'item_list' },
+    ],
+    defaultData: {
+      items: [
+        { code: '1', title: 'WHAT IT COUNTS', body: 'Operational metro + regional RRTS corridors nationwide.' },
+        { code: '2', title: 'WHO IT SERVES', body: '1.12 Cr+ daily riders across 26 Indian cities.' },
+        { code: '3', title: 'WHAT IT IS NOT', body: 'Not just a Delhi story — 21 cities joined post-2014.' },
+      ],
+    },
+    bindingSuggestions: ['pillars'],
+    tags: ['cards', 'stack', 'editorial', 'insights', 'takeaway'],
+  },
 ];

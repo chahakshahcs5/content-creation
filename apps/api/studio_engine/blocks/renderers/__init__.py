@@ -18,13 +18,13 @@ from .media import render_media_block
 from .structure import render_structure_block
 from .typography import render_typography_block
 
-_TYPOGRAPHY = {"headline", "pull_quote", "callout_banner", "rich_bullets", "glossary_rows", "source_strip", "data_table", "footnote_key"}
+_TYPOGRAPHY = {"headline", "pull_quote", "callout_banner", "rich_bullets", "glossary_rows", "source_strip", "data_table", "footnote_key", "mini_card_stack"}
 _CHARTS = {
-    "hero_stat", "kpi_strip", "donut_chart", "bar_chart", "stacked_bar", "gauge_dial",
+    "hero_stat", "stacked_stats_card", "kpi_strip", "donut_chart", "bar_chart", "stacked_bar", "gauge_dial",
     "waffle_grid", "trend_line", "waterfall_chart", "treemap_grid", "pictograph_units",
     "slope_chart", "progress_bars_card", "ratio_compare",
 }
-_COMPARE = {"versus_split", "myth_fact", "winners_losers", "venn_diagram", "spectrum_slider"}
+_COMPARE = {"versus_split", "myth_fact", "winners_losers", "venn_diagram", "spectrum_slider", "delta_arrow_strip"}
 _FLOWS = {"process_flow", "timeline_track", "mind_map", "swot_grid", "countdown_milestone"}
 _MEDIA = {"checklist", "quiz_card", "social_cta_card", "image_frame", "poll_card", "headline_card"}
 
@@ -43,16 +43,18 @@ def _render_block_svg(
     bid = str(block.get("id") or "")
     clip_id = f"pybc-{_short_svg_id(f'{seed}-{bid}-{x:.0f}-{y:.0f}')}"
     rx = min(20.0 * s, min(w, h) * 0.42)
-    pad = max(2.0, 6.0 * s) if (bpal["bg"] is None and bpal["border"] is None) else max(10.0, min(26.0, 20.0 * s))
+    pad = max(2.0, 6.0 * s) if (bpal["bg"] is None and bpal["border"] is None) else max(14.0, min(34.0, 28.0 * s, w * 0.085, h * 0.14))
     defs = f'<clipPath id="{clip_id}"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}"/></clipPath>'
     shell = ""
+    style = block.get("style") or {}
+    accent_bar = style.get("accentBar") or "none"
     if bpal["useThemeCard"] and bpal["bg"] is not None:
         shell = _render_styled_card(
             x=x, y=y, w=w, h=h, rx=max(6.0, rx),
             stroke_color=bpal["border"] or tokens["palette"]["surfaceBorder"],
             stroke_width=bpal["borderW"],
             accent_bar_color=bpal["accent"],
-            top_bar=False,
+            top_bar=(accent_bar == "top"),
             pal={**tokens["palette"], "surfaceBg": bpal["bg"]},
             tokens=tokens, s=s,
         )
@@ -60,6 +62,9 @@ def _render_block_svg(
         if bpal["shadowOff"] > 0:
             off = bpal["shadowOff"] * s
             shell += f'<rect x="{x+off:.1f}" y="{y+off:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="{_e(bpal["shadowCol"])}"/>'
+        elif (not bool(tokens.get("is_dark", False))) and bpal["bg"] is not None and bpal["fillOp"] >= 1.0:
+            shell += f'<rect x="{x:.1f}" y="{y+6*s:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0F172A" fill-opacity="0.06"/>'
+            shell += f'<rect x="{x:.1f}" y="{y+2.5*s:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0F172A" fill-opacity="0.04"/>'
         fill = "none"
         if bpal["bg"] is not None:
             if bpal["useGrad"] and bpal["bgAlt"]:
@@ -71,8 +76,14 @@ def _render_block_svg(
         st = f' stroke="{_e(bpal["border"])}" stroke-width="{bpal["borderW"]*max(0.7,s):.1f}"' if bpal["border"] else ""
         op = f' fill-opacity="{bpal["fillOp"]:.2f}"' if bpal["fillOp"] < 1 else ""
         shell += f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="{fill}"{op}{st}/>'
+    if accent_bar == "left":
+        bw_bar = max(7.0, 10.0 * s)
+        shell += f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw_bar:.1f}" height="{h:.1f}" rx="{bw_bar*0.5:.1f}" fill="{_e(bpal["accent"])}"/>'
+    elif accent_bar == "bottom":
+        shell += f'<rect x="{x:.1f}" y="{y+h-max(4.0,6*s):.1f}" width="{w:.1f}" height="{max(4.0,6*s):.1f}" rx="2" fill="{_e(bpal["accent"])}"/>'
 
-    ix, iy, iw, ih = x + pad, y + pad, max(24.0, w - 2 * pad), max(24.0, h - 2 * pad)
+    left_extra = 12.0 * s if accent_bar == "left" else 0.0
+    ix, iy, iw, ih = x + pad + left_extra, y + pad, max(24.0, w - 2 * pad - left_extra), max(24.0, h - 2 * pad)
     t_font = _font_family("title", tokens)
     l_font = _font_family("label", tokens)
     ref_bg = bpal["bg"] or tokens["palette"]["canvasBg"]

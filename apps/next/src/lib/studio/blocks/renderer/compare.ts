@@ -100,24 +100,28 @@ export function renderCompareBlock(ctx: BlockRenderCtx): string {
       : { x: ix, y: iy + (ih - gap) / 2 + gap, w: iw, h: (ih - gap) / 2 };
 
     // Myth card
-    const mBg = mixColor('#DC2626', bpal.bg || tokens.palette.canvasBg, bpal.isDarkSurface ? 0.78 : 0.9);
-    parts.push(`<rect x="${mRect.x.toFixed(1)}" y="${mRect.y.toFixed(1)}" width="${mRect.w.toFixed(1)}" height="${mRect.h.toFixed(1)}" rx="${(16 * s).toFixed(1)}" fill="${esc(mBg)}" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1.8"/>`);
-    parts.push(`<rect x="${(mRect.x + 20 * s).toFixed(1)}" y="${(mRect.y + 18 * s).toFixed(1)}" width="${(94 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="#DC2626"/>`);
-    parts.push(`<text x="${(mRect.x + 67 * s).toFixed(1)}" y="${(mRect.y + 32 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">✕ ${esc(mythTitle)}</text>`);
-    const mSz = Math.max(15, Math.min(24 * s, mRect.h * 0.16));
-    const mLines = wrapLines(myth, Math.max(14, (mRect.w - 40 * s) / (mSz * 0.53)), 4);
-    parts.push(tspans(mLines, mRect.x + 20 * s, mRect.y + 78 * s, mSz * 1.3, mSz, bpal.fg, 600, 'start', v === 'strike-vs-check' ? 'text-decoration="line-through" opacity="0.78"' : ''));
+    const mBg = mixColor('#DC2626', bpal.bg || tokens.palette.canvasBg, bpal.isDarkSurface ? 0.78 : 0.92);
+    parts.push(`<rect x="${mRect.x.toFixed(1)}" y="${mRect.y.toFixed(1)}" width="${mRect.w.toFixed(1)}" height="${mRect.h.toFixed(1)}" rx="${(20 * s).toFixed(1)}" fill="${esc(mBg)}" stroke="#DC2626" stroke-opacity="0.45" stroke-width="2"/>`);
+    const mSz = Math.max(20, Math.min(28 * s, mRect.h * 0.145));
+    const mLines = wrapLines(myth, Math.max(14, (mRect.w - 56 * s) / (mSz * 0.51)), 4);
+    const mStackH = 42 * s + 18 * s + mLines.length * mSz * 1.3;
+    const mTop = mRect.y + Math.max(22 * s, (mRect.h - mStackH) * 0.45);
+    parts.push(`<rect x="${(mRect.x + 28 * s).toFixed(1)}" y="${mTop.toFixed(1)}" width="${(118 * s).toFixed(1)}" height="${(36 * s).toFixed(1)}" rx="18" fill="#DC2626"/>`);
+    parts.push(`<text x="${(mRect.x + 87 * s).toFixed(1)}" y="${(mTop + 18.5 * s).toFixed(1)}" font-size="${Math.max(14, 16.5 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">✕ ${esc(mythTitle)}</text>`);
+    parts.push(tspans(mLines, mRect.x + 28 * s, mTop + 42 * s + 18 * s + mSz * 0.8, mSz * 1.3, mSz, bpal.fg, 600, 'start', v === 'strike-vs-check' ? 'text-decoration="line-through" opacity="0.78"' : ''));
 
     // Fact card
     const fCol = '#15803D';
-    const fBg = mixColor(fCol, bpal.bg || tokens.palette.canvasBg, bpal.isDarkSurface ? 0.72 : 0.88);
-    parts.push(`<rect x="${fRect.x.toFixed(1)}" y="${fRect.y.toFixed(1)}" width="${fRect.w.toFixed(1)}" height="${fRect.h.toFixed(1)}" rx="${(16 * s).toFixed(1)}" fill="${esc(fBg)}" stroke="${fCol}" stroke-width="2.2"/>`);
-    parts.push(`<rect x="${(fRect.x + 20 * s).toFixed(1)}" y="${(fRect.y + 18 * s).toFixed(1)}" width="${(98 * s).toFixed(1)}" height="${(28 * s).toFixed(1)}" rx="14" fill="${fCol}"/>`);
-    parts.push(`<text x="${(fRect.x + 69 * s).toFixed(1)}" y="${(fRect.y + 32 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">✓ ${esc(factTitle)}</text>`);
-    const fLines = wrapLines(fact, Math.max(14, (fRect.w - 40 * s) / (mSz * 0.53)), 4);
-    parts.push(tspans(fLines, fRect.x + 20 * s, fRect.y + 78 * s, mSz * 1.3, mSz, bpal.fg, 800));
+    const fBg = mixColor(fCol, bpal.bg || tokens.palette.canvasBg, bpal.isDarkSurface ? 0.72 : 0.9);
+    parts.push(`<rect x="${fRect.x.toFixed(1)}" y="${fRect.y.toFixed(1)}" width="${fRect.w.toFixed(1)}" height="${fRect.h.toFixed(1)}" rx="${(20 * s).toFixed(1)}" fill="${esc(fBg)}" stroke="${fCol}" stroke-width="2.4"/>`);
+    const fLines = wrapLines(fact, Math.max(14, (fRect.w - 56 * s) / (mSz * 0.51)), 4);
+    const fStackH = 42 * s + 18 * s + fLines.length * mSz * 1.3;
+    const fTop = fRect.y + Math.max(22 * s, (fRect.h - fStackH) * 0.45);
+    parts.push(`<rect x="${(fRect.x + 28 * s).toFixed(1)}" y="${fTop.toFixed(1)}" width="${(122 * s).toFixed(1)}" height="${(36 * s).toFixed(1)}" rx="18" fill="${fCol}"/>`);
+    parts.push(`<text x="${(fRect.x + 89 * s).toFixed(1)}" y="${(fTop + 18.5 * s).toFixed(1)}" font-size="${Math.max(14, 16.5 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="${lFont}">✓ ${esc(factTitle)}</text>`);
+    parts.push(tspans(fLines, fRect.x + 28 * s, fTop + 42 * s + 18 * s + mSz * 0.8, mSz * 1.3, mSz, bpal.fg, 800));
     if (v === 'stamp-verdicts') {
-      parts.push(`<g transform="translate(${(fRect.x + fRect.w - 76 * s).toFixed(1)} ${(fRect.y + 36 * s).toFixed(1)}) rotate(-12)"><rect x="-46" y="-14" width="92" height="28" rx="4" fill="none" stroke="${fCol}" stroke-width="2.5"/><text x="0" y="1" font-size="11" font-weight="900" fill="${fCol}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2">VERIFIED</text></g>`);
+      parts.push(`<g transform="translate(${(fRect.x + fRect.w - 92 * s).toFixed(1)} ${(fRect.y + 44 * s).toFixed(1)}) rotate(-10)"><rect x="-56" y="-17" width="112" height="34" rx="6" fill="none" stroke="${fCol}" stroke-width="2.6"/><text x="0" y="1" font-size="14" font-weight="900" fill="${fCol}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.4">VERIFIED</text></g>`);
     }
   } else if (block.type === 'winners_losers') {
     const left = asCol(d.leftColumn, { heading: 'GAINERS ↑', points: [] });
@@ -337,6 +341,44 @@ export function renderCompareBlock(ctx: BlockRenderCtx): string {
         parts.push(`<text x="${px.toFixed(1)}" y="${ly.toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(b.label)}</text>`);
       }
     });
+  }
+
+  // 7. BEFORE -> AFTER ARROW STRIP (matches reference editorial trend ribbon)
+  else if (block.type === 'delta_arrow_strip') {
+    const eyebrow = str(d.eyebrow, 'THE TREND');
+    const fromLabel = str(d.fromLabel, '2014');
+    const fromValue = str(d.fromValue, '248 km');
+    const toLabel = str(d.toLabel, '2025–26');
+    const toValue = str(d.toValue, '1,095+ km');
+    const delta = str(d.delta);
+    const caption = str(d.caption);
+    const midY = iy + ih * 0.58;
+    const eyeSz = Math.max(14, 17 * s);
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + eyeSz * 0.9).toFixed(1)}" font-size="${eyeSz.toFixed(1)}" font-weight="800" fill="${esc(bpal.accent)}" letter-spacing="1.4" font-family="${lFont}">${esc(eyebrow.toUpperCase())}</text>`);
+    const vSz = Math.max(26, Math.min(40 * s, ih * 0.34, iw * 0.065));
+    const lSz = Math.max(14, 17 * s);
+    const x1 = ix;
+    const xArrow1 = ix + iw * 0.22;
+    const xArrow2 = ix + iw * 0.36;
+    const x2 = xArrow2 + 22 * s;
+    const xCap = ix + iw * 0.62;
+    parts.push(`<text x="${x1.toFixed(1)}" y="${(midY - vSz * 0.68).toFixed(1)}" font-size="${lSz.toFixed(1)}" font-weight="600" fill="${esc(bpal.muted)}" font-family="${lFont}">${esc(fromLabel)}</text>`);
+    parts.push(`<text x="${x1.toFixed(1)}" y="${(midY + vSz * 0.28).toFixed(1)}" font-size="${vSz.toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(fromValue)}</text>`);
+    parts.push(`<line x1="${xArrow1.toFixed(1)}" y1="${midY.toFixed(1)}" x2="${xArrow2.toFixed(1)}" y2="${midY.toFixed(1)}" stroke="${esc(bpal.accent)}" stroke-width="${(3.2 * s).toFixed(1)}" stroke-linecap="round"/>`);
+    parts.push(`<polyline points="${(xArrow2 - 11 * s).toFixed(1)},${(midY - 9 * s).toFixed(1)} ${xArrow2.toFixed(1)},${midY.toFixed(1)} ${(xArrow2 - 11 * s).toFixed(1)},${(midY + 9 * s).toFixed(1)}" fill="none" stroke="${esc(bpal.accent)}" stroke-width="${(3.2 * s).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    if (v === 'pill-delta' && delta) {
+      const mx = (xArrow1 + xArrow2) / 2;
+      const pw = Math.max(76 * s, delta.length * 10 * s + 20 * s);
+      parts.push(`<rect x="${(mx - pw / 2).toFixed(1)}" y="${(midY - 34 * s).toFixed(1)}" width="${pw.toFixed(1)}" height="${(24 * s).toFixed(1)}" rx="12" fill="${esc(mixColor(bpal.accent, refBg, 0.86))}"/>`);
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(midY - 21 * s).toFixed(1)}" font-size="${Math.max(12, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" dominant-baseline="middle" font-family="${lFont}">${esc(delta)}</text>`);
+    }
+    parts.push(`<text x="${x2.toFixed(1)}" y="${(midY - vSz * 0.68).toFixed(1)}" font-size="${lSz.toFixed(1)}" font-weight="600" fill="${esc(bpal.muted)}" font-family="${lFont}">${esc(toLabel)}</text>`);
+    parts.push(`<text x="${x2.toFixed(1)}" y="${(midY + vSz * 0.28).toFixed(1)}" font-size="${vSz.toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" font-family="${tFont}">${esc(toValue)}</text>`);
+    if (caption) {
+      const cz = Math.max(16, Math.min(20 * s, ih * 0.2));
+      const cLines = wrapLines(caption, Math.max(14, (ix + iw - xCap) / (cz * 0.5)), 2);
+      parts.push(tspans(cLines, xCap, midY - (cLines.length - 1) * cz * 0.52, cz * 1.28, cz, bpal.body, 500));
+    }
   }
 
   return `<defs>${shell.defs}</defs>${shell.svg}<g clip-path="url(#${ctx.clipId})">${parts.join('')}</g>`;

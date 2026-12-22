@@ -20,9 +20,9 @@ import { renderFlowOrTimeBlock } from './flows';
 import { renderMediaOrSocialBlock } from './media';
 import { renderStructureOrFlairBlock } from './structure';
 
-const TYPO = new Set(['headline', 'subhead_lead', 'big_numeral', 'pull_quote', 'callout_banner', 'rich_bullets', 'glossary_rows', 'source_strip', 'data_table', 'footnote_key']);
-const CHARTS = new Set(['hero_stat', 'kpi_strip', 'metric_ticker', 'equation_formula', 'bar_chart', 'stacked_bar', 'donut_chart', 'gauge_dial', 'waffle_grid', 'trend_line', 'sparkline_table', 'funnel_pyramid', 'scatter_bubble', 'radar_spider', 'waterfall_chart', 'treemap_grid', 'pictograph_units', 'slope_chart', 'progress_bars_card', 'ratio_compare']);
-const COMPARE = new Set(['versus_split', 'myth_fact', 'winners_losers', 'scorecard_matrix', 'paradox_clash', 'quadrant_2x2', 'venn_diagram', 'spectrum_slider']);
+const TYPO = new Set(['headline', 'subhead_lead', 'big_numeral', 'pull_quote', 'callout_banner', 'rich_bullets', 'glossary_rows', 'source_strip', 'data_table', 'footnote_key', 'mini_card_stack']);
+const CHARTS = new Set(['hero_stat', 'stacked_stats_card', 'kpi_strip', 'metric_ticker', 'equation_formula', 'bar_chart', 'stacked_bar', 'donut_chart', 'gauge_dial', 'waffle_grid', 'trend_line', 'sparkline_table', 'funnel_pyramid', 'scatter_bubble', 'radar_spider', 'waterfall_chart', 'treemap_grid', 'pictograph_units', 'slope_chart', 'progress_bars_card', 'ratio_compare']);
+const COMPARE = new Set(['versus_split', 'myth_fact', 'winners_losers', 'scorecard_matrix', 'paradox_clash', 'quadrant_2x2', 'venn_diagram', 'spectrum_slider', 'delta_arrow_strip']);
 const FLOWS = new Set(['process_flow', 'cycle_loop', 'layer_stack', 'hub_spoke_diagram', 'decision_tree', 'pros_cons_scale', 'timeline_track', 'roadmap_gantt', 'dumbbell_delta', 'calendar_heatmap', 'mind_map', 'swot_grid', 'countdown_milestone']);
 const MEDIA = new Set(['image_frame', 'image_collage', 'image_text_split', 'motif_art', 'geo_callouts', 'checklist', 'quiz_card', 'social_cta_card', 'profile_card', 'chat_dialogue', 'poll_card', 'headline_card']);
 
@@ -136,7 +136,7 @@ export function renderBlockSlideSvgWithLayout(
         branding,
         sectionLabel,
         counterText: totalSlides > 1 ? `${String(slideNum).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}` : aspect.ratioText,
-        footerText: footerText || `${branding.brandHandle} · ${sectionLabel}`,
+        footerText: footerText || sectionLabel,
       });
 
   const layout = computeSlideLayout({

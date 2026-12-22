@@ -158,8 +158,13 @@ export function renderStyledCard(opts: {
     );
   }
 
+  const shadowSvg = !tokens.isDark
+    ? `<rect x="${x.toFixed(1)}" y="${(y + 5 * s).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="#0F172A" fill-opacity="0.045"/>` +
+      `<rect x="${x.toFixed(1)}" y="${(y + 2 * s).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="#0F172A" fill-opacity="0.035"/>`
+    : '';
   return (
-    `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="${strokeWidth}"/>` +
+    shadowSvg +
+    `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${esc(pal.surfaceBg)}" stroke="${esc(strokeColor)}" stroke-width="${Math.min(strokeWidth, 1.5)}"/>` +
     (topBar ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="8" rx="4" fill="${esc(barCol)}"/>` : '')
   );
 }
@@ -450,38 +455,25 @@ function renderThemeAccent(
   seed: number
 ): string {
   const m = Math.min(w, h);
-  const kind = seed % 6;
-  const right = (seed >> 3) % 2 === 0;
-  const x = right ? w * 0.88 : w * 0.12;
-  const y = h * (0.14 + ((seed >> 5) % 4) * 0.08);
-  const sw = Math.max(1, 1.6 * (m / 1080));
+  const kind = seed % 4;
+  const sw = Math.max(1, 1.4 * (m / 1080));
   const out: string[] = [];
 
   if (kind === 0) {
-    const L = m * 0.1;
-    const dx = right ? -1 : 1;
-    out.push(`<path d="M${x.toFixed(1)} ${(y + L).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(x + dx * L).toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.3" stroke-width="${(sw * 2).toFixed(1)}"/>`);
+    const x = w - m * 0.04;
+    const y = h - m * 0.09;
+    const L = m * 0.055;
+    out.push(`<path d="M${x.toFixed(1)} ${(y - L).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(x - L).toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.14" stroke-width="${(sw * 1.4).toFixed(1)}"/>`);
   } else if (kind === 1) {
-    out.push(`<line x1="${x.toFixed(1)}" y1="${(h * 0.1).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(h * 0.42).toFixed(1)}" stroke="${esc(pal.secondary)}" stroke-opacity="0.24" stroke-width="${sw.toFixed(1)}"/>`);
-    for (let i = 0; i < 6; i += 1) {
-      const ty = h * 0.1 + i * ((h * 0.32) / 5);
-      out.push(`<line x1="${x.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${(x + (right ? -8 : 8) * (m / 1080)).toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${esc(pal.accent)}" stroke-opacity="0.35" stroke-width="${sw.toFixed(1)}"/>`);
-    }
+    const dx = m * 0.09;
+    out.push(`<polygon points="0,${(h - dx).toFixed(1)} ${dx.toFixed(1)},${h} 0,${h}" fill="${esc(pal.secondary)}" fill-opacity="0.06"/>`);
   } else if (kind === 2) {
-    const bandY = h * (0.12 + ((seed >> 5) % 5) * 0.16);
-    out.push(`<rect x="0" y="${bandY.toFixed(1)}" width="${w}" height="${(m * 0.006).toFixed(1)}" fill="${esc(pal.accent)}" fill-opacity="0.22"/>`);
-    out.push(`<rect x="0" y="${(bandY + m * 0.012).toFixed(1)}" width="${(w * 0.36).toFixed(1)}" height="${(m * 0.003).toFixed(1)}" fill="${esc(pal.secondary)}" fill-opacity="0.3"/>`);
-  } else if (kind === 3) {
-    const r = m * (0.07 + ((seed >> 4) % 3) * 0.02);
-    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.22" stroke-width="${sw.toFixed(1)}"/>`);
-    out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.55).toFixed(1)}" fill="none" stroke="${esc(pal.secondary)}" stroke-opacity="0.2" stroke-width="${sw.toFixed(1)}" stroke-dasharray="3 4"/>`);
-  } else if (kind === 4) {
-    const dx = m * 0.16;
-    out.push(`<polygon points="${x.toFixed(1)},0 ${(x + dx).toFixed(1)},0 ${(x - dx).toFixed(1)},${h} ${x.toFixed(1)},${h}" fill="${esc(pal.secondary)}" fill-opacity="0.07"/>`);
+    const r = m * 0.08;
+    out.push(`<circle cx="${w}" cy="0" r="${r.toFixed(1)}" fill="none" stroke="${esc(pal.accent)}" stroke-opacity="0.1" stroke-width="${sw.toFixed(1)}"/>`);
   } else {
-    for (let i = 0; i < 7; i += 1) {
-      const ry = h * 0.14 + i * m * 0.045;
-      out.push(`<circle cx="${x.toFixed(1)}" cy="${ry.toFixed(1)}" r="${(m * 0.005).toFixed(1)}" fill="${esc(i % 3 === 0 ? pal.accent : pal.secondary)}" fill-opacity="${i % 3 === 0 ? 0.4 : 0.2}"/>`);
+    for (let i = 0; i < 4; i += 1) {
+      const ry = h * 0.78 + i * m * 0.028;
+      out.push(`<circle cx="${(w * 0.975).toFixed(1)}" cy="${ry.toFixed(1)}" r="${(m * 0.0035).toFixed(1)}" fill="${esc(i % 2 === 0 ? pal.accent : pal.secondary)}" fill-opacity="0.16"/>`);
     }
   }
   return out.join('');
@@ -852,7 +844,34 @@ export function renderChrome(options: {
     }
     const labelStr = [sectionLabel, branding.brandHandle || branding.brandName].filter(Boolean).join(' · ');
 
-    if (cs === 'pill-float') {
+    if (cs === 'editorial-lens') {
+      const cleanHandle = (branding.brandHandle || branding.brandName || 'an.indian.lens').replace(/^@/, '');
+      const iconSz = Math.max(22, 26 * s);
+      const iy = topY + 2 * s;
+      const strokeInk = pal.inkStrong;
+      parts.push(`<rect x="${leftX.toFixed(1)}" y="${iy.toFixed(1)}" width="${iconSz.toFixed(1)}" height="${iconSz.toFixed(1)}" rx="${(iconSz * 0.28).toFixed(1)}" fill="none" stroke="${esc(strokeInk)}" stroke-width="${Math.max(1.8, 2.2 * s).toFixed(1)}"/>`);
+      parts.push(`<circle cx="${(leftX + iconSz / 2).toFixed(1)}" cy="${(iy + iconSz / 2).toFixed(1)}" r="${(iconSz * 0.23).toFixed(1)}" fill="none" stroke="${esc(strokeInk)}" stroke-width="${Math.max(1.6, 2.0 * s).toFixed(1)}"/>`);
+      parts.push(`<circle cx="${(leftX + iconSz * 0.76).toFixed(1)}" cy="${(iy + iconSz * 0.24).toFixed(1)}" r="${Math.max(1.4, 1.8 * s).toFixed(1)}" fill="${esc(strokeInk)}"/>`);
+      const textX = leftX + iconSz + 10 * s;
+      const hFontSz = Math.max(18, 23 * s);
+      parts.push(`<text x="${textX.toFixed(1)}" y="${(iy + iconSz * 0.76).toFixed(1)}" font-size="${hFontSz.toFixed(1)}" font-weight="800" fill="${esc(strokeInk)}" font-family="${lblFont}">${esc(cleanHandle)}</text>`);
+      const lineW = Math.min(280 * s, iconSz + 12 * s + cleanHandle.length * hFontSz * 0.56);
+      const ulY = iy + iconSz + 9 * s;
+      parts.push(`<rect x="${leftX.toFixed(1)}" y="${ulY.toFixed(1)}" width="${(lineW * 0.45).toFixed(1)}" height="${Math.max(3, 3.8 * s).toFixed(1)}" rx="2" fill="${esc(pal.accent)}"/>`);
+      parts.push(`<rect x="${(leftX + lineW * 0.52).toFixed(1)}" y="${ulY.toFixed(1)}" width="${(lineW * 0.45).toFixed(1)}" height="${Math.max(3, 3.8 * s).toFixed(1)}" rx="2" fill="${esc(pal.secondary)}"/>`);
+      if (counterText) {
+        const cw = Math.max(96 * s, counterText.length * 11 * s + 34 * s);
+        const ch = Math.max(34, 40 * s);
+        const cx = w - padX - cw;
+        const cy = iy - 4 * s;
+        if (!tokens.isDark) {
+          parts.push(`<rect x="${cx.toFixed(1)}" y="${(cy + 3 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="${(ch / 2).toFixed(1)}" fill="#0F172A" fill-opacity="0.05"/>`);
+        }
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="${(ch / 2).toFixed(1)}" fill="${esc(tokens.isDark ? pal.surfaceBg : '#FFFFFF')}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.3"/>`);
+        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(cy + ch * 0.53).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.inkStrong)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.6" font-family="${lblFont}">${esc(counterText)}</text>`);
+      }
+      contentTop = ulY + Math.max(24, 30 * s);
+    } else if (cs === 'pill-float') {
       const pillW = Math.min(w * 0.62, Math.max(180 * s, labelStr.length * 11.5 * s + 34 * s));
       parts.push(`<rect x="${leftX.toFixed(1)}" y="${(topY - 4 * s).toFixed(1)}" width="${pillW.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(pal.surfaceBg)}" stroke="${esc(pal.surfaceBorder)}" stroke-width="1.4"/>`);
       parts.push(`<text x="${(leftX + 16 * s).toFixed(1)}" y="${(topY + 17 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.accent)}" letter-spacing="0.9" font-family="${lblFont}">${esc(labelStr)}</text>`);
@@ -934,6 +953,19 @@ export function renderChrome(options: {
   const footerH = Math.max(50, 60 * s);
   const footerY = h - footerH;
   const fLabel = footerText || branding.brandName || branding.brandHandle;
+
+  if (cs === 'editorial-lens') {
+    const fH = Math.max(46, 54 * s);
+    const fY = h - fH;
+    const triH = Math.max(4, 5.5 * s);
+    const segW = w / 3;
+    parts.push(`<rect x="0" y="${(fY - triH).toFixed(1)}" width="${(segW + 1).toFixed(1)}" height="${triH.toFixed(1)}" fill="${esc(pal.accent)}"/>`);
+    parts.push(`<rect x="${segW.toFixed(1)}" y="${(fY - triH).toFixed(1)}" width="${(segW + 1).toFixed(1)}" height="${triH.toFixed(1)}" fill="${tokens.isDark ? '#CBD5E1' : '#ECE8E1'}"/>`);
+    parts.push(`<rect x="${(segW * 2).toFixed(1)}" y="${(fY - triH).toFixed(1)}" width="${(segW + 1).toFixed(1)}" height="${triH.toFixed(1)}" fill="${esc(pal.secondary)}"/>`);
+    parts.push(`<rect x="0" y="${fY.toFixed(1)}" width="${w}" height="${fH.toFixed(1)}" fill="${esc(pal.footerBg)}"/>`);
+    parts.push(`<text x="${(w / 2).toFixed(1)}" y="${(fY + fH * 0.54).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="800" fill="${esc(pal.footerInk)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="2.4" font-family="${lblFont}">${esc(fLabel.toUpperCase())}</text>`);
+    return { svg: parts.join(''), topY: contentTop, botY: fY - triH - Math.max(22, 30 * s) };
+  }
 
   if (cs === 'pill-float') {
     const capW = Math.min(w - padX * 2, Math.max(280 * s, fLabel.length * 12.5 * s + 56 * s));

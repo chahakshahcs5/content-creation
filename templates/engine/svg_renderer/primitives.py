@@ -151,9 +151,16 @@ def _render_styled_card(
             + tb
         )
 
+    shadow_svg = (
+        f'<rect x="{x:.1f}" y="{y + 5*s:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0F172A" fill-opacity="0.045"/>'
+        f'<rect x="{x:.1f}" y="{y + 2*s:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0F172A" fill-opacity="0.035"/>'
+        if not is_dark
+        else ""
+    )
     tb = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="8" rx="4" fill="{_e(bar_col)}"/>' if top_bar else ""
     return (
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="{stroke_width}"/>'
+        shadow_svg
+        + f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="{_e(pal["surfaceBg"])}" stroke="{_e(stroke_color)}" stroke-width="{min(stroke_width, 1.5)}"/>'
         + tb
     )
 
@@ -356,40 +363,26 @@ def _render_cover_typography_stack(
 
 
 def _render_theme_accent(w: int, h: int, pal: Dict[str, Any], seed: int) -> str:
-    """Seeded decorative accent so themes sharing a pattern still compose differently."""
+    """Seeded decorative accent tucked strictly in outer corners clear of slide content."""
     m = min(w, h)
-    kind = seed % 6
-    right = (seed >> 3) % 2 == 0
-    x = w * 0.88 if right else w * 0.12
-    y = h * (0.14 + ((seed >> 5) % 4) * 0.08)
-    sw = max(1.0, 1.6 * (m / 1080))
+    kind = seed % 4
+    sw = max(1.0, 1.4 * (m / 1080))
     out: List[str] = []
 
     if kind == 0:
-        length = m * 0.1
-        dx = -1 if right else 1
-        out.append(f'<path d="M{x:.1f} {y + length:.1f} L{x:.1f} {y:.1f} L{x + dx * length:.1f} {y:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.3" stroke-width="{sw * 2:.1f}"/>')
+        x_a, y_a, length = w - m * 0.04, h - m * 0.09, m * 0.055
+        out.append(f'<path d="M{x_a:.1f} {y_a - length:.1f} L{x_a:.1f} {y_a:.1f} L{x_a - length:.1f} {y_a:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.14" stroke-width="{sw * 1.4:.1f}"/>')
     elif kind == 1:
-        out.append(f'<line x1="{x:.1f}" y1="{h * 0.1:.1f}" x2="{x:.1f}" y2="{h * 0.42:.1f}" stroke="{_e(pal["secondary"])}" stroke-opacity="0.24" stroke-width="{sw:.1f}"/>')
-        for i in range(6):
-            ty = h * 0.1 + i * ((h * 0.32) / 5)
-            out.append(f'<line x1="{x:.1f}" y1="{ty:.1f}" x2="{x + (-8 if right else 8) * (m / 1080):.1f}" y2="{ty:.1f}" stroke="{_e(pal["accent"])}" stroke-opacity="0.35" stroke-width="{sw:.1f}"/>')
+        dx = m * 0.09
+        out.append(f'<polygon points="0,{h - dx:.1f} {dx:.1f},{h} 0,{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.06"/>')
     elif kind == 2:
-        band_y = h * (0.12 + ((seed >> 5) % 5) * 0.16)
-        out.append(f'<rect x="0" y="{band_y:.1f}" width="{w}" height="{m * 0.006:.1f}" fill="{_e(pal["accent"])}" fill-opacity="0.22"/>')
-        out.append(f'<rect x="0" y="{band_y + m * 0.012:.1f}" width="{w * 0.36:.1f}" height="{m * 0.003:.1f}" fill="{_e(pal["secondary"])}" fill-opacity="0.3"/>')
-    elif kind == 3:
-        radius = m * (0.07 + ((seed >> 4) % 3) * 0.02)
-        cx_edge = w * 0.98 if right else w * 0.02
-        out.append(f'<circle cx="{cx_edge:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.15" stroke-width="{sw:.1f}"/>')
-        out.append(f'<circle cx="{cx_edge:.1f}" cy="{y:.1f}" r="{radius * 0.55:.1f}" fill="none" stroke="{_e(pal["secondary"])}" stroke-opacity="0.13" stroke-width="{sw:.1f}" stroke-dasharray="3 4"/>')
-    elif kind == 4:
-        dx = m * 0.16
-        out.append(f'<polygon points="{x:.1f},0 {x + dx:.1f},0 {x - dx:.1f},{h} {x:.1f},{h}" fill="{_e(pal["secondary"])}" fill-opacity="0.07"/>')
+        radius = m * 0.08
+        out.append(f'<circle cx="{w}" cy="0" r="{radius:.1f}" fill="none" stroke="{_e(pal["accent"])}" stroke-opacity="0.1" stroke-width="{sw:.1f}"/>')
     else:
-        for i in range(7):
-            ry = h * 0.14 + i * m * 0.045
-            out.append(f'<circle cx="{x:.1f}" cy="{ry:.1f}" r="{m * 0.005:.1f}" fill="{_e(pal["accent"] if i % 3 == 0 else pal["secondary"])}" fill-opacity="{0.4 if i % 3 == 0 else 0.2}"/>')
+        for i in range(4):
+            ry = h * 0.78 + i * m * 0.028
+            c_dot = pal["accent"] if i % 2 == 0 else pal["secondary"]
+            out.append(f'<circle cx="{w * 0.975:.1f}" cy="{ry:.1f}" r="{m * 0.0035:.1f}" fill="{_e(c_dot)}" fill-opacity="0.16"/>')
     return "".join(out)
 
 
@@ -713,7 +706,32 @@ def _render_chrome(
             left_x += logo_sz + 12.0 * s
 
         lbl = f"{section_label}  ·  {brand_handle or brand_name}".strip(" ·")
-        if cs == "pill-float":
+        if cs == "editorial-lens":
+            clean_handle = (brand_handle or brand_name or "an.indian.lens").lstrip("@")
+            icon_sz = max(22.0, 26.0 * s)
+            iy_h = top_y + 2.0 * s
+            ink_h = pal["inkStrong"]
+            parts.append(f'<rect x="{left_x:.1f}" y="{iy_h:.1f}" width="{icon_sz:.1f}" height="{icon_sz:.1f}" rx="{icon_sz*0.28:.1f}" fill="none" stroke="{_e(ink_h)}" stroke-width="{max(1.8, 2.2*s):.1f}"/>')
+            parts.append(f'<circle cx="{left_x + icon_sz/2:.1f}" cy="{iy_h + icon_sz/2:.1f}" r="{icon_sz*0.23:.1f}" fill="none" stroke="{_e(ink_h)}" stroke-width="{max(1.6, 2.0*s):.1f}"/>')
+            parts.append(f'<circle cx="{left_x + icon_sz*0.76:.1f}" cy="{iy_h + icon_sz*0.24:.1f}" r="{max(1.4, 1.8*s):.1f}" fill="{_e(ink_h)}"/>')
+            text_x = left_x + icon_sz + 10.0 * s
+            h_fz = max(18.0, 23.0 * s)
+            parts.append(f'<text x="{text_x:.1f}" y="{iy_h + icon_sz*0.76:.1f}" font-size="{h_fz:.1f}" font-weight="800" fill="{_e(ink_h)}" font-family="{lbl_font}">{_e(clean_handle)}</text>')
+            lw = min(280.0 * s, icon_sz + 12.0 * s + len(clean_handle) * h_fz * 0.56)
+            ul_y = iy_h + icon_sz + 9.0 * s
+            parts.append(f'<rect x="{left_x:.1f}" y="{ul_y:.1f}" width="{lw*0.45:.1f}" height="{max(3.0, 3.8*s):.1f}" rx="2" fill="{_e(pal["accent"])}"/>')
+            parts.append(f'<rect x="{left_x + lw*0.52:.1f}" y="{ul_y:.1f}" width="{lw*0.45:.1f}" height="{max(3.0, 3.8*s):.1f}" rx="2" fill="{_e(pal["secondary"])}"/>')
+            if counter_text:
+                cw = max(96.0 * s, len(counter_text) * 11.0 * s + 34.0 * s)
+                ch = max(34.0, 40.0 * s)
+                cx_p, cy_p = w - pad_x - cw, iy_h - 4.0 * s
+                if not is_dark:
+                    parts.append(f'<rect x="{cx_p:.1f}" y="{cy_p + 3*s:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="{ch/2:.1f}" fill="#0F172A" fill-opacity="0.05"/>')
+                pill_bg = pal["surfaceBg"] if is_dark else "#FFFFFF"
+                parts.append(f'<rect x="{cx_p:.1f}" y="{cy_p:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="{ch/2:.1f}" fill="{_e(pill_bg)}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.3"/>')
+                parts.append(f'<text x="{cx_p + cw/2:.1f}" y="{cy_p + ch*0.53:.1f}" font-size="{max(15.0, 19*s):.1f}" font-weight="800" fill="{_e(pal["inkStrong"])}" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.6" font-family="{lbl_font}">{_e(counter_text)}</text>')
+            content_top = ul_y + max(24.0, 30.0 * s)
+        elif cs == "pill-float":
             pw = min(w * 0.62, max(180 * s, len(lbl) * 11.5 * s + 34 * s))
             parts.append(f'<rect x="{left_x:.1f}" y="{top_y - 4*s:.1f}" width="{pw:.1f}" height="{32*s:.1f}" rx="16" fill="{_e(pal["surfaceBg"])}" stroke="{_e(pal["surfaceBorder"])}" stroke-width="1.4"/>')
             parts.append(f'<text x="{left_x + 16*s:.1f}" y="{top_y + 17*s:.1f}" font-size="{max(13, 17*s):.1f}" font-weight="800" fill="{_e(pal["accent"])}" letter-spacing="0.9" font-family="{lbl_font}">{_e(lbl)}</text>')
@@ -785,6 +803,19 @@ def _render_chrome(
     footer_h = max(50.0, 60.0 * s)
     footer_y = h - footer_h
     f_label = footer_text or brand_name or brand_handle
+
+    if cs == "editorial-lens":
+        fh = max(46.0, 54.0 * s)
+        fy = h - fh
+        tri_h = max(4.0, 5.5 * s)
+        sw = w / 3.0
+        mid_col = "#CBD5E1" if is_dark else "#ECE8E1"
+        parts.append(f'<rect x="0" y="{fy - tri_h:.1f}" width="{sw + 1:.1f}" height="{tri_h:.1f}" fill="{_e(pal["accent"])}"/>')
+        parts.append(f'<rect x="{sw:.1f}" y="{fy - tri_h:.1f}" width="{sw + 1:.1f}" height="{tri_h:.1f}" fill="{mid_col}"/>')
+        parts.append(f'<rect x="{sw * 2:.1f}" y="{fy - tri_h:.1f}" width="{sw + 1:.1f}" height="{tri_h:.1f}" fill="{_e(pal["secondary"])}"/>')
+        parts.append(f'<rect x="0" y="{fy:.1f}" width="{w}" height="{fh:.1f}" fill="{_e(pal["footerBg"])}"/>')
+        parts.append(f'<text x="{w/2:.1f}" y="{fy + fh*0.54:.1f}" font-size="{max(15.0, 20*s):.1f}" font-weight="800" fill="{_e(pal["footerInk"])}" text-anchor="middle" dominant-baseline="middle" letter-spacing="2.4" font-family="{lbl_font}">{_e(f_label.upper())}</text>')
+        return "".join(parts), content_top, fy - tri_h - max(22.0, 30.0 * s)
 
     if cs == "pill-float":
         cap_w = min(w - pad_x * 2, max(280 * s, len(f_label) * 12.5 * s + 56 * s))

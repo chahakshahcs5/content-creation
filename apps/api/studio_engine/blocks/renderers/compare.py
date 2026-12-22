@@ -91,19 +91,23 @@ def render_compare_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
         sbs = v == "split-verdict" or iw > ih * 1.35
         mr = (ix, iy, (iw - gap) / 2, ih) if sbs else (ix, iy, iw, (ih - gap) / 2)
         fr = (ix + (iw - gap) / 2 + gap, iy, (iw - gap) / 2, ih) if sbs else (ix, iy + (ih - gap) / 2 + gap, iw, (ih - gap) / 2)
-        m_sz = max(15.0, min(24.0 * s, mr[3] * 0.16))
-        m_bg = _mix_hex("#DC2626", ref_bg, 0.78 if bpal["isDark"] else 0.9)
-        parts.append(f'<rect x="{mr[0]:.1f}" y="{mr[1]:.1f}" width="{mr[2]:.1f}" height="{mr[3]:.1f}" rx="{16*s:.1f}" fill="{_e(m_bg)}" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1.8"/>')
-        parts.append(f'<rect x="{mr[0]+20*s:.1f}" y="{mr[1]+18*s:.1f}" width="{94*s:.1f}" height="{28*s:.1f}" rx="14" fill="#DC2626"/>')
-        parts.append(f'<text x="{mr[0]+67*s:.1f}" y="{mr[1]+32*s:.1f}" font-size="{max(11.0,13*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="{l_font}">✕ {_e(myth_t)}</text>')
+        m_sz = max(20.0, min(28.0 * s, mr[3] * 0.145))
+        m_lines = _wrap(myth_b, max(14, int((mr[2] - 56 * s) / (m_sz * 0.51))), 4)
+        m_top = mr[1] + max(22 * s, (mr[3] - (60 * s + len(m_lines) * m_sz * 1.3)) * 0.45)
+        m_bg = _mix_hex("#DC2626", ref_bg, 0.78 if bpal["isDark"] else 0.92)
+        parts.append(f'<rect x="{mr[0]:.1f}" y="{mr[1]:.1f}" width="{mr[2]:.1f}" height="{mr[3]:.1f}" rx="{20*s:.1f}" fill="{_e(m_bg)}" stroke="#DC2626" stroke-opacity="0.45" stroke-width="2"/>')
+        parts.append(f'<rect x="{mr[0]+28*s:.1f}" y="{m_top:.1f}" width="{118*s:.1f}" height="{36*s:.1f}" rx="18" fill="#DC2626"/>')
+        parts.append(f'<text x="{mr[0]+87*s:.1f}" y="{m_top+18.5*s:.1f}" font-size="{max(14.0,16.5*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="{l_font}">✕ {_e(myth_t)}</text>')
         extra = 'text-decoration="line-through" opacity="0.78"' if v == "strike-vs-check" else ""
-        parts.append(_tspans(_wrap(myth_b, max(14, int((mr[2] - 40 * s) / (m_sz * 0.53))), 4), mr[0] + 20 * s, mr[1] + 78 * s, m_sz * 1.3, m_sz, bpal["fg"], weight=600, extra_attrs=extra))
+        parts.append(_tspans(m_lines, mr[0] + 28 * s, m_top + 60 * s + m_sz * 0.8, m_sz * 1.3, m_sz, bpal["fg"], weight=600, extra_attrs=extra))
         f_col = "#15803D"
-        f_bg = _mix_hex(f_col, ref_bg, 0.72 if bpal["isDark"] else 0.88)
-        parts.append(f'<rect x="{fr[0]:.1f}" y="{fr[1]:.1f}" width="{fr[2]:.1f}" height="{fr[3]:.1f}" rx="{16*s:.1f}" fill="{_e(f_bg)}" stroke="{f_col}" stroke-width="2.2"/>')
-        parts.append(f'<rect x="{fr[0]+20*s:.1f}" y="{fr[1]+18*s:.1f}" width="{98*s:.1f}" height="{28*s:.1f}" rx="14" fill="{f_col}"/>')
-        parts.append(f'<text x="{fr[0]+69*s:.1f}" y="{fr[1]+32*s:.1f}" font-size="{max(11.0,13*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="{l_font}">✓ {_e(fact_t)}</text>')
-        parts.append(_tspans(_wrap(fact_b, max(14, int((fr[2] - 40 * s) / (m_sz * 0.53))), 4), fr[0] + 20 * s, fr[1] + 78 * s, m_sz * 1.3, m_sz, bpal["fg"], weight=800))
+        f_bg = _mix_hex(f_col, ref_bg, 0.72 if bpal["isDark"] else 0.9)
+        f_lines = _wrap(fact_b, max(14, int((fr[2] - 56 * s) / (m_sz * 0.51))), 4)
+        f_top = fr[1] + max(22 * s, (fr[3] - (60 * s + len(f_lines) * m_sz * 1.3)) * 0.45)
+        parts.append(f'<rect x="{fr[0]:.1f}" y="{fr[1]:.1f}" width="{fr[2]:.1f}" height="{fr[3]:.1f}" rx="{20*s:.1f}" fill="{_e(f_bg)}" stroke="{f_col}" stroke-width="2.4"/>')
+        parts.append(f'<rect x="{fr[0]+28*s:.1f}" y="{f_top:.1f}" width="{122*s:.1f}" height="{36*s:.1f}" rx="18" fill="{f_col}"/>')
+        parts.append(f'<text x="{fr[0]+89*s:.1f}" y="{f_top+18.5*s:.1f}" font-size="{max(14.0,16.5*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.2" font-family="{l_font}">✓ {_e(fact_t)}</text>')
+        parts.append(_tspans(f_lines, fr[0] + 28 * s, f_top + 60 * s + m_sz * 0.8, m_sz * 1.3, m_sz, bpal["fg"], weight=800))
 
     elif btype == "winners_losers":
         left = _as_col(d.get("leftColumn"), "GAINERS ↑")
@@ -161,5 +165,34 @@ def render_compare_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
             parts.append(f'<circle cx="{px_s:.1f}" cy="{bar_y:.1f}" r="{10*s:.1f}" fill="{_e(bpal["fg"])}" stroke="{_e(ref_bg)}" stroke-width="3"/>')
             ly_s = bar_y - 34 * s if i % 2 == 0 else bar_y + 46 * s
             parts.append(f'<text x="{px_s:.1f}" y="{ly_s:.1f}" font-size="{max(11.0,13.5*s):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" font-family="{t_font}">{_e(b["label"])}</text>')
+
+    elif btype == "delta_arrow_strip":
+        eyebrow = _str(d.get("eyebrow"), "THE TREND")
+        from_lbl, from_val = _str(d.get("fromLabel"), "2014"), _str(d.get("fromValue"), "248 km")
+        to_lbl, to_val = _str(d.get("toLabel"), "2025–26"), _str(d.get("toValue"), "1,095+ km")
+        delta = _str(d.get("delta"))
+        caption = _str(d.get("caption"))
+        mid_y = iy + ih * 0.58
+        eye_sz = max(14.0, 17.0 * s)
+        parts.append(f'<text x="{ix:.1f}" y="{iy+eye_sz*0.9:.1f}" font-size="{eye_sz:.1f}" font-weight="800" fill="{_e(bpal["accent"])}" letter-spacing="1.4" font-family="{l_font}">{_e(eyebrow.upper())}</text>')
+        vsz = max(26.0, min(40.0 * s, ih * 0.34, iw * 0.065))
+        lsz = max(14.0, 17.0 * s)
+        x1, xa1, xa2, xcap = ix, ix + iw * 0.22, ix + iw * 0.36, ix + iw * 0.62
+        x2 = xa2 + 22 * s
+        parts.append(f'<text x="{x1:.1f}" y="{mid_y-vsz*0.68:.1f}" font-size="{lsz:.1f}" font-weight="600" fill="{_e(bpal["muted"])}" font-family="{l_font}">{_e(from_lbl)}</text>')
+        parts.append(f'<text x="{x1:.1f}" y="{mid_y+vsz*0.28:.1f}" font-size="{vsz:.1f}" font-weight="900" fill="{_e(bpal["fg"])}" font-family="{t_font}">{_e(from_val)}</text>')
+        parts.append(f'<line x1="{xa1:.1f}" y1="{mid_y:.1f}" x2="{xa2:.1f}" y2="{mid_y:.1f}" stroke="{_e(bpal["accent"])}" stroke-width="{3.2*s:.1f}" stroke-linecap="round"/>')
+        parts.append(f'<polyline points="{xa2-11*s:.1f},{mid_y-9*s:.1f} {xa2:.1f},{mid_y:.1f} {xa2-11*s:.1f},{mid_y+9*s:.1f}" fill="none" stroke="{_e(bpal["accent"])}" stroke-width="{3.2*s:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+        if v == "pill-delta" and delta:
+            mx = (xa1 + xa2) / 2
+            pw = max(76.0 * s, len(delta) * 10 * s + 20 * s)
+            parts.append(f'<rect x="{mx-pw/2:.1f}" y="{mid_y-34*s:.1f}" width="{pw:.1f}" height="{24*s:.1f}" rx="12" fill="{_e(_mix_hex(bpal["accent"], ref_bg, 0.86))}"/>')
+            parts.append(f'<text x="{mx:.1f}" y="{mid_y-21*s:.1f}" font-size="{max(12.0,14*s):.1f}" font-weight="900" fill="{_e(bpal["accent"])}" text-anchor="middle" dominant-baseline="middle" font-family="{l_font}">{_e(delta)}</text>')
+        parts.append(f'<text x="{x2:.1f}" y="{mid_y-vsz*0.68:.1f}" font-size="{lsz:.1f}" font-weight="600" fill="{_e(bpal["muted"])}" font-family="{l_font}">{_e(to_lbl)}</text>')
+        parts.append(f'<text x="{x2:.1f}" y="{mid_y+vsz*0.28:.1f}" font-size="{vsz:.1f}" font-weight="900" fill="{_e(bpal["accent"])}" font-family="{t_font}">{_e(to_val)}</text>')
+        if caption:
+            cz = max(16.0, min(20.0 * s, ih * 0.2))
+            clines = _wrap(caption, max(14, int((ix + iw - xcap) / (cz * 0.5))), 2)
+            parts.append(_tspans(clines, xcap, mid_y - (len(clines) - 1) * cz * 0.52, cz * 1.28, cz, bpal["body"], weight=500))
 
     return parts, defs

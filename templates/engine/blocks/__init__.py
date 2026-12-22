@@ -30,7 +30,7 @@ def render_block_slide_svg(
     total_slides: int = 1,
     section_label: str = "STUDIO",
     branding_enabled: bool = True,
-    brand_handle: str = "@content.studio",
+    brand_handle: str = "@an.indian.lens",
     brand_name: str = "Content Studio",
     brand_logo_uri: Optional[str] = None,
     bg_data_uri: Optional[str] = None,
@@ -66,7 +66,7 @@ def render_block_slide_svg(
             w=w, h=h, tokens=slide_tokens, branding_enabled=branding_enabled,
             brand_handle=brand_handle, brand_name=brand_name, brand_logo_uri=brand_logo_uri,
             section_label=section_label, counter_text=counter,
-            footer_text=f"{brand_handle} · {section_label}", hide_top=False,
+            footer_text=section_label, hide_top=False,
         )
 
     pad_x = 0.0 if slide.get("padding") == "bleed" else max(28.0, 52.0 * s)
@@ -106,7 +106,7 @@ def render_block_deck_svgs(
     aspect: AspectSpec,
     tokens: Dict[str, Any],
     branding_enabled: bool = True,
-    brand_handle: str = "@content.studio",
+    brand_handle: str = "@an.indian.lens",
     brand_name: str = "Content Studio",
     brand_logo_uri: Optional[str] = None,
     bg_data_uri: Optional[str] = None,
@@ -115,7 +115,7 @@ def render_block_deck_svgs(
 ) -> List[str]:
     slides = list(doc.get("slides") or [])
     total = len(slides)
-    label = str(doc.get("title") or "STUDIO").upper()[:22]
+    label = str(doc.get("title") or "STUDIO").upper()[:34]
     return [
         render_block_slide_svg(
             slide=sl,

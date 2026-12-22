@@ -38,9 +38,9 @@ export function renderFlowOrTimeBlock(ctx: BlockRenderCtx): string {
       });
     } else if (v === 'chevron-ribbon') {
       const cw = iw / n;
-      const tip = Math.min(22 * s, cw * 0.14);
-      const bh = Math.min(remH * 0.62, 128 * s);
-      const by = hd.nextY + (remH - bh) * 0.36;
+      const tip = Math.min(24 * s, cw * 0.14);
+      const bh = Math.min(remH * 0.64, 152 * s);
+      const by = hd.nextY + Math.max(6 * s, (remH - bh - 56 * s) * 0.42);
       items.forEach((it, i) => {
         const col = bpal.series[i % bpal.series.length];
         const x0 = ix + i * cw + 2;
@@ -50,9 +50,9 @@ export function renderFlowOrTimeBlock(ctx: BlockRenderCtx): string {
           : `${x0.toFixed(1)},${by.toFixed(1)} ${(x1 - tip).toFixed(1)},${by.toFixed(1)} ${x1.toFixed(1)},${(by + bh / 2).toFixed(1)} ${(x1 - tip).toFixed(1)},${(by + bh).toFixed(1)} ${x0.toFixed(1)},${(by + bh).toFixed(1)} ${(x0 + tip).toFixed(1)},${(by + bh / 2).toFixed(1)}`;
         parts.push(`<polygon points="${pts}" fill="${esc(col)}"/>`);
         const ink = autoInkFor(col);
-        parts.push(`<text x="${(x0 + cw / 2 + (i > 0 ? tip * 0.2 : 0)).toFixed(1)}" y="${(by + bh * 0.36).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" opacity="0.85" font-family="${lFont}">${esc(it.code)}</text>`);
-        parts.push(`<text x="${(x0 + cw / 2 + (i > 0 ? tip * 0.2 : 0)).toFixed(1)}" y="${(by + bh * 0.64).toFixed(1)}" font-size="${Math.max(12, Math.min(18 * s, cw * 0.13)).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" font-family="${tFont}">${esc(it.title)}</text>`);
-        parts.push(tspans(wrapLines(it.body, Math.max(9, (cw - 14 * s) / (12 * s * 0.56)), 3), x0 + cw / 2, by + bh + 22 * s, 17 * s, Math.max(11, 13 * s), bpal.body, 600, 'middle'));
+        parts.push(`<text x="${(x0 + cw / 2 + (i > 0 ? tip * 0.2 : 0)).toFixed(1)}" y="${(by + bh * 0.36).toFixed(1)}" font-size="${Math.max(14, 17 * s).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" opacity="0.88" font-family="${lFont}">${esc(it.code)}</text>`);
+        parts.push(`<text x="${(x0 + cw / 2 + (i > 0 ? tip * 0.2 : 0)).toFixed(1)}" y="${(by + bh * 0.65).toFixed(1)}" font-size="${Math.max(17, Math.min(24 * s, cw * 0.14)).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" font-family="${tFont}">${esc(it.title)}</text>`);
+        parts.push(tspans(wrapLines(it.body, Math.max(10, (cw - 16 * s) / (16 * s * 0.52)), 2), x0 + cw / 2, by + bh + 28 * s, 21 * s, Math.max(14.5, 17 * s), bpal.body, 600, 'middle'));
       });
     } else if (v === 'stepline-flow') {
       const cw = iw / n;
@@ -437,22 +437,39 @@ export function renderFlowOrTimeBlock(ctx: BlockRenderCtx): string {
       { code: 'O', title: 'Opportunities', col: '#2563EB' },
       { code: 'T', title: 'Threats', col: '#D97706' },
     ];
-    const gap = Math.max(10, 12 * s);
+    const gap = Math.max(14, 18 * s);
     const cw = (iw - gap) / 2;
     const ch = (ih - gap) / 2;
     meta.forEach((m, i) => {
       const it = items[i] || { code: m.code, title: m.title, body: '' };
       const qx = ix + (i % 2) * (cw + gap);
       const qy = iy + Math.floor(i / 2) * (ch + gap);
-      parts.push(`<rect x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="14" fill="${esc(mixColor(m.col, refBg, bpal.isDarkSurface ? 0.78 : 0.9))}" stroke="${m.col}" stroke-opacity="0.55" stroke-width="1.8"/>`);
-      if (v === 'corner-badges') {
-        parts.push(`<rect x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" width="${(42 * s).toFixed(1)}" height="${(42 * s).toFixed(1)}" rx="12" fill="${m.col}"/>`);
-        parts.push(`<text x="${(qx + 21 * s).toFixed(1)}" y="${(qy + 21 * s).toFixed(1)}" font-size="${Math.max(16, 22 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${m.code}</text>`);
-        parts.push(`<text x="${(qx + 54 * s).toFixed(1)}" y="${(qy + 26 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="900" fill="${m.col}" font-family="${lFont}">${esc((it.title || m.title).toUpperCase())}</text>`);
-      } else {
-        parts.push(`<text x="${(qx + 16 * s).toFixed(1)}" y="${(qy + 30 * s).toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="900" fill="${m.col}" font-family="${lFont}">${m.code} · ${esc((it.title || m.title).toUpperCase())}</text>`);
+      if (!tokens.isDark) {
+        parts.push(`<rect x="${qx.toFixed(1)}" y="${(qy + 4 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="#0F172A" fill-opacity="0.04"/>`);
       }
-      parts.push(tspans(wrapLines(it.body, Math.max(12, (cw - 32 * s) / (14.5 * s * 0.54)), 4), qx + 16 * s, qy + 62 * s, 20 * s, Math.max(11.5, 15 * s), bpal.fg, 600));
+      parts.push(`<rect x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="18" fill="${esc(mixColor(m.col, refBg, bpal.isDarkSurface ? 0.78 : 0.92))}" stroke="${m.col}" stroke-opacity="0.45" stroke-width="1.8"/>`);
+      if (v === 'corner-badges') {
+        parts.push(`<rect x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" width="${(50 * s).toFixed(1)}" height="${(50 * s).toFixed(1)}" rx="14" fill="${m.col}"/>`);
+        parts.push(`<text x="${(qx + 25 * s).toFixed(1)}" y="${(qy + 26 * s).toFixed(1)}" font-size="${Math.max(20, 26 * s).toFixed(1)}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${m.code}</text>`);
+        parts.push(`<text x="${(qx + 64 * s).toFixed(1)}" y="${(qy + 32 * s).toFixed(1)}" font-size="${Math.max(17, 21 * s).toFixed(1)}" font-weight="900" fill="${m.col}" font-family="${lFont}">${esc((it.title || m.title).toUpperCase())}</text>`);
+      } else {
+        parts.push(`<text x="${(qx + 22 * s).toFixed(1)}" y="${(qy + 38 * s).toFixed(1)}" font-size="${Math.max(17, 21 * s).toFixed(1)}" font-weight="900" fill="${m.col}" font-family="${lFont}">${m.code} · ${esc((it.title || m.title).toUpperCase())}</text>`);
+      }
+      const bullets = it.body.split(/[\n;]+/).map((p) => p.trim()).filter(Boolean);
+      const bz = Math.max(16.5, Math.min(20.5 * s, ch * 0.088));
+      const startY = qy + 82 * s;
+      const availH = Math.max(60, ch - 96 * s);
+      if (bullets.length > 1) {
+        const stepH = availH / bullets.length;
+        bullets.slice(0, 4).forEach((b, bi) => {
+          const by = startY + bi * stepH;
+          parts.push(`<circle cx="${(qx + 26 * s).toFixed(1)}" cy="${(by + 2 * s).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${m.col}"/>`);
+          parts.push(tspans(wrapLines(b, Math.max(12, (cw - 62 * s) / (bz * 0.51)), 3), qx + 42 * s, by + bz * 0.42, bz * 1.3, bz, bpal.fg, 600));
+        });
+      } else {
+        const wLines = wrapLines(it.body, Math.max(12, (cw - 44 * s) / (bz * 0.5)), 6);
+        parts.push(tspans(wLines, qx + 22 * s, startY + bz * 0.4, bz * 1.34, bz, bpal.fg, 600));
+      }
     });
   }
 
@@ -462,20 +479,23 @@ export function renderFlowOrTimeBlock(ctx: BlockRenderCtx): string {
     parts.push(hd.svg);
     const items = asItems(d.items).slice(0, 3);
     const n = Math.max(1, items.length);
-    const gap = 12 * s;
+    const gap = 16 * s;
     const cw = (iw - gap * (n - 1)) / n;
-    const remH = Math.max(60, iy + ih - hd.nextY);
+    const remH = Math.max(80, iy + ih - hd.nextY);
     items.forEach((it, i) => {
       const bx = ix + i * (cw + gap);
       const col = bpal.series[i % bpal.series.length];
-      parts.push(`<rect x="${bx.toFixed(1)}" y="${hd.nextY.toFixed(1)}" width="${cw.toFixed(1)}" height="${remH.toFixed(1)}" rx="14" fill="${esc(v === 'flip-digits' ? bpal.fg : mixColor(col, refBg, 0.88))}" stroke="${esc(col)}" stroke-width="1.8"/>`);
+      if (!tokens.isDark) {
+        parts.push(`<rect x="${bx.toFixed(1)}" y="${(hd.nextY + 5 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${remH.toFixed(1)}" rx="18" fill="#0F172A" fill-opacity="0.06"/>`);
+      }
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${hd.nextY.toFixed(1)}" width="${cw.toFixed(1)}" height="${remH.toFixed(1)}" rx="18" fill="${esc(v === 'flip-digits' ? bpal.fg : mixColor(col, refBg, 0.88))}" stroke="${esc(col)}" stroke-width="1.8"/>`);
       const fg = v === 'flip-digits' ? autoInkFor(bpal.fg) : bpal.fg;
       if (v === 'flip-digits') {
-        parts.push(`<line x1="${bx.toFixed(1)}" y1="${(hd.nextY + remH * 0.44).toFixed(1)}" x2="${(bx + cw).toFixed(1)}" y2="${(hd.nextY + remH * 0.44).toFixed(1)}" stroke="${esc(bpal.muted)}" stroke-opacity="0.4" stroke-width="1.5"/>`);
+        parts.push(`<line x1="${bx.toFixed(1)}" y1="${(hd.nextY + remH * 0.46).toFixed(1)}" x2="${(bx + cw).toFixed(1)}" y2="${(hd.nextY + remH * 0.46).toFixed(1)}" stroke="${esc(bpal.muted)}" stroke-opacity="0.35" stroke-width="1.5"/>`);
       }
-      parts.push(`<text x="${(bx + cw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.36).toFixed(1)}" font-size="${Math.max(24, Math.min(46 * s, cw * 0.28)).toFixed(1)}" font-weight="900" fill="${esc(v === 'flip-digits' ? bpal.gold : col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.code)}</text>`);
-      parts.push(`<text x="${(bx + cw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.65).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(fg)}" text-anchor="middle" font-family="${lFont}">${esc(it.title)}</text>`);
-      parts.push(tspans(wrapLines(it.body, Math.max(10, (cw - 20 * s) / (13 * s * 0.56)), 2), bx + cw / 2, hd.nextY + remH * 0.84, 16 * s, Math.max(10.5, 13 * s), v === 'flip-digits' ? mixColor(fg, bpal.fg, 0.25) : bpal.body, 500, 'middle'));
+      parts.push(`<text x="${(bx + cw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.34).toFixed(1)}" font-size="${Math.max(32, Math.min(54 * s, cw * 0.28)).toFixed(1)}" font-weight="900" fill="${esc(v === 'flip-digits' ? bpal.gold : col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.code)}</text>`);
+      parts.push(`<text x="${(bx + cw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.62).toFixed(1)}" font-size="${Math.max(17, 21 * s).toFixed(1)}" font-weight="900" fill="${esc(fg)}" text-anchor="middle" font-family="${lFont}">${esc(it.title)}</text>`);
+      parts.push(tspans(wrapLines(it.body, Math.max(10, (cw - 28 * s) / (17 * s * 0.52)), 2), bx + cw / 2, hd.nextY + remH * 0.78, 22 * s, Math.max(15, 17.5 * s), v === 'flip-digits' ? mixColor(fg, bpal.fg, 0.2) : bpal.body, 500, 'middle'));
     });
   }
 

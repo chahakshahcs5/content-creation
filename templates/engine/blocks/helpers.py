@@ -116,23 +116,23 @@ def _render_block_heading(
 ) -> Tuple[str, float]:
     if not heading and not subtitle:
         return "", iy
+    t_font = _font_family("title", tokens)
     l_font = _font_family("label", tokens)
     parts: List[str] = []
     cy = iy
     if heading:
-        hz = max(13.0, 18.0 * s)
-        cy += hz * 0.9
-        parts.append(
-            f'<text x="{ix:.1f}" y="{cy:.1f}" font-size="{hz:.1f}" font-weight="900" '
-            f'fill="{_e(bpal["accent"])}" letter-spacing="1.4" font-family="{l_font}">{_e(heading.upper())}</text>'
-        )
-        cy += 10.0 * s
+        hz = max(19.0, min(28.0 * s, iw * 0.068))
+        cy += hz * 0.88
+        lines = _wrap(heading, max(14, int(iw / (hz * 0.55))), 1)
+        parts.append(_tspans(lines, ix, cy, hz * 1.15, hz, bpal["fg"], weight=800, extra_attrs=f'font-family="{t_font}"'))
+        cy += hz * 0.36
     if subtitle:
-        sz = max(11.0, 14.0 * s)
-        lines = _wrap(subtitle, max(18, int(iw / (sz * 0.54))), 1)
-        parts.append(_tspans(lines, ix, cy + sz * 0.85, sz * 1.25, sz, bpal["muted"], weight=600))
-        cy += sz * 1.25 + 6.0 * s
-    return "".join(parts), cy + 6.0 * s
+        sz = max(14.0, min(20.0 * s, iw * 0.048))
+        cy += sz * 0.92
+        lines = _wrap(subtitle, max(18, int(iw / (sz * 0.52))), 1)
+        parts.append(_tspans(lines, ix, cy, sz * 1.2, sz, bpal["muted"], weight=500, extra_attrs=f'font-family="{l_font}"'))
+        cy += sz * 0.45
+    return "".join(parts), cy + max(8.0, 14.0 * s)
 
 
 def _render_image_or_placeholder(

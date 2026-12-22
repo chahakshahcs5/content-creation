@@ -23,8 +23,10 @@ export type BlockType =
   | 'source_strip'
   | 'data_table'
   | 'footnote_key'
-  // 2. Hero KPI & Spotlight Numbers (6)
+  | 'mini_card_stack'
+  // 2. Hero KPI & Spotlight Numbers (7)
   | 'hero_stat'
+  | 'stacked_stats_card'
   | 'kpi_strip'
   | 'metric_ticker'
   | 'equation_formula'
@@ -54,6 +56,7 @@ export type BlockType =
   | 'quadrant_2x2'
   | 'venn_diagram'
   | 'spectrum_slider'
+  | 'delta_arrow_strip'
   // 5. Process, Systems & Hierarchy (8)
   | 'process_flow'
   | 'cycle_loop'

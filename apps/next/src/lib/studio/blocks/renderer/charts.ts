@@ -91,35 +91,111 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
   else if (block.type === 'kpi_strip') {
     const items = asItems(d.items).slice(0, 4);
     const n = Math.max(1, items.length);
-    const gap = Math.max(10, 14 * s);
+    const gap = Math.max(12, 16 * s);
     const cw = (iw - gap * (n - 1)) / n;
     const v = block.variant;
     items.forEach((it, i) => {
       const cx = ix + i * (cw + gap);
       const col = bpal.series[i % bpal.series.length];
       if (v === 'accent-blocks') {
-        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(14 * s).toFixed(1)}" fill="${esc(col)}"/>`);
+        if (!tokens.isDark) {
+          parts.push(`<rect x="${cx.toFixed(1)}" y="${(iy + 5 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(18 * s).toFixed(1)}" fill="#0F172A" fill-opacity="0.06"/>`);
+        }
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(18 * s).toFixed(1)}" fill="${esc(col)}"/>`);
         const ink = autoInkFor(col);
-        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.42).toFixed(1)}" font-size="${Math.max(20, Math.min(34 * s, cw * 0.22)).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, Math.max(10, cw / (13 * s * 0.58)), 2);
-        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.72, 18 * s, Math.max(11, 14 * s), ink, 600, 'middle'));
+        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.4).toFixed(1)}" font-size="${Math.max(30, Math.min(54 * s, cw * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(ink)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, Math.max(10, cw / (17 * s * 0.52)), 2);
+        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.72, 22 * s, Math.max(15, 18.5 * s), ink, 700, 'middle'));
       } else if (v === 'open-ruled' || v === 'inline-divider') {
         if (i > 0) parts.push(`<line x1="${(cx - gap / 2).toFixed(1)}" y1="${(iy + ih * 0.14).toFixed(1)}" x2="${(cx - gap / 2).toFixed(1)}" y2="${(iy + ih * 0.86).toFixed(1)}" stroke="${esc(bpal.border || tokens.palette.hairline)}" stroke-width="1.5"/>`);
-        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.42).toFixed(1)}" font-size="${Math.max(20, Math.min(36 * s, cw * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, Math.max(10, cw / (13 * s * 0.56)), 2);
-        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.74, 18 * s, Math.max(11, 14 * s), bpal.muted, 700, 'middle'));
+        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.4).toFixed(1)}" font-size="${Math.max(30, Math.min(52 * s, cw * 0.25)).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, Math.max(10, cw / (17 * s * 0.52)), 2);
+        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.74, 22 * s, Math.max(15, 18 * s), bpal.muted, 700, 'middle'));
       } else {
-        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(12 * s).toFixed(1)}" fill="${esc(softTrackColor(bpal, tokens))}" fill-opacity="0.55" stroke="${esc(bpal.border || tokens.palette.surfaceBorder)}" stroke-width="1.2"/>`);
-        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${(5 * s).toFixed(1)}" rx="2.5" fill="${esc(col)}"/>`);
-        if (v === 'numbered-badges') {
-          parts.push(`<circle cx="${(cx + cw / 2).toFixed(1)}" cy="${(iy + 24 * s).toFixed(1)}" r="${(12 * s).toFixed(1)}" fill="${esc(col)}"/>`);
-          parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + 24 * s).toFixed(1)}" font-size="${(11 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(col))}" text-anchor="middle" dominant-baseline="middle" font-family="${lFont}">${esc(it.code)}</text>`);
+        if (!tokens.isDark) {
+          parts.push(`<rect x="${cx.toFixed(1)}" y="${(iy + 4 * s).toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(16 * s).toFixed(1)}" fill="#0F172A" fill-opacity="0.045"/>`);
         }
-        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * (v === 'numbered-badges' ? 0.56 : 0.44)).toFixed(1)}" font-size="${Math.max(19, Math.min(34 * s, cw * 0.22)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
-        const bl = wrapLines(it.body, Math.max(10, cw / (13 * s * 0.56)), 2);
-        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.78, 17 * s, Math.max(11, 14 * s), bpal.muted, 700, 'middle'));
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${ih.toFixed(1)}" rx="${(16 * s).toFixed(1)}" fill="${esc(tokens.isDark ? softTrackColor(bpal, tokens) : '#FFFFFF')}" stroke="${esc(bpal.border || tokens.palette.surfaceBorder)}" stroke-width="1.3"/>`);
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${iy.toFixed(1)}" width="${cw.toFixed(1)}" height="${(6 * s).toFixed(1)}" rx="3" fill="${esc(col)}"/>`);
+        if (v === 'numbered-badges') {
+          parts.push(`<circle cx="${(cx + cw / 2).toFixed(1)}" cy="${(iy + 26 * s).toFixed(1)}" r="${(14 * s).toFixed(1)}" fill="${esc(col)}"/>`);
+          parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + 27 * s).toFixed(1)}" font-size="${(13 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(col))}" text-anchor="middle" dominant-baseline="middle" font-family="${lFont}">${esc(it.code)}</text>`);
+        }
+        parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * (v === 'numbered-badges' ? 0.54 : 0.42)).toFixed(1)}" font-size="${Math.max(28, Math.min(48 * s, cw * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.title)}</text>`);
+        const bl = wrapLines(it.body, Math.max(10, cw / (17 * s * 0.52)), 2);
+        parts.push(tspans(bl, cx + cw / 2, iy + ih * 0.76, 21 * s, Math.max(15, 18 * s), bpal.muted, 700, 'middle'));
       }
     });
+  }
+
+  // ---- STACKED STATS CARD (Matches reference dark anchor card with hairlines & left stripe) ----
+  else if (block.type === 'stacked_stats_card') {
+    const eyebrow = str(d.eyebrow);
+    const heroValue = str(d.heroValue, '0');
+    const heroLabel = str(d.heroLabel);
+    const items = asItems(d.items).slice(0, 2);
+    const noteTitle = str(d.noteTitle);
+    const noteBody = str(d.noteBody);
+    const isInset = v === 'inset-highlight';
+    const divCol = bpal.isDarkSurface ? '#2A4064' : tokens.palette.hairline;
+    const accentInk = bpal.isDarkSurface ? '#FF8B4B' : bpal.accent;
+    let cy = iy;
+    if (eyebrow) {
+      const ez = Math.max(15, 18 * s);
+      cy += ez * 0.9;
+      parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${ez.toFixed(1)}" font-weight="800" fill="${esc(accentInk)}" letter-spacing="1.2" font-family="${lFont}">${esc(eyebrow.toUpperCase())}</text>`);
+      cy += 22 * s;
+    }
+    const heroSz = Math.max(48, Math.min(88 * s, iw * 0.24, ih * 0.165));
+    cy += heroSz * 0.85;
+    parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${heroSz.toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(heroValue)}</text>`);
+    if (heroLabel) {
+      cy += 34 * s;
+      parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.body)}" font-family="${lFont}">${esc(heroLabel)}</text>`);
+    }
+    cy += 22 * s;
+
+    items.forEach((it) => {
+      parts.push(`<line x1="${ix.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${esc(divCol)}" stroke-width="1.3"/>`);
+      cy += 18 * s;
+      const sz = Math.max(24, Math.min(46 * s, iw * 0.145, ih * 0.088));
+      const useLg = /^[+\-~₹$\d]/.test(it.title.trim()) && it.title.trim().length <= 12;
+      const titleFz = useLg ? sz : Math.max(20, Math.min(28 * s, iw * 0.072));
+      cy += titleFz * 0.9;
+      parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${titleFz.toFixed(1)}" font-weight="900" fill="${esc(accentInk)}" font-family="${tFont}">${esc(it.title)}</text>`);
+      if (it.body) {
+        const bz = Math.max(16, 20 * s);
+        const bLines = wrapLines(it.body, Math.max(14, iw / (bz * 0.5)), 2);
+        cy += bz * 1.45;
+        parts.push(tspans(bLines, ix, cy, bz * 1.28, bz, bpal.body, 500));
+        cy += (bLines.length - 1) * bz * 1.28;
+      }
+      cy += 22 * s;
+    });
+
+    if (noteTitle || noteBody) {
+      const remBottom = iy + ih - cy;
+      if (isInset) {
+        const boxH = Math.max(76 * s, Math.min(126 * s, remBottom));
+        const boxY = iy + ih - boxH;
+        const insetBg = bpal.isDarkSurface ? '#152A4D' : softTrackColor(bpal, tokens);
+        parts.push(`<rect x="${ix.toFixed(1)}" y="${boxY.toFixed(1)}" width="${iw.toFixed(1)}" height="${boxH.toFixed(1)}" rx="14" fill="${esc(insetBg)}" stroke="${esc(divCol)}" stroke-width="1"/>`);
+        if (noteTitle) parts.push(`<text x="${(ix + 20 * s).toFixed(1)}" y="${(boxY + boxH * 0.44).toFixed(1)}" font-size="${Math.max(26, Math.min(44 * s, boxH * 0.36)).toFixed(1)}" font-weight="900" fill="${esc(accentInk)}" font-family="${tFont}">${esc(noteTitle)}</text>`);
+        if (noteBody) parts.push(`<text x="${(ix + 20 * s).toFixed(1)}" y="${(boxY + boxH * 0.78).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="600" fill="${esc(bpal.body)}" font-family="${lFont}">${esc(noteBody)}</text>`);
+      } else {
+        parts.push(`<line x1="${ix.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${esc(divCol)}" stroke-width="1.3"/>`);
+        cy += 28 * s;
+        if (noteTitle) {
+          parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(15, 18.5 * s).toFixed(1)}" font-weight="800" fill="${esc(accentInk)}" letter-spacing="1.2" font-family="${lFont}">${esc(noteTitle.toUpperCase())}</text>`);
+          cy += 28 * s;
+        }
+        if (noteBody) {
+          const nz = Math.max(15.5, 19 * s);
+          const nl = noteBody.split('\n').flatMap((ln) => wrapLines(ln, Math.max(14, iw / (nz * 0.5)), 2)).slice(0, 4);
+          parts.push(tspans(nl, ix, cy, nz * 1.4, nz, bpal.body, 500));
+        }
+      }
+    }
   }
 
   // ---- METRIC TICKER ----
@@ -130,16 +206,16 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
     items.forEach((it, i) => {
       const cx = ix + i * cw;
       const neg = it.display.includes('-') || it.display.includes('−');
-      const col = neg ? '#E11D48' : bpal.accent;
+      const col = neg ? '#F43F5E' : (bpal.isDarkSurface ? '#FF8B4B' : bpal.accent);
       if (block.variant === 'arrow-chips') {
-        const chipH = Math.min(74 * s, Math.max(36 * s, ih - 12 * s));
+        const chipH = Math.min(82 * s, Math.max(44 * s, ih - 12 * s));
         const chipY = iy + (ih - chipH) / 2;
-        parts.push(`<rect x="${(cx + 5 * s).toFixed(1)}" y="${chipY.toFixed(1)}" width="${Math.max(20, cw - 10 * s).toFixed(1)}" height="${chipH.toFixed(1)}" rx="${Math.min(18 * s, chipH / 2).toFixed(1)}" fill="${esc(softTrackColor(bpal, tokens))}" fill-opacity="0.72"/>`);
+        parts.push(`<rect x="${(cx + 6 * s).toFixed(1)}" y="${chipY.toFixed(1)}" width="${Math.max(20, cw - 12 * s).toFixed(1)}" height="${chipH.toFixed(1)}" rx="${Math.min(18 * s, chipH / 2).toFixed(1)}" fill="${esc(softTrackColor(bpal, tokens))}" fill-opacity="0.72"/>`);
       } else if (i > 0) {
-        parts.push(`<line x1="${cx.toFixed(1)}" y1="${(iy + ih * 0.2).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(iy + ih * 0.8).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.2" stroke-width="1.4"/>`);
+        parts.push(`<line x1="${cx.toFixed(1)}" y1="${(iy + ih * 0.16).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(iy + ih * 0.84).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.2" stroke-width="1.4"/>`);
       }
-      parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.34).toFixed(1)}" font-size="${Math.max(10, 12.5 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.muted)}" text-anchor="middle" letter-spacing="1.2" font-family="${lFont}">${esc(it.label.toUpperCase())}</text>`);
-      parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.68).toFixed(1)}" font-size="${Math.max(14, Math.min(22 * s, ih * 0.36)).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(neg ? '↓ ' : '↑ ')}${esc(it.display)}</text>`);
+      parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.3).toFixed(1)}" font-size="${Math.max(13, 15.5 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.muted)}" text-anchor="middle" letter-spacing="1.2" font-family="${lFont}">${esc(it.label.toUpperCase())}</text>`);
+      parts.push(`<text x="${(cx + cw / 2).toFixed(1)}" y="${(iy + ih * 0.68).toFixed(1)}" font-size="${Math.max(22, Math.min(34 * s, ih * 0.42)).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(it.display)}</text>`);
     });
   }
 
@@ -254,17 +330,28 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
         parts.push(`<text x="${(ix + iw - 14 * s).toFixed(1)}" y="${(ry + rowH / 2).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(b.pct > 82 ? autoInkFor(col) : bpal.fg)}" text-anchor="end" dominant-baseline="middle" font-family="${tFont}">${esc(b.display)}</text>`);
       });
     } else {
-      // horizontal-ranked
-      const rowH = remH / Math.max(1, bars.length);
+      // horizontal-ranked — crisp inline right-of-bar values (ref_2.jpg editorial style!)
+      const footerNote = str(d.footerNote);
+      const fnH = footerNote ? 60 * s : 0;
+      const chartRemH = Math.max(60, remH - fnH);
+      const rowH = chartRemH / Math.max(1, bars.length);
+      const maxPct = Math.max(100, ...bars.map((b) => b.pct));
+      const barAvailW = iw - 110 * s;
       bars.forEach((b, i) => {
         const ry = hd.nextY + i * rowH;
-        const col = bpal.series[i % bpal.series.length];
-        const bh = Math.max(10, Math.min(20 * s, rowH * 0.3));
-        parts.push(`<text x="${ix.toFixed(1)}" y="${(ry + rowH * 0.34).toFixed(1)}" font-size="${Math.max(13, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.fg)}" font-family="${lFont}">${esc(b.label)}</text>`);
-        parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(ry + rowH * 0.34).toFixed(1)}" font-size="${Math.max(13, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="end" font-family="${tFont}">${esc(b.display)}</text>`);
-        parts.push(`<rect x="${ix.toFixed(1)}" y="${(ry + rowH * 0.5).toFixed(1)}" width="${iw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh / 2).toFixed(1)}" fill="${esc(track)}"/>`);
-        parts.push(`<rect x="${ix.toFixed(1)}" y="${(ry + rowH * 0.5).toFixed(1)}" width="${Math.max(bh, (b.pct / 100) * iw).toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh / 2).toFixed(1)}" fill="${esc(col)}"/>`);
+        const col = i === 0 ? bpal.secondary : i === bars.length - 1 ? mixColor(bpal.accent, '#000000', 0.16) : bpal.accent;
+        const bh = Math.max(22, Math.min(34 * s, rowH * 0.36));
+        const bw = Math.max(bh * 1.1, (b.pct / maxPct) * barAvailW);
+        const by = ry + rowH * 0.44;
+        parts.push(`<text x="${ix.toFixed(1)}" y="${(by - 14 * s).toFixed(1)}" font-size="${Math.max(16, 20 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.fg)}" font-family="${lFont}">${esc(b.label)}</text>`);
+        parts.push(`<rect x="${ix.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${esc(col)}"/>`);
+        parts.push(`<text x="${(ix + bw + 14 * s).toFixed(1)}" y="${(by + bh * 0.54).toFixed(1)}" font-size="${Math.max(18, 24 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" dominant-baseline="middle" font-family="${tFont}">${esc(b.display)}</text>`);
       });
+      if (footerNote) {
+        const fy = iy + ih - fnH + 10 * s;
+        const fnLines = footerNote.split('\n').flatMap((ln) => wrapLines(ln, Math.max(20, iw / (17 * s * 0.5)), 2)).slice(0, 2);
+        parts.push(tspans(fnLines, ix, fy + 16 * s, 23 * s, Math.max(15, 17.5 * s), bpal.muted, 500));
+      }
     }
   }
 
@@ -326,8 +413,29 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
     const cy = v === 'half-arc' ? hd.nextY + rOuter + 14 * s : isSide ? hd.nextY + remH / 2 : hd.nextY + rOuter + strokeW * 0.55;
     const centerVal = str(d.centerValue, '100%');
     const centerLbl = str(d.centerLabel, 'TOTAL');
+    const pillNote = str(d.pillNote);
+    const singleMode = bars.length === 1;
+    const pillH = pillNote ? 52 * s : 0;
 
-    if (v === 'nested-concentric') {
+    if (singleMode) {
+      const rSolo = Math.min(iw * 0.36, (remH - pillH) * 0.39);
+      const swSolo = Math.max(22, rSolo * 0.28);
+      const cxSolo = ix + iw / 2;
+      const cySolo = hd.nextY + (remH - pillH) * 0.48;
+      const pctSolo = Math.max(2, Math.min(99, bars[0].pct));
+      parts.push(`<circle cx="${cxSolo.toFixed(1)}" cy="${cySolo.toFixed(1)}" r="${rSolo.toFixed(1)}" fill="none" stroke="${esc(bpal.isDarkSurface ? softTrackColor(bpal, tokens) : '#EAE3D6')}" stroke-width="${swSolo.toFixed(1)}"/>`);
+      parts.push(`<path d="${arcPath(cxSolo, cySolo, rSolo, 0, (pctSolo / 100) * 360)}" fill="none" stroke="${esc(bpal.accent)}" stroke-width="${swSolo.toFixed(1)}" stroke-linecap="round"/>`);
+      parts.push(`<text x="${cxSolo.toFixed(1)}" y="${(cySolo - 10 * s).toFixed(1)}" font-size="${Math.max(38, Math.min(68 * s, rSolo * 0.54)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(centerVal)}</text>`);
+      parts.push(`<text x="${cxSolo.toFixed(1)}" y="${(cySolo + rSolo * 0.26).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle" font-family="${lFont}">${esc(centerLbl)}</text>`);
+      if (pillNote) {
+        const pw = Math.min(iw - 12 * s, Math.max(200 * s, pillNote.length * 11 * s + 44 * s));
+        const px = cxSolo - pw / 2;
+        const py = iy + ih - 44 * s;
+        parts.push(`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${(40 * s).toFixed(1)}" rx="20" fill="${esc(bpal.isDarkSurface ? softTrackColor(bpal, tokens) : '#EFEAE0')}"/>`);
+        parts.push(`<text x="${cxSolo.toFixed(1)}" y="${(py + 20.5 * s).toFixed(1)}" font-size="${Math.max(15, 18.5 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${lFont}">${esc(pillNote)}</text>`);
+      }
+      bars.length = 0;
+    } else if (v === 'nested-concentric') {
       bars.slice(0, 4).forEach((b, i) => {
         const rr = rOuter - i * (strokeW * 0.54);
         if (rr < 14) return;
@@ -532,14 +640,16 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       const compD = pts.map(([x0, y0], i) => `${i === 0 ? 'M' : 'L'} ${x0.toFixed(1)} ${Math.min(hd.nextY + padT + ph, y0 + ph * 0.24).toFixed(1)}`).join(' ');
       parts.push(`<path d="${compD}" fill="none" stroke="${esc(bpal.secondary)}" stroke-width="3" stroke-dasharray="8 5"/>`);
     }
-    parts.push(`<path d="${pathD}" fill="none" stroke="${esc(bpal.accent)}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`);
+    parts.push(`<path d="${pathD}" fill="none" stroke="${esc(bpal.accent)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
     bars.forEach((b, i) => {
       const [x0, y0] = pts[i];
-      parts.push(`<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="${(block.variant === 'annotated-dots' ? 8 * s : 5.5 * s).toFixed(1)}" fill="${esc(bpal.accent)}" stroke="${esc(bpal.bg || tokens.palette.canvasBg)}" stroke-width="2.5"/>`);
-      if (block.variant === 'annotated-dots' || i === 0 || i === bars.length - 1) {
-        parts.push(`<text x="${x0.toFixed(1)}" y="${(y0 - 12 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(b.display)}</text>`);
+      parts.push(`<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="${(block.variant === 'annotated-dots' ? 9 * s : 7.5 * s).toFixed(1)}" fill="${esc(bpal.accent)}" stroke="${esc(bpal.bg || tokens.palette.canvasBg)}" stroke-width="3"/>`);
+      if (block.variant === 'annotated-dots' || bars.length <= 6 || i === 0 || i === bars.length - 1) {
+        const anchor = i === 0 ? 'start' : i === bars.length - 1 ? 'end' : 'middle';
+        const tx = i === 0 ? x0 - 4 * s : i === bars.length - 1 ? x0 + 4 * s : x0;
+        parts.push(`<text x="${tx.toFixed(1)}" y="${(y0 - 16 * s).toFixed(1)}" font-size="${Math.max(16, 19.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="${anchor}" font-family="${tFont}">${esc(b.display)}</text>`);
       }
-      parts.push(`<text x="${x0.toFixed(1)}" y="${(hd.nextY + padT + ph + 22 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle" font-family="${lFont}">${esc(b.label)}</text>`);
+      parts.push(`<text x="${x0.toFixed(1)}" y="${(hd.nextY + padT + ph + 28 * s).toFixed(1)}" font-size="${Math.max(15, 17.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle" font-family="${lFont}">${esc(b.label)}</text>`);
     });
   }
 
@@ -758,11 +868,11 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       const col = bpal.series[idx % bpal.series.length];
       const ink = v === 'labeled-blocks' ? bpal.fg : autoInkFor(col);
       const fill = v === 'labeled-blocks' ? mixColor(col, refBg, bpal.isDarkSurface ? 0.72 : 0.85) : col;
-      parts.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(12 * s).toFixed(1)}" fill="${esc(fill)}"${v === 'labeled-blocks' ? ` stroke="${esc(col)}" stroke-width="2"` : ''}/>`);
-      const dsz = Math.max(14, Math.min(34 * s, h * 0.34, w * 0.24));
-      parts.push(`<text x="${(x + 14 * s).toFixed(1)}" y="${(y + Math.min(h * 0.44, dsz + 14 * s)).toFixed(1)}" font-size="${dsz.toFixed(1)}" font-weight="900" fill="${esc(v === 'labeled-blocks' ? col : ink)}" font-family="${tFont}">${esc(bar.display)}</text>`);
-      if (h > 46 * s) {
-        parts.push(`<text x="${(x + 14 * s).toFixed(1)}" y="${(y + h - 14 * s).toFixed(1)}" font-size="${Math.max(11, Math.min(16 * s, h * 0.22)).toFixed(1)}" font-weight="700" fill="${esc(ink)}" opacity="0.92" font-family="${lFont}">${esc(bar.label.slice(0, 22))}</text>`);
+      parts.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(16 * s).toFixed(1)}" fill="${esc(fill)}"${v === 'labeled-blocks' ? ` stroke="${esc(col)}" stroke-width="2"` : ''}/>`);
+      const dsz = Math.max(20, Math.min(48 * s, h * 0.36, w * 0.24));
+      parts.push(`<text x="${(x + 20 * s).toFixed(1)}" y="${(y + Math.min(h * 0.44, dsz + 22 * s)).toFixed(1)}" font-size="${dsz.toFixed(1)}" font-weight="900" fill="${esc(v === 'labeled-blocks' ? col : ink)}" font-family="${tFont}">${esc(bar.display)}</text>`);
+      if (h > 50 * s) {
+        parts.push(`<text x="${(x + 20 * s).toFixed(1)}" y="${(y + h - 18 * s).toFixed(1)}" font-size="${Math.max(15, Math.min(22 * s, h * 0.26)).toFixed(1)}" font-weight="700" fill="${esc(ink)}" opacity="0.94" font-family="${lFont}">${esc(bar.label.slice(0, 26))}</text>`);
       }
     });
   }
@@ -777,17 +887,18 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
     const caption = str(d.caption, 'Units meeting the benchmark in this sample');
     const remH = Math.max(60, iy + ih - hd.nextY);
 
-    parts.push(`<text x="${ix.toFixed(1)}" y="${(hd.nextY + Math.min(44 * s, remH * 0.24)).toFixed(1)}" font-size="${Math.max(24, Math.min(44 * s, remH * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(headline)}</text>`);
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(hd.nextY + Math.min(48 * s, remH * 0.22)).toFixed(1)}" font-size="${Math.max(32, Math.min(50 * s, remH * 0.22)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(headline)}</text>`);
 
-    const rowY = hd.nextY + Math.max(46 * s, remH * 0.34);
-    const rowH = Math.max(42 * s, remH * 0.42);
+    const rowY = hd.nextY + Math.max(58 * s, remH * 0.28);
+    const capH = 56 * s;
+    const rowH = Math.max(60 * s, remH - Math.max(58 * s, remH * 0.28) - capH);
     const cols = Math.min(total, 5);
     const rows = Math.ceil(total / cols);
-    const gapX = 12 * s;
-    const gapY = 12 * s;
+    const gapX = 16 * s;
+    const gapY = 16 * s;
     const cellW = (iw - gapX * (cols - 1)) / cols;
     const cellH = (rowH - gapY * (rows - 1)) / rows;
-    const iconSz = Math.min(cellW * 0.62, cellH * 0.88, 52 * s);
+    const iconSz = Math.min(cellW * 0.65, cellH * 0.88, 74 * s);
 
     for (let i = 0; i < total; i++) {
       const r = Math.floor(i / cols);
@@ -801,13 +912,13 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       } else if (v === 'bar-units') {
         parts.push(`<rect x="${(cx - iconSz * 0.42).toFixed(1)}" y="${(cy - iconSz * 0.42).toFixed(1)}" width="${(iconSz * 0.84).toFixed(1)}" height="${(iconSz * 0.84).toFixed(1)}" rx="${(iconSz * 0.2).toFixed(1)}" fill="${esc(col)}"/>`);
       } else {
-        // Stylized human figure silhouette
         const hr = iconSz * 0.19;
         parts.push(`<circle cx="${cx.toFixed(1)}" cy="${(cy - iconSz * 0.26).toFixed(1)}" r="${hr.toFixed(1)}" fill="${esc(col)}"/>`);
         parts.push(`<rect x="${(cx - iconSz * 0.23).toFixed(1)}" y="${(cy - iconSz * 0.04).toFixed(1)}" width="${(iconSz * 0.46).toFixed(1)}" height="${(iconSz * 0.52).toFixed(1)}" rx="${(iconSz * 0.16).toFixed(1)}" fill="${esc(col)}"/>`);
       }
     }
-    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + ih - 8 * s).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="600" fill="${esc(bpal.muted)}">${esc(caption.slice(0, 62))}</text>`);
+    const cSz = Math.max(15.5, 18.5 * s);
+    parts.push(tspans(wrapLines(caption, Math.max(24, iw / (cSz * 0.5)), 2), ix, iy + ih - 24 * s, cSz * 1.28, cSz, bpal.muted, 600));
   }
 
   // 4. SLOPE CHART (THEN -> NOW)
@@ -870,39 +981,54 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
 
   // 10. BIG RATIO / MULTIPLIER COMPARISON
   else if (block.type === 'ratio_compare') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s, str(d.subtitle));
+    parts.push(hd.svg);
     const mult = str(d.multiplier, '4.2×');
     const leftLbl = str(d.leftLabel, 'Baseline');
     const leftVal = str(d.leftValue, '1.0×');
     const rightLbl = str(d.rightLabel, 'New Model');
     const rightVal = str(d.rightValue, '4.2×');
     const ratio = Math.max(0.18, Math.min(0.65, num(d.smallRatio, 0.32)));
-    const cxL = ix + iw * 0.24;
+    const remH = Math.max(80, iy + ih - hd.nextY);
+    const cxL = ix + iw * 0.25;
     const cxR = ix + iw * 0.72;
-    const cy = iy + ih * 0.52;
+    const cy = hd.nextY + remH * 0.5;
 
     if (v === 'height-bars') {
-      const base = iy + ih - 34 * s;
-      const maxH = ih * 0.68;
-      const bw = Math.min(110 * s, iw * 0.26);
-      parts.push(`<rect x="${(cxL - bw / 2).toFixed(1)}" y="${(base - maxH * ratio).toFixed(1)}" width="${bw.toFixed(1)}" height="${(maxH * ratio).toFixed(1)}" rx="10" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-width="1.5"/>`);
-      parts.push(`<rect x="${(cxR - bw / 2).toFixed(1)}" y="${(base - maxH).toFixed(1)}" width="${bw.toFixed(1)}" height="${maxH.toFixed(1)}" rx="10" fill="${esc(bpal.accent)}"/>`);
-      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base - maxH * ratio - 10 * s).toFixed(1)}" font-size="${Math.max(15, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
-      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base - maxH - 10 * s).toFixed(1)}" font-size="${Math.max(18, 28 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
-      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base + 22 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
-      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base + 22 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
+      const base = iy + ih - 42 * s;
+      const maxH = Math.max(80, remH * 0.68);
+      const bw = Math.min(180 * s, iw * 0.28);
+      parts.push(`<line x1="${(ix + 10 * s).toFixed(1)}" y1="${base.toFixed(1)}" x2="${(ix + iw - 10 * s).toFixed(1)}" y2="${base.toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.22" stroke-width="2"/>`);
+      parts.push(`<rect x="${(cxL - bw / 2).toFixed(1)}" y="${(base - maxH * ratio).toFixed(1)}" width="${bw.toFixed(1)}" height="${(maxH * ratio).toFixed(1)}" rx="14" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-opacity="0.4" stroke-width="1.5"/>`);
+      parts.push(`<rect x="${(cxR - bw / 2).toFixed(1)}" y="${(base - maxH).toFixed(1)}" width="${bw.toFixed(1)}" height="${maxH.toFixed(1)}" rx="14" fill="${esc(bpal.accent)}"/>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base - maxH * ratio - 14 * s).toFixed(1)}" font-size="${Math.max(22, 30 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base - maxH - 14 * s).toFixed(1)}" font-size="${Math.max(26, 36 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base + 28 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base + 28 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
+      const badgeTxt = `${mult} LARGER`;
+      const bpw = Math.max(120 * s, badgeTxt.length * 10 * s + 30 * s);
+      const bx = (cxL + cxR) / 2 - bpw / 2;
+      const by = base - maxH * 0.65;
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bpw.toFixed(1)}" height="${(34 * s).toFixed(1)}" rx="17" fill="${esc(mixColor(bpal.gold, refBg, 0.84))}" stroke="${esc(bpal.gold)}" stroke-width="1.4"/>`);
+      parts.push(`<text x="${((cxL + cxR) / 2).toFixed(1)}" y="${(by + 17.5 * s).toFixed(1)}" font-size="${Math.max(13, 15.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.8" font-family="${lFont}">${esc(badgeTxt)}</text>`);
     } else if (v === 'side-multiplier') {
-      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(iy + ih * 0.42).toFixed(1)}" font-size="${Math.max(38, Math.min(84 * s, ih * 0.48)).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(mult)}</text>`);
-      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(iy + ih * 0.78).toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${lFont}">${esc(`${rightLbl} vs ${leftLbl}`)}</text>`);
+      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.42).toFixed(1)}" font-size="${Math.max(44, Math.min(92 * s, remH * 0.5)).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(mult)}</text>`);
+      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(hd.nextY + remH * 0.78).toFixed(1)}" font-size="${Math.max(17, 22 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${lFont}">${esc(`${rightLbl} vs ${leftLbl}`)}</text>`);
     } else {
-      const rBig = Math.min(iw * 0.2, ih * 0.34);
-      const rSmall = Math.max(18 * s, rBig * Math.sqrt(ratio));
-      parts.push(`<circle cx="${cxL.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rSmall.toFixed(1)}" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-width="2"/>`);
+      const rBig = Math.min(iw * 0.21, remH * 0.37);
+      const rSmall = Math.max(44 * s, rBig * Math.sqrt(ratio));
+      const fitCircleFont = (txt: string, r: number, maxFz: number) => Math.max(16, Math.min(maxFz, (r * 1.68) / Math.max(2.6, txt.length * 0.62)));
+      parts.push(`<circle cx="${cxL.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rSmall.toFixed(1)}" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-opacity="0.45" stroke-width="2"/>`);
       parts.push(`<circle cx="${cxR.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rBig.toFixed(1)}" fill="${esc(bpal.accent)}"/>`);
-      parts.push(`<text x="${cxL.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(12, rSmall * 0.46).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
-      parts.push(`<text x="${cxR.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(18, rBig * 0.46).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.accent))}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
-      parts.push(`<text x="${cxL.toFixed(1)}" y="${(iy + ih - 10 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
-      parts.push(`<text x="${cxR.toFixed(1)}" y="${(iy + ih - 10 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
-      parts.push(`<text x="${(ix + iw * 0.47).toFixed(1)}" y="${(iy + 24 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.gold)}" text-anchor="middle" font-family="${lFont}">${esc(mult)} LARGER</text>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fitCircleFont(leftVal, rSmall, 30 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fitCircleFont(rightVal, rBig, 46 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.accent))}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(iy + ih - 12 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(iy + ih - 12 * s).toFixed(1)}" font-size="${Math.max(15, 19 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
+      const badgeTxt = `${mult} LARGER`;
+      const bpw = Math.max(120 * s, badgeTxt.length * 10 * s + 30 * s);
+      const bx = (cxL + cxR) / 2 - bpw / 2;
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${(hd.nextY + 4 * s).toFixed(1)}" width="${bpw.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(mixColor(bpal.gold, refBg, 0.84))}"/>`);
+      parts.push(`<text x="${((cxL + cxR) / 2).toFixed(1)}" y="${(hd.nextY + 20.5 * s).toFixed(1)}" font-size="${Math.max(13, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.8" font-family="${lFont}">${esc(badgeTxt)}</text>`);
     }
   }
 

@@ -72,6 +72,67 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
             parts.append(f'<rect x="{cx-34*s:.1f}" y="{iy+ih*0.66:.1f}" width="{68*s:.1f}" height="{4*s:.1f}" rx="2" fill="{_e(bpal["gold"])}"/>')
             parts.append(_tspans(_wrap(lbl, max(14, int(iw / (16 * s * 0.54))), 2), cx, iy + ih * 0.8, 21 * s, max(12.0, 17.0 * s), bpal["body"], weight=600, anchor="middle"))
 
+    elif btype == "stacked_stats_card":
+        eye = _str(d.get("eyebrow"))
+        hval = _str(d.get("heroValue"), "0")
+        hlbl = _str(d.get("heroLabel"))
+        items = _as_items(d.get("items"))[:2]
+        n_title = _str(d.get("noteTitle"))
+        n_body = _str(d.get("noteBody"))
+        is_inset = v == "inset-highlight"
+        div_col = "#2A4064" if bpal["isDark"] else tokens["palette"]["hairline"]
+        acc_ink = "#FF8B4B" if bpal["isDark"] else bpal["accent"]
+        cy_s = iy
+        if eye:
+            ez = max(15.0, 18.0 * s)
+            cy_s += ez * 0.9
+            parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{ez:.1f}" font-weight="800" fill="{_e(acc_ink)}" letter-spacing="1.2" font-family="{l_font}">{_e(eye.upper())}</text>')
+            cy_s += 22.0 * s
+        hsz = max(48.0, min(88.0 * s, iw * 0.24, ih * 0.165))
+        cy_s += hsz * 0.85
+        parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{hsz:.1f}" font-weight="900" fill="{_e(bpal["fg"])}" font-family="{t_font}">{_e(hval)}</text>')
+        if hlbl:
+            cy_s += 34.0 * s
+            parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{max(17.0,22*s):.1f}" font-weight="700" fill="{_e(bpal["body"])}" font-family="{l_font}">{_e(hlbl)}</text>')
+        cy_s += 22.0 * s
+        for it in items:
+            parts.append(f'<line x1="{ix:.1f}" y1="{cy_s:.1f}" x2="{ix+iw:.1f}" y2="{cy_s:.1f}" stroke="{_e(div_col)}" stroke-width="1.3"/>')
+            cy_s += 18.0 * s
+            tt = it["title"].strip()
+            use_lg = bool(tt) and (tt[0] in "+-~₹$0123456789") and len(tt) <= 12
+            tfz = max(24.0, min(46.0 * s, iw * 0.145, ih * 0.088)) if use_lg else max(20.0, min(28.0 * s, iw * 0.072))
+            cy_s += tfz * 0.9
+            parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{tfz:.1f}" font-weight="900" fill="{_e(acc_ink)}" font-family="{t_font}">{_e(it["title"])}</text>')
+            if it["body"]:
+                bz = max(16.0, 20.0 * s)
+                blines = _wrap(it["body"], max(14, int(iw / (bz * 0.5))), 2)
+                cy_s += bz * 1.45
+                parts.append(_tspans(blines, ix, cy_s, bz * 1.28, bz, bpal["body"], weight=500))
+                cy_s += (len(blines) - 1) * bz * 1.28
+            cy_s += 22.0 * s
+        if n_title or n_body:
+            if is_inset:
+                bh_i = max(76.0 * s, min(126.0 * s, iy + ih - cy_s))
+                by_i = iy + ih - bh_i
+                ibg = "#152A4D" if bpal["isDark"] else bpal["track"]
+                parts.append(f'<rect x="{ix:.1f}" y="{by_i:.1f}" width="{iw:.1f}" height="{bh_i:.1f}" rx="14" fill="{_e(ibg)}" stroke="{_e(div_col)}" stroke-width="1"/>')
+                if n_title:
+                    parts.append(f'<text x="{ix+20*s:.1f}" y="{by_i+bh_i*0.44:.1f}" font-size="{max(26.0,min(44*s,bh_i*0.36)):.1f}" font-weight="900" fill="{_e(acc_ink)}" font-family="{t_font}">{_e(n_title)}</text>')
+                if n_body:
+                    parts.append(f'<text x="{ix+20*s:.1f}" y="{by_i+bh_i*0.78:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="600" fill="{_e(bpal["body"])}" font-family="{l_font}">{_e(n_body)}</text>')
+            else:
+                parts.append(f'<line x1="{ix:.1f}" y1="{cy_s:.1f}" x2="{ix+iw:.1f}" y2="{cy_s:.1f}" stroke="{_e(div_col)}" stroke-width="1.3"/>')
+                cy_s += 28.0 * s
+                if n_title:
+                    parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{max(15.0,18.5*s):.1f}" font-weight="800" fill="{_e(acc_ink)}" letter-spacing="1.2" font-family="{l_font}">{_e(n_title.upper())}</text>')
+                    cy_s += 28.0 * s
+                if n_body:
+                    nz = max(15.5, 19.0 * s)
+                    nlines: List[str] = []
+                    for ln in n_body.split("\n"):
+                        nlines.extend(_wrap(ln, max(14, int(iw / (nz * 0.5))), 2))
+                    parts.append(_tspans(nlines[:4], ix, cy_s, nz * 1.4, nz, bpal["body"], weight=500))
+
     elif btype == "kpi_strip":
         items = _as_items(d.get("items"))[:4]
         n = max(1, len(items))
@@ -110,7 +171,26 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
         sw = max(14.0, r_outer * 0.38)
         cx = ix + r_outer + sw * 0.6 if is_side else ix + iw / 2
         cy = next_y + r_outer + 14 * s if v == "half-arc" else (next_y + rem_h / 2 if is_side else next_y + r_outer + sw * 0.55)
-        if v == "nested-concentric":
+        pill_note = _str(d.get("pillNote"))
+        if len(bars) == 1:
+            ph_d = 52.0 * s if pill_note else 0.0
+            r_solo = min(iw * 0.36, (rem_h - ph_d) * 0.39)
+            sw_solo = max(22.0, r_solo * 0.28)
+            cx_s, cy_s = ix + iw / 2, next_y + (rem_h - ph_d) * 0.48
+            pct_s = max(2.0, min(99.0, bars[0]["pct"]))
+            trk_s = bpal["track"] if bpal["isDark"] else "#EAE3D6"
+            parts.append(f'<circle cx="{cx_s:.1f}" cy="{cy_s:.1f}" r="{r_solo:.1f}" fill="none" stroke="{_e(trk_s)}" stroke-width="{sw_solo:.1f}"/>')
+            parts.append(f'<path d="{_arc_path(cx_s, cy_s, r_solo, 0.0, (pct_s/100.0)*360.0)}" fill="none" stroke="{_e(bpal["accent"])}" stroke-width="{sw_solo:.1f}" stroke-linecap="round"/>')
+            parts.append(f'<text x="{cx_s:.1f}" y="{cy_s-10*s:.1f}" font-size="{max(38.0,min(68*s,r_solo*0.54)):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{_e(_str(d.get("centerValue"), "100%"))}</text>')
+            parts.append(f'<text x="{cx_s:.1f}" y="{cy_s+r_solo*0.26:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="700" fill="{_e(bpal["muted"])}" text-anchor="middle" font-family="{l_font}">{_e(_str(d.get("centerLabel"), "TOTAL"))}</text>')
+            if pill_note:
+                pw_d = min(iw - 12 * s, max(200.0 * s, len(pill_note) * 11 * s + 44 * s))
+                px_d, py_d = cx_s - pw_d / 2, iy + ih - 44 * s
+                pbg_d = bpal["track"] if bpal["isDark"] else "#EFEAE0"
+                parts.append(f'<rect x="{px_d:.1f}" y="{py_d:.1f}" width="{pw_d:.1f}" height="{40*s:.1f}" rx="20" fill="{_e(pbg_d)}"/>')
+                parts.append(f'<text x="{cx_s:.1f}" y="{py_d+20.5*s:.1f}" font-size="{max(15.0,18.5*s):.1f}" font-weight="800" fill="{_e(bpal["fg"])}" text-anchor="middle" dominant-baseline="middle" font-family="{l_font}">{_e(pill_note)}</text>')
+            bars = []
+        elif v == "nested-concentric":
             for i, b in enumerate(bars[:4]):
                 rr = r_outer - i * (sw * 0.54)
                 if rr < 14:
@@ -209,15 +289,27 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
                 parts.append(f'<text x="{ix+16*s:.1f}" y="{ry+row_h/2:.1f}" font-size="{max(12.0,16*s):.1f}" font-weight="800" fill="{_e(_auto_ink(col))}" dominant-baseline="middle" font-family="{l_font}">{_e(b["label"])}</text>')
                 parts.append(f'<text x="{ix+iw-14*s:.1f}" y="{ry+row_h/2:.1f}" font-size="{max(12.0,16*s):.1f}" font-weight="900" fill="{_e(_auto_ink(col) if b["pct"] > 82 else bpal["fg"])}" text-anchor="end" dominant-baseline="middle" font-family="{t_font}">{_e(b["display"])}</text>')
         else:
-            row_h = max(22.0, rem_h / n)
+            footer_note = _str(d.get("footerNote"))
+            fn_h = 60.0 * s if footer_note else 0.0
+            chart_rem_h = max(60.0, rem_h - fn_h)
+            row_h = chart_rem_h / n
+            max_p = max([100.0] + [b["pct"] for b in bars])
+            bar_av = max(60.0, iw - 110.0 * s)
             for i, b in enumerate(bars):
                 ry = next_y + i * row_h
-                col = bpal["series"][i % len(bpal["series"])]
-                bh = max(10.0, min(20.0 * s, row_h * 0.3))
-                parts.append(f'<text x="{ix:.1f}" y="{ry+row_h*0.34:.1f}" font-size="{max(13.0,19*s):.1f}" font-weight="700" fill="{_e(bpal["fg"])}" font-family="{l_font}">{_e(b["label"])}</text>')
-                parts.append(f'<text x="{ix+iw:.1f}" y="{ry+row_h*0.34:.1f}" font-size="{max(13.0,19*s):.1f}" font-weight="900" fill="{_e(col)}" text-anchor="end" font-family="{t_font}">{_e(b["display"])}</text>')
-                parts.append(f'<rect x="{ix:.1f}" y="{ry+row_h*0.5:.1f}" width="{iw:.1f}" height="{bh:.1f}" rx="{bh/2:.1f}" fill="{_e(bpal["track"])}"/>')
-                parts.append(f'<rect x="{ix:.1f}" y="{ry+row_h*0.5:.1f}" width="{max(bh, iw*(b["pct"]/100.0)):.1f}" height="{bh:.1f}" rx="{bh/2:.1f}" fill="{_e(col)}"/>')
+                col = bpal["secondary"] if i == 0 else (_mix_hex(bpal["accent"], "#000000", 0.16) if i == n - 1 else bpal["accent"])
+                bh = max(22.0, min(34.0 * s, row_h * 0.36))
+                bw = max(bh * 1.1, (b["pct"] / max_p) * bar_av)
+                by_b = ry + row_h * 0.44
+                parts.append(f'<text x="{ix:.1f}" y="{by_b-14*s:.1f}" font-size="{max(16.0,20*s):.1f}" font-weight="700" fill="{_e(bpal["fg"])}" font-family="{l_font}">{_e(b["label"])}</text>')
+                parts.append(f'<rect x="{ix:.1f}" y="{by_b:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="6" fill="{_e(col)}"/>')
+                parts.append(f'<text x="{ix+bw+14*s:.1f}" y="{by_b+bh*0.54:.1f}" font-size="{max(18.0,24*s):.1f}" font-weight="900" fill="{_e(col)}" dominant-baseline="middle" font-family="{t_font}">{_e(b["display"])}</text>')
+            if footer_note:
+                fy_b = iy + ih - fn_h + 10 * s
+                flines: List[str] = []
+                for ln in footer_note.split("\n"):
+                    flines.extend(_wrap(ln, max(20, int(iw / (17 * s * 0.5))), 2))
+                parts.append(_tspans(flines[:2], ix, fy_b + 16 * s, 23 * s, max(15.0, 17.5 * s), bpal["muted"], weight=500))
 
     elif btype == "stacked_bar":
         hd_svg, next_y = _render_block_heading(_str(d.get("heading")), ix, iy, iw, tokens, bpal, s)
@@ -351,13 +443,15 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
                 defs += f'<linearGradient id="{gid}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="{_e(bpal["accent"])}" stop-opacity="0.34"/><stop offset="100%" stop-color="{_e(bpal["accent"])}" stop-opacity="0.02"/></linearGradient>'
                 base_d = f"{path_d} L {pts[-1][0]:.1f} {next_y+pad_t+ph:.1f} L {pts[0][0]:.1f} {next_y+pad_t+ph:.1f} Z"
                 parts.append(f'<path d="{base_d}" fill="url(#{gid})"/>')
-            parts.append(f'<path d="{path_d}" fill="none" stroke="{_e(bpal["accent"])}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+            parts.append(f'<path d="{path_d}" fill="none" stroke="{_e(bpal["accent"])}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
             for i, (b, (px_i, py_i)) in enumerate(zip(bars, pts)):
-                r_pt = 8 * s if v == "annotated-dots" else 5.5 * s
-                parts.append(f'<circle cx="{px_i:.1f}" cy="{py_i:.1f}" r="{r_pt:.1f}" fill="{_e(bpal["accent"])}" stroke="{_e(ref_bg)}" stroke-width="2.5"/>')
-                if v == "annotated-dots" or i == 0 or i == len(bars) - 1:
-                    parts.append(f'<text x="{px_i:.1f}" y="{py_i-12*s:.1f}" font-size="{max(11.0,14*s):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" font-family="{t_font}">{_e(b["display"])}</text>')
-                parts.append(f'<text x="{px_i:.1f}" y="{next_y+pad_t+ph+22*s:.1f}" font-size="{max(11.0,14*s):.1f}" font-weight="700" fill="{_e(bpal["muted"])}" text-anchor="middle" font-family="{l_font}">{_e(b["label"])}</text>')
+                r_pt = 9 * s if v == "annotated-dots" else 7.5 * s
+                parts.append(f'<circle cx="{px_i:.1f}" cy="{py_i:.1f}" r="{r_pt:.1f}" fill="{_e(bpal["accent"])}" stroke="{_e(ref_bg)}" stroke-width="3"/>')
+                if v == "annotated-dots" or len(bars) <= 6 or i == 0 or i == len(bars) - 1:
+                    anc_t = "start" if i == 0 else ("end" if i == len(bars) - 1 else "middle")
+                    tx_t = px_i - 4 * s if i == 0 else (px_i + 4 * s if i == len(bars) - 1 else px_i)
+                    parts.append(f'<text x="{tx_t:.1f}" y="{py_i-16*s:.1f}" font-size="{max(16.0,19.5*s):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="{anc_t}" font-family="{t_font}">{_e(b["display"])}</text>')
+                parts.append(f'<text x="{px_i:.1f}" y="{next_y+pad_t+ph+28*s:.1f}" font-size="{max(15.0,17.5*s):.1f}" font-weight="700" fill="{_e(bpal["muted"])}" text-anchor="middle" font-family="{l_font}">{_e(b["label"])}</text>')
 
     elif btype == "waterfall_chart":
         hd_svg, next_y = _render_block_heading(_str(d.get("heading")), ix, iy, iw, tokens, bpal, s, _str(d.get("subtitle")))
@@ -468,7 +562,8 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
             else:
                 parts.append(f'<circle cx="{cx_u:.1f}" cy="{cy_u-isz*0.26:.1f}" r="{isz*0.19:.1f}" fill="{_e(col)}"/>')
                 parts.append(f'<rect x="{cx_u-isz*0.23:.1f}" y="{cy_u-isz*0.04:.1f}" width="{isz*0.46:.1f}" height="{isz*0.52:.1f}" rx="{isz*0.16:.1f}" fill="{_e(col)}"/>')
-        parts.append(f'<text x="{ix:.1f}" y="{iy+ih-8*s:.1f}" font-size="{max(12.0,15*s):.1f}" font-weight="600" fill="{_e(bpal["muted"])}">{_e(_str(d.get("caption"))[:62])}</text>')
+        c_sz = max(15.5, 18.5 * s)
+        parts.append(_tspans(_wrap(_str(d.get("caption")), max(24, int(iw / (c_sz * 0.5))), 2), ix, iy + ih - 24 * s, c_sz * 1.28, c_sz, bpal["muted"], weight=600))
 
     elif btype == "slope_chart":
         hd_svg, next_y = _render_block_heading(_str(d.get("heading")), ix, iy, iw, tokens, bpal, s)
@@ -513,17 +608,41 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
                 parts.append(f'<line x1="{tx_p:.1f}" y1="{by-5*s:.1f}" x2="{tx_p:.1f}" y2="{by+bh+5*s:.1f}" stroke="{_e(bpal["gold"])}" stroke-width="3"/>')
 
     elif btype == "ratio_compare":
+        hd_svg, next_y = _render_block_heading(_str(d.get("heading")), ix, iy, iw, tokens, bpal, s, _str(d.get("subtitle")))
+        parts.append(hd_svg)
         mult = _str(d.get("multiplier"), "4.2×")
         l_lbl, l_val = _str(d.get("leftLabel"), "Base"), _str(d.get("leftValue"), "1.0×")
         r_lbl, r_val = _str(d.get("rightLabel"), "Peak"), _str(d.get("rightValue"), "4.2×")
         ratio = max(0.18, min(0.65, _num(d.get("smallRatio"), 0.32)))
-        cx_l, cx_r, cy_r = ix + iw * 0.24, ix + iw * 0.72, iy + ih * 0.52
-        r_big = min(iw * 0.2, ih * 0.34)
-        r_small = max(18.0 * s, r_big * math.sqrt(ratio))
-        parts.append(f'<circle cx="{cx_l:.1f}" cy="{cy_r:.1f}" r="{r_small:.1f}" fill="{_e(bpal["track"])}" stroke="{_e(bpal["muted"])}" stroke-width="2"/>')
-        parts.append(f'<circle cx="{cx_r:.1f}" cy="{cy_r:.1f}" r="{r_big:.1f}" fill="{_e(bpal["accent"])}"/>')
-        parts.append(f'<text x="{cx_l:.1f}" y="{cy_r:.1f}" font-size="{max(12.0,r_small*0.46):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{_e(l_val)}</text>')
-        parts.append(f'<text x="{cx_r:.1f}" y="{cy_r:.1f}" font-size="{max(18.0,r_big*0.46):.1f}" font-weight="900" fill="{_e(_auto_ink(bpal["accent"]))}" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{_e(r_val)}</text>')
-        parts.append(f'<text x="{ix+iw*0.47:.1f}" y="{iy+24*s:.1f}" font-size="{max(14.0,19*s):.1f}" font-weight="900" fill="{_e(bpal["gold"])}" text-anchor="middle" font-family="{l_font}">{_e(mult)} LARGER</text>')
+        rem_h = max(80.0, iy + ih - next_y)
+        cx_l, cx_r, cy_r = ix + iw * 0.25, ix + iw * 0.72, next_y + rem_h * 0.5
+        if v == "height-bars":
+            base_y = iy + ih - 42 * s
+            max_h = max(80.0, rem_h * 0.68)
+            bw = min(180.0 * s, iw * 0.28)
+            parts.append(f'<line x1="{ix+10*s:.1f}" y1="{base_y:.1f}" x2="{ix+iw-10*s:.1f}" y2="{base_y:.1f}" stroke="{_e(bpal["fg"])}" stroke-opacity="0.22" stroke-width="2"/>')
+            parts.append(f'<rect x="{cx_l-bw/2:.1f}" y="{base_y-max_h*ratio:.1f}" width="{bw:.1f}" height="{max_h*ratio:.1f}" rx="14" fill="{_e(bpal["track"])}" stroke="{_e(bpal["muted"])}" stroke-opacity="0.4" stroke-width="1.5"/>')
+            parts.append(f'<rect x="{cx_r-bw/2:.1f}" y="{base_y-max_h:.1f}" width="{bw:.1f}" height="{max_h:.1f}" rx="14" fill="{_e(bpal["accent"])}"/>')
+            parts.append(f'<text x="{cx_l:.1f}" y="{base_y-max_h*ratio-14*s:.1f}" font-size="{max(22.0,30*s):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" font-family="{t_font}">{_e(l_val)}</text>')
+            parts.append(f'<text x="{cx_r:.1f}" y="{base_y-max_h-14*s:.1f}" font-size="{max(26.0,36*s):.1f}" font-weight="900" fill="{_e(bpal["accent"])}" text-anchor="middle" font-family="{t_font}">{_e(r_val)}</text>')
+            parts.append(f'<text x="{cx_l:.1f}" y="{base_y+28*s:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="700" fill="{_e(bpal["muted"])}" text-anchor="middle">{_e(l_lbl)}</text>')
+            parts.append(f'<text x="{cx_r:.1f}" y="{base_y+28*s:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="800" fill="{_e(bpal["fg"])}" text-anchor="middle">{_e(r_lbl)}</text>')
+        else:
+            r_big = min(iw * 0.21, rem_h * 0.37)
+            r_small = max(44.0 * s, r_big * math.sqrt(ratio))
+            lfz = max(16.0, min(30.0 * s, (r_small * 1.68) / max(2.6, len(l_val) * 0.62)))
+            rfz = max(16.0, min(46.0 * s, (r_big * 1.68) / max(2.6, len(r_val) * 0.62)))
+            parts.append(f'<circle cx="{cx_l:.1f}" cy="{cy_r:.1f}" r="{r_small:.1f}" fill="{_e(bpal["track"])}" stroke="{_e(bpal["muted"])}" stroke-opacity="0.45" stroke-width="2"/>')
+            parts.append(f'<circle cx="{cx_r:.1f}" cy="{cy_r:.1f}" r="{r_big:.1f}" fill="{_e(bpal["accent"])}"/>')
+            parts.append(f'<text x="{cx_l:.1f}" y="{cy_r:.1f}" font-size="{lfz:.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{_e(l_val)}</text>')
+            parts.append(f'<text x="{cx_r:.1f}" y="{cy_r:.1f}" font-size="{rfz:.1f}" font-weight="900" fill="{_e(_auto_ink(bpal["accent"]))}" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{_e(r_val)}</text>')
+            parts.append(f'<text x="{cx_l:.1f}" y="{iy+ih-12*s:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="700" fill="{_e(bpal["muted"])}" text-anchor="middle">{_e(l_lbl)}</text>')
+            parts.append(f'<text x="{cx_r:.1f}" y="{iy+ih-12*s:.1f}" font-size="{max(15.0,19*s):.1f}" font-weight="800" fill="{_e(bpal["fg"])}" text-anchor="middle">{_e(r_lbl)}</text>')
+        btxt = f"{mult} LARGER"
+        bpw = max(120.0 * s, len(btxt) * 10 * s + 30 * s)
+        bpx = (cx_l + cx_r) / 2 - bpw / 2
+        bpy = next_y + 4 * s
+        parts.append(f'<rect x="{bpx:.1f}" y="{bpy:.1f}" width="{bpw:.1f}" height="{32*s:.1f}" rx="16" fill="{_e(_mix_hex(bpal["gold"], ref_bg, 0.84))}"/>')
+        parts.append(f'<text x="{(cx_l+cx_r)/2:.1f}" y="{bpy+16.5*s:.1f}" font-size="{max(13.0,16*s):.1f}" font-weight="900" fill="{_e(bpal["fg"])}" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.8" font-family="{l_font}">{_e(btxt)}</text>')
 
     return parts, defs

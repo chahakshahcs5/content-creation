@@ -151,14 +151,33 @@ def render_flow_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
     elif btype == "swot_grid":
         items = _as_items(d.get("items"))[:4]
         meta = [("S", "Strengths", "#15803D"), ("W", "Weaknesses", "#DC2626"), ("O", "Opportunities", "#2563EB"), ("T", "Threats", "#D97706")]
-        gap = max(10.0, 12.0 * s)
+        gap = max(14.0, 18.0 * s)
         cw, ch = (iw - gap) / 2, (ih - gap) / 2
+        is_dark_t = bool(tokens.get("is_dark", False))
         for i, (code, title_m, col) in enumerate(meta):
             it = items[i] if i < len(items) else {"code": code, "title": title_m, "body": ""}
             qx, qy = ix + (i % 2) * (cw + gap), iy + (i // 2) * (ch + gap)
-            parts.append(f'<rect x="{qx:.1f}" y="{qy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="14" fill="{_e(_mix_hex(col, ref_bg, 0.78 if bpal["isDark"] else 0.9))}" stroke="{col}" stroke-opacity="0.55" stroke-width="1.8"/>')
-            parts.append(f'<text x="{qx+16*s:.1f}" y="{qy+30*s:.1f}" font-size="{max(13.0,17*s):.1f}" font-weight="900" fill="{col}" font-family="{l_font}">{code} · {_e((it["title"] or title_m).upper())}</text>')
-            parts.append(_tspans(_wrap(it["body"], max(12, int((cw - 32 * s) / (14.5 * s * 0.54))), 4), qx + 16 * s, qy + 62 * s, 20 * s, max(11.5, 15 * s), bpal["fg"], weight=600))
+            if not is_dark_t:
+                parts.append(f'<rect x="{qx:.1f}" y="{qy+4*s:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="18" fill="#0F172A" fill-opacity="0.04"/>')
+            parts.append(f'<rect x="{qx:.1f}" y="{qy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="18" fill="{_e(_mix_hex(col, ref_bg, 0.78 if bpal["isDark"] else 0.92))}" stroke="{col}" stroke-opacity="0.45" stroke-width="1.8"/>')
+            if v == "corner-badges":
+                parts.append(f'<rect x="{qx:.1f}" y="{qy:.1f}" width="{50*s:.1f}" height="{50*s:.1f}" rx="14" fill="{col}"/>')
+                parts.append(f'<text x="{qx+25*s:.1f}" y="{qy+26*s:.1f}" font-size="{max(20.0,26*s):.1f}" font-weight="900" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-family="{t_font}">{code}</text>')
+                parts.append(f'<text x="{qx+64*s:.1f}" y="{qy+32*s:.1f}" font-size="{max(17.0,21*s):.1f}" font-weight="900" fill="{col}" font-family="{l_font}">{_e((it["title"] or title_m).upper())}</text>')
+            else:
+                parts.append(f'<text x="{qx+22*s:.1f}" y="{qy+38*s:.1f}" font-size="{max(17.0,21*s):.1f}" font-weight="900" fill="{col}" font-family="{l_font}">{code} · {_e((it["title"] or title_m).upper())}</text>')
+            raw_b = [p.strip() for p in it["body"].replace("\n", ";").split(";") if p.strip()]
+            bz = max(16.5, min(20.5 * s, ch * 0.088))
+            sy_q = qy + 82 * s
+            avail_h = max(60.0, ch - 96 * s)
+            if len(raw_b) > 1:
+                step_h = avail_h / min(4, len(raw_b))
+                for bi, bp in enumerate(raw_b[:4]):
+                    by_q = sy_q + bi * step_h
+                    parts.append(f'<circle cx="{qx+26*s:.1f}" cy="{by_q+2*s:.1f}" r="{5*s:.1f}" fill="{col}"/>')
+                    parts.append(_tspans(_wrap(bp, max(12, int((cw - 62 * s) / (bz * 0.51))), 3), qx + 42 * s, by_q + bz * 0.42, bz * 1.3, bz, bpal["fg"], weight=600))
+            else:
+                parts.append(_tspans(_wrap(it["body"], max(12, int((cw - 44 * s) / (bz * 0.5))), 6), qx + 22 * s, sy_q + bz * 0.4, bz * 1.34, bz, bpal["fg"], weight=600))
 
     elif btype == "countdown_milestone":
         hd_svg, next_y = _render_block_heading(_str(d.get("heading")), ix, iy, iw, tokens, bpal, s)
