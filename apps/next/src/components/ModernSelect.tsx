@@ -11,6 +11,7 @@ export interface ModernSelectOption {
   badge?: string;
   dotColor?: string;
   group?: string;
+  icon?: React.ReactNode;
 }
 
 interface ModernSelectProps {
@@ -190,6 +191,9 @@ export const ModernSelect: React.FC<ModernSelectProps> = ({
         } ${buttonClassName}`}
       >
         <span className="flex items-center gap-2 min-w-0 flex-1">
+          {selectedOption?.icon && (
+            <span className="shrink-0 flex items-center">{selectedOption.icon}</span>
+          )}
           {selectedOption?.dotColor && (
             <span
               className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
@@ -265,47 +269,58 @@ export const ModernSelect: React.FC<ModernSelectProps> = ({
                 filteredOptions.map((opt, idx) => {
                   const selected = opt.value === value;
                   const highlighted = idx === highlightedIdx;
+                  const showGroup =
+                    !!opt.group && (idx === 0 || filteredOptions[idx - 1].group !== opt.group);
                   return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      role="option"
-                      aria-selected={selected}
-                      onMouseEnter={() => setHighlightedIdx(idx)}
-                      onClick={() => handleSelect(opt.value)}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-xs transition-colors ${
-                        selected
-                          ? 'bg-rose-50 text-rose-800 dark:bg-pink-500/20 dark:text-pink-200 font-bold'
-                          : highlighted
-                          ? 'bg-stone-100 dark:bg-zinc-800/80 text-slate-900 dark:text-white font-semibold'
-                          : 'text-slate-700 dark:text-zinc-300 font-medium hover:bg-stone-100 dark:hover:bg-zinc-800/70'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        {opt.dotColor && (
-                          <span
-                            className="w-3 h-3 rounded-full border border-black/15 shrink-0"
-                            style={{ backgroundColor: opt.dotColor }}
-                          />
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate leading-tight">{opt.label}</div>
-                          {opt.description && (
-                            <div className="text-[10px] font-normal text-slate-400 dark:text-zinc-500 truncate mt-0.5">
-                              {opt.description}
-                            </div>
-                          )}
+                    <React.Fragment key={opt.value}>
+                      {showGroup && (
+                        <div className="px-2.5 pt-2 pb-1 text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                          {opt.group}
                         </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {opt.badge && (
-                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
-                            {opt.badge}
-                          </span>
-                        )}
-                        {selected && <Check className="w-3.5 h-3.5 text-rose-600 dark:text-pink-400" />}
-                      </div>
-                    </button>
+                      )}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onMouseEnter={() => setHighlightedIdx(idx)}
+                        onClick={() => handleSelect(opt.value)}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-xs transition-colors ${
+                          selected
+                            ? 'bg-rose-50 text-rose-800 dark:bg-pink-500/20 dark:text-pink-200 font-bold'
+                            : highlighted
+                            ? 'bg-stone-100 dark:bg-zinc-800/80 text-slate-900 dark:text-white font-semibold'
+                            : 'text-slate-700 dark:text-zinc-300 font-medium hover:bg-stone-100 dark:hover:bg-zinc-800/70'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          {opt.icon && (
+                            <span className="shrink-0 flex items-center">{opt.icon}</span>
+                          )}
+                          {opt.dotColor && (
+                            <span
+                              className="w-3 h-3 rounded-full border border-black/15 shrink-0"
+                              style={{ backgroundColor: opt.dotColor }}
+                            />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate leading-tight">{opt.label}</div>
+                            {opt.description && (
+                              <div className="text-[10px] font-normal text-slate-400 dark:text-zinc-500 truncate mt-0.5">
+                                {opt.description}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {opt.badge && (
+                            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+                              {opt.badge}
+                            </span>
+                          )}
+                          {selected && <Check className="w-3.5 h-3.5 text-rose-600 dark:text-pink-400" />}
+                        </div>
+                      </button>
+                    </React.Fragment>
                   );
                 })
               )}

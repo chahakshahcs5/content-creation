@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { Sparkles, LayoutTemplate } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ModernSelect, type ModernSelectOption } from '@/components/ModernSelect';
 import {
   COVER_STYLES,
   getKeywordCoverEdition,
@@ -221,136 +221,93 @@ export function CoverLayoutPicker({
   label,
 }: CoverLayoutPickerProps) {
   const keywordName = useMemo(() => getKeywordSpec(keywordSlug).name, [keywordSlug]);
-  const [hintKey, setHintKey] = useState<CoverStyleKey | null>(null);
 
-  const { coreStyles, signatureStyles } = useMemo(() => {
-    const core = COVER_STYLES.filter((s) => CORE_COVER_STYLE_KEYS.has(s.key));
+  const { coreStyles, signatureStyles, options } = useMemo(() => {
+    // Anything not explicitly a keyword-signature edition stays in the core group,
+    // so new COVER_STYLES entries show up automatically instead of disappearing.
+    const core = COVER_STYLES.filter((s) => !SIGNATURE_COVER_STYLE_KEYS.has(s.key));
     const sig = COVER_STYLES.filter((s) => SIGNATURE_COVER_STYLE_KEYS.has(s.key));
-    return { coreStyles: core, signatureStyles: sig };
-  }, []);
+
+    const coreOptions: ModernSelectOption[] = core.map((cs) => ({
+      value: cs.key,
+      label: cs.name,
+      description: STYLE_HINTS[cs.key] || cs.description,
+      group: 'Core cover layouts',
+      icon: <CoverMiniWireframe styleKey={cs.key} active={false} />,
+    }));
+
+    const signatureOptions: ModernSelectOption[] = sig.map((cs) => {
+      const edition = getKeywordCoverEdition(keywordSlug, cs.key);
+      return {
+        value: cs.key,
+        label: edition?.name || cs.name,
+        description: edition?.description || cs.description,
+        badge: edition?.badge || cs.name,
+        group: `${keywordName} signature editions`,
+        icon: <CoverMiniWireframe styleKey={cs.key} active={false} />,
+      };
+    });
+
+    return {
+      coreStyles: core,
+      signatureStyles: sig,
+      options: [...coreOptions, ...signatureOptions],
+    };
+  }, [keywordSlug, keywordName]);
+
+  const selectedStyle =
+    [...coreStyles, ...signatureStyles].find((s) => s.key === value) || null;
+  const selectedEdition = selectedStyle
+    ? getKeywordCoverEdition(keywordSlug, selectedStyle.key)
+    : null;
+  const selectedName = selectedEdition?.name || selectedStyle?.name || 'Cover layout';
+  const selectedBadge = selectedEdition?.badge || selectedStyle?.name || null;
+  const selectedDescription =
+    selectedEdition?.description ||
+    selectedStyle?.description ||
+    'Pick a cover layout to see what it is designed for.';
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {label && (
         <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
           {label}
         </div>
       )}
 
-      {/* Group 1: Core Universal Cover Layouts */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-            <LayoutTemplate className="w-3 h-3 text-slate-400" />
-            Core Cover Layouts ({coreStyles.length})
-          </span>
-          <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500">
-            Structural compositions
-          </span>
-        </div>
+      <ModernSelect
+        value={value}
+        onChange={(next) => onChange(next as CoverStyleKey)}
+        options={options}
+        ariaLabel="Cover layout and edition"
+        searchable
+        searchPlaceholder={`Search ${options.length} cover layouts...`}
+        fullWidth
+        size={compact ? 'sm' : 'md'}
+      />
 
-        <div
-          className={
-            compact
-              ? 'grid grid-cols-2 sm:grid-cols-3 gap-1.5'
-              : 'grid grid-cols-2 sm:grid-cols-3 gap-2'
-          }
-        >
-          {coreStyles.map((cs) => {
-            const active = value === cs.key;
-            return (
-              <button
-                key={cs.key}
-                type="button"
-                onClick={() => onChange(cs.key)}
-                onMouseEnter={() => setHintKey(cs.key)}
-                onFocus={() => setHintKey(cs.key)}
-                className={`group flex items-center gap-2 text-left rounded-xl border transition-all ${
-                  compact ? 'px-2 py-1.5' : 'px-2.5 py-2'
-                } ${
-                  active
-                    ? 'border-rose-500 bg-rose-50 text-rose-700 shadow-sm dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-400/60'
-                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-stone-300 dark:hover:border-white/25 hover:bg-stone-50 dark:hover:bg-zinc-900'
-                }`}
-              >
-                <CoverMiniWireframe styleKey={cs.key} active={active} />
-                <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-bold truncate leading-tight">
-                    {cs.name}
-                  </div>
-                  {!compact && (
-                    <div className="text-[10px] opacity-70 truncate mt-0.5 leading-tight">
-                      {STYLE_HINTS[cs.key] || 'Layout'}
-                    </div>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Group 2: Keyword Signature Editions */}
-      <div className="pt-2.5 border-t border-stone-200/80 dark:border-white/10 space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-            <Sparkles className="w-3 h-3" />
-            {keywordName} Signature Editions ({signatureStyles.length})
-          </span>
-          <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500">
-            Keyword-custom editions
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-          {signatureStyles.map((cs) => {
-            const edition = getKeywordCoverEdition(keywordSlug, cs.key);
-            const edName = edition?.name || cs.name;
-            const active = value === cs.key;
-            return (
-              <button
-                key={cs.key}
-                type="button"
-                onClick={() => onChange(cs.key)}
-                onMouseEnter={() => setHintKey(cs.key)}
-                onFocus={() => setHintKey(cs.key)}
-                className={`group flex items-center gap-2 text-left rounded-xl border transition-all ${
-                  compact ? 'px-2.5 py-1.5' : 'px-2.5 py-2'
-                } ${
-                  active
-                    ? 'border-rose-500 bg-rose-50 text-rose-700 shadow-sm dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-400/60'
-                    : 'border-stone-200 dark:border-white/10 bg-stone-50/70 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 hover:border-rose-300/70 dark:hover:border-pink-500/40 hover:bg-white dark:hover:bg-zinc-900'
-                }`}
-              >
-                <CoverMiniWireframe styleKey={cs.key} active={active} />
-                <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-bold truncate leading-tight">
-                    {edName}
-                  </div>
-                  <div className="text-[9.5px] font-semibold uppercase tracking-wide opacity-70 truncate mt-0.5 leading-tight">
-                    {edition?.badge || cs.name}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {(() => {
-        const activeKey = hintKey || value;
-        const activeStyle = [...coreStyles, ...signatureStyles].find((st) => st.key === activeKey);
-        const edition = activeStyle ? getKeywordCoverEdition(keywordSlug, activeStyle.key) : null;
-        return (
-          <div className="min-h-[34px] rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200/80 dark:border-white/10 px-3 py-2 text-[11px] leading-snug text-slate-600 dark:text-zinc-400">
-            <span className="font-bold text-slate-800 dark:text-zinc-200">
-              {edition?.name || activeStyle?.name || 'Cover layout'}
+      <div
+        className={`flex items-start gap-2.5 rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200/80 dark:border-white/10 ${
+          compact ? 'px-2.5 py-2' : 'px-3 py-2.5'
+        }`}
+      >
+        {selectedStyle && <CoverMiniWireframe styleKey={selectedStyle.key} active={false} />}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[11px] font-bold text-slate-800 dark:text-zinc-100 leading-tight">
+              {selectedName}
             </span>
-            {' · '}
-            {edition?.description || activeStyle?.description || 'Pick a cover layout to see what it is designed for.'}
+            {selectedBadge && (
+              <span className="px-1.5 py-0.5 rounded-md text-[9px] font-semibold uppercase tracking-wide bg-stone-200/70 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">
+                {selectedBadge}
+              </span>
+            )}
           </div>
-        );
-      })()}
+          <div className="text-[10.5px] leading-snug text-slate-500 dark:text-zinc-400 mt-0.5">
+            {selectedDescription}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
