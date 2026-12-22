@@ -27,6 +27,7 @@ import type { DashboardStats, Post } from '@/types';
 import { StatsCard } from '@/components/StatsCard';
 import { PostCard } from '@/components/PostCard';
 import { PostDetailModal } from '@/components/PostDetailModal';
+import { COVER_STYLES } from '@/lib/studio/catalog';
 
 const DEFAULT_STATS: DashboardStats['stats'] = {
   total: 0,
@@ -200,7 +201,7 @@ export default function DashboardPage() {
         <Link href="/covers" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <ImageIcon className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            <span className="text-[11px] font-bold text-slate-400">480+ Covers</span>
+            <span className="text-[11px] font-bold text-slate-400">{COVER_STYLES.length} Covers</span>
           </div>
           <div className="font-bold text-sm text-slate-900 dark:text-white">Explore Covers</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
