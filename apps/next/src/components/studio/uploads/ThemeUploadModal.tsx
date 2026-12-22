@@ -5,9 +5,9 @@ import { createPortal } from 'react-dom';
 import { UploadCloud, X, Loader2, CheckCircle2, Palette } from 'lucide-react';
 import { createCustomTheme, uploadStudioAsset } from '@/lib/studio/api';
 import { analyzeImageColors, resolveThemeTokens } from '@/lib/studio/themes';
-import { BUILTIN_THEMES, buildTopicPayload } from '@/lib/studio/catalog';
+import { BUILTIN_THEMES } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
-import { renderInnerSlideSvg } from '@/lib/studio/svg';
+import { SLIDE_PRESETS, renderBlockSlideSvg } from '@/lib/studio/blocks';
 import { SvgCanvas } from '../SvgCanvas';
 import { ModernSelect } from '../../ModernSelect';
 import type {
@@ -87,14 +87,14 @@ export const ThemeUploadModal: React.FC<ThemeUploadModalProps> = ({
       inkOverride: inkColor,
       scrimOverride: scrimOpacity,
     });
-    const sample = buildTopicPayload({ keywordSlug: 'explainer', slideCount: 10 });
-    return renderInnerSlideSvg({
-      payload: sample,
-      slide: sample.slides[0],
+    const previewSlide = (SLIDE_PRESETS.find((p) => p.id === 'hook-stat-donut') || SLIDE_PRESETS[0]).build();
+    return renderBlockSlideSvg({
+      slide: previewSlide,
       aspect: resolveAspectSpec('4:5'),
       tokens,
       slideNum: 2,
       totalSlides: 10,
+      sectionLabel: (name || 'THEME PREVIEW').toUpperCase(),
       branding: {
         brandingEnabled: true,
         backgroundEnabled: true,

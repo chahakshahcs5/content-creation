@@ -1,47 +1,46 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
-  Sparkles,
-  Layers,
-  Image as ImageIcon,
-  Palette,
-  Wand2,
-  Plus,
-  Trash2,
+  AlertCircle,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  UploadCloud,
+  Code2,
+  FolderOpen,
+  Layers,
+  Loader2,
+  Palette,
+  Pencil,
+  Plus,
   Save,
   Send,
-  FolderOpen,
-  Code2,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  RefreshCw,
+  Sparkles,
+  Trash2,
+  UploadCloud,
+  Wand2,
 } from 'lucide-react';
 import {
+  DECK_RECIPES,
+  bindDataToDoc,
+  buildSampleBindingData,
+  renderBlockDeckSvgs,
+} from '@/lib/studio/blocks';
+import {
   BUILTIN_THEMES,
-  COVER_STYLES,
-  INFOGRAPHIC_VARIANTS,
   KEYWORDS,
-  PPT_VARIANTS,
   buildTopicPayload,
   detectKeywordFromTopic,
 } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { analyzeImageColors, resolveThemeTokens } from '@/lib/studio/themes';
-import {
-  renderCoverSvg,
-  renderDeckSvgs,
-  renderInfographicSvg,
-} from '@/lib/studio/svg';
 import { generateExportBlob } from '@/lib/studio/exporter';
 import {
   deleteGeneratedProject,
+  fetchBlockTemplate,
+  fetchBlockTemplates,
   fetchGeneratedProject,
   fetchGeneratedProjects,
   fetchStudioThemes,
@@ -53,149 +52,99 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
-import { CoverLayoutPicker } from '@/components/studio/pickers/CoverLayoutPicker';
-import { ModernSelect } from '@/components/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from '@/components/studio/palette/PaletteSwatchEditor';
+import type { BlockTemplateDoc, BlockTemplateRecord } from '@/types/blocks';
 import type {
   AspectSpec,
   BrandThemeRecord,
-  CoverMode,
-  CoverStyleKey,
   GeneratedProjectRecord,
   KeywordSlug,
-  ProjectKind,
-  SlideData,
-  SlideLayoutType,
-  StudioPayload,
   ThemePolarity,
 } from '@/types/studio';
-import { parseStudioQueryParams } from '@/lib/studio/studio-query';
-
-const SLIDE_LAYOUT_OPTIONS: Array<{ value: SlideLayoutType; label: string }> = [
-  { value: 'editorial_split', label: 'Editorial Split' },
-  { value: 'hero_stat', label: 'Hero Stat Spotlight' },
-  { value: 'kpi_grid', label: 'KPI 2×2 Grid' },
-  { value: 'process_flow', label: 'Process Flow' },
-  { value: 'comparison_table', label: 'Comparison Columns' },
-  { value: 'before_after', label: 'Before / After' },
-  { value: 'myth_fact', label: 'Myth vs Fact' },
-  { value: 'winners_losers', label: 'Winners & Losers' },
-  { value: 'bar_compare', label: 'Ranked Bars' },
-  { value: 'donut_share', label: 'Share / Allocation Bars' },
-  { value: 'timeline', label: 'Timeline Track' },
-  { value: 'checklist', label: 'Checklist Rows' },
-  { value: 'map_callouts', label: 'Geographic Breakdown' },
-  { value: 'quote_pull', label: 'Quote Spotlight' },
-  { value: 'paradox_clash', label: 'Paradox Clash' },
-  { value: 'quiz_question', label: 'Quiz Questions' },
-  { value: 'quiz_answer', label: 'Quiz Answer Reveal' },
-  { value: 'big_index', label: 'Big Number Index' },
-];
-
 
 function StudioWorkspace() {
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  const initialParsed = parseStudioQueryParams(searchParams);
-  const initProjectId = initialParsed.projectId;
+  const initTemplateId = searchParams.get('templateId');
+  const initProjectId = searchParams.get('projectId');
   const initThemeParam = searchParams.get('theme');
+  const initRecipe = searchParams.get('recipe');
 
-  const [kind, setKind] = useState<ProjectKind>(initialParsed.kind);
-  const [keywordSlug, setKeywordSlug] = useState<KeywordSlug>(initialParsed.keywordSlug);
-  const [variantKey, setVariantKey] = useState<string>(initialParsed.variantKey);
-  const [topicInput, setTopicInput] = useState<string>(initialParsed.topicInput);
-  const [notesInput, setNotesInput] = useState<string>('');
-  const [slideCount, setSlideCount] = useState<number>(initialParsed.slideCount);
-  const [aspect, setAspect] = useState<AspectSpec>(() => initialParsed.aspect);
-
-  // Cover options (optional)
-  const [coverMode, setCoverMode] = useState<CoverMode>(initialParsed.coverMode);
-  const [coverStyle, setCoverStyle] = useState<CoverStyleKey>(initialParsed.coverStyle);
-  const [customCoverUrl, setCustomCoverUrl] = useState<string>(initialParsed.customCoverUrl);
-  const [customCoverOverlay, setCustomCoverOverlay] = useState<boolean>(true);
-  const [separateCoverColors, setSeparateCoverColors] = useState<boolean>(false);
-  const [coverColors, setCoverColors] = useState<PaletteColorOverrides>({});
-
-  // Branding & Theme/Background options (optional)
+  const [templates, setTemplates] = useState<BlockTemplateRecord[]>([]);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
-  const [themeKey, setThemeKey] = useState<string>(initialParsed.themeKey);
-  const [backgroundEnabled, setBackgroundEnabled] = useState<boolean>(true);
-  const [brandingEnabled, setBrandingEnabled] = useState<boolean>(initialParsed.brandingEnabled);
-  const [brandHandle, setBrandHandle] = useState<string>('@content.studio');
-  const [brandName, setBrandName] = useState<string>('Content Studio');
-  const [brandLogoUrl, setBrandLogoUrl] = useState<string>('');
-  const [customBgUrl, setCustomBgUrl] = useState<string>('');
-  const [polarity, setPolarity] = useState<ThemePolarity>('auto');
-  const [deckColors, setDeckColors] = useState<PaletteColorOverrides>(() => initialParsed.colors);
-  const [scrimOpacity, setScrimOpacity] = useState<number>(0.22);
-
-  // Payload & Editor state
-  const [payload, setPayload] = useState<StudioPayload>(() => initialParsed.payload);
-  const [activeSlideIdx, setActiveSlideIdx] = useState<number>(initialParsed.slideIdx);
-  const [editorTab, setEditorTab] = useState<'topic' | 'slides' | 'brand' | 'json' | 'saved'>('topic');
-  const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
-  const [jsonText, setJsonText] = useState<string>('');
-  const [jsonError, setJsonError] = useState<string | null>(null);
-
-  // DB & Publish integration state
   const [savedProjects, setSavedProjects] = useState<GeneratedProjectRecord[]>([]);
+
+  const [activeTemplateId, setActiveTemplateId] = useState<string | null>(initTemplateId);
+  const [doc, setDoc] = useState<BlockTemplateDoc>(() => {
+    const rec = initRecipe ? DECK_RECIPES.find((r) => r.id === initRecipe) : null;
+    return (rec || DECK_RECIPES[0]).build();
+  });
+
+  const [keywordSlug, setKeywordSlug] = useState<KeywordSlug>('explainer');
+  const [topicInput, setTopicInput] = useState('');
+  const [subtitleInput, setSubtitleInput] = useState('');
+  const [heroValueInput, setHeroValueInput] = useState('');
+  const [heroLabelInput, setHeroLabelInput] = useState('');
+  const [notesInput, setNotesInput] = useState('');
+  const [heroImageUrl, setHeroImageUrl] = useState('');
+  const [sourcesInput, setSourcesInput] = useState('');
+
+  const [themeKey, setThemeKey] = useState(initThemeParam || 'warm-parchment');
+  const [aspect, setAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
+  const [brandingEnabled, setBrandingEnabled] = useState(true);
+  const [backgroundEnabled, setBackgroundEnabled] = useState(true);
+  const [brandHandle, setBrandHandle] = useState('@content.studio');
+  const [brandName, setBrandName] = useState('Content Studio');
+  const [brandLogoUrl, setBrandLogoUrl] = useState('');
+  const [customBgUrl, setCustomBgUrl] = useState('');
+  const [polarity, setPolarity] = useState<ThemePolarity>('auto');
+  const [deckColors, setDeckColors] = useState<PaletteColorOverrides>({});
+
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [editorTab, setEditorTab] = useState<'data' | 'theme' | 'json' | 'saved'>('data');
+  const [jsonText, setJsonText] = useState('');
+  const [jsonError, setJsonError] = useState<string | null>(null);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
-  const [savingDb, setSavingDb] = useState<boolean>(false);
-  const [publishing, setPublishing] = useState<boolean>(false);
+  const [savingDb, setSavingDb] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   const [banner, setBanner] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
-  const syncedQueryRef = useRef<string>(searchParams.toString());
 
-  // Keep workspace synchronized when navigated via static shell or client Link query params
-  useEffect(() => {
-    const qs = searchParams.toString();
-    if (!qs || syncedQueryRef.current === qs) return;
-    syncedQueryRef.current = qs;
-
-    const pId = searchParams.get('projectId') || '';
-    if (pId) return;
-
-    const parsed = parseStudioQueryParams(searchParams);
-    setKind(parsed.kind);
-    setKeywordSlug(parsed.keywordSlug);
-    setVariantKey(parsed.variantKey);
-    setThemeKey(parsed.themeKey);
-    setAspect(parsed.aspect);
-    setSlideCount(parsed.slideCount);
-    setCoverMode(parsed.coverMode);
-    setCoverStyle(parsed.coverStyle);
-    setCustomCoverUrl(parsed.customCoverUrl);
-    setBrandingEnabled(parsed.brandingEnabled);
-    setTopicInput(parsed.topicInput);
-    setDeckColors(parsed.colors);
-    setPayload(parsed.payload);
-    setActiveSlideIdx(parsed.slideIdx);
-  }, [searchParams]);
-
-  const loadWorkspaceData = useCallback(async () => {
-    const [thmRes, projRes] = await Promise.allSettled([
+  const loadWorkspace = useCallback(async () => {
+    const [tplRes, thmRes, projRes] = await Promise.allSettled([
+      fetchBlockTemplates(),
       fetchStudioThemes(),
       fetchGeneratedProjects({ limit: 25 }),
     ]);
-    if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) {
-      setThemes(thmRes.value);
-    }
-    if (projRes.status === 'fulfilled') {
-      setSavedProjects(projRes.value);
-    }
+    if (tplRes.status === 'fulfilled') setTemplates(tplRes.value);
+    if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) setThemes(thmRes.value);
+    if (projRes.status === 'fulfilled') setSavedProjects(projRes.value);
   }, []);
 
   useEffect(() => {
-    loadWorkspaceData();
-    if (initProjectId) {
-      fetchGeneratedProject(initProjectId)
-        .then((proj) => handleLoadSavedProject(proj))
+    loadWorkspace();
+    if (initTemplateId) {
+      fetchBlockTemplate(initTemplateId)
+        .then((tpl) => {
+          setActiveTemplateId(tpl.id || null);
+          setDoc(tpl.block_schema);
+          setKeywordSlug((tpl.keyword_slug as KeywordSlug) || 'explainer');
+          setAspect(resolveAspectSpec(tpl.block_schema.defaultAspect || '4:5'));
+          if (!initThemeParam && tpl.recommended_themes?.[0]) {
+            setThemeKey(tpl.recommended_themes[0]);
+          }
+          setActiveSlideIdx(0);
+        })
         .catch(() => {});
     }
-  }, [loadWorkspaceData, initProjectId]);
+    if (initProjectId) {
+      fetchGeneratedProject(initProjectId)
+        .then((proj) => handleLoadProject(proj))
+        .catch(() => {});
+    }
+  }, [loadWorkspace, initTemplateId, initProjectId, initThemeParam]);
 
   const activeTheme = useMemo(
     () => themes.find((t) => t.brand_key === themeKey) || themes[0] || BUILTIN_THEMES[0],
@@ -214,275 +163,127 @@ function StudioWorkspace() {
         goldOverride: deckColors.gold || null,
         inkOverride: deckColors.ink || null,
         backgroundEnabled,
-        scrimOverride: scrimOpacity,
       }),
-    [activeTheme, polarity, customBgUrl, deckColors, backgroundEnabled, scrimOpacity]
+    [activeTheme, polarity, deckColors, customBgUrl, backgroundEnabled]
   );
 
-  const coverTokens = useMemo(() => {
-    const hasCustomCoverPalette =
-      separateCoverColors && Object.values(coverColors).some((v) => Boolean(v));
-    if (!hasCustomCoverPalette) return tokens;
-    return resolveThemeTokens({
-      theme: activeTheme,
-      polarityOverride: polarity,
-      bgColorOverride: coverColors.canvasBg || deckColors.canvasBg || null,
-      hasCustomBgImage: Boolean(
-        customBgUrl || activeTheme.cover_bg_url || activeTheme.slide_bg_url
-      ),
-      accentOverride: coverColors.accent || deckColors.accent || null,
-      secondaryOverride: coverColors.secondary || deckColors.secondary || null,
-      goldOverride: coverColors.gold || deckColors.gold || null,
-      inkOverride: coverColors.ink || deckColors.ink || null,
-      backgroundEnabled,
-      scrimOverride: scrimOpacity,
-    });
-  }, [
-    separateCoverColors,
-    coverColors,
-    tokens,
-    activeTheme,
-    polarity,
-    customBgUrl,
-    deckColors,
-    backgroundEnabled,
-    scrimOpacity,
-  ]);
+  // Bind live form inputs into active block template's dynamic slots
+  const boundDoc = useMemo(() => {
+    const sample = buildSampleBindingData(keywordSlug);
+    const lines = notesInput
+      .split(/\r?\n/)
+      .map((l) => l.replace(/^[-*•\d.)\s]+/, '').trim())
+      .filter(Boolean);
+    const parsedPillars =
+      lines.length > 0
+        ? lines.slice(0, 6).map((line, i) => ({
+            code: `0${i + 1}`,
+            title: line.split(':')[0]?.slice(0, 44) || line,
+            body: line.includes(':') ? line.split(':').slice(1).join(':').trim() : '',
+          }))
+        : undefined;
+    const sources = sourcesInput
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-  const svgs = useMemo(() => {
-    const branding = {
-      brandingEnabled,
-      backgroundEnabled,
-      brandHandle,
-      brandName,
-      brandLogoUrl: brandLogoUrl || activeTheme.logo_url || null,
-      customBgColor: deckColors.canvasBg || null,
-      polarity,
-      accentOverride: deckColors.accent || null,
-      secondaryOverride: deckColors.secondary || null,
-      goldOverride: deckColors.gold || null,
-      inkOverride: deckColors.ink || null,
-      coverColors: separateCoverColors ? coverColors : undefined,
-      scrimOpacity,
-    };
-    const effectiveBg = customBgUrl || activeTheme.slide_bg_url || null;
-    const effectiveCoverBg = customBgUrl || activeTheme.cover_bg_url || activeTheme.slide_bg_url || null;
+    const hasCustomInput = Boolean(
+      topicInput.trim() ||
+        subtitleInput.trim() ||
+        heroValueInput.trim() ||
+        parsedPillars ||
+        heroImageUrl ||
+        sources.length
+    );
+    if (!hasCustomInput) return doc;
 
-    if (kind === 'infographic') {
-      return [
-        renderInfographicSvg({
-          payload,
-          aspect,
-          tokens,
-          variantKey,
-          branding,
-          bgDataUri: effectiveBg,
-        }),
-      ];
-    }
-    if (kind === 'cover') {
-      return [
-        renderCoverSvg({
-          payload,
-          aspect,
-          tokens,
-          coverTokens,
-          coverStyle,
-          branding,
-          bgDataUri: effectiveCoverBg,
-          customCoverUri: coverMode === 'custom' ? customCoverUrl : null,
-          customCoverOverlay,
-          slideNum: 1,
-          totalSlides: 1,
-        }),
-      ];
-    }
-    return renderDeckSvgs({
-      payload,
-      aspect,
-      tokens,
-      coverTokens,
-      variantKey,
-      coverMode,
-      coverStyle,
-      branding,
-      bgDataUri: effectiveBg,
-      coverBgDataUri: effectiveCoverBg,
-      customCoverUri: coverMode === 'custom' ? customCoverUrl : null,
-      customCoverOverlay,
+    return bindDataToDoc(doc, {
+      ...sample,
+      topic: topicInput.trim() || doc.title || sample.topic,
+      subtitle: subtitleInput.trim() || sample.subtitle,
+      heroMetric: heroValueInput.trim()
+        ? { value: heroValueInput.trim(), label: heroLabelInput.trim() || sample.heroMetric?.label || '' }
+        : undefined,
+      pillars: parsedPillars,
+      steps: parsedPillars,
+      heroImage: heroImageUrl || undefined,
+      sources: sources.length > 0 ? sources : undefined,
+      handle: brandHandle,
     });
-  }, [
-    kind,
-    payload,
-    aspect,
-    tokens,
-    coverTokens,
-    variantKey,
-    coverMode,
-    coverStyle,
-    brandingEnabled,
-    backgroundEnabled,
-    brandHandle,
-    brandName,
-    brandLogoUrl,
-    activeTheme,
-    polarity,
-    deckColors,
-    separateCoverColors,
-    coverColors,
-    scrimOpacity,
-    customBgUrl,
-    customCoverUrl,
-    customCoverOverlay,
-  ]);
+  }, [doc, keywordSlug, topicInput, subtitleInput, heroValueInput, heroLabelInput, notesInput, heroImageUrl, sourcesInput, brandHandle]);
+
+  const exportPayload = useMemo(
+    () =>
+      buildTopicPayload({
+        keywordSlug,
+        topic: topicInput.trim() || boundDoc.title || 'Studio Deck',
+        slideCount: boundDoc.slides.length,
+        includeCover: true,
+      }),
+    [keywordSlug, topicInput, boundDoc.title, boundDoc.slides.length]
+  );
+
+  const svgs = useMemo(
+    () =>
+      renderBlockDeckSvgs({
+        doc: boundDoc,
+        aspect,
+        tokens,
+        branding: {
+          brandingEnabled,
+          backgroundEnabled,
+          brandHandle,
+          brandName,
+          brandLogoUrl: brandLogoUrl || activeTheme.logo_url || null,
+          polarity,
+        },
+        sectionLabel: (boundDoc.title || 'STUDIO').toUpperCase().slice(0, 22),
+        bgDataUri: customBgUrl || activeTheme.slide_bg_url || null,
+        coverPayload: exportPayload,
+      }),
+    [boundDoc, aspect, tokens, brandingEnabled, backgroundEnabled, brandHandle, brandName, brandLogoUrl, activeTheme, polarity, customBgUrl, exportPayload]
+  );
 
   const safeSlideIdx = Math.min(activeSlideIdx, Math.max(0, svgs.length - 1));
 
-  // Sync JSON view whenever user opens JSON tab
   useEffect(() => {
     if (editorTab === 'json') {
-      setJsonText(JSON.stringify(payload, null, 2));
+      setJsonText(JSON.stringify(doc, null, 2));
       setJsonError(null);
     }
-  }, [editorTab, payload]);
+  }, [editorTab, doc]);
 
-  const handleRebuildFromTopic = (
-    nextKeyword = keywordSlug,
-    nextSlideCount = slideCount,
-    nextCoverMode = coverMode,
-    nextVariant = variantKey
-  ) => {
-    const built = buildTopicPayload({
-      keywordSlug: nextKeyword,
-      topic: topicInput.trim() || undefined,
-      userNotes: notesInput,
-      slideCount: nextSlideCount,
-      includeCover: nextCoverMode !== 'none',
-      variantKey: nextVariant,
-    });
-    setPayload(built);
-    setActiveSlideIdx(0);
-    setBanner({
-      type: 'ok',
-      msg: `Generated ${kind === 'ppt' ? `${nextSlideCount}-slide` : 'single'} ${built.keywordName} layout for "${built.topic}".`,
-    });
-  };
-
-  const handleAutoDetectKeyword = () => {
-    if (!topicInput.trim()) return;
-    const detected = detectKeywordFromTopic(topicInput);
-    setKeywordSlug(detected.slug);
-    const matchedRec = detected.recommendedThemes?.[0];
-    if (!initThemeParam && matchedRec && !customBgUrl) {
-      setThemeKey(matchedRec);
-    }
-    handleRebuildFromTopic(detected.slug, slideCount, coverMode, variantKey);
-  };
-
-  const handleCoverModeChange = (nextMode: CoverMode) => {
-    setCoverMode(nextMode);
-    if (kind === 'ppt') {
-      const rebuilt = buildTopicPayload({
-        keywordSlug,
-        topic: payload.topic,
-        slideCount,
-        includeCover: nextMode !== 'none',
-        variantKey,
-        existingPayload: {
-          ...payload,
-          slides: undefined, // re-balance inner slides cleanly to keep 10..20 total
-        },
-      });
-      setPayload(rebuilt);
-      setActiveSlideIdx(0);
-    }
-  };
-
-  const handleSlideCountChange = (nextCount: number) => {
-    const clamped = Math.max(10, Math.min(20, nextCount));
-    setSlideCount(clamped);
-    const rebuilt = buildTopicPayload({
-      keywordSlug,
-      topic: payload.topic,
-      slideCount: clamped,
-      includeCover: coverMode !== 'none',
-      variantKey,
-      existingPayload: { ...payload, slides: undefined },
-    });
-    setPayload(rebuilt);
-    setActiveSlideIdx((idx) => Math.min(idx, clamped - 1));
-  };
-
-  const handleAddSlide = () => {
-    const currentTotal = (coverMode !== 'none' ? 1 : 0) + payload.slides.length + 1;
-    if (currentTotal >= 20) return;
-    const newSlide: SlideData = {
-      id: `s-custom-${Date.now()}`,
-      layout: 'editorial_split',
-      eyebrow: `SLIDE ${payload.slides.length + 2}`,
-      title: 'New Key Point',
-      subtitle: 'Summarize the core insight cleanly.',
-      items: [
-        { code: '01', title: 'Primary Point', body: 'Add concise explanation here.' },
-        { code: '02', title: 'Supporting Evidence', body: 'Add verified metric or example.' },
-      ],
-    };
-    const nextSlides = [...payload.slides, newSlide];
-    setSlideCount(currentTotal + 1);
-    setPayload({ ...payload, slides: nextSlides, slideCount: currentTotal + 1 });
-  };
-
-  const handleRemoveSlide = (index: number) => {
-    const currentTotal = (coverMode !== 'none' ? 1 : 0) + payload.slides.length + 1;
-    if (currentTotal <= 10 || payload.slides.length <= 1) return;
-    const nextSlides = payload.slides.filter((_, i) => i !== index);
-    setSlideCount(currentTotal - 1);
-    setPayload({ ...payload, slides: nextSlides, slideCount: currentTotal - 1 });
-    setActiveSlideIdx(0);
-  };
-
-  const handleInlineUpload = async (
-    file: File | null,
-    target: 'bg' | 'logo' | 'cover'
-  ) => {
+  const handleUpload = async (file: File | null, target: 'hero' | 'bg' | 'logo') => {
     if (!file) return;
     try {
-      setBanner(null);
-      const uploaded = await uploadStudioAsset(file, file.name, `studio/${target}`);
-      if (target === 'bg') {
-        setCustomBgUrl(uploaded.publicUrl);
+      const up = await uploadStudioAsset(file, file.name, `studio/${target}`);
+      if (target === 'hero') setHeroImageUrl(up.publicUrl);
+      else if (target === 'logo') setBrandLogoUrl(up.publicUrl);
+      else {
+        setCustomBgUrl(up.publicUrl);
         setBackgroundEnabled(true);
         const analysis = await analyzeImageColors(file);
         setPolarity(analysis.polarity);
-        setBanner({ type: 'ok', msg: `Uploaded background image (detected ${analysis.polarity} tone).` });
-      } else if (target === 'logo') {
-        setBrandLogoUrl(uploaded.publicUrl);
-        setBrandingEnabled(true);
-        setBanner({ type: 'ok', msg: 'Uploaded brand logo onto template chrome.' });
-      } else {
-        setCustomCoverUrl(uploaded.publicUrl);
-        setCoverMode('custom');
-        setBanner({ type: 'ok', msg: 'Uploaded custom cover image.' });
       }
+      setBanner({ type: 'ok', msg: `Uploaded ${target} asset.` });
     } catch (err) {
       setBanner({ type: 'err', msg: err instanceof Error ? err.message : 'Upload failed' });
     }
   };
 
-  const handleSaveProjectToDb = async () => {
+  const handleSaveProject = async () => {
     try {
       setSavingDb(true);
-      setBanner(null);
       const saved = await saveGeneratedProject({
-        title: payload.topic,
-        topic: payload.topic,
-        kind,
+        title: topicInput.trim() || boundDoc.title || 'Untitled Project',
+        topic: topicInput.trim() || boundDoc.title || 'Untitled Topic',
+        kind: boundDoc.kind,
         keyword_slug: keywordSlug,
-        template_slug: `${keywordSlug}--${kind === 'cover' ? 'ppt' : kind}--${variantKey}`,
-        variant_key: variantKey,
+        template_id: activeTemplateId || null,
+        variant_key: 'blocks-v2',
         theme_id: activeTheme.id || null,
         theme_key: activeTheme.brand_key,
-        cover_mode: coverMode,
+        cover_mode: 'dynamic',
         aspect_ratio: aspect.key === 'custom' ? aspect.ratioText : aspect.key,
         canvas_width: aspect.width,
         canvas_height: aspect.height,
@@ -502,14 +303,15 @@ function StudioWorkspace() {
           secondaryOverride: deckColors.secondary || null,
           goldOverride: deckColors.gold || null,
           inkOverride: deckColors.ink || null,
-          coverColors: separateCoverColors ? coverColors : undefined,
-          scrimOpacity,
         },
-        input_data: payload,
+        input_data: {
+          ...exportPayload,
+          blockDoc: boundDoc,
+        } as unknown as GeneratedProjectRecord['input_data'],
       });
       setActiveProjectId(saved.id);
-      await loadWorkspaceData();
-      setBanner({ type: 'ok', msg: 'Saved project to Supabase library!' });
+      await loadWorkspace();
+      setBanner({ type: 'ok', msg: 'Saved project to Supabase!' });
     } catch (err) {
       setBanner({ type: 'err', msg: err instanceof Error ? err.message : 'Failed saving project' });
     } finally {
@@ -517,205 +319,133 @@ function StudioWorkspace() {
     }
   };
 
-  const handleSendToInstagramPipeline = async (action: 'process' | 'publish') => {
+  const handleLoadProject = (proj: GeneratedProjectRecord) => {
+    setActiveProjectId(proj.id);
+    if (proj.theme_key) setThemeKey(proj.theme_key);
+    setAspect(resolveAspectSpec(proj.aspect_ratio, proj.canvas_width, proj.canvas_height));
+    setTopicInput(proj.topic || '');
+    const maybeDoc = (proj.input_data as unknown as { blockDoc?: BlockTemplateDoc })?.blockDoc;
+    if (maybeDoc?.schemaVersion === 2) {
+      setDoc(maybeDoc);
+    }
+    setActiveSlideIdx(0);
+    setBanner({ type: 'ok', msg: `Loaded "${proj.title}".` });
+  };
+
+  const handleSendToDrafts = async () => {
     try {
       setPublishing(true);
-      setBanner(null);
-      const exportFormat = kind === 'ppt' ? 'pptx' : 'png';
+      const exportFormat = boundDoc.kind === 'ppt' ? 'pptx' : 'png';
       const { blob, fileName, mimeType } = await generateExportBlob({
         svgs,
-        payload,
+        payload: exportPayload,
         aspect,
         format: exportFormat,
-        fileBaseName: `${keywordSlug}_${payload.topic.slice(0, 28)}`,
+        fileBaseName: `${keywordSlug}_${(topicInput || boundDoc.title || 'deck').slice(0, 28)}`,
       });
       const uploaded = await uploadStudioAsset(blob, fileName, 'originals');
-      const tags = [
-        brandHandle.replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, ''),
-        payload.keywordName.replace(/[^a-zA-Z0-9]/g, ''),
-        'Explainer',
-        'VisualGuide',
-        'DataStory',
-      ].filter(Boolean);
-
       const res = await sendStudioExportToPost({
         storagePath: uploaded.storagePath,
         fileName,
         mimeType,
-        caption: `${payload.topic}\n\n${payload.closing.takeaway}`,
-        hashtags: tags,
-        sources: payload.closing.sources.map((s) => ({ title: s, url: null })),
-        altText: `${payload.keywordName}: ${payload.topic}`,
-        action,
+        caption: `${topicInput || boundDoc.title || 'Studio Story'}\n\n${subtitleInput}`,
+        hashtags: [brandHandle.replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, ''), 'DataStory', 'Explainer'].filter(Boolean),
+        sources: sourcesInput
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((title) => ({ title, url: null })),
+        altText: topicInput || boundDoc.title || 'Studio visual',
+        action: 'process',
         projectId: activeProjectId,
       });
-
       if (res.warning) {
         setBanner({ type: 'ok', msg: res.warning });
-      } else if (action === 'publish' && res.instagramUrl) {
-        setBanner({ type: 'ok', msg: 'Published directly to Instagram!' });
       } else {
-        setBanner({ type: 'ok', msg: 'Created draft post in Drafts & Posts! Redirecting...' });
-        setTimeout(() => router.push('/posts'), 1200);
+        setBanner({ type: 'ok', msg: 'Created draft post! Redirecting to Posts...' });
+        setTimeout(() => router.push('/posts'), 1000);
       }
     } catch (err) {
-      setBanner({ type: 'err', msg: err instanceof Error ? err.message : 'Pipeline error' });
+      setBanner({ type: 'err', msg: err instanceof Error ? err.message : 'Failed sending to Drafts' });
     } finally {
       setPublishing(false);
     }
   };
 
-  const handleLoadSavedProject = (proj: GeneratedProjectRecord) => {
-    setActiveProjectId(proj.id);
-    setKind(proj.kind);
-    setKeywordSlug(proj.keyword_slug);
-    setVariantKey(proj.variant_key);
-    setCoverMode(proj.cover_mode);
-    setAspect(resolveAspectSpec(proj.aspect_ratio, proj.canvas_width, proj.canvas_height));
-    setSlideCount(Math.max(10, Math.min(20, proj.slide_count)));
-    setBrandingEnabled(proj.branding_enabled);
-    setBackgroundEnabled(proj.background_enabled);
-    if (proj.theme_key) setThemeKey(proj.theme_key);
-    if (proj.brand_config) {
-      setBrandHandle(proj.brand_config.brandHandle || '@content.studio');
-      setBrandName(proj.brand_config.brandName || 'Content Studio');
-      setBrandLogoUrl(proj.brand_config.brandLogoUrl || '');
-      setCustomBgUrl(proj.brand_config.customBgUrl || '');
-      setPolarity(proj.brand_config.polarity || 'auto');
-      setDeckColors({
-        ...(proj.brand_config.customBgColor ? { canvasBg: proj.brand_config.customBgColor } : {}),
-        ...(proj.brand_config.accentOverride ? { accent: proj.brand_config.accentOverride } : {}),
-        ...(proj.brand_config.secondaryOverride
-          ? { secondary: proj.brand_config.secondaryOverride }
-          : {}),
-        ...(proj.brand_config.goldOverride ? { gold: proj.brand_config.goldOverride } : {}),
-        ...(proj.brand_config.inkOverride ? { ink: proj.brand_config.inkOverride } : {}),
-      });
-      if (proj.brand_config.coverColors) {
-        const cc = proj.brand_config.coverColors;
-        const hasCc = Boolean(cc.canvasBg || cc.accent || cc.secondary || cc.gold || cc.ink);
-        setSeparateCoverColors(hasCc);
-        setCoverColors({
-          ...(cc.canvasBg ? { canvasBg: cc.canvasBg } : {}),
-          ...(cc.accent ? { accent: cc.accent } : {}),
-          ...(cc.secondary ? { secondary: cc.secondary } : {}),
-          ...(cc.gold ? { gold: cc.gold } : {}),
-          ...(cc.ink ? { ink: cc.ink } : {}),
-        });
-      }
-      if (proj.brand_config.scrimOpacity !== undefined) setScrimOpacity(proj.brand_config.scrimOpacity);
-    }
-    if (proj.input_data) {
-      setPayload(proj.input_data);
-      setTopicInput(proj.input_data.topic || proj.topic);
-    }
-    setActiveSlideIdx(0);
-    setBanner({ type: 'ok', msg: `Loaded "${proj.title}" from Supabase.` });
-  };
-
-  const innerSlideIndex =
-    coverMode !== 'none' && kind === 'ppt' ? safeSlideIdx - 1 : safeSlideIdx;
-  const activeInnerSlide: SlideData | null =
-    kind === 'ppt' && innerSlideIndex >= 0 && innerSlideIndex < payload.slides.length
-      ? payload.slides[innerSlideIndex]
-      : null;
-
   return (
     <div className="space-y-5">
-      {/* Studio Top Header */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Interactive Template Studio · PPT (10–20) / Infographic / Cover</span>
+            <span>Block Generator Studio · {svgs.length} {svgs.length === 1 ? 'Slide' : 'Slides'}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">
-            {payload.topic}
+            {topicInput.trim() || boundDoc.title || 'Content Studio Deck'}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={activeTemplateId ? `/studio/builder?id=${activeTemplateId}` : '/studio/builder'}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:bg-stone-50"
+          >
+            <Pencil className="w-3.5 h-3.5" />
+            <span>{activeTemplateId ? 'Edit Blocks' : 'Open Builder'}</span>
+          </Link>
           <button
             type="button"
             disabled={savingDb}
-            onClick={handleSaveProjectToDb}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 hover:bg-stone-50 disabled:opacity-50"
+            onClick={handleSaveProject}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
           >
             {savingDb ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Project</span>
           </button>
-
           <button
             type="button"
             disabled={publishing}
-            onClick={() => handleSendToInstagramPipeline('process')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 shadow-sm disabled:opacity-50"
+            onClick={handleSendToDrafts}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 shadow-sm disabled:opacity-50"
           >
             {publishing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-            <span>Send to Drafts &amp; Posts</span>
+            <span>Send to Drafts</span>
           </button>
         </div>
       </div>
 
       {banner && (
         <div
-          className={`p-3.5 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
+          className={`p-3 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
             banner.type === 'ok'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/25 dark:text-emerald-300'
-              : 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-500/10 dark:border-rose-500/25 dark:text-rose-300'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300'
+              : 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300'
           }`}
         >
-          {banner.type === 'ok' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
+          {banner.type === 'ok' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
           <span>{banner.msg}</span>
         </div>
       )}
 
-      {/* Mobile Tab Switch */}
-      <div className="lg:hidden grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-200/70 dark:bg-zinc-900">
-        <button
-          type="button"
-          onClick={() => setMobileView('editor')}
-          className={`py-2 rounded-lg text-xs font-bold ${
-            mobileView === 'editor' ? 'bg-white dark:bg-zinc-800 shadow-sm' : 'text-slate-600 dark:text-zinc-400'
-          }`}
-        >
-          Configure &amp; Edit Data
-        </button>
-        <button
-          type="button"
-          onClick={() => setMobileView('preview')}
-          className={`py-2 rounded-lg text-xs font-bold ${
-            mobileView === 'preview' ? 'bg-white dark:bg-zinc-800 shadow-sm' : 'text-slate-600 dark:text-zinc-400'
-          }`}
-        >
-          Live Preview ({svgs.length}) &amp; Export
-        </button>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* LEFT COLUMN: Controls & Data Editor */}
-        <div
-          className={`lg:col-span-6 space-y-4 ${
-            mobileView === 'editor' ? 'block' : 'hidden lg:block'
-          }`}
-        >
-          {/* Editor Sub-Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto p-1 rounded-2xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
+        {/* Left Controls */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="flex items-center gap-1 p-1 rounded-2xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10">
             {([
-              { id: 'topic', label: 'Topic & Layout', icon: Wand2 },
-              { id: 'slides', label: kind === 'ppt' ? `Slides (${svgs.length})` : 'Content', icon: Layers },
-              { id: 'brand', label: 'Theme & Cover', icon: Palette },
-              { id: 'json', label: 'JSON Data', icon: Code2 },
+              { id: 'data', label: 'Template & Data', icon: Wand2 },
+              { id: 'theme', label: 'Theme & Colors', icon: Palette },
+              { id: 'json', label: 'Block JSON', icon: Code2 },
               { id: 'saved', label: `Saved (${savedProjects.length})`, icon: FolderOpen },
             ] as const).map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setEditorTab(id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold shrink-0 ${
                   editorTab === id
                     ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900'
+                    : 'text-slate-600 dark:text-zinc-400'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -724,901 +454,253 @@ function StudioWorkspace() {
             ))}
           </div>
 
-          {/* TAB 1: Topic, Keyword, Format, Aspect Ratio */}
-          {editorTab === 'topic' && (
-            <div className="glass-panel p-5 rounded-3xl space-y-5">
-              {/* Format Switch */}
+          {editorTab === 'data' && (
+            <div className="glass-panel p-5 rounded-3xl space-y-4">
+              {/* Template / Starter Picker */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  1. Output Type
-                </label>
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-                  {([
-                    { v: 'ppt', l: 'PPT (10–20)', icon: Layers },
-                    { v: 'infographic', l: 'Infographic', icon: ImageIcon },
-                    { v: 'cover', l: 'Cover Only', icon: Sparkles },
-                  ] as const).map(({ v, l, icon: Icon }) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => {
-                        setKind(v);
-                        setActiveSlideIdx(0);
-                        if (v === 'infographic' && !INFOGRAPHIC_VARIANTS.some((iv) => iv.key === variantKey)) {
-                          setVariantKey('broadsheet');
-                        } else if (v === 'ppt' && !PPT_VARIANTS.some((pv) => pv.key === variantKey)) {
-                          setVariantKey('editorial-signature');
-                        }
-                      }}
-                      className={`py-2.5 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold border flex items-center justify-center gap-1 sm:gap-1.5 transition-all ${
-                        kind === v
-                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">{l}</span>
-                    </button>
-                  ))}
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Active Block Template
+                  </label>
+                  <Link href="/studio/builder" className="text-[11px] font-bold text-rose-600 inline-flex items-center gap-1">
+                    <Plus className="w-3 h-3" /> New Template
+                  </Link>
                 </div>
+                <select
+                  value={activeTemplateId || ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val.startsWith('recipe:')) {
+                      const rec = DECK_RECIPES.find((r) => `recipe:${r.id}` === val);
+                      if (rec) {
+                        setActiveTemplateId(null);
+                        setDoc(rec.build());
+                        setAspect(resolveAspectSpec(rec.aspect));
+                        setActiveSlideIdx(0);
+                      }
+                    } else {
+                      const found = templates.find((t) => t.id === val);
+                      if (found) {
+                        setActiveTemplateId(found.id || null);
+                        setDoc(found.block_schema);
+                        setAspect(resolveAspectSpec(found.block_schema.defaultAspect || '4:5'));
+                        setActiveSlideIdx(0);
+                      }
+                    }
+                  }}
+                  className="w-full px-3 py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                >
+                  {templates.length > 0 && (
+                    <optgroup label="Your Saved Templates">
+                      {templates.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name} ({t.block_schema.slides.length} slides)
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  <optgroup label="Starter Recipes">
+                    {DECK_RECIPES.map((r) => (
+                      <option key={r.id} value={`recipe:${r.id}`}>
+                        {r.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
               </div>
 
-              {/* Topic & Auto-Matcher */}
+              {/* Topic & Auto-bind inputs */}
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  2. Topic &amp; Input Notes (Auto-Generates Slides)
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                  Dynamic Content Binding
                 </label>
-                <div className="flex flex-col sm:flex-row gap-2">
+                <div className="flex gap-2">
                   <input
                     type="text"
                     value={topicInput}
-                    onChange={(e) => setTopicInput(e.target.value)}
-                    placeholder="Enter any topic (e.g. 'Myth vs Fact on Solar Rooftops')"
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                    onChange={(e) => {
+                      setTopicInput(e.target.value);
+                      if (e.target.value.length > 4) {
+                        setKeywordSlug(detectKeywordFromTopic(e.target.value).slug);
+                      }
+                    }}
+                    placeholder="Headline / Topic (binds to all Headline slots)"
+                    className="flex-1 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   />
-                  <button
-                    type="button"
-                    onClick={handleAutoDetectKeyword}
-                    className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shrink-0"
-                  >
-                    Auto-Match
-                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  value={subtitleInput}
+                  onChange={(e) => setSubtitleInput(e.target.value)}
+                  placeholder="Optional subtitle / summary line..."
+                  className="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={heroValueInput}
+                    onChange={(e) => setHeroValueInput(e.target.value)}
+                    placeholder="Hero Stat (e.g. ₹3.82L Cr)"
+                    className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                  />
+                  <input
+                    type="text"
+                    value={heroLabelInput}
+                    onChange={(e) => setHeroLabelInput(e.target.value)}
+                    placeholder="Stat Caption"
+                    className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                  />
                 </div>
                 <textarea
                   rows={3}
                   value={notesInput}
                   onChange={(e) => setNotesInput(e.target.value)}
-                  placeholder="Optional: Paste bullet points (one per line, 'Title: Detail') to auto-populate slides..."
-                  className="w-full p-3 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 leading-relaxed"
+                  placeholder="Key points (one per line, 'Title: Detail')..."
+                  className="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                 />
-              </div>
-
-              {/* Keyword & Template Variant */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
-                    Keyword (37 Modes)
-                  </label>
-                  <ModernSelect
-                    value={keywordSlug}
-                    ariaLabel="Select keyword mode"
-                    fullWidth
-                    searchable
-                    searchPlaceholder="Search 37 keywords..."
-                    onChange={(val) => {
-                      const next = val as KeywordSlug;
-                      setKeywordSlug(next);
-                      const matchedRec = KEYWORDS.find((k) => k.slug === next)?.recommendedThemes?.[0];
-                      if (!initThemeParam && matchedRec && !customBgUrl) {
-                        setThemeKey(matchedRec);
-                      }
-                      handleRebuildFromTopic(next, slideCount, coverMode, variantKey);
-                    }}
-                    options={KEYWORDS.map((k) => ({
-                      value: k.slug,
-                      label: `${String(k.num).padStart(2, '0')}. ${k.name}`,
-                      badge: k.categoryName,
-                    }))}
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block mb-1">
-                    Template Variant
-                  </label>
-                  <ModernSelect
-                    value={variantKey}
-                    ariaLabel="Select template variant"
-                    fullWidth
-                    searchable={false}
-                    onChange={(val) => {
-                      setVariantKey(val);
-                      if (kind === 'ppt') {
-                        handleRebuildFromTopic(keywordSlug, slideCount, coverMode, val);
-                      } else {
-                        setPayload((p) => ({ ...p, variantKey: val }));
-                      }
-                    }}
-                    options={(kind === 'infographic' ? INFOGRAPHIC_VARIANTS : PPT_VARIANTS).map((v) => ({
-                      value: v.key,
-                      label: v.name,
-                    }))}
-                  />
-                </div>
-              </div>
-
-              {/* Slide Count (10-20 enforced for PPT) */}
-              {kind === 'ppt' && (
-                <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span>Presentation Slide Count (Min 10 · Max 20)</span>
-                    <span className="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-pink-500/20 dark:text-pink-300">
-                      {slideCount} Slides
-                    </span>
-                  </div>
+                <textarea
+                  rows={2}
+                  value={sourcesInput}
+                  onChange={(e) => setSourcesInput(e.target.value)}
+                  placeholder="Sources (one per line)..."
+                  className="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                />
+                <div className="flex items-center gap-2">
                   <input
-                    type="range"
-                    min={10}
-                    max={20}
-                    value={slideCount}
-                    onChange={(e) => handleSlideCountChange(Number(e.target.value))}
-                    className="w-full accent-rose-600"
+                    type="text"
+                    value={heroImageUrl}
+                    onChange={(e) => setHeroImageUrl(e.target.value)}
+                    placeholder="Optional hero image URL..."
+                    className="flex-1 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                   />
+                  <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-pink-600 cursor-pointer shrink-0">
+                    <UploadCloud className="w-3.5 h-3.5" /> Upload
+                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0] || null, 'hero')} />
+                  </label>
                 </div>
-              )}
-
-              {/* Aspect Ratio Picker */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
-                  3. Aspect Ratio &amp; Dimensions
-                </label>
-                <AspectRatioPicker value={aspect} onChange={setAspect} />
               </div>
 
-              {/* Quick Theme, Cover & Color Presets (Matches Theme & Cover tab) */}
-              <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    4. Theme, Cover &amp; Color Presets
-                    {Object.values(deckColors).some(Boolean) && (
-                      <span className="ml-1.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-pink-500/20 dark:text-pink-300 text-[10px]">
-                        Custom Active
-                      </span>
-                    )}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setEditorTab('brand')}
-                    className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
-                  >
-                    Full Brand &amp; Uploads →
-                  </button>
-                </div>
-
-                <ThemePicker
-                  themes={themes}
-                  value={themeKey}
-                  recommendedKeys={
-                    KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
-                  }
-                  title={`Theme Presets (${themes.length} Looks)`}
-                  compactQuickCount={5}
-                  onChange={(nextKey) => {
-                    setThemeKey(nextKey);
-                    setCustomBgUrl('');
-                    setDeckColors({});
-                  }}
-                />
-
-                {kind !== 'infographic' && (
-                  <div className="space-y-2.5 pt-2 border-t border-stone-200/80 dark:border-white/10">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                        Cover Layout &amp; Edition Presets
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleCoverModeChange(coverMode === 'none' ? 'dynamic' : 'none')}
-                        className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all ${
-                          coverMode === 'none'
-                            ? 'bg-rose-600 text-white border-rose-600'
-                            : 'bg-white dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10 hover:bg-stone-100'
-                        }`}
-                      >
-                        {coverMode === 'none' ? 'Cover Skipped' : 'Skip Cover'}
-                      </button>
-                    </div>
-                    <CoverLayoutPicker
-                      value={coverStyle}
-                      keywordSlug={keywordSlug}
-                      compact
-                      onChange={(nextStyle) => {
-                        if (coverMode === 'none') handleCoverModeChange('dynamic');
-                        setCoverStyle(nextStyle);
-                      }}
-                    />
-                  </div>
-                )}
-
-                <PaletteSwatchEditor
-                  basePalette={activeTheme.palette}
-                  overrides={deckColors}
-                  onChange={setDeckColors}
-                  mode="compact"
-                  showPresets
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleRebuildFromTopic()}
-                className="w-full py-3 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-pink-600 dark:hover:bg-pink-500 flex items-center justify-center gap-2"
-              >
-                <RefreshCw className="w-4 h-4" />
-                <span>Generate / Refresh From Topic &amp; Notes</span>
-              </button>
+              <AspectRatioPicker value={aspect} onChange={setAspect} compact />
             </div>
           )}
 
-          {/* TAB 2: Visual Slides / Infographic Content Editor */}
-          {editorTab === 'slides' && (
+          {editorTab === 'theme' && (
             <div className="glass-panel p-5 rounded-3xl space-y-4">
-              {kind === 'ppt' ? (
-                <>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                      Editing Slide {safeSlideIdx + 1} of {svgs.length}
-                    </span>
-                    <div className="flex gap-1.5">
-                      <button
-                        type="button"
-                        disabled={svgs.length >= 20}
-                        onClick={handleAddSlide}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white disabled:opacity-40"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Add Slide
-                      </button>
-                      {activeInnerSlide && (
-                        <button
-                          type="button"
-                          disabled={svgs.length <= 10}
-                          onClick={() => handleRemoveSlide(innerSlideIndex)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 disabled:opacity-40"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" /> Remove
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Cover Editor if on slide 0 & cover included */}
-                  {coverMode !== 'none' && safeSlideIdx === 0 && payload.cover ? (
-                    <div className="space-y-3">
-                      <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                        Dynamic Cover Page Fields
-                      </div>
-                      <input
-                        type="text"
-                        value={payload.cover.kicker}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            cover: p.cover ? { ...p.cover, kicker: e.target.value } : null,
-                          }))
-                        }
-                        placeholder="Cover kicker"
-                        className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                      <input
-                        type="text"
-                        value={payload.cover.title}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            topic: e.target.value,
-                            cover: p.cover ? { ...p.cover, title: e.target.value } : null,
-                          }))
-                        }
-                        placeholder="Cover headline"
-                        className="w-full px-3 py-2 rounded-xl text-sm font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                      <textarea
-                        rows={2}
-                        value={payload.cover.subtitle}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            cover: p.cover ? { ...p.cover, subtitle: e.target.value } : null,
-                          }))
-                        }
-                        placeholder="Cover subtitle (what this presentation is about)"
-                        className="w-full p-3 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                    </div>
-                  ) : safeSlideIdx === svgs.length - 1 ? (
-                    /* Closing slide editor */
-                    <div className="space-y-3">
-                      <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        Closing Takeaway &amp; Verified Sources
-                      </div>
-                      <input
-                        type="text"
-                        value={payload.closing.title}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            closing: { ...p.closing, title: e.target.value },
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl text-sm font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                      <textarea
-                        rows={3}
-                        value={payload.closing.takeaway}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            closing: { ...p.closing, takeaway: e.target.value },
-                          }))
-                        }
-                        className="w-full p-3 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                      <textarea
-                        rows={3}
-                        value={payload.closing.sources.join('\n')}
-                        onChange={(e) =>
-                          setPayload((p) => ({
-                            ...p,
-                            closing: {
-                              ...p.closing,
-                              sources: e.target.value.split('\n').filter(Boolean),
-                            },
-                          }))
-                        }
-                        placeholder="One source per line..."
-                        className="w-full p-3 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                      />
-                    </div>
-                  ) : (
-                    activeInnerSlide && (
-                      <div className="space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          <div>
-                            <label className="text-[11px] font-bold text-slate-500 block mb-1">
-                              Slide Layout
-                            </label>
-                            <ModernSelect
-                              value={activeInnerSlide.layout}
-                              ariaLabel="Slide Layout"
-                              fullWidth
-                              searchable
-                              searchPlaceholder="Search layout..."
-                              onChange={(val) =>
-                                setPayload((p) => {
-                                  const next = [...p.slides];
-                                  next[innerSlideIndex] = {
-                                    ...next[innerSlideIndex],
-                                    layout: val as SlideLayoutType,
-                                  };
-                                  return { ...p, slides: next };
-                                })
-                              }
-                              options={SLIDE_LAYOUT_OPTIONS.map((opt) => ({
-                                value: opt.value,
-                                label: opt.label,
-                              }))}
-                            />
-                          </div>
-                          <div>
-                            <label className="text-[11px] font-bold text-slate-500 block mb-1">
-                              Eyebrow Tag
-                            </label>
-                            <input
-                              type="text"
-                              value={activeInnerSlide.eyebrow}
-                              onChange={(e) =>
-                                setPayload((p) => {
-                                  const next = [...p.slides];
-                                  next[innerSlideIndex] = {
-                                    ...next[innerSlideIndex],
-                                    eyebrow: e.target.value,
-                                  };
-                                  return { ...p, slides: next };
-                                })
-                              }
-                              className="w-full px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                            />
-                          </div>
-                        </div>
-
-                        <input
-                          type="text"
-                          value={activeInnerSlide.title}
-                          onChange={(e) =>
-                            setPayload((p) => {
-                              const next = [...p.slides];
-                              next[innerSlideIndex] = {
-                                ...next[innerSlideIndex],
-                                title: e.target.value,
-                              };
-                              return { ...p, slides: next };
-                            })
-                          }
-                          placeholder="Slide headline"
-                          className="w-full px-3 py-2 rounded-xl text-sm font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                        />
-
-                        <textarea
-                          rows={2}
-                          value={activeInnerSlide.subtitle || ''}
-                          onChange={(e) =>
-                            setPayload((p) => {
-                              const next = [...p.slides];
-                              next[innerSlideIndex] = {
-                                ...next[innerSlideIndex],
-                                subtitle: e.target.value,
-                              };
-                              return { ...p, slides: next };
-                            })
-                          }
-                          placeholder="Slide subtitle"
-                          className="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                        />
-
-                        {activeInnerSlide.items && activeInnerSlide.items.length > 0 && (
-                          <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-                            {activeInnerSlide.items.map((it, ii) => (
-                              <div
-                                key={ii}
-                                className="p-2.5 rounded-xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 space-y-1.5"
-                              >
-                                <input
-                                  type="text"
-                                  value={it.title}
-                                  onChange={(e) =>
-                                    setPayload((p) => {
-                                      const next = [...p.slides];
-                                      const items = [...(next[innerSlideIndex].items || [])];
-                                      items[ii] = { ...items[ii], title: e.target.value };
-                                      next[innerSlideIndex] = { ...next[innerSlideIndex], items };
-                                      return { ...p, slides: next };
-                                    })
-                                  }
-                                  className="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10"
-                                />
-                                <input
-                                  type="text"
-                                  value={it.body}
-                                  onChange={(e) =>
-                                    setPayload((p) => {
-                                      const next = [...p.slides];
-                                      const items = [...(next[innerSlideIndex].items || [])];
-                                      items[ii] = { ...items[ii], body: e.target.value };
-                                      next[innerSlideIndex] = { ...next[innerSlideIndex], items };
-                                      return { ...p, slides: next };
-                                    })
-                                  }
-                                  className="w-full px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )
-                  )}
-                </>
-              ) : (
-                /* Infographic / Cover single-sheet editor */
-                <div className="space-y-3">
-                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                    Single-Sheet {kind === 'infographic' ? 'Infographic' : 'Cover'} Data
-                  </div>
-                  <input
-                    type="text"
-                    value={payload.infographic.title}
-                    onChange={(e) =>
-                      setPayload((p) => ({
-                        ...p,
-                        topic: e.target.value,
-                        infographic: { ...p.infographic, title: e.target.value },
-                        cover: p.cover ? { ...p.cover, title: e.target.value } : null,
-                      }))
-                    }
-                    className="w-full px-3 py-2 rounded-xl text-sm font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  />
-                  <textarea
-                    rows={2}
-                    value={payload.infographic.subtitle}
-                    onChange={(e) =>
-                      setPayload((p) => ({
-                        ...p,
-                        infographic: { ...p.infographic, subtitle: e.target.value },
-                        cover: p.cover ? { ...p.cover, subtitle: e.target.value } : null,
-                      }))
-                    }
-                    className="w-full p-2.5 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      value={payload.infographic.heroMetric.value}
-                      onChange={(e) =>
-                        setPayload((p) => ({
-                          ...p,
-                          infographic: {
-                            ...p.infographic,
-                            heroMetric: { ...p.infographic.heroMetric, value: e.target.value },
-                          },
-                        }))
-                      }
-                      placeholder="Hero Metric Value"
-                      className="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                    />
-                    <input
-                      type="text"
-                      value={payload.infographic.heroMetric.label}
-                      onChange={(e) =>
-                        setPayload((p) => ({
-                          ...p,
-                          infographic: {
-                            ...p.infographic,
-                            heroMetric: { ...p.infographic.heroMetric, label: e.target.value },
-                          },
-                        }))
-                      }
-                      placeholder="Hero Metric Label"
-                      className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                    />
-                  </div>
-                  <div className="space-y-2 max-h-52 overflow-y-auto">
-                    {payload.infographic.pillars.map((pil, idx) => (
-                      <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <input
-                          type="text"
-                          value={pil.title}
-                          onChange={(e) =>
-                            setPayload((p) => {
-                              const next = [...p.infographic.pillars];
-                              next[idx] = { ...next[idx], title: e.target.value };
-                              return { ...p, infographic: { ...p.infographic, pillars: next } };
-                            })
-                          }
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                        />
-                        <input
-                          type="text"
-                          value={pil.body}
-                          onChange={(e) =>
-                            setPayload((p) => {
-                              const next = [...p.infographic.pillars];
-                              next[idx] = { ...next[idx], body: e.target.value };
-                              return { ...p, infographic: { ...p.infographic, pillars: next } };
-                            })
-                          }
-                          className="sm:col-span-2 px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 3: Optional Theme, Background, Branding & Cover Layering */}
-          {editorTab === 'brand' && (
-            <div className="glass-panel p-5 rounded-3xl space-y-5">
-              {/* Optional Cover Controls */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    Cover Page Configuration (Optional)
-                  </label>
-                  <Link href="/covers" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Explore Covers →
-                  </Link>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {([
-                    { v: 'dynamic', l: 'Dynamic Cover' },
-                    { v: 'custom', l: 'Custom Upload' },
-                    { v: 'none', l: 'No Cover (Skip)' },
-                  ] as const).map((opt) => (
-                    <button
-                      key={opt.v}
-                      type="button"
-                      onClick={() => handleCoverModeChange(opt.v)}
-                      className={`py-2 px-2.5 rounded-xl text-xs font-bold border ${
-                        coverMode === opt.v
-                          ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600'
-                          : 'bg-white dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-                      }`}
-                    >
-                      {opt.l}
-                    </button>
-                  ))}
-                </div>
-
-                {coverMode === 'dynamic' && (
-                  <div className="pt-3 border-t border-stone-200/80 dark:border-white/10">
-                    <CoverLayoutPicker
-                      value={coverStyle}
-                      keywordSlug={keywordSlug}
-                      onChange={setCoverStyle}
-                    />
-                  </div>
-                )}
-
-                {coverMode === 'custom' && (
-                  <div className="p-3 rounded-2xl bg-stone-50 dark:bg-zinc-950/60 border border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-white/10 cursor-pointer">
-                      <UploadCloud className="w-4 h-4 text-rose-600" />
-                      <span>Upload Custom Cover</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => handleInlineUpload(e.target.files?.[0] || null, 'cover')}
-                      />
-                    </label>
-                    <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={customCoverOverlay}
-                        onChange={(e) => setCustomCoverOverlay(e.target.checked)}
-                        className="accent-rose-600"
-                      />
-                      <span>Overlay dynamic topic text</span>
-                    </label>
-                  </div>
-                )}
-
-                {coverMode !== 'none' && (
-                  <div className="pt-1.5 space-y-2">
-                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={separateCoverColors}
-                        onChange={(e) => setSeparateCoverColors(e.target.checked)}
-                        className="accent-rose-600 rounded"
-                      />
-                      <span>Customize cover colors &amp; font independently from slides</span>
-                    </label>
-                    {separateCoverColors && (
-                      <PaletteSwatchEditor
-                        basePalette={coverTokens.palette}
-                        overrides={coverColors}
-                        onChange={setCoverColors}
-                        mode="panel"
-                        title="Cover Colors & Font Only"
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Optional Background & Theme Layer */}
-              <div className="space-y-3 pt-3 border-t border-stone-200 dark:border-white/10">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    Background Theme Layer (Optional)
-                  </label>
-                  <div className="flex items-center gap-3">
-                    <Link href="/themes" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-                      Explore Themes →
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setBackgroundEnabled((b) => !b)}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                        backgroundEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-slate-600'
-                      }`}
-                    >
-                      {backgroundEnabled ? 'BG ON' : 'BG OFF'}
-                    </button>
-                  </div>
-                </div>
-
-                <ThemePicker
-                  themes={themes}
-                  value={themeKey}
-                  recommendedKeys={
-                    KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []
-                  }
-                  title={`Theme Presets (${themes.length} Looks)`}
-                  compactQuickCount={5}
-                  onChange={(nextKey) => {
-                    setThemeKey(nextKey);
-                    setCustomBgUrl('');
-                    setDeckColors({});
-                  }}
+              <ThemePicker
+                themes={themes}
+                value={themeKey}
+                recommendedKeys={KEYWORDS.find((k) => k.slug === keywordSlug)?.recommendedThemes || []}
+                onChange={(k) => {
+                  setThemeKey(k);
+                  setCustomBgUrl('');
+                  setDeckColors({});
+                }}
+              />
+              <PaletteSwatchEditor
+                basePalette={activeTheme.palette}
+                overrides={deckColors}
+                onChange={setDeckColors}
+                mode="panel"
+                title="Override Deck Colors"
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  value={brandHandle}
+                  onChange={(e) => setBrandHandle(e.target.value)}
+                  placeholder="@handle"
+                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                 />
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-stone-300 dark:border-white/15 cursor-pointer bg-stone-50 dark:bg-zinc-950/60 text-xs font-bold">
-                    <UploadCloud className="w-4 h-4 text-rose-600" />
-                    <span>{customBgUrl ? 'Replace Custom BG Image' : 'Upload Custom BG Image'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => handleInlineUpload(e.target.files?.[0] || null, 'bg')}
-                    />
-                  </label>
-
-                  <label className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-stone-300 dark:border-white/15 cursor-pointer bg-stone-50 dark:bg-zinc-950/60 text-xs font-bold">
-                    <UploadCloud className="w-4 h-4 text-indigo-600" />
-                    <span>{brandLogoUrl ? 'Replace Brand Logo' : 'Upload Brand Logo'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => handleInlineUpload(e.target.files?.[0] || null, 'logo')}
-                    />
-                  </label>
-                </div>
-
-                {(customBgUrl || activeTheme.slide_bg_url) && (
-                  <div>
-                    <div className="flex justify-between text-xs font-semibold mb-1">
-                      <span>Readability Scrim Over Background Image</span>
-                      <span>{Math.round(scrimOpacity * 100)}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={0.75}
-                      step={0.05}
-                      value={scrimOpacity}
-                      onChange={(e) => setScrimOpacity(Number(e.target.value))}
-                      className="w-full accent-rose-600"
-                    />
-                  </div>
-                )}
-              </div>
-
-              {/* Optional Brand Chrome */}
-              <div className="space-y-3 pt-3 border-t border-stone-200 dark:border-white/10">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                    Branding Chrome &amp; Colors (Optional)
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setBrandingEnabled((b) => !b)}
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                      brandingEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-slate-600'
-                    }`}
-                  >
-                    {brandingEnabled ? 'Branding ON' : 'Branding OFF'}
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <input
-                    type="text"
-                    value={brandHandle}
-                    onChange={(e) => setBrandHandle(e.target.value)}
-                    placeholder="@handle"
-                    className="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
-                  />
-                  <ModernSelect
-                    value={polarity}
-                    ariaLabel="Text Polarity"
-                    fullWidth
-                    searchable={false}
-                    onChange={(val) => setPolarity(val as ThemePolarity)}
-                    options={[
-                      { value: 'auto', label: 'Auto Mode' },
-                      { value: 'light', label: 'Force Light', dotColor: '#FAF5EB' },
-                      { value: 'dark', label: 'Force Dark', dotColor: '#0F172A' },
-                    ]}
-                  />
-                </div>
-
-                <PaletteSwatchEditor
-                  basePalette={activeTheme.palette}
-                  overrides={deckColors}
-                  onChange={setDeckColors}
-                  mode="panel"
-                  showPresets
-                  title="All Palette Colors & Presets (Applies to Whole PPT, Cover & Infographic)"
+                <input
+                  type="text"
+                  value={brandName}
+                  onChange={(e) => setBrandName(e.target.value)}
+                  placeholder="Brand Name"
+                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                 />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 cursor-pointer">
+                  <UploadCloud className="w-3.5 h-3.5" /> Custom BG Image
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0] || null, 'bg')} />
+                </label>
+                <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950 cursor-pointer">
+                  <UploadCloud className="w-3.5 h-3.5" /> Brand Logo
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0] || null, 'logo')} />
+                </label>
+                <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10">
+                  <input type="checkbox" checked={brandingEnabled} onChange={(e) => setBrandingEnabled(e.target.checked)} className="accent-rose-600" />
+                  <span>Show Chrome</span>
+                </label>
               </div>
             </div>
           )}
 
-          {/* TAB 4: JSON Import/Export */}
           {editorTab === 'json' && (
             <div className="glass-panel p-5 rounded-3xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Structured Input JSON (Compatible with Python CLI --data)
+                  BlockTemplateDoc JSON (v2)
                 </span>
                 <button
                   type="button"
                   onClick={() => {
                     try {
-                      const parsed = JSON.parse(jsonText) as StudioPayload;
-                      setPayload(parsed);
-                      if (parsed.slides?.length) {
-                        const total = (coverMode !== 'none' ? 1 : 0) + parsed.slides.length + 1;
-                        setSlideCount(Math.max(10, Math.min(20, total)));
+                      const parsed = JSON.parse(jsonText);
+                      if (parsed?.schemaVersion !== 2 || !Array.isArray(parsed.slides)) {
+                        throw new Error('Expected schemaVersion: 2 and slides[]');
                       }
+                      setDoc(parsed);
                       setJsonError(null);
-                      setBanner({ type: 'ok', msg: 'Applied custom JSON payload to template.' });
+                      setBanner({ type: 'ok', msg: 'Applied block JSON!' });
                     } catch (err) {
                       setJsonError(err instanceof Error ? err.message : 'Invalid JSON');
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
                 >
                   Apply JSON
                 </button>
               </div>
-              {jsonError && <p className="text-xs text-rose-600 font-medium">{jsonError}</p>}
+              {jsonError && <p className="text-xs text-rose-600">{jsonError}</p>}
               <textarea
                 rows={16}
                 value={jsonText}
                 onChange={(e) => setJsonText(e.target.value)}
-                className="w-full p-3 rounded-xl font-mono text-[11px] bg-slate-900 text-slate-100 border border-white/10 leading-relaxed"
+                className="w-full p-3 rounded-xl font-mono text-[11px] bg-slate-900 text-slate-100 leading-relaxed"
               />
             </div>
           )}
 
-          {/* TAB 5: Saved DB Projects */}
           {editorTab === 'saved' && (
             <div className="glass-panel p-5 rounded-3xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Saved Projects in Supabase ({savedProjects.length})
+                  Saved Projects ({savedProjects.length})
                 </span>
-                <button
-                  type="button"
-                  onClick={loadWorkspaceData}
-                  className="text-xs font-bold text-indigo-600 hover:underline"
-                >
+                <button type="button" onClick={loadWorkspace} className="text-xs font-bold text-indigo-600">
                   Refresh
                 </button>
               </div>
               {savedProjects.length === 0 ? (
-                <p className="text-xs text-slate-500 py-8 text-center">
-                  No saved projects yet. Click &ldquo;Save Project&rdquo; above to persist your deck or infographic to Supabase.
-                </p>
+                <p className="text-xs text-slate-500 py-8 text-center">No saved projects yet.</p>
               ) : (
                 <div className="space-y-2 max-h-96 overflow-y-auto">
                   {savedProjects.map((proj) => (
-                    <div
-                      key={proj.id}
-                      className="p-3 rounded-2xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-950/60 flex items-center justify-between gap-3"
-                    >
+                    <div key={proj.id} className="p-3 rounded-2xl border border-stone-200 dark:border-white/10 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                          {proj.title}
-                        </div>
-                        <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
-                          <span className="uppercase font-bold text-rose-600 dark:text-pink-400">
-                            {proj.kind}
-                          </span>
-                          <span>{proj.keyword_slug}</span>
-                          <span>{proj.aspect_ratio}</span>
-                          <span>{proj.slide_count} slides</span>
-                        </div>
+                        <div className="text-xs font-bold truncate">{proj.title}</div>
+                        <div className="text-[11px] text-slate-500">{proj.aspect_ratio} · {proj.slide_count} slides</div>
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => handleLoadSavedProject(proj)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-pink-600"
-                        >
+                      <div className="flex gap-1">
+                        <button type="button" onClick={() => handleLoadProject(proj)} className="px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-pink-600">
                           Load
                         </button>
                         <button
                           type="button"
                           onClick={async () => {
                             await deleteGeneratedProject(proj.id);
-                            loadWorkspaceData();
+                            loadWorkspace();
                           }}
                           className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"
                         >
@@ -1633,96 +715,57 @@ function StudioWorkspace() {
           )}
         </div>
 
-        {/* RIGHT COLUMN: Live Interactive Preview & Multi-Format Export */}
-        <div
-          className={`lg:col-span-6 space-y-4 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto no-scrollbar ${
-            mobileView === 'preview' ? 'block' : 'hidden lg:block'
-          }`}
-        >
-          <div className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200">
-                  {kind === 'ppt' ? `Slide ${safeSlideIdx + 1} / ${svgs.length}` : kind.toUpperCase()}
-                </span>
-                <span className="text-xs font-mono text-slate-500">
-                  {aspect.width}×{aspect.height} ({aspect.ratioText})
-                </span>
-              </div>
-
+        {/* Right Live Preview */}
+        <div className="lg:col-span-6 space-y-4 lg:sticky lg:top-20">
+          <div className="glass-panel p-5 rounded-3xl space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 dark:bg-zinc-800">
+                Slide {safeSlideIdx + 1} / {svgs.length}
+              </span>
               {svgs.length > 1 && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSlideIdx((i) => (i > 0 ? i - 1 : svgs.length - 1))}
-                    className="p-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
-                  >
+                <div className="flex gap-1">
+                  <button type="button" onClick={() => setActiveSlideIdx((i) => (i > 0 ? i - 1 : svgs.length - 1))} className="p-1.5 rounded-lg border border-stone-200 dark:border-white/10">
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSlideIdx((i) => (i < svgs.length - 1 ? i + 1 : 0))}
-                    className="p-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900"
-                  >
+                  <button type="button" onClick={() => setActiveSlideIdx((i) => (i < svgs.length - 1 ? i + 1 : 0))} className="p-1.5 rounded-lg border border-stone-200 dark:border-white/10">
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               )}
             </div>
-
-            {/* Canvas Stage */}
-            <div className="p-3 sm:p-4 rounded-2xl bg-stone-100 dark:bg-zinc-950 flex items-center justify-center">
-              <div
-                className={
-                  aspect.orientation === 'landscape'
-                    ? 'w-full'
-                    : aspect.key === '9:16'
-                    ? 'w-full max-w-[300px]'
-                    : 'w-full max-w-[400px]'
-                }
-              >
+            <div className="p-4 rounded-2xl bg-stone-100 dark:bg-zinc-950 flex items-center justify-center">
+              <div className={aspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[390px]'}>
                 {svgs[safeSlideIdx] && <SvgCanvas svg={svgs[safeSlideIdx]} aspect={aspect} />}
               </div>
             </div>
-
-            {/* Slide Strip */}
             {svgs.length > 1 && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <div className="flex gap-1.5 overflow-x-auto pb-1">
                 {svgs.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setActiveSlideIdx(idx)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 border transition-all ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${
                       idx === safeSlideIdx
-                        ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600 dark:border-pink-500'
-                        : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border-stone-200 dark:border-white/10'
+                        ? 'bg-slate-900 text-white border-slate-900 dark:bg-pink-600'
+                        : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-white/10'
                     }`}
                   >
-                    {idx === 0 && coverMode !== 'none'
-                      ? 'Cover'
-                      : idx === svgs.length - 1
-                      ? 'End'
-                      : idx + 1}
+                    {idx + 1}
                   </button>
                 ))}
               </div>
             )}
           </div>
-
-          {/* Multi-Format Export Card */}
-          <div className="glass-panel p-4 sm:p-5 rounded-3xl space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
-                Export Generated {kind === 'ppt' ? 'Presentation' : kind === 'infographic' ? 'Infographic' : 'Cover'}
-              </h2>
-              <span className="text-[11px] text-slate-500">PPTX · PDF · PNG · JPG · SVG · HTML · JSON · ZIP</span>
-            </div>
+          <div className="glass-panel p-5 rounded-3xl space-y-2.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-300 flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5" /> Export Deck / Visual
+            </h2>
             <ExportMenu
               svgs={svgs}
-              payload={payload}
+              payload={exportPayload}
               aspect={aspect}
-              fileBaseName={`${keywordSlug}_${payload.topic.slice(0, 30)}`}
+              fileBaseName={topicInput || boundDoc.title || 'studio_deck'}
             />
           </div>
         </div>
@@ -1733,11 +776,7 @@ function StudioWorkspace() {
 
 export default function StudioPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="py-16 text-center text-sm text-slate-500">Loading Template Studio...</div>
-      }
-    >
+    <Suspense fallback={<div className="py-16 text-center text-sm text-slate-500">Loading Studio...</div>}>
       <StudioWorkspace />
     </Suspense>
   );

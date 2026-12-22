@@ -36,6 +36,7 @@ else:
 from instagrapi import Client
 
 SUPABASE_SESSION_PATH = "config/instagram_session.json"
+SUPABASE_SESSION_BUCKET = "private-config"
 LOCAL_SESSION_PATH = Path(__file__).resolve().parent.parent / "instagram_session.json"
 
 
@@ -57,15 +58,16 @@ def save_and_upload_session(cl: Client):
     # 2. Upload to Supabase Storage
     from core.supabase_client import supabase_service
     if supabase_service.is_configured():
-        print(f"[UPLOAD] Uploading session to Supabase Storage: {SUPABASE_SESSION_PATH}")
+        print(f"[UPLOAD] Uploading session to Supabase Storage: {SUPABASE_SESSION_BUCKET}/{SUPABASE_SESSION_PATH}")
         try:
             session_json_bytes = json.dumps(session_data, indent=2).encode("utf-8")
-            url = supabase_service.upload_file(
+            supabase_service.upload_file(
                 path=SUPABASE_SESSION_PATH,
                 file_bytes=session_json_bytes,
                 mime_type="application/json",
+                bucket=SUPABASE_SESSION_BUCKET,
             )
-            print(f"[OK] Session uploaded to Supabase Storage: {url}")
+            print(f"[OK] Session uploaded to private bucket: {SUPABASE_SESSION_BUCKET}/{SUPABASE_SESSION_PATH}")
         except Exception as e:
             print(f"[WARN] Supabase Storage upload failed: {e}")
     else:
@@ -97,9 +99,14 @@ def main():
         from core.supabase_client import supabase_service
         if supabase_service.is_configured():
             try:
-                raw_bytes = supabase_service.download_file(SUPABASE_SESSION_PATH)
+                raw_bytes = supabase_service.download_file(
+                    SUPABASE_SESSION_PATH,
+                    bucket=SUPABASE_SESSION_BUCKET,
+                )
                 saved_session = json.loads(raw_bytes)
-                print(f"[INFO] Downloaded existing session from Supabase Storage: {SUPABASE_SESSION_PATH}")
+                print(
+                    f"[INFO] Downloaded existing session from Supabase Storage: {SUPABASE_SESSION_BUCKET}/{SUPABASE_SESSION_PATH}"
+                )
             except Exception:
                 pass
 

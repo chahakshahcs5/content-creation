@@ -63,12 +63,15 @@ CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC);
 
 -- Trigger to auto-update updated_at on posts
 CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
 BEGIN
     NEW.updated_at = NOW();
     RETURN NEW;
 END;
-$$ language 'plpgsql';
+$$;
 
 DROP TRIGGER IF EXISTS trigger_posts_updated_at ON posts;
 CREATE TRIGGER trigger_posts_updated_at
@@ -108,47 +111,29 @@ CREATE TABLE IF NOT EXISTS processing_jobs (
 CREATE INDEX IF NOT EXISTS idx_processing_jobs_post_id ON processing_jobs(post_id);
 CREATE INDEX IF NOT EXISTS idx_processing_jobs_status ON processing_jobs(status);
 
--- 5. Create Storage Bucket (content-creation)
-INSERT INTO storage.buckets (id, name, public) 
+-- 5. Create Storage Buckets (public media + private config/sessions)
+INSERT INTO storage.buckets (id, name, public)
 VALUES ('content-creation', 'content-creation', true)
 ON CONFLICT (id) DO UPDATE SET public = true;
 
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('private-config', 'private-config', false)
+ON CONFLICT (id) DO UPDATE SET public = false;
+
 -- 6. Storage Security Policies for content-creation bucket
--- Allow public read access to media
+-- Allow public read access to rendered media; all writes/deletes go through
+-- server-side service role or signed upload URLs (/api/upload-url).
 DO $$ BEGIN
-    CREATE POLICY "Public Media Read" 
-    ON storage.objects FOR SELECT 
+    CREATE POLICY "Public Media Read"
+    ON storage.objects FOR SELECT
     USING (bucket_id = 'content-creation');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
 
--- Allow upload
-DO $$ BEGIN
-    CREATE POLICY "Allow Media Upload" 
-    ON storage.objects FOR INSERT 
-    WITH CHECK (bucket_id = 'content-creation');
-EXCEPTION
-    WHEN duplicate_object THEN null;
-END $$;
-
--- Allow update
-DO $$ BEGIN
-    CREATE POLICY "Allow Media Update" 
-    ON storage.objects FOR UPDATE 
-    USING (bucket_id = 'content-creation');
-EXCEPTION
-    WHEN duplicate_object THEN null;
-END $$;
-
--- Allow delete
-DO $$ BEGIN
-    CREATE POLICY "Allow Media Delete" 
-    ON storage.objects FOR DELETE 
-    USING (bucket_id = 'content-creation');
-EXCEPTION
-    WHEN duplicate_object THEN null;
-END $$;
+DROP POLICY IF EXISTS "Allow Media Upload" ON storage.objects;
+DROP POLICY IF EXISTS "Allow Media Update" ON storage.objects;
+DROP POLICY IF EXISTS "Allow Media Delete" ON storage.objects;
 
 -- 7. Reusable Brand Themes & Backgrounds Table (curated + user-uploaded)
 CREATE TABLE IF NOT EXISTS public.brand_themes (
@@ -207,6 +192,7 @@ CREATE TABLE IF NOT EXISTS public.templates (
     tags TEXT[] NOT NULL DEFAULT '{}',
     default_data JSONB NOT NULL DEFAULT '{}'::jsonb,
     schema_spec JSONB NOT NULL DEFAULT '{}'::jsonb,
+    block_schema JSONB NOT NULL DEFAULT '{}'::jsonb,
     pptx_storage_path TEXT,
     preview_urls JSONB NOT NULL DEFAULT '[]'::jsonb,
     is_builtin BOOLEAN NOT NULL DEFAULT true,
@@ -232,7 +218,7 @@ CREATE TABLE IF NOT EXISTS public.cover_templates (
     keyword_name TEXT NOT NULL,
     category_slug TEXT NOT NULL,
     name TEXT NOT NULL,
-    style_key TEXT NOT NULL CHECK (style_key IN ('hero', 'split', 'spotlight', 'diagonal', 'sidebar', 'journal', 'badge', 'masthead', 'monograph', 'blueprint', 'dashboard', 'custom')),
+    style_key TEXT NOT NULL CHECK (style_key IN ('hero', 'split', 'spotlight', 'diagonal', 'sidebar', 'journal', 'badge', 'masthead', 'monograph', 'blueprint', 'dashboard', 'index', 'frame', 'quote-card', 'custom')),
     description TEXT NOT NULL DEFAULT '',
     image_path TEXT,
     image_url TEXT,
@@ -260,7 +246,7 @@ CREATE TABLE IF NOT EXISTS public.generated_projects (
     keyword_slug TEXT NOT NULL,
     template_id UUID REFERENCES public.templates(id) ON DELETE SET NULL,
     template_slug TEXT,
-    variant_key TEXT NOT NULL DEFAULT 'editorial-signature',
+    variant_key TEXT NOT NULL DEFAULT 'blocks-v2',
     theme_id UUID REFERENCES public.brand_themes(id) ON DELETE SET NULL,
     theme_key TEXT,
     cover_id UUID REFERENCES public.cover_templates(id) ON DELETE SET NULL,
@@ -289,6 +275,9 @@ CREATE TRIGGER trigger_generated_projects_updated_at
     FOR EACH ROW
     EXECUTE FUNCTION update_updated_at_column();
 
+ALTER TABLE public.posts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.media ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.processing_jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.templates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.brand_themes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.cover_templates ENABLE ROW LEVEL SECURITY;

@@ -16,24 +16,22 @@ import {
 } from 'lucide-react';
 import {
   BUILTIN_COVERS,
-  BUILTIN_TEMPLATES,
   BUILTIN_THEMES,
   CATEGORIES,
   COVER_STYLES,
   KEYWORDS,
   buildTopicPayload,
 } from '@/lib/studio/catalog';
+import { renderBlockSlideSvg } from '@/lib/studio/blocks';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
 import { renderThemeSpecimenSvg } from '@/lib/studio/theme-specimen';
 import {
   renderCoverSvg,
-  renderInfographicSvg,
-  renderInnerSlideSvg,
 } from '@/lib/studio/svg';
 import {
+  fetchBlockTemplates,
   fetchStudioCovers,
-  fetchStudioTemplates,
   fetchStudioThemes,
 } from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
@@ -44,7 +42,7 @@ import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModa
 import { ModernSelect } from '@/components/ModernSelect';
 import { PaletteSwatchEditor } from '@/components/studio/palette/PaletteSwatchEditor';
 import { buildStudioUrl } from '@/lib/studio/studio-url';
-import { resolveTemplateCoverStyle } from '@/lib/studio/template-cover';
+import type { BlockTemplateRecord } from '@/types/blocks';
 import type {
   AspectSpec,
   BrandThemeRecord,
@@ -53,7 +51,6 @@ import type {
   CoverTemplateRecord,
   KeywordSlug,
   TemplateKind,
-  TemplateRecord,
   ThemePalette,
 } from '@/types/studio';
 
@@ -61,7 +58,7 @@ type ShowcaseType = 'all' | 'template' | 'theme' | 'cover';
 type SortOption = 'recommended' | 'name' | 'type';
 
 type ShowcaseItem =
-  | { type: 'template'; key: string; name: string; template: TemplateRecord }
+  | { type: 'template'; key: string; name: string; template: BlockTemplateRecord }
   | { type: 'theme'; key: string; name: string; theme: BrandThemeRecord }
   | { type: 'cover'; key: string; name: string; cover: CoverTemplateRecord };
 
@@ -95,7 +92,7 @@ const TYPE_TABS: Array<{ value: ShowcaseType; label: string }> = [
 ];
 
 export default function ShowcaseGalleryPage() {
-  const [templates, setTemplates] = useState<TemplateRecord[]>(BUILTIN_TEMPLATES);
+  const [templates, setTemplates] = useState<BlockTemplateRecord[]>([]);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
   const [covers, setCovers] = useState<CoverTemplateRecord[]>(BUILTIN_COVERS);
 
@@ -113,13 +110,13 @@ export default function ShowcaseGalleryPage() {
   const [showRatio, setShowRatio] = useState(false);
   const [page, setPage] = useState(1);
 
-  const [activeTemplate, setActiveTemplate] = useState<TemplateRecord | null>(null);
+  const [activeTemplate, setActiveTemplate] = useState<BlockTemplateRecord | null>(null);
   const [activeTheme, setActiveTheme] = useState<BrandThemeRecord | null>(null);
   const [activeCover, setActiveCover] = useState<CoverTemplateRecord | null>(null);
 
   useEffect(() => {
     Promise.allSettled([
-      fetchStudioTemplates(),
+      fetchBlockTemplates(),
       fetchStudioThemes(),
       fetchStudioCovers(),
     ]).then(([tplRes, thmRes, covRes]) => {
@@ -143,7 +140,7 @@ export default function ShowcaseGalleryPage() {
       KEYWORDS.find((k) => k.slug === kwSlug)?.categorySlug;
     const kwName = (kwSlug: string) => KEYWORDS.find((k) => k.slug === kwSlug)?.name || kwSlug;
 
-    const matchesTemplate = (t: TemplateRecord) => {
+    const matchesTemplate = (t: BlockTemplateRecord) => {
       if (categoryFilter !== 'all' && t.category_slug !== categoryFilter) return false;
       if (keywordFilter !== 'all' && t.keyword_slug !== keywordFilter) return false;
       if (
@@ -421,36 +418,26 @@ export default function ShowcaseGalleryPage() {
     polarity: th.polarity,
   });
 
-  const renderTemplateThumb = (tpl: TemplateRecord): string => {
-    const th = resolveThemeForKeyword(tpl.keyword_slug);
+  const renderTemplateThumb = (tpl: BlockTemplateRecord): string => {
+    const th = resolveThemeForKeyword(tpl.keyword_slug as KeywordSlug);
     const tokens = tokensForTheme(th, Boolean(th.slide_bg_url));
+    const doc = tpl.block_schema;
     const payload = buildTopicPayload({
       keywordSlug: tpl.keyword_slug,
-      slideCount: 10,
+      topic: tpl.name,
+      slideCount: doc.slides.length,
       includeCover: true,
-      variantKey: tpl.variant_key,
     });
-    const branding = brandingForTheme(th);
-    if (tpl.kind === 'infographic') {
-      return renderInfographicSvg({
-        payload,
-        aspect,
-        tokens,
-        variantKey: tpl.variant_key,
-        branding,
-        bgDataUri: th.slide_bg_url || null,
-      });
-    }
-    const coverStyle = resolveTemplateCoverStyle(tpl);
-    return renderCoverSvg({
-      payload,
+    return renderBlockSlideSvg({
+      slide: doc.slides[0],
       aspect,
       tokens,
-      coverStyle,
-      branding,
-      bgDataUri: th.cover_bg_url || th.slide_bg_url || null,
+      branding: brandingForTheme(th),
       slideNum: 1,
-      totalSlides: 10,
+      totalSlides: doc.slides.length,
+      sectionLabel: (tpl.name || 'STUDIO').toUpperCase().slice(0, 18),
+      bgDataUri: th.slide_bg_url || null,
+      coverPayload: payload,
     });
   };
 
@@ -484,7 +471,7 @@ export default function ShowcaseGalleryPage() {
   const buildCard = (item: ShowcaseItem): ShowcaseCard => {
     if (item.type === 'template') {
       const tpl = item.template;
-      const th = resolveThemeForKeyword(tpl.keyword_slug);
+      const th = resolveThemeForKeyword(tpl.keyword_slug as KeywordSlug);
       return {
         key: item.key,
         type: 'template',

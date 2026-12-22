@@ -33,10 +33,9 @@ from studio_engine.exporter import (
     svgs_to_pdf_bytes,
     svgs_to_pptx_bytes,
 )
+from studio_engine.blocks import render_block_deck_svgs
 from studio_engine.svg_renderer import (
     render_cover_svg,
-    render_deck_svgs,
-    render_infographic_svg,
 )
 from studio_engine.themes import BUILTIN_THEMES, encode_image_data_uri, resolve_theme_tokens
 
@@ -84,7 +83,11 @@ class GenerateStudioRequest(BaseModel):
     bgColor: Optional[str] = None
     coverBgUrl: Optional[str] = None
     coverMode: str = Field(default="dynamic", pattern="^(dynamic|custom|none)$")
-    coverStyle: str = Field(default="hero", pattern="^(hero|split|spotlight|masthead|monograph|blueprint)$")
+    coverStyle: str = Field(
+        default="hero",
+        pattern="^(hero|split|spotlight|diagonal|sidebar|journal|badge|masthead|monograph|blueprint|dashboard|index|frame|quote-card)$",
+    )
+    blockSchema: Optional[Dict[str, Any]] = None
     customCoverUrl: Optional[str] = None
     customCoverOverlay: bool = True
     brandingEnabled: bool = True
@@ -168,40 +171,19 @@ def generate_studio_asset(req: GenerateStudioRequest):
         variant_key=req.variantKey or ("broadsheet" if req.kind == "infographic" else "editorial-signature"),
     )
 
-    if req.kind == "ppt":
-        svgs = render_deck_svgs(
-            payload=payload,
+    if req.blockSchema and req.blockSchema.get("schemaVersion") == 2:
+        svgs = render_block_deck_svgs(
+            doc=req.blockSchema,
             aspect=aspect,
             tokens=tokens,
-            cover_tokens=cover_tokens,
-            variant_key=req.variantKey or "editorial-signature",
-            cover_mode=req.coverMode,
-            cover_style=req.coverStyle,
             branding_enabled=req.brandingEnabled,
             brand_handle=req.brandHandle,
             brand_name=req.brandName,
             brand_logo_uri=logo_uri,
             bg_data_uri=bg_uri,
-            cover_bg_data_uri=cov_bg_uri,
-            custom_cover_uri=custom_cover_uri,
-            custom_cover_overlay=req.customCoverOverlay,
             background_enabled=req.backgroundEnabled,
+            cover_payload=payload,
         )
-    elif req.kind == "infographic":
-        svgs = [
-            render_infographic_svg(
-                payload=payload,
-                aspect=aspect,
-                tokens=tokens,
-                variant_key=req.variantKey or "broadsheet",
-                branding_enabled=req.brandingEnabled,
-                brand_handle=req.brandHandle,
-                brand_name=req.brandName,
-                brand_logo_uri=logo_uri,
-                bg_data_uri=bg_uri,
-                background_enabled=req.backgroundEnabled,
-            )
-        ]
     else:
         svgs = [
             render_cover_svg(

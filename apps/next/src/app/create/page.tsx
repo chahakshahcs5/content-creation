@@ -7,7 +7,6 @@ import { HashtagInput } from '../../components/HashtagInput';
 import { SourcesInput } from '../../components/SourcesInput';
 import { createPost } from '../../lib/api-client';
 import type { SourceItem } from '../../types';
-import { supabase, BUCKET_NAME } from '../../lib/supabase';
 import {
   Send,
   Sparkles,
@@ -51,45 +50,32 @@ export default function CreatePostPage() {
 
     try {
       // -------------------------------------------------------------
-      // Step 1: Direct-to-Supabase Storage Upload (Bypasses Vercel limits)
+      // Step 1: Signed Direct-to-Supabase Storage Upload (Bypasses Vercel limits & keeps bucket locked)
       // -------------------------------------------------------------
+      setStatusMessage('Requesting signed direct upload ticket...');
+      const ticketRes = await fetch('/api/upload-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileName: file.name, contentType: file.type }),
+      });
+
+      if (!ticketRes.ok) {
+        const errPayload = await ticketRes.json().catch(() => ({}));
+        throw new Error(errPayload.error || 'Could not request signed upload URL');
+      }
+
+      const ticket = await ticketRes.json();
+      const storagePath: string = ticket.storagePath;
+
       setStatusMessage('Uploading file directly to Supabase Storage...');
-      const timestamp = Date.now();
-      const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-      let storagePath = `originals/${timestamp}_${safeName}`;
+      const putRes = await fetch(ticket.signedUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type || 'application/octet-stream' },
+        body: file,
+      });
 
-      const { error: uploadErr } = await supabase.storage
-        .from(BUCKET_NAME)
-        .upload(storagePath, file, {
-          contentType: file.type || 'application/octet-stream',
-          upsert: true,
-        });
-
-      if (uploadErr) {
-        console.warn('Standard direct upload failed, requesting signed ticket:', uploadErr.message);
-        setStatusMessage('Requesting signed direct upload ticket...');
-        const ticketRes = await fetch('/api/upload-url', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fileName: file.name, contentType: file.type }),
-        });
-
-        if (!ticketRes.ok) {
-          throw new Error(`Direct upload failed: ${uploadErr.message}`);
-        }
-
-        const ticket = await ticketRes.json();
-        storagePath = ticket.storagePath;
-
-        const putRes = await fetch(ticket.signedUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': file.type || 'application/octet-stream' },
-          body: file,
-        });
-
-        if (!putRes.ok) {
-          throw new Error('Signed upload to Supabase Storage failed');
-        }
+      if (!putRes.ok) {
+        throw new Error('Signed upload to Supabase Storage failed');
       }
 
       // -------------------------------------------------------------

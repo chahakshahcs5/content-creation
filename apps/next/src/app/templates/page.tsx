@@ -1,641 +1,366 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  Copy,
+  Eye,
   LayoutGrid,
   Layers,
-  Image as ImageIcon,
+  Loader2,
+  Palette,
+  Pencil,
+  Plus,
   Search,
   Sparkles,
-  Eye,
-  ArrowRight,
-  SlidersHorizontal,
-  Palette,
+  Trash2,
 } from 'lucide-react';
-import {
-  BUILTIN_TEMPLATES,
-  BUILTIN_THEMES,
-  CATEGORIES,
-  KEYWORDS,
-  buildTopicPayload,
-  detectKeywordFromTopic,
-} from '@/lib/studio/catalog';
+import { BUILTIN_THEMES, KEYWORDS, buildTopicPayload } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { resolveThemeTokens } from '@/lib/studio/themes';
-import { renderCoverSvg, renderInfographicSvg } from '@/lib/studio/svg';
-import { fetchStudioTemplates, fetchStudioThemes } from '@/lib/studio/api';
+import { DECK_RECIPES, renderBlockSlideSvg } from '@/lib/studio/blocks';
+import {
+  deleteBlockTemplate,
+  fetchBlockTemplates,
+  fetchStudioThemes,
+  saveBlockTemplate,
+} from '@/lib/studio/api';
 import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
-import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
-import { ModernSelect } from '@/components/ModernSelect';
-import {
-  PaletteSwatchEditor,
-  buildColorQueryString,
-  type PaletteColorOverrides,
-} from '@/components/studio/palette/PaletteSwatchEditor';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
-import { resolveTemplateCoverStyle } from '@/lib/studio/template-cover';
-import type {
-  AspectSpec,
-  BrandThemeRecord,
-  CategorySlug,
-  KeywordSlug,
-  TemplateKind,
-  TemplateRecord,
-} from '@/types/studio';
-
-const ITEMS_PER_PAGE = 18;
+import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
+import type { BlockTemplateRecord } from '@/types/blocks';
+import type { AspectSpec, BrandThemeRecord } from '@/types/studio';
 
 export default function TemplatesPage() {
-  const [templates, setTemplates] = useState<TemplateRecord[]>(BUILTIN_TEMPLATES);
+  const [templates, setTemplates] = useState<BlockTemplateRecord[]>([]);
   const [themes, setThemes] = useState<BrandThemeRecord[]>(BUILTIN_THEMES);
-  const [kindFilter, setKindFilter] = useState<'all' | TemplateKind>('all');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | CategorySlug>('all');
-  const [keywordFilter, setKeywordFilter] = useState<'all' | KeywordSlug>('all');
+  const [loading, setLoading] = useState(true);
+  const [kindFilter, setKindFilter] = useState<'all' | 'ppt' | 'infographic'>('all');
   const [search, setSearch] = useState('');
   const [previewAspect, setPreviewAspect] = useState<AspectSpec>(() => resolveAspectSpec('4:5'));
   const [previewThemeKey, setPreviewThemeKey] = useState<string>('auto');
-  const [showControls, setShowControls] = useState(false);
-  const [showColorBar, setShowColorBar] = useState(false);
-  const [globalColors, setGlobalColors] = useState<PaletteColorOverrides>({});
-  const [cardColorOverrides, setCardColorOverrides] = useState<
-    Record<string, PaletteColorOverrides>
-  >({});
-  const [activeModalState, setActiveModalState] = useState<{
-    template: TemplateRecord;
-    themeKey: string;
-    colors: PaletteColorOverrides;
-  } | null>(null);
-  const [page, setPage] = useState(1);
+  const [activeModal, setActiveModal] = useState<BlockTemplateRecord | null>(null);
 
-  useEffect(() => {
-    Promise.allSettled([fetchStudioTemplates(), fetchStudioThemes()]).then(([tplRes, thmRes]) => {
-      if (tplRes.status === 'fulfilled' && tplRes.value.length > 0) {
-        setTemplates(tplRes.value);
-      }
-      if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) {
-        setThemes(thmRes.value);
-      }
-    });
+  const loadAll = useCallback(async () => {
+    setLoading(true);
+    const [tplRes, thmRes] = await Promise.allSettled([
+      fetchBlockTemplates(),
+      fetchStudioThemes(),
+    ]);
+    if (tplRes.status === 'fulfilled') setTemplates(tplRes.value);
+    if (thmRes.status === 'fulfilled' && thmRes.value.length > 0) setThemes(thmRes.value);
+    setLoading(false);
   }, []);
 
-  const detectedKeyword = useMemo(() => {
-    if (!search.trim()) return null;
-    return detectKeywordFromTopic(search);
-  }, [search]);
+  useEffect(() => {
+    loadAll();
+  }, [loadAll]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return templates.filter((t) => {
       if (kindFilter !== 'all' && t.kind !== kindFilter) return false;
-      if (categoryFilter !== 'all' && t.category_slug !== categoryFilter) return false;
-      if (keywordFilter !== 'all' && t.keyword_slug !== keywordFilter) return false;
       if (q) {
-        const hit =
+        return (
           t.name.toLowerCase().includes(q) ||
-          t.keyword_name.toLowerCase().includes(q) ||
-          t.category_name.toLowerCase().includes(q) ||
-          t.description.toLowerCase().includes(q) ||
-          (t.tags || []).some((tag) => tag.toLowerCase().includes(q));
-        if (!hit && detectedKeyword?.slug !== t.keyword_slug) return false;
+          (t.description || '').toLowerCase().includes(q) ||
+          (t.keyword_name || '').toLowerCase().includes(q) ||
+          (t.tags || []).some((tag) => tag.toLowerCase().includes(q))
+        );
       }
       return true;
     });
-  }, [templates, kindFilter, categoryFilter, keywordFilter, search, detectedKeyword]);
+  }, [templates, kindFilter, search]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
-
-  const visibleKeywords = useMemo(() => {
-    if (categoryFilter === 'all') return KEYWORDS;
-    return KEYWORDS.filter((k) => k.categorySlug === categoryFilter);
-  }, [categoryFilter]);
-
-  const resolveTemplateTheme = (tpl: TemplateRecord): BrandThemeRecord => {
+  const resolveTheme = (recommended?: string[]) => {
     if (previewThemeKey !== 'auto') {
       return themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0];
     }
-    const recKey =
-      tpl.recommended_themes?.[0] ||
-      KEYWORDS.find((k) => k.slug === tpl.keyword_slug)?.recommendedThemes?.[0];
-    return themes.find((t) => t.brand_key === recKey) || themes[0] || BUILTIN_THEMES[0];
+    const rec = recommended?.[0];
+    return themes.find((t) => t.brand_key === rec) || themes[0] || BUILTIN_THEMES[0];
   };
 
-  const getMergedColors = (slug: string): PaletteColorOverrides => ({
-    ...globalColors,
-    ...(cardColorOverrides[slug] || {}),
-  });
-
-  const renderCardThumbnail = (tpl: TemplateRecord) => {
-    const cardTheme = resolveTemplateTheme(tpl);
-    const mergedColors = getMergedColors(tpl.slug);
-    const cardTokens = resolveThemeTokens({
-      theme: cardTheme,
-      hasCustomBgImage: Boolean(cardTheme.slide_bg_url),
-      bgColorOverride: mergedColors.canvasBg || null,
-      accentOverride: mergedColors.accent || null,
-      secondaryOverride: mergedColors.secondary || null,
-      goldOverride: mergedColors.gold || null,
-      inkOverride: mergedColors.ink || null,
-      backgroundEnabled: true,
+  const handleDuplicate = async (tpl: BlockTemplateRecord) => {
+    await saveBlockTemplate({
+      name: `${tpl.name} (Copy)`,
+      description: tpl.description,
+      keyword_slug: tpl.keyword_slug,
+      keyword_name: tpl.keyword_name,
+      category_slug: tpl.category_slug,
+      category_name: tpl.category_name,
+      kind: tpl.kind,
+      recommended_themes: tpl.recommended_themes,
+      tags: tpl.tags,
+      block_schema: tpl.block_schema,
     });
-    const payload = buildTopicPayload({
-      keywordSlug: tpl.keyword_slug,
-      slideCount: 10,
-      includeCover: true,
-      variantKey: tpl.variant_key,
-    });
-    const branding = {
-      brandingEnabled: true,
-      backgroundEnabled: true,
-      brandHandle: cardTheme.handle || '@content.studio',
-      brandName: cardTheme.brand_name || 'Content Studio',
-      brandLogoUrl: cardTheme.logo_url || null,
-      polarity: cardTheme.polarity,
-      customBgColor: mergedColors.canvasBg || null,
-      accentOverride: mergedColors.accent || null,
-      secondaryOverride: mergedColors.secondary || null,
-      goldOverride: mergedColors.gold || null,
-      inkOverride: mergedColors.ink || null,
-    };
+    await loadAll();
+  };
 
-    if (tpl.kind === 'infographic') {
-      return {
-        svg: renderInfographicSvg({
-          payload,
-          aspect: previewAspect,
-          tokens: cardTokens,
-          variantKey: tpl.variant_key,
-          branding,
-          bgDataUri: cardTheme.slide_bg_url || null,
-        }),
-        cardTheme,
-        mergedColors,
-      };
-    }
-
-    const coverStyle = resolveTemplateCoverStyle(tpl);
-    return {
-      svg: renderCoverSvg({
-        payload,
-        aspect: previewAspect,
-        tokens: cardTokens,
-        coverStyle,
-        branding,
-        bgDataUri: cardTheme.cover_bg_url || cardTheme.slide_bg_url || null,
-        slideNum: 1,
-        totalSlides: 10,
-      }),
-      cardTheme,
-      mergedColors,
-    };
+  const handleDelete = async (tpl: BlockTemplateRecord) => {
+    if (!tpl.id || !confirm(`Delete "${tpl.name}" permanently?`)) return;
+    await deleteBlockTemplate(tpl.id);
+    await loadAll();
   };
 
   return (
     <>
       <div className="space-y-6">
-        {/* Header Hero */}
+        {/* Hero */}
         <section className="rounded-3xl border border-stone-200/90 dark:border-white/10 bg-white dark:bg-white/[0.03] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="max-w-2xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-pink-500/10 dark:text-pink-300 dark:border-pink-500/20">
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>37 Keywords × Multiple Variants · {templates.length} Templates</span>
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>54 Blocks · Presentation × Color Variants · Drag &amp; Drop</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                PPT &amp; Infographic Template Gallery
+                Block Template Library
               </h1>
               <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Explore multiple 10–20 slide presentation decks and single-sheet infographics across all 5 content categories. Preview any template across custom aspect ratios and brand themes, export directly, or generate from your own data.
+                Compose custom multi-slide presentations and single-page infographics by dragging and dropping visual, chart, media, and editorial blocks — with dynamic theme-adaptive color looks.
               </p>
             </div>
-
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
-                href="/gallery"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
-              >
-                <LayoutGrid className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Unified Gallery</span>
-              </Link>
-              <Link
                 href="/themes"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900"
               >
-                <Palette className="w-4 h-4 text-rose-600 dark:text-pink-400" />
-                <span>Explore Themes</span>
+                <Palette className="w-4 h-4 text-rose-600" />
+                <span>Themes</span>
               </Link>
               <Link
                 href="/covers"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-stone-100"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-zinc-900"
               >
-                <ImageIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>Explore Covers</span>
+                <LayoutGrid className="w-4 h-4 text-indigo-600" />
+                <span>Covers</span>
               </Link>
               <Link
-                href="/studio"
+                href="/studio/builder"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 shadow-sm"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>Open Generator Studio</span>
+                <Plus className="w-4 h-4" />
+                <span>Create Template</span>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* Search & Filter Controls */}
-        <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-4">
+        {/* Controls */}
+        <section className="glass-panel p-4 sm:p-5 rounded-3xl space-y-3">
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-            {/* Search input with auto keyword matcher */}
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                }}
-                placeholder="Search keyword or paste a topic (e.g. 'How UPI works', 'Myth vs Fact', 'Budget Breakdown')..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-rose-400"
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search your block templates..."
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
               />
             </div>
-
-            {/* Kind Switcher */}
             <div className="flex items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-white/10 shrink-0">
               {([
-                { value: 'all', label: 'All' },
-                { value: 'ppt', label: 'PPT Decks (10–20)' },
-                { value: 'infographic', label: 'Infographics' },
-              ] as const).map((tab) => (
+                { v: 'all', l: `All (${templates.length})` },
+                { v: 'ppt', l: 'PPT Decks' },
+                { v: 'infographic', l: 'Infographics' },
+              ] as const).map((t) => (
                 <button
-                  key={tab.value}
+                  key={t.v}
                   type="button"
-                  onClick={() => {
-                    setKindFilter(tab.value);
-                    setPage(1);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    kindFilter === tab.value
-                      ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900'
+                  onClick={() => setKindFilter(t.v)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                    kindFilter === t.v
+                      ? 'bg-white dark:bg-zinc-800 shadow-sm text-slate-900 dark:text-white'
+                      : 'text-slate-600 dark:text-zinc-400'
                   }`}
                 >
-                  {tab.label}
+                  {t.l}
                 </button>
               ))}
             </div>
           </div>
-
-          {/* Category & Keyword Dropdowns + Color & Ratio controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <ModernSelect
-                value={categoryFilter}
-                ariaLabel="Filter by category"
-                prefix="Category"
-                searchable={false}
-                onChange={(val) => {
-                  setCategoryFilter(val as 'all' | CategorySlug);
-                  setKeywordFilter('all');
-                  setPage(1);
-                }}
-                options={[
-                  { value: 'all', label: 'All 5 Categories', badge: '37' },
-                  ...CATEGORIES.map((c) => ({
-                    value: c.slug,
-                    label: c.name,
-                    badge: String(KEYWORDS.filter((k) => k.categorySlug === c.slug).length),
-                  })),
-                ]}
-              />
-
-              <ModernSelect
-                value={keywordFilter}
-                ariaLabel="Filter by keyword"
-                prefix="Keyword"
-                searchable
-                searchPlaceholder="Search 37 keywords..."
-                onChange={(val) => {
-                  setKeywordFilter(val as 'all' | KeywordSlug);
-                  setPage(1);
-                }}
-                options={[
-                  {
-                    value: 'all',
-                    label:
-                      categoryFilter === 'all'
-                        ? `All ${KEYWORDS.length} Keywords`
-                        : `All (${visibleKeywords.length})`,
-                  },
-                  ...visibleKeywords.map((kw) => ({
-                    value: kw.slug,
-                    label: `${kw.num}. ${kw.name}`,
-                    badge: kw.categoryName,
-                  })),
-                ]}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowColorBar((c) => !c)}
-                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border ${
-                  showColorBar || Object.values(globalColors).some(Boolean)
-                    ? 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/30'
-                    : 'border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200'
-                }`}
-              >
-                <Palette className="w-3.5 h-3.5" />
-                <span>Customize Colors &amp; Font</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowControls((s) => !s)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>Ratio &amp; Theme</span>
-              </button>
-            </div>
-          </div>
-
-          {showColorBar && (
-            <div className="pt-3 border-t border-stone-200 dark:border-white/10">
-              <PaletteSwatchEditor
-                basePalette={
-                  (themes.find((t) => t.brand_key === previewThemeKey) || themes[0] || BUILTIN_THEMES[0])
-                    .palette
-                }
-                overrides={globalColors}
-                onChange={setGlobalColors}
-                mode="panel"
-                title="Override Infographic & PPT Palette Colors & Font (Synced to Studio)"
-              />
-            </div>
-          )}
-
-          {detectedKeyword && search.trim().length > 2 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-xs">
-              <span className="text-indigo-800 dark:text-indigo-300 font-medium">
-                Topic matched keyword: <strong>{detectedKeyword.name}</strong> ({detectedKeyword.categoryName})
-              </span>
-              <Link
-                href={`/studio?keyword=${detectedKeyword.slug}&topic=${encodeURIComponent(search.trim())}`}
-                className="inline-flex items-center gap-1 font-bold text-indigo-700 dark:text-indigo-200 hover:underline"
-              >
-                <span>Generate &ldquo;{search.trim().slice(0, 32)}&rdquo; in Studio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          )}
-
-          {showControls && (
-            <div className="pt-3 border-t border-stone-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  Live Gallery Aspect Ratio
-                </label>
-                <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
-              </div>
-              <ThemePicker
-                themes={themes}
-                value={previewThemeKey}
-                allowAuto
-                autoResolvedTheme={
-                  keywordFilter !== 'all'
-                    ? themes.find((t) =>
-                        KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes?.includes(
-                          t.brand_key
-                        )
-                      ) || themes[0]
-                    : themes[0]
-                }
-                recommendedKeys={
-                  keywordFilter !== 'all'
-                    ? KEYWORDS.find((k) => k.slug === keywordFilter)?.recommendedThemes || []
-                    : []
-                }
-                title="Live Gallery Theme Preset"
-                onChange={setPreviewThemeKey}
-              />
-            </div>
-          )}
-
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setCategoryFilter('all');
-                setKeywordFilter('all');
-                setPage(1);
-              }}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                categoryFilter === 'all'
-                  ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900'
-                  : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-              }`}
-            >
-              All 5 Categories (37)
-            </button>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => {
-                  setCategoryFilter(cat.slug);
-                  setKeywordFilter('all');
-                  setPage(1);
-                }}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                  categoryFilter === cat.slug
-                    ? 'bg-rose-600 text-white border-rose-600 dark:bg-pink-600'
-                    : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-stone-200 dark:border-white/10'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 border-t border-stone-200/80 dark:border-white/10">
+            <AspectRatioPicker value={previewAspect} onChange={setPreviewAspect} compact />
+            <ThemePicker themes={themes} value={previewThemeKey} allowAuto onChange={setPreviewThemeKey} title="Preview Theme" compactQuickCount={5} />
           </div>
         </section>
 
-        {/* Results Meta + Pagination Top */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-zinc-400">
-          <span>
-            Showing <strong>{pageItems.length}</strong> of <strong>{filtered.length}</strong> templates ·{' '}
-            <span className="font-mono">{previewAspect.width}×{previewAspect.height}</span>
-          </span>
-          {totalPages > 1 && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                disabled={safePage <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
+        {/* Saved Templates Grid or Fresh Start Starters */}
+        {loading ? (
+          <div className="py-16 flex items-center justify-center gap-2 text-sm text-slate-500">
+            <Loader2 className="w-4 h-4 animate-spin" /> Loading templates...
+          </div>
+        ) : filtered.length === 0 ? (
+          <section className="space-y-4">
+            <div className="glass-panel rounded-3xl p-8 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-pink-500/15 text-rose-600 dark:text-pink-400 flex items-center justify-center mx-auto">
+                <Layers className="w-6 h-6" />
+              </div>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                Clean slate — build your first block template
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-lg mx-auto">
+                All legacy templates have been cleared. Start from scratch in the drag-and-drop builder or launch one of the fresh starter recipes below to customize &amp; save to your library.
+              </p>
+              <Link
+                href="/studio/builder"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 dark:bg-pink-600"
               >
-                Prev
-              </button>
-              <span className="px-2 font-bold">
-                Page {safePage} / {totalPages}
-              </span>
-              <button
-                type="button"
-                disabled={safePage >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 disabled:opacity-40 font-semibold"
-              >
-                Next
-              </button>
+                <Plus className="w-4 h-4" />
+                <span>Open Blank Builder</span>
+              </Link>
             </div>
-          )}
-        </div>
 
-        {/* Template Grid */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {pageItems.map((tpl) => {
-            const { svg: thumbSvg, cardTheme, mergedColors } = renderCardThumbnail(tpl);
-            const colorQs = buildColorQueryString(mergedColors);
-            const openModal = () =>
-              setActiveModalState({
-                template: tpl,
-                themeKey: cardTheme.brand_key,
-                colors: mergedColors,
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {DECK_RECIPES.map((rec) => {
+                const doc = rec.build();
+                const theme = resolveTheme(doc.recommendedThemes);
+                const tokens = resolveThemeTokens({ theme, backgroundEnabled: true });
+                const asp = resolveAspectSpec(rec.aspect);
+                const svg = renderBlockSlideSvg({
+                  slide: doc.slides[Math.min(1, doc.slides.length - 1)],
+                  aspect: asp,
+                  tokens,
+                  branding: {
+                    brandingEnabled: true,
+                    backgroundEnabled: true,
+                    brandHandle: theme.handle || '@content.studio',
+                    brandName: theme.brand_name || 'Content Studio',
+                    polarity: theme.polarity,
+                  },
+                  slideNum: 1,
+                  totalSlides: doc.slides.length,
+                  sectionLabel: rec.badge,
+                });
+                return (
+                  <Link
+                    key={rec.id}
+                    href={`/studio/builder?recipe=${rec.id}`}
+                    className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
+                  >
+                    <div className="p-3 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-center">
+                      <div className={asp.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[200px]'}>
+                        <SvgCanvas svg={svg} aspect={asp} />
+                      </div>
+                    </div>
+                    <div className="p-3.5 space-y-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-pink-400">
+                        Starter Recipe · {rec.badge}
+                      </span>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        {rec.name}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-zinc-400 line-clamp-2">
+                        {rec.description}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ) : (
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filtered.map((tpl) => {
+              const doc = tpl.block_schema;
+              const theme = resolveTheme(tpl.recommended_themes);
+              const tokens = resolveThemeTokens({
+                theme,
+                hasCustomBgImage: Boolean(theme.slide_bg_url),
+                backgroundEnabled: true,
+              });
+              const payload = buildTopicPayload({
+                keywordSlug: tpl.keyword_slug,
+                topic: tpl.name,
+                slideCount: doc.slides.length,
+                includeCover: true,
+              });
+              const thumbSvg = renderBlockSlideSvg({
+                slide: doc.slides[0],
+                aspect: previewAspect,
+                tokens,
+                branding: {
+                  brandingEnabled: true,
+                  backgroundEnabled: true,
+                  brandHandle: theme.handle || '@content.studio',
+                  brandName: theme.brand_name || 'Content Studio',
+                  polarity: theme.polarity,
+                },
+                slideNum: 1,
+                totalSlides: doc.slides.length,
+                sectionLabel: (tpl.name || 'STUDIO').toUpperCase().slice(0, 18),
+                bgDataUri: theme.slide_bg_url || null,
+                coverPayload: payload,
               });
 
-            return (
-              <div
-                key={tpl.slug}
-                className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"
-              >
-                <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between gap-2">
-                  <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider shadow-sm ${
-                      tpl.kind === 'ppt'
-                        ? 'bg-slate-900 text-white dark:bg-pink-600'
-                        : 'bg-emerald-600 text-white'
-                    }`}
-                  >
-                    {tpl.kind === 'ppt' ? 'PPT · 10–20 Slides' : 'Infographic'}
-                  </span>
-                  <span className="text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[140px]">
-                    {cardTheme.name} · {previewAspect.width}×{previewAspect.height}
-                  </span>
-                </div>
-                <div
-                  onClick={openModal}
-                  className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 cursor-pointer flex items-center justify-center"
-                >
-                  <div className={previewAspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
-                    <SvgCanvas svg={thumbSvg} aspect={previewAspect} />
+              return (
+                <div key={tpl.id || tpl.slug} className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                  <div className="px-3.5 pt-3 pb-1 bg-stone-100/80 dark:bg-zinc-950/80 flex items-center justify-between text-[10px] font-bold">
+                    <span className={`px-2 py-0.5 rounded-md text-white uppercase ${tpl.kind === 'ppt' ? 'bg-slate-900 dark:bg-pink-600' : 'bg-emerald-600'}`}>
+                      {tpl.kind === 'ppt' ? `PPT · ${doc.slides.length} Slides` : 'Infographic'}
+                    </span>
+                    <span className="text-slate-500">{theme.name}</span>
                   </div>
-                </div>
-
-                <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
+                  <div
+                    onClick={() => setActiveModal(tpl)}
+                    className="px-3 pb-3 pt-1.5 bg-stone-100/80 dark:bg-zinc-950/80 cursor-pointer flex items-center justify-center"
+                  >
+                    <div className={previewAspect.orientation === 'landscape' ? 'w-full' : 'w-full max-w-[260px]'}>
+                      <SvgCanvas svg={thumbSvg} aspect={previewAspect} />
+                    </div>
+                  </div>
+                  <div className="p-4 space-y-3">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
-                        <span>{tpl.keyword_name}</span>
-                        <span className="text-slate-400 dark:text-zinc-500">{tpl.variant_key}</span>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-pink-400">
+                        {tpl.keyword_name || KEYWORDS[0].name}
                       </div>
-                      <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug mt-0.5">
+                      <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
                         {tpl.name}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2 mt-0.5">
                         {tpl.description}
                       </p>
                     </div>
-
-                    {/* Colors Used (Read-only preview indicator; edit inside Preview & Export modal) */}
-                    <div className="pt-2 border-t border-stone-200/60 dark:border-white/5 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
-                        Colors Used
-                      </span>
-                      <PaletteSwatchEditor
-                        basePalette={cardTheme.palette}
-                        overrides={mergedColors}
-                        mode="compact"
-                        readOnly
-                      />
+                    <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1">
+                        <button type="button" onClick={() => setActiveModal(tpl)} className="p-1.5 rounded-lg bg-stone-100 dark:bg-zinc-800" title="Preview & Export">
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        {tpl.id && (
+                          <Link href={`/studio/builder?id=${tpl.id}`} className="p-1.5 rounded-lg bg-stone-100 dark:bg-zinc-800" title="Edit in Builder">
+                            <Pencil className="w-3.5 h-3.5" />
+                          </Link>
+                        )}
+                        <button type="button" onClick={() => handleDuplicate(tpl)} className="p-1.5 rounded-lg bg-stone-100 dark:bg-zinc-800" title="Duplicate">
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+                        <button type="button" onClick={() => handleDelete(tpl)} className="p-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/10" title="Delete">
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                      <Link
+                        href={`/studio?templateId=${tpl.id}&theme=${theme.brand_key}`}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Use</span>
+                      </Link>
                     </div>
                   </div>
-
-                  <div className="pt-2 border-t border-stone-200/80 dark:border-white/5 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={openModal}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-200"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview &amp; Export</span>
-                    </button>
-
-                    <Link
-                      href={buildStudioUrl({
-                        kind: tpl.kind,
-                        keyword: tpl.keyword_slug,
-                        variant: tpl.variant_key,
-                        theme: cardTheme.brand_key,
-                        aspect: previewAspect,
-                        slideCount: tpl.kind === 'ppt' ? tpl.default_slide_count || 10 : undefined,
-                        colors: mergedColors,
-                      })}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-rose-600 dark:bg-pink-600 dark:hover:bg-pink-500 transition-colors"
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>Use Template</span>
-                    </Link>
-                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </section>
-
-        {/* Bottom Pagination */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 pt-2">
-            <button
-              type="button"
-              disabled={safePage <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="px-4 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-bold disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <span className="text-xs font-bold px-3">
-              Page {safePage} of {totalPages}
-            </span>
-            <button
-              type="button"
-              disabled={safePage >= totalPages}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="px-4 py-2 rounded-xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-xs font-bold disabled:opacity-40"
-            >
-              Next
-            </button>
-          </div>
+              );
+            })}
+          </section>
         )}
       </div>
 
       <TemplatePreviewModal
-        template={activeModalState?.template || null}
+        template={activeModal}
         themes={themes}
-        initialThemeKey={activeModalState?.themeKey}
         initialAspect={previewAspect}
-        initialColorOverrides={activeModalState?.colors}
-        onColorsChange={(slug, next) =>
-          setCardColorOverrides((prev) => ({
-            ...prev,
-            [slug]: next,
-          }))
-        }
-        onClose={() => setActiveModalState(null)}
+        onClose={() => setActiveModal(null)}
       />
     </>
   );

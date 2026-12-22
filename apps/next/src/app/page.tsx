@@ -179,11 +179,11 @@ export default function DashboardPage() {
         <Link href="/templates" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <LayoutGrid className="w-5 h-5 text-rose-600 dark:text-pink-400" />
-            <span className="text-[11px] font-bold text-slate-400">37 Keywords</span>
+            <span className="text-[11px] font-bold text-slate-400">54 Blocks</span>
           </div>
-          <div className="font-bold text-sm text-slate-900 dark:text-white">Template Gallery</div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Block Templates</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Browse 10–20 slide PPTs &amp; Infographics across 5 categories.
+            Create &amp; manage custom block-based PPT &amp; infographic templates.
           </p>
         </Link>
 
@@ -209,14 +209,14 @@ export default function DashboardPage() {
           </p>
         </Link>
 
-        <Link href="/studio" className="glass-card rounded-2xl p-4 space-y-1.5">
+        <Link href="/studio/builder" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-[11px] font-bold text-slate-400">Multi-Export</span>
+            <span className="text-[11px] font-bold text-slate-400">Drag &amp; Drop</span>
           </div>
-          <div className="font-bold text-sm text-slate-900 dark:text-white">Generator Studio</div>
+          <div className="font-bold text-sm text-slate-900 dark:text-white">Block Builder</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Auto-build &amp; export PPTX, PDF, PNG, SVG, HTML &amp; ZIP.
+            Compose slides with variants, color looks &amp; live exports.
           </p>
         </Link>
       </section>

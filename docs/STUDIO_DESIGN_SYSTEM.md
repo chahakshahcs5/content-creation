@@ -1,118 +1,76 @@
-# Studio Design System: Templates vs Themes vs Covers
+# Studio Design System: Block Templates, Variants, Themes & Covers
 
-This is the canonical vocabulary for the Content Studio. Future agents must use these
-definitions when adding, reviewing, or fixing catalog items.
+This is the canonical architecture and vocabulary for the **Studio-Only** Content Studio.
+All legacy static SVG skeletons, `ppt-master` scripts, standalone `templates/modes/` decks,
+and fixed 4-layout renderers have been retired in favor of a single composable block engine.
 
-## 1. Definitions
+## 1. Core Concepts
 
-| Concept | What it is | Answers | NOT |
-| --- | --- | --- | --- |
-| **Template** | The **content structure**: slide sequence, layouts, and how data / info / stats / text / media are arranged inside a deck or infographic. | "What goes where?" | Not a color scheme, not a background. |
-| **Theme** | The **atmosphere / background system**: pattern composition, card treatment, chrome style, typography family, and base palette that sit *behind* the content. | "How does it feel?" | **Not just a color combination.** A palette swap alone is a duplicate theme. |
-| **Cover** | The **front page** design of a deck (slide 1), defined per keyword × cover layout. | "What is the first impression?" | Not the same as a theme: a cover is a composition keyed to the keyword. |
-| **Color / font override** | User-level customization applied *on top of* any theme or cover at preview/export time (`PaletteSwatchEditor`). | "Recolor it?" | Not part of the theme definition. |
+| Concept | What it is | Answers |
+| --- | --- | --- |
+| **Block** | Atomic composable visual unit (54 types across 9 categories: typography, KPIs, SVG charts, comparisons, flows, timelines, media, social, flair). | "What content or visual is this?" |
+| **Block Variant (`variant`)** | A presentation/geometry version of a block sharing the exact same data schema and slot (e.g., `bar_chart` → `horizontal-ranked`, `vertical-columns`, `lollipop-stems`, `segmented-meter`, `diverging-split`, `ranked-pills`). | "How should this block present its data?" |
+| **Look Variant (`lookVariant`)** | One of 12 orthogonal color/surface treatments applied to any block, dynamically inheriting the active theme (`theme-default`, `editorial-open`, `accent-punch`, `secondary-punch`, `dark-invert`, `soft-tint`, `gradient-vivid`, `duotone-header`, `brutalist-pop`, `glass-frost`, `outline-wire`, `gold-luxe`). | "What surface & color punch should this block have?" |
+| **Template (`BlockTemplateDoc`)** | User-authored reusable multi-slide PPT (1–20 slides) or single infographic composed of rows of blocks on a 12-column responsive grid, with optional dynamic data bindings. | "What goes where?" |
+| **Theme** | Atmosphere / background system (`pattern` + `chromeStyle` + `cardStyle` + `fontStyle` + semantic palette). Uniqueness invariant: no two built-in themes may share the same `(pattern, chromeStyle, cardStyle, fontStyle)` signature. | "How does the deck feel?" |
+| **Cover** | Slide 1 showcase design (14 curated `cover-art/` styles keyed to the keyword taxonomy, OR composed freely from blocks). | "What is the first impression?" |
 
 Composition order in the renderer:
 
 ```
-theme background  ->  template structure  ->  content (keyword data)  ->  cover (slide 1)  ->  color/font overrides
+theme atmosphere  ->  slide backdrop mode  ->  12-col row grid  ->  block (type + variant + lookVariant)  ->  dynamic data / bindings  ->  optional color overrides
 ```
 
-## 2. Non-negotiable rules
+## 2. Platform & Instagram Publishing Rules
 
-### Themes
-1. A theme is a **background design**, not a color preset. It must combine:
-   `pattern` + `chromeStyle` + `cardStyle` + `fontStyle` + palette.
-2. **Uniqueness invariant:** no two built-in themes may share the same
-   `(pattern, chromeStyle, cardStyle, fontStyle)` signature. Verify with:
-   ```powershell
-   python -c "import json; from collections import Counter; c=json.load(open('apps/next/src/data/catalog.json',encoding='utf-8'))['themes']; sig=[tuple((t.get('theme_config') or {}).get(k,'') for k in ('pattern','chromeStyle','cardStyle','fontStyle')) for t in c]; print(len(sig), len(set(sig)))"
-   ```
-   Both numbers must match.
-3. Pattern choice should fit the theme's `recommended_keywords` (data themes get data
-   compositions, quote themes get quote walls, analytical themes get circuit traces...).
-4. Themes must still read as themselves after palette overrides - identity comes from
-   composition, not only color.
+| Rule | Standard Value | Reason |
+| --- | --- | --- |
+| **Default Canvas** | `1080 × 1350` (`4:5` portrait) | +25% vertical feed height vs `1080×1080`; matches `ImageOptimizer` & Instagram with zero cropping. |
+| **Supported Aspects** | `4:5`, `1:1`, `9:16`, `16:9`, `4:3`, `a4`, `custom` | 12-column row grid reflows cleanly across every ratio without overlapping text. |
+| **PPTX Export Format** | `10in × 12.5in` full-bleed rendered PNG slides (`4:5`) | Required for Vercel Serverless `SlideService.pptx_to_slides` (no LibreOffice in serverless). |
+| **Instagram Carousel Range** | `2–20` slides (templates allow `1–20`) | Soft hint shown in Studio/Builder when a deck has fewer than 10 slides. |
+| **Mobile-First Type Minimums** | `>= 18px` labels · `>= 20px` body · `>= 23px` headings (`1080×1350`) | Keeps feeds crisp on phones without pinching; split dense content across slides. |
+| **Watermark Safe Zone** | Keep bottom-right clear (`x >= 680, y >= 1230` on `1080×1350`) | Prevents `WatermarkRemoverEngine` from touching labels, citations, or logos. |
+| **Handles & Secrets** | Never hardcode account handles or credentials | Read dynamically from runtime config / `.env`. |
+| **Color Contrast Guard** | WCAG AA `>= 4.5:1` body, `>= 3.0:1` large display | `lookVariant` auto-contrast solver enforces legible ink automatically on solid/gradient/custom fills. |
 
-### Templates
-1. A template is a **layout/structure family**. A new `variantKey` is only a real template if
-   the rendered slides visibly differ (different layouts, sequence, or data presentation).
-   Changing only the label is a bug.
-2. Every keyword gets every PPT and infographic variant (the catalog expands
-   `KEYWORD_LIST x VARIANTS`).
-3. Content-first: prefer structures that display information well - KPI grids, bar/donut
-   charts, comparison tables, timelines, checklists, matrices, dashboards - over walls of text.
+## 3. Canonical Repo Layout
 
-### Covers
-1. Covers are **keyword × cover style**. Each style is a distinct composition branch in the
-   renderer; each keyword contributes bespoke artwork via `cover-art/`.
-2. A new cover style must be implemented in both engines (TS + Python), added to
-   `COVER_STYLES`, the `CoverStyleKey` union, and `CoverLayoutPicker` (wireframe + core set).
-3. The card thumbnail and the preview modal must show the same cover layout - both use
-   `resolveTemplateCoverStyle()`.
+```text
+apps/next/src/
+  types/blocks.ts                    # Pure blocks-v2 schema & types
+  app/studio/page.tsx                # Deck / infographic generator using saved block templates
+  app/studio/builder/page.tsx        # 3-pane drag-and-drop block template builder
+  app/templates/page.tsx             # Pure block template library (CRUD + starter launch)
+  app/gallery/page.tsx               # Unified showcase (Templates, Themes, Covers)
+  app/api/studio/templates/          # GET/POST + [id] GET/PATCH/DELETE CRUD
+  lib/studio/
+    blocks/                          # registry, looks, layout, binding, presets, renderer/
+    cover-art/                       # 14 bespoke cover art styles
+    svg/cover.ts, primitives.ts      # Shared backdrop, chrome, card & cover SVG renderers
+    themes.ts, aspects.ts, exporter.ts
 
-## 3. Where the code lives
+templates/
+  engine/                            # Canonical Python engine (synced -> apps/api/studio_engine/)
+    blocks/                          # Mirrored Python block engine
+    cover_art/, themes/, catalog_data/, svg_renderer/cover.py, primitives.py
+  sync_engine.py                     # Syncs templates/engine -> apps/api/studio_engine
+  seed_supabase.py                   # Seeds brand_themes & cover_templates
 
-```
-templates/engine/                     canonical Python engine (edit here)
-  catalog_data/                       keywords, variants, payload builder, manifest
-  themes/presets.py                   theme definitions (the only place to add a theme)
-  svg_renderer/                       primitives, cover, slides, infographic
-  cover_art/                          keyword vibe + decorated/abstract cover art
-templates/sync_engine.py              copies the engine into apps/api/studio_engine
-templates/catalog/catalog.json        generated catalog (do not hand-edit)
-apps/next/src/data/catalog.json       generated catalog for the web app (do not hand-edit)
-apps/next/src/lib/studio/
-  catalog/                            data, keyword matching, payload builder
-  svg/                                primitives, cover, slides, infographic renderer
-  cover-art/                          keyword vibe, decor, abstract art
-  themes.ts                           token resolution
-apps/next/src/components/studio/       previews/, pickers/, palette/, uploads/
-supabase/schema.sql                   DB schema incl. cover_templates style constraint
+docs/
+  STUDIO_DESIGN_SYSTEM.md            # This document
+  TOPIC_BACKLOG.md                   # Ready editorial topic backlog
+supabase/schema.sql                  # Schema source of truth
 ```
 
-## 4. Adding an item
-
-### New theme
-1. Append an entry to `templates/engine/themes/presets.py` with a **unique**
-   `(pattern, chromeStyle, cardStyle, fontStyle)` signature and fitting `recommended_keywords`.
-2. Add the pattern to `ThemePattern` in `apps/next/src/types/studio.ts` if it is new, and
-   implement it in **both** `svg/primitives.ts` and `svg_renderer/primitives.py`.
-3. Regenerate and sync:
-   ```powershell
-   python templates/sync_engine.py
-   python -c "import sys; sys.path.insert(0,'templates'); from engine.catalog_data import export_catalog_json; export_catalog_json()"
-   ```
-4. Seed Supabase (`templates/seed_supabase.py` upserts by `brand_key`).
-
-### New template variant
-1. Add the variant to `PPT_VARIANTS` / `INFOGRAPHIC_VARIANTS` in `catalog_data/variants.py`.
-2. Add it to the matching union in `apps/next/src/types/studio.ts`.
-3. Make the payload builder (`catalog_data/payload.py` and `catalog/payload.ts`) and/or the
-   renderer produce a genuinely different structure for that variant.
-4. Regenerate the catalog and re-seed.
-
-### New cover style
-1. Add a `COVER_STYLES` entry in `catalog_data/variants.py`.
-2. Add the key to `CoverStyleKey` and implement the branch in `svg/cover.ts` **and**
-   `svg_renderer/cover.py`.
-3. Add it to `CORE_COVER_STYLE_KEYS`, `STYLE_HINTS`, and a wireframe in `CoverLayoutPicker`.
-4. If the DB is involved, update the `cover_templates_style_key_check` constraint
-   (see `supabase/schema.sql`) before seeding.
-
-## 5. Current counts (catalog.json)
-
-- 37 keywords × 5 categories
-- 296 templates (37 × 3 PPT variants + 37 × 5 infographic variants)
-- 93 built-in themes (+ custom uploads)
-- 481 covers (37 × 13 cover styles)
-
-## 6. Verification checklist before shipping
+## 4. Verification Checklist Before Shipping
 
 ```powershell
-# web app
+# TypeScript & production build
 cd apps/next; npx tsc --noEmit; npm run build
-# python engine
+# Python engine sync & smoke check
+python templates/sync_engine.py
 python -c "import sys; sys.path.insert(0,'templates'); from engine import *; print('engine ok')"
+# Theme signature uniqueness check
+python -c "import json; c=json.load(open('apps/next/src/data/catalog.json',encoding='utf-8'))['themes']; sig=[tuple((t.get('theme_config') or {}).get(k,'') for k in ('pattern','chromeStyle','cardStyle','fontStyle')) for t in c]; print(len(sig), len(set(sig)))"
 ```
-Plus the theme-signature uniqueness check from section 2.

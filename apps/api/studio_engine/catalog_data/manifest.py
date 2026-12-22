@@ -26,46 +26,6 @@ def build_full_catalog_manifest() -> Dict[str, Any]:
     covers: List[Dict[str, Any]] = []
 
     for kw in KEYWORD_LIST:
-        for v in PPT_VARIANTS:
-            templates.append({
-                "slug": f"{kw['slug']}--ppt--{v['key']}",
-                "keywordSlug": kw["slug"],
-                "keywordName": kw["name"],
-                "categorySlug": kw["categorySlug"],
-                "categoryName": kw["categoryName"],
-                "kind": "ppt",
-                "variantKey": v["key"],
-                "variantName": v["name"],
-                "name": f"{kw['name']} — {v['name']}",
-                "description": f"{kw['description']} ({v['description']})",
-                "defaultSlideCount": 10,
-                "minSlides": 10,
-                "maxSlides": 20,
-                "recommendedThemes": kw["recommendedThemes"],
-                "tags": [kw["categorySlug"], kw["slug"], v["key"], *kw["triggers"][:3]],
-                "modeScript": kw["modeScript"],
-            })
-
-        for v in INFOGRAPHIC_VARIANTS:
-            templates.append({
-                "slug": f"{kw['slug']}--infographic--{v['key']}",
-                "keywordSlug": kw["slug"],
-                "keywordName": kw["name"],
-                "categorySlug": kw["categorySlug"],
-                "categoryName": kw["categoryName"],
-                "kind": "infographic",
-                "variantKey": v["key"],
-                "variantName": v["name"],
-                "name": f"{kw['name']} — {v['name']} Infographic",
-                "description": f"{kw['description']} ({v['description']})",
-                "defaultSlideCount": 1,
-                "minSlides": 1,
-                "maxSlides": 1,
-                "recommendedThemes": kw["recommendedThemes"],
-                "tags": [kw["categorySlug"], kw["slug"], v["key"], "infographic"],
-                "modeScript": kw["modeScript"],
-            })
-
         _cover_vibe_desc = {
             "hero": f"Clean {kw['name']} presentation cover with minimal typography and '{kw['visualMotif'].replace('_', ' ')}' atmosphere.",
             "split": f"Modern two-tone gradient {kw['name']} poster cover with crisp headline contrast.",

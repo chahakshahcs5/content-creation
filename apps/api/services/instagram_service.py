@@ -8,8 +8,9 @@ from core.config import settings
 
 logger = logging.getLogger(__name__)
 
-# Path in Supabase Storage where the session JSON is stored
+# Path and private bucket in Supabase Storage where the session JSON is stored
 SUPABASE_SESSION_PATH = "config/instagram_session.json"
+SUPABASE_SESSION_BUCKET = "private-config"
 
 
 class InstagramService:
@@ -54,8 +55,11 @@ class InstagramService:
                         path=SUPABASE_SESSION_PATH,
                         file_bytes=session_json_bytes,
                         mime_type="application/json",
+                        bucket=SUPABASE_SESSION_BUCKET,
                     )
-                    logger.info(f"Persisted refreshed Instagram session to Supabase: {SUPABASE_SESSION_PATH}")
+                    logger.info(
+                        f"Persisted refreshed Instagram session to Supabase private bucket: {SUPABASE_SESSION_BUCKET}/{SUPABASE_SESSION_PATH}"
+                    )
                 except Exception as upload_err:
                     logger.warning(f"Could not upload refreshed session to Supabase: {upload_err}")
 
@@ -105,8 +109,13 @@ class InstagramService:
             from core.supabase_client import supabase_service
             if supabase_service.is_configured():
                 try:
-                    logger.info(f"Loading Instagram session from Supabase: {SUPABASE_SESSION_PATH}")
-                    session_bytes = supabase_service.download_file(SUPABASE_SESSION_PATH)
+                    logger.info(
+                        f"Loading Instagram session from Supabase private bucket: {SUPABASE_SESSION_BUCKET}/{SUPABASE_SESSION_PATH}"
+                    )
+                    session_bytes = supabase_service.download_file(
+                        SUPABASE_SESSION_PATH,
+                        bucket=SUPABASE_SESSION_BUCKET,
+                    )
                     session_data = json.loads(session_bytes)
                 except Exception as e:
                     logger.warning(f"Could not load stored session from Supabase: {e}")

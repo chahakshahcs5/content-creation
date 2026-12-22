@@ -1,9 +1,75 @@
+import type { BlockTemplateRecord } from '@/types/blocks';
 import type {
   BrandThemeRecord,
   CoverTemplateRecord,
   GeneratedProjectRecord,
   TemplateRecord,
 } from '@/types/studio';
+
+export async function fetchBlockTemplates(params?: {
+  kind?: string;
+  keyword?: string;
+  category?: string;
+  search?: string;
+}): Promise<BlockTemplateRecord[]> {
+  const qs = new URLSearchParams();
+  if (params?.kind) qs.set('kind', params.kind);
+  if (params?.keyword) qs.set('keyword', params.keyword);
+  if (params?.category) qs.set('category', params.category);
+  if (params?.search) qs.set('search', params.search);
+  const res = await fetch(`/api/studio/templates?${qs.toString()}`);
+  if (!res.ok) throw new Error('Failed loading templates');
+  const data = await res.json();
+  return data.items || [];
+}
+
+export async function fetchBlockTemplate(id: string): Promise<BlockTemplateRecord> {
+  const res = await fetch(`/api/studio/templates/${id}`);
+  if (!res.ok) throw new Error('Template not found');
+  const data = await res.json();
+  return data.item;
+}
+
+export async function saveBlockTemplate(
+  payload: Partial<BlockTemplateRecord>
+): Promise<BlockTemplateRecord> {
+  const res = await fetch('/api/studio/templates', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed saving template');
+  }
+  const data = await res.json();
+  return data.item;
+}
+
+export async function updateBlockTemplate(
+  id: string,
+  payload: Partial<BlockTemplateRecord>
+): Promise<BlockTemplateRecord> {
+  const res = await fetch(`/api/studio/templates/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed updating template');
+  }
+  const data = await res.json();
+  return data.item;
+}
+
+export async function deleteBlockTemplate(id: string): Promise<void> {
+  const res = await fetch(`/api/studio/templates/${id}`, { method: 'DELETE' });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed deleting template');
+  }
+}
 
 export async function fetchStudioTemplates(params?: {
   kind?: string;

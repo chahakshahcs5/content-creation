@@ -51,12 +51,13 @@ from core.supabase_client import supabase_service
 
 session_json_bytes = json.dumps(data, indent=2).encode("utf-8")
 try:
-    url = supabase_service.upload_file(
+    supabase_service.upload_file(
         path="config/instagram_session.json",
         file_bytes=session_json_bytes,
         mime_type="application/json",
+        bucket="private-config",
     )
-    print("[OK] Session uploaded! URL: " + url)
+    print("[OK] Session uploaded to private-config/config/instagram_session.json")
 except Exception as e:
     print("[ERROR] Upload failed: " + str(e))
     local_path = Path(__file__).resolve().parent.parent / "instagram_session.json"
