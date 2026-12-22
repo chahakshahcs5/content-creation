@@ -190,15 +190,32 @@ export async function uploadStudioAsset(
   fileName: string,
   folder: string
 ): Promise<{ storagePath: string; publicUrl: string; sizeBytes: number }> {
-  const fd = new FormData();
-  fd.append('file', file, fileName);
-  fd.append('folder', folder);
-  const res = await fetch('/api/studio/upload', { method: 'POST', body: fd });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Failed uploading asset');
+  const mime = (file as File).type || 'application/octet-stream';
+  const signRes = await fetch('/api/upload-url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fileName, folder, contentType: mime }),
+  });
+  if (!signRes.ok) {
+    const err = await signRes.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed preparing upload URL');
   }
-  return res.json();
+  const { storagePath, signedUrl, publicUrl } = await signRes.json();
+
+  const putRes = await fetch(signedUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': mime },
+    body: file,
+  });
+  if (!putRes.ok) {
+    throw new Error(`Direct storage upload failed (HTTP ${putRes.status})`);
+  }
+
+  return {
+    storagePath,
+    publicUrl,
+    sizeBytes: file.size,
+  };
 }
 
 export async function fetchGeneratedProjects(params?: {
