@@ -2,7 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   DndContext,
   DragOverlay,
@@ -33,6 +33,7 @@ import {
   Redo2,
   Save,
   Search,
+  Send,
   ShieldAlert,
   Shuffle,
   Sparkles,
@@ -63,8 +64,11 @@ import {
   fetchBlockTemplate,
   fetchStudioThemes,
   saveBlockTemplate,
+  sendStudioExportToPost,
   updateBlockTemplate,
+  uploadStudioAsset,
 } from '@/lib/studio/api';
+import { generateExportBlob } from '@/lib/studio/exporter';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { ExportMenu } from '@/components/studio/ExportMenu';
@@ -197,6 +201,7 @@ const SortableSlideThumb: React.FC<{
 };
 
 function BlockBuilderWorkspace() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const editIdParam = searchParams.get('id');
   const recipeParam = searchParams.get('recipe');
@@ -230,6 +235,11 @@ function BlockBuilderWorkspace() {
   const [showSafeZone, setShowSafeZone] = useState(true);
   const [showThemeDrawer, setShowThemeDrawer] = useState(false);
   const [showExportDrawer, setShowExportDrawer] = useState(false);
+  const [showDraftModal, setShowDraftModal] = useState(false);
+  const [draftCaption, setDraftCaption] = useState('');
+  const [draftHashtags, setDraftHashtags] = useState('');
+  const [draftAltText, setDraftAltText] = useState('');
+  const [drafting, setDrafting] = useState(false);
   const [testKeyword, setTestKeyword] = useState<string>('');
   const [activeDragLabel, setActiveDragLabel] = useState<string | null>(null);
 
@@ -759,6 +769,53 @@ function BlockBuilderWorkspace() {
     }
   };
 
+  const handleDraftPost = async (action: 'draft' | 'process') => {
+    try {
+      setDrafting(true);
+      setBanner(null);
+      const exportFormat = doc.kind === 'ppt' ? 'pptx' : 'png';
+      const titleBase = templateMeta.name.trim() || doc.title || 'Studio Draft';
+      const { blob, fileName, mimeType } = await generateExportBlob({
+        svgs: thumbSvgs,
+        payload: coverPayload,
+        aspect,
+        format: exportFormat,
+        fileBaseName: `${templateMeta.keywordSlug}_${titleBase.slice(0, 28)}`,
+      });
+      const uploaded = await uploadStudioAsset(blob, fileName, 'originals');
+      const tags = draftHashtags
+        .split(/[\s,]+/)
+        .map((t) => t.replace(/^#+/, '').trim())
+        .filter(Boolean);
+      const res = await sendStudioExportToPost({
+        storagePath: uploaded.storagePath,
+        fileName,
+        mimeType,
+        caption: draftCaption.trim() || titleBase,
+        hashtags: tags,
+        sources: [],
+        altText: draftAltText.trim() || titleBase,
+        action,
+      });
+      setShowDraftModal(false);
+      if (res.warning) {
+        setBanner({ type: 'ok', msg: `${res.warning} (no template saved)` });
+      } else {
+        setBanner({
+          type: 'ok',
+          msg: action === 'draft'
+            ? 'Post drafted directly in /posts (no template saved)!'
+            : 'Post created & slides extracted in /posts (no template saved)!',
+        });
+        setTimeout(() => router.push('/posts'), 1000);
+      }
+    } catch (err) {
+      setBanner({ type: 'err', msg: err instanceof Error ? err.message : 'Failed creating draft post' });
+    } finally {
+      setDrafting(false);
+    }
+  };
+
   const filteredBlocks = useMemo(() => {
     const q = blockSearch.trim().toLowerCase();
     return BLOCK_REGISTRY.filter((spec) => {
@@ -873,12 +930,24 @@ function BlockBuilderWorkspace() {
             </button>
             <button
               type="button"
+              onClick={() => {
+                setDraftCaption((c) => c || templateMeta.name || '');
+                setShowDraftModal(true);
+              }}
+              title="Draft a post directly in /posts without saving a template"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Draft Post</span>
+            </button>
+            <button
+              type="button"
               disabled={saving}
               onClick={handleSaveTemplate}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 shadow-sm disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-              <span>{templateId ? 'Update' : 'Save'}</span>
+              <span>{templateId ? 'Update' : 'Save Template'}</span>
             </button>
           </div>
         </div>
@@ -1186,6 +1255,95 @@ function BlockBuilderWorkspace() {
           </aside>
         </div>
       </div>
+
+      {showDraftModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => !drafting && setShowDraftModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl border border-stone-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-2xl space-y-4"
+          >
+            <div>
+              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                Draft Post Directly
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+                Exports these {doc.slides.length} {doc.slides.length === 1 ? 'slide' : 'slides'} straight to your Posts queue — no need to save a template first.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Caption
+                </label>
+                <textarea
+                  rows={4}
+                  value={draftCaption}
+                  onChange={(e) => setDraftCaption(e.target.value)}
+                  placeholder="Write your Instagram caption..."
+                  className="mt-1 w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Hashtags (space or comma separated)
+                </label>
+                <input
+                  type="text"
+                  value={draftHashtags}
+                  onChange={(e) => setDraftHashtags(e.target.value)}
+                  placeholder="#DataStory #Explainer #Insights"
+                  className="mt-1 w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Alt Text (optional)
+                </label>
+                <input
+                  type="text"
+                  value={draftAltText}
+                  onChange={(e) => setDraftAltText(e.target.value)}
+                  placeholder="Brief accessible description of the slides"
+                  className="mt-1 w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
+                />
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-stone-200 dark:border-white/10">
+              <button
+                type="button"
+                disabled={drafting}
+                onClick={() => setShowDraftModal(false)}
+                className="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-white/10"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={drafting}
+                onClick={() => handleDraftPost('draft')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200 disabled:opacity-50"
+              >
+                {drafting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                Save Draft Only
+              </button>
+              <button
+                type="button"
+                disabled={drafting}
+                onClick={() => handleDraftPost('process')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-emerald-700 dark:bg-emerald-600 disabled:opacity-50"
+              >
+                {drafting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                Draft &amp; Extract Slides
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <DragOverlay>
         {activeDragLabel && (

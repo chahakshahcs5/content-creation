@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     const kind = ['ppt', 'infographic', 'cover'].includes(body.kind) ? body.kind : 'ppt';
     const slideCount =
       kind === 'ppt'
-        ? Math.max(10, Math.min(20, Number(body.slide_count || 10)))
+        ? Math.max(1, Math.min(20, Number(body.slide_count || 1)))
         : 1;
 
     const record = {
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       keyword_slug: String(body.keyword_slug || 'explainer'),
       template_id: body.template_id || null,
       template_slug: body.template_slug || null,
-      variant_key: String(body.variant_key || 'editorial-signature'),
+      variant_key: String(body.variant_key || 'blocks-v2'),
       theme_id: body.theme_id || null,
       theme_key: body.theme_key || null,
       cover_id: body.cover_id || null,
