@@ -129,7 +129,9 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       const neg = it.display.includes('-') || it.display.includes('−');
       const col = neg ? '#E11D48' : bpal.accent;
       if (block.variant === 'arrow-chips') {
-        parts.push(`<rect x="${(cx + 4 * s).toFixed(1)}" y="${(iy + 4 * s).toFixed(1)}" width="${Math.max(20, cw - 8 * s).toFixed(1)}" height="${Math.max(20, ih - 8 * s).toFixed(1)}" rx="${(ih / 2).toFixed(1)}" fill="${esc(softTrackColor(bpal, tokens))}" fill-opacity="0.65"/>`);
+        const chipH = Math.min(74 * s, Math.max(36 * s, ih - 12 * s));
+        const chipY = iy + (ih - chipH) / 2;
+        parts.push(`<rect x="${(cx + 5 * s).toFixed(1)}" y="${chipY.toFixed(1)}" width="${Math.max(20, cw - 10 * s).toFixed(1)}" height="${chipH.toFixed(1)}" rx="${Math.min(18 * s, chipH / 2).toFixed(1)}" fill="${esc(softTrackColor(bpal, tokens))}" fill-opacity="0.72"/>`);
       } else if (i > 0) {
         parts.push(`<line x1="${cx.toFixed(1)}" y1="${(iy + ih * 0.2).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(iy + ih * 0.8).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.2" stroke-width="1.4"/>`);
       }

@@ -46,7 +46,7 @@ export function renderStructureOrFlairBlock(ctx: BlockRenderCtx): string {
     let px = ix;
     tags.forEach((tag, i) => {
       const col = bpal.series[i % bpal.series.length];
-      const pw = Math.max(66 * s, tag.length * fz * 0.68 + (block.variant === 'dot-status' ? 34 * s : 24 * s));
+      const pw = Math.max(66 * s, tag.length * fz * 0.68 + (block.variant === 'dot-status' ? 34 * s : block.variant === 'skewed-stickers' ? 34 * s : 24 * s));
       if (px + pw > ix + iw) return;
       if (block.variant === 'outline-tags') {
         parts.push(`<rect x="${px.toFixed(1)}" y="${(cy - ph / 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(ph / 2).toFixed(1)}" fill="none" stroke="${esc(col)}" stroke-width="2"/>`);
@@ -56,8 +56,8 @@ export function renderStructureOrFlairBlock(ctx: BlockRenderCtx): string {
         parts.push(`<circle cx="${(px + 14 * s).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(4.5 * s).toFixed(1)}" fill="${esc(col)}"/>`);
         parts.push(`<text x="${(px + 24 * s).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fz.toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" dominant-baseline="middle" letter-spacing="0.9" font-family="${lFont}">${esc(tag.toUpperCase())}</text>`);
       } else if (block.variant === 'skewed-stickers') {
-        parts.push(`<g transform="skewX(-8)"><rect x="${(px + 6 * s).toFixed(1)}" y="${(cy - ph / 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="5" fill="${esc(col)}"/></g>`);
-        parts.push(`<text x="${(px + pw / 2 + 2 * s).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fz.toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(col))}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.1" font-family="${lFont}">${esc(tag.toUpperCase())}</text>`);
+        parts.push(`<g transform="translate(${(px + pw / 2).toFixed(1)} ${cy.toFixed(1)}) skewX(-10)"><rect x="${(-pw / 2).toFixed(1)}" y="${(-ph / 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="6" fill="${esc(col)}"/></g>`);
+        parts.push(`<text x="${(px + pw / 2).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fz.toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(col))}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.1" font-family="${lFont}">${esc(tag.toUpperCase())}</text>`);
       } else {
         parts.push(`<rect x="${px.toFixed(1)}" y="${(cy - ph / 2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(ph / 2).toFixed(1)}" fill="${esc(col)}"/>`);
         parts.push(`<text x="${(px + pw / 2).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${fz.toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(col))}" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.1" font-family="${lFont}">${esc(tag.toUpperCase())}</text>`);

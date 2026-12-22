@@ -943,7 +943,7 @@ function BlockBuilderWorkspace() {
                       type="text"
                       value={blockSearch}
                       onChange={(e) => setBlockSearch(e.target.value)}
-                      placeholder="Search 54 blocks..."
+                      placeholder={`Search ${BLOCK_REGISTRY.length} blocks...`}
                       className="w-full pl-8 pr-2.5 py-1.5 rounded-lg text-[11px] bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-white/10"
                     />
                   </div>

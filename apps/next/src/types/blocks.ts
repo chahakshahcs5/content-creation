@@ -21,12 +21,16 @@ export type BlockType =
   | 'rich_bullets'
   | 'glossary_rows'
   | 'source_strip'
-  // 2. Hero KPI & Spotlight Numbers (4)
+  | 'data_table'
+  | 'footnote_key'
+  // 2. Hero KPI & Spotlight Numbers (6)
   | 'hero_stat'
   | 'kpi_strip'
   | 'metric_ticker'
   | 'equation_formula'
-  // 3. Data Charts & Distributions (10)
+  | 'progress_bars_card'
+  | 'ratio_compare'
+  // 3. Data Charts & Distributions (14)
   | 'bar_chart'
   | 'stacked_bar'
   | 'donut_chart'
@@ -37,44 +41,56 @@ export type BlockType =
   | 'funnel_pyramid'
   | 'scatter_bubble'
   | 'radar_spider'
-  // 4. Comparison, Debate & Frameworks (6)
+  | 'waterfall_chart'
+  | 'treemap_grid'
+  | 'pictograph_units'
+  | 'slope_chart'
+  // 4. Comparison, Debate & Frameworks (8)
   | 'versus_split'
   | 'myth_fact'
   | 'winners_losers'
   | 'scorecard_matrix'
   | 'paradox_clash'
   | 'quadrant_2x2'
-  // 5. Process, Systems & Hierarchy (6)
+  | 'venn_diagram'
+  | 'spectrum_slider'
+  // 5. Process, Systems & Hierarchy (8)
   | 'process_flow'
   | 'cycle_loop'
   | 'layer_stack'
   | 'hub_spoke_diagram'
   | 'decision_tree'
   | 'pros_cons_scale'
-  // 6. Time, Roadmaps & Progress (4)
+  | 'mind_map'
+  | 'swot_grid'
+  // 6. Time, Roadmaps & Progress (5)
   | 'timeline_track'
   | 'roadmap_gantt'
   | 'dumbbell_delta'
   | 'calendar_heatmap'
+  | 'countdown_milestone'
   // 7. Media, Visuals & Geography (5)
   | 'image_frame'
   | 'image_collage'
   | 'image_text_split'
   | 'motif_art'
   | 'geo_callouts'
-  // 8. Social, Narrative & Interactive (5)
+  // 8. Social, Narrative & Interactive (7)
   | 'checklist'
   | 'quiz_card'
   | 'social_cta_card'
   | 'profile_card'
   | 'chat_dialogue'
-  // 9. Icons, Badges & Structural Flair (6)
+  | 'poll_card'
+  | 'headline_card'
+  // 9. Icons, Badges & Structural Flair (7)
   | 'icon_grid'
   | 'badge_row'
   | 'rating_meter'
   | 'divider_rule'
   | 'spacer'
-  | 'accent_shape';
+  | 'accent_shape'
+  | 'numbered_banner';
 
 export type LookVariantKey =
   | 'theme-default'

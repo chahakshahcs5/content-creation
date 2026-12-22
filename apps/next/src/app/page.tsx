@@ -28,6 +28,7 @@ import { StatsCard } from '@/components/StatsCard';
 import { PostCard } from '@/components/PostCard';
 import { PostDetailModal } from '@/components/PostDetailModal';
 import { COVER_STYLES } from '@/lib/studio/catalog';
+import { BLOCK_REGISTRY } from '@/lib/studio/blocks';
 
 const DEFAULT_STATS: DashboardStats['stats'] = {
   total: 0,
@@ -179,7 +180,7 @@ export default function DashboardPage() {
         <Link href="/templates" className="glass-card rounded-2xl p-4 space-y-1.5">
           <div className="flex items-center justify-between">
             <LayoutGrid className="w-5 h-5 text-rose-600 dark:text-pink-400" />
-            <span className="text-[11px] font-bold text-slate-400">54 Blocks</span>
+            <span className="text-[11px] font-bold text-slate-400">{BLOCK_REGISTRY.length} Blocks</span>
           </div>
           <div className="font-bold text-sm text-slate-900 dark:text-white">Block Templates</div>
           <p className="text-xs text-slate-500 dark:text-zinc-400">

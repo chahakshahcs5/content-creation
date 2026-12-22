@@ -19,6 +19,7 @@ import { renderCompareBlock } from './compare';
 import { renderFlowOrTimeBlock } from './flows';
 import { renderMediaOrSocialBlock } from './media';
 import { renderStructureOrFlairBlock } from './structure';
+import { WAVE3_BLOCK_TYPES, renderWave3Block } from './wave3';
 
 const TYPO = new Set(['headline', 'subhead_lead', 'big_numeral', 'pull_quote', 'callout_banner', 'rich_bullets', 'glossary_rows', 'source_strip']);
 const CHARTS = new Set(['hero_stat', 'kpi_strip', 'metric_ticker', 'equation_formula', 'bar_chart', 'stacked_bar', 'donut_chart', 'gauge_dial', 'waffle_grid', 'trend_line', 'sparkline_table', 'funnel_pyramid', 'scatter_bubble', 'radar_spider']);
@@ -38,6 +39,7 @@ export function renderBlockBoxSvg(
   const clipId = `bc-${shortSvgId(`${seedPrefix}-${block.id}-${box.x.toFixed(0)}-${box.y.toFixed(0)}`)}`;
   const ctx = { box, block, tokens, bpal, s, clipId };
 
+  if (WAVE3_BLOCK_TYPES.has(block.type)) return renderWave3Block(ctx);
   if (TYPO.has(block.type)) return renderTypographyBlock(ctx);
   if (CHARTS.has(block.type)) return renderChartOrKpiBlock(ctx);
   if (COMPARE.has(block.type)) return renderCompareBlock(ctx);

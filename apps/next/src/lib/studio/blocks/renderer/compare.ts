@@ -138,12 +138,14 @@ export function renderCompareBlock(ctx: BlockRenderCtx): string {
         { x: ix, data: left, col: '#15803D' },
         { x: ix + cw + 20 * s, data: right, col: '#DC2626' },
       ].forEach((c) => {
-        parts.push(`<rect x="${c.x.toFixed(1)}" y="${colTop.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(40, iy + ih - colTop).toFixed(1)}" rx="14" fill="${esc(mixColor(c.col, bpal.bg || tokens.palette.canvasBg, 0.9))}" stroke="${c.col}" stroke-opacity="0.4" stroke-width="1.5"/>`);
+        const cardBg = bpal.isDarkSurface ? '#FAF7F2' : mixColor(c.col, '#FFFFFF', 0.92);
+        const cardInk = '#1E293B';
+        parts.push(`<rect x="${c.x.toFixed(1)}" y="${colTop.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(40, iy + ih - colTop).toFixed(1)}" rx="14" fill="${esc(cardBg)}" stroke="${c.col}" stroke-opacity="0.5" stroke-width="1.8"/>`);
         parts.push(`<text x="${(c.x + 18 * s).toFixed(1)}" y="${(colTop + 34 * s).toFixed(1)}" font-size="${Math.max(15, 20 * s).toFixed(1)}" font-weight="900" fill="${c.col}" font-family="${tFont}">${esc(c.data.heading)}</text>`);
         let py = colTop + 68 * s;
         c.data.points.slice(0, 4).forEach((pt) => {
           const ll = wrapLines(`• ${pt}`, Math.max(10, (cw - 36 * s) / (15 * s * 0.54)), 2);
-          parts.push(tspans(ll, c.x + 18 * s, py, 21 * s, Math.max(12, 16 * s), bpal.body, 600));
+          parts.push(tspans(ll, c.x + 18 * s, py, 21 * s, Math.max(12, 16 * s), cardInk, 600));
           py += ll.length * 21 * s + 10 * s;
         });
       });
