@@ -11,6 +11,8 @@ export function renderCompareBlock(ctx: BlockRenderCtx): string {
   const lFont = fontFamilyFor('label', tokens);
   const d = block.data || {};
   const parts: string[] = [];
+  const v = block.variant;
+  const refBg = bpal.bg || tokens.palette.canvasBg;
 
   if (block.type === 'versus_split') {
     const left = asCol(d.leftColumn, { heading: 'Side A', points: ['Point 1', 'Point 2'] });
@@ -256,6 +258,83 @@ export function renderCompareBlock(ctx: BlockRenderCtx): string {
         parts.push(`<text x="${(qx + 14 * s).toFixed(1)}" y="${(qy + 24 * s).toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="${lFont}">${esc(it.code)}</text>`);
         parts.push(`<text x="${(qx + 14 * s).toFixed(1)}" y="${(qy + 50 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(it.title)}</text>`);
         parts.push(tspans(wrapLines(it.body, Math.max(10, (cw - 28 * s) / (14 * s * 0.54)), 2), qx + 14 * s, qy + 74 * s, 19 * s, Math.max(11, 14 * s), bpal.body, 600));
+      }
+    });
+  }
+
+  // 5. VENN DIAGRAM (2 OR 3 OVERLAPPING SETS)
+  else if (block.type === 'venn_diagram') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const items = asItems(d.items);
+    const remH = Math.max(70, iy + ih - hd.nextY);
+    const cx = ix + iw / 2;
+    const cy = hd.nextY + remH / 2;
+    const isTrio = v === 'trio-core' || items.length >= 4;
+    const isOutline = v === 'outline-rings';
+    const r = Math.min(iw * 0.25, remH * 0.36);
+
+    if (isTrio) {
+      const offs = [
+        [0, -r * 0.48],
+        [-r * 0.56, r * 0.42],
+        [r * 0.56, r * 0.42],
+      ];
+      offs.forEach(([ox, oy], i) => {
+        const col = bpal.series[i % bpal.series.length];
+        parts.push(`<circle cx="${(cx + ox).toFixed(1)}" cy="${(cy + oy).toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(col)}" fill-opacity="${isOutline ? '0.08' : '0.32'}" stroke="${esc(col)}" stroke-width="2.5"/>`);
+        const tx = cx + ox * 1.48;
+        const ty = cy + oy * 1.48;
+        parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(items[i]?.title || `Set ${i + 1}`)}</text>`);
+      });
+      parts.push(`<text x="${cx.toFixed(1)}" y="${(cy + r * 0.12).toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${lFont}">${esc(str(d.centerLabel, 'CORE'))}</text>`);
+    } else {
+      const dx = r * 0.58;
+      [
+        { x: cx - dx, col: bpal.accent, lbl: items[0]?.title || 'Speed' },
+        { x: cx + dx, col: bpal.secondary, lbl: items[1]?.title || 'Trust' },
+      ].forEach((c, idx) => {
+        parts.push(`<circle cx="${c.x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(c.col)}" fill-opacity="${isOutline ? '0.08' : '0.32'}" stroke="${esc(c.col)}" stroke-width="2.8"/>`);
+        const tx = idx === 0 ? c.x - r * 0.36 : c.x + r * 0.36;
+        parts.push(`<text x="${tx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(13, 17 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(c.lbl)}</text>`);
+      });
+      parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.34).toFixed(1)}" fill="${esc(bpal.gold)}"/>`);
+      parts.push(`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.gold))}" text-anchor="middle" dominant-baseline="middle" font-family="${lFont}">${esc(str(d.centerLabel, 'SWEET SPOT'))}</text>`);
+    }
+  }
+
+  // 6. SPECTRUM / CONTINUUM SLIDER
+  else if (block.type === 'spectrum_slider') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const leftLbl = str(d.leftLabel, 'LOW / CAUTIOUS');
+    const rightLbl = str(d.rightLabel, 'HIGH / AGGRESSIVE');
+    const bars = asBars(d.bars).slice(0, 4);
+    const remH = Math.max(50, iy + ih - hd.nextY);
+    const barY = hd.nextY + remH * 0.56;
+    const barH = Math.max(14 * s, 20 * s);
+
+    if (v === 'segmented-zones') {
+      const zw = (iw - 8 * s) / 3;
+      [bpal.secondary, bpal.gold, bpal.accent].forEach((c, i) => {
+        parts.push(`<rect x="${(ix + i * (zw + 4 * s)).toFixed(1)}" y="${(barY - barH / 2).toFixed(1)}" width="${zw.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${esc(c)}"/>`);
+      });
+    } else {
+      const gid = `${ctx.clipId}-spec`;
+      parts.push(`<defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${esc(bpal.secondary)}"/><stop offset="50%" stop-color="${esc(bpal.gold)}"/><stop offset="100%" stop-color="${esc(bpal.accent)}"/></linearGradient></defs>`);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${(barY - barH / 2).toFixed(1)}" width="${iw.toFixed(1)}" height="${barH.toFixed(1)}" rx="${(barH / 2).toFixed(1)}" fill="url(#${gid})"/>`);
+    }
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(barY + barH + 18 * s).toFixed(1)}" font-size="${Math.max(10.5, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.secondary)}" font-family="${lFont}">${esc(leftLbl)}</text>`);
+    parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(barY + barH + 18 * s).toFixed(1)}" font-size="${Math.max(10.5, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="end" font-family="${lFont}">${esc(rightLbl)}</text>`);
+
+    bars.forEach((b, i) => {
+      const px = ix + (b.pct / 100) * iw;
+      const above = i % 2 === 0;
+      const ly = above ? barY - 34 * s : barY + 46 * s;
+      parts.push(`<circle cx="${px.toFixed(1)}" cy="${barY.toFixed(1)}" r="${(10 * s).toFixed(1)}" fill="${esc(bpal.fg)}" stroke="${esc(refBg)}" stroke-width="3"/>`);
+      if (v === 'pinned-markers' || above) {
+        parts.push(`<line x1="${px.toFixed(1)}" y1="${(above ? barY - 11 * s : barY + 11 * s).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(above ? ly + 10 * s : ly - 16 * s).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-width="1.6"/>`);
+        parts.push(`<text x="${px.toFixed(1)}" y="${ly.toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(b.label)}</text>`);
       }
     });
   }

@@ -9,7 +9,7 @@ import { BUILTIN_THEMES } from '@/lib/studio/catalog';
 import { resolveAspectSpec } from '@/lib/studio/aspects';
 import { SLIDE_PRESETS, renderBlockSlideSvg } from '@/lib/studio/blocks';
 import { SvgCanvas } from '../SvgCanvas';
-import { ModernSelect } from '../../ModernSelect';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 import type {
   BrandThemeRecord,
   ThemeCardStyle,

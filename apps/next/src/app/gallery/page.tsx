@@ -39,9 +39,9 @@ import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker
 import { TemplatePreviewModal } from '@/components/studio/previews/TemplatePreviewModal';
 import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
 import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModal';
-import { ModernSelect } from '@/components/ModernSelect';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 import { PaletteSwatchEditor } from '@/components/studio/palette/PaletteSwatchEditor';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildStudioUrl } from '@/lib/studio/url';
 import type { BlockTemplateRecord } from '@/types/blocks';
 import type {
   AspectSpec,

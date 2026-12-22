@@ -1,5 +1,5 @@
 import type { BlockSlideDoc, BlockTemplateDoc } from '@/types/blocks';
-import { createBlockNode } from './registry';
+import { createBlockNode, getBlockSpec } from './registry';
 
 function uid(prefix: string): string {
   return `${prefix}-${Math.random().toString(36).slice(2, 7)}`;
@@ -435,7 +435,6 @@ export function shuffleSlideVariants(slide: BlockSlideDoc): BlockSlideDoc {
   };
 }
 
-import { getBlockSpec } from './registry';
 function requireSpecSafe(type: string) {
   return getBlockSpec(type);
 }

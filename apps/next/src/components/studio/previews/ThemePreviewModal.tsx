@@ -22,7 +22,7 @@ import {
   type PaletteColorOverrides,
 } from '../palette/PaletteSwatchEditor';
 import { renderThemeSpecimenSvg } from '@/lib/studio/theme-specimen';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildStudioUrl } from '@/lib/studio/url';
 import type { AspectSpec, BrandThemeRecord } from '@/types/studio';
 
 interface ThemePreviewModalProps {

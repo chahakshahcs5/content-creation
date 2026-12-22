@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { Navigation } from '../components/Navigation';
+import { Navigation } from '@/components/layout/Navigation';
 
 export const metadata: Metadata = {
   title: 'Content Studio — Instagram Publishing Platform',

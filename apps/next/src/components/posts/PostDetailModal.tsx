@@ -2,10 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Post, SourceItem } from '../types';
-import { PostStatusChip } from './PostStatusChip';
-import { SourcesInput } from './SourcesInput';
-import { updatePost, syncPostCaption, fetchPost } from '../lib/api-client';
+import { Post, SourceItem } from '@/types';
+import { PostStatusChip } from '@/components/posts/PostStatusChip';
+import { SourcesInput } from '@/components/forms/SourcesInput';
+import { updatePost, syncPostCaption, fetchPost } from '@/lib/api-client';
 import {
   X,
   ChevronLeft,

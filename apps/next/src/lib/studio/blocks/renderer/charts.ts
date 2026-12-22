@@ -21,6 +21,9 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
   const lFont = fontFamilyFor('label', tokens);
   const d = block.data || {};
   const parts: string[] = [];
+  const v = block.variant;
+  const track = softTrackColor(bpal, tokens);
+  const refBg = bpal.bg || tokens.palette.canvasBg;
 
   // ---- HERO STAT ----
   if (block.type === 'hero_stat') {
@@ -659,6 +662,248 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       const [vx, vy] = pt(i, Math.max(0.15, b.pct / 100));
       parts.push(`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${esc(bpal.accent)}"/>`);
     });
+  }
+
+  // 1. WATERFALL / BRIDGE CHART
+  else if (block.type === 'waterfall_chart') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s, str(d.subtitle));
+    parts.push(hd.svg);
+    const bars = asBars(d.bars).slice(0, 6);
+    const n = Math.max(1, bars.length);
+    const remH = Math.max(60, iy + ih - hd.nextY);
+    const chartH = remH - 36 * s;
+    const baseY = hd.nextY + chartH;
+    const slotW = iw / n;
+    const bw = Math.min(72 * s, slotW * 0.66);
+
+    parts.push(`<line x1="${ix.toFixed(1)}" y1="${baseY.toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-opacity="0.28" stroke-width="1.5"/>`);
+
+    // Compute running levels from deltas/displays (first & last treated as total anchors)
+    let running = 0;
+    const segs = bars.map((b, i) => {
+      const isAnchor = i === 0 || i === bars.length - 1;
+      const isNeg = !isAnchor && (b.display.trim().startsWith('-') || b.display.trim().startsWith('−'));
+      if (isAnchor) {
+        running = b.pct;
+        return { label: b.label, display: b.display, lo: 0, hi: b.pct, kind: 'total' as const };
+      }
+      const delta = Math.max(6, Math.min(48, b.pct * 0.55));
+      const lo = isNeg ? Math.max(0, running - delta) : running;
+      const hi = isNeg ? running : Math.min(100, running + delta);
+      running = isNeg ? lo : hi;
+      return { label: b.label, display: b.display, lo, hi, kind: isNeg ? ('neg' as const) : ('pos' as const) };
+    });
+
+    const maxHi = Math.max(100, ...segs.map((sg) => sg.hi));
+    segs.forEach((sg, i) => {
+      const bx = ix + i * slotW + (slotW - bw) / 2;
+      const yTop = baseY - (sg.hi / maxHi) * (chartH - 26 * s);
+      const yBot = baseY - (sg.lo / maxHi) * (chartH - 26 * s);
+      const bh = Math.max(12 * s, yBot - yTop);
+      const col = sg.kind === 'total' ? bpal.fg : sg.kind === 'neg' ? '#DC2626' : '#15803D';
+
+      if (i > 0 && v !== 'baseline-pills') {
+        const prev = segs[i - 1];
+        const prevX = ix + (i - 1) * slotW + (slotW + bw) / 2;
+        const connY = baseY - ((prev.kind === 'neg' ? prev.lo : prev.hi) / maxHi) * (chartH - 26 * s);
+        parts.push(`<line x1="${prevX.toFixed(1)}" y1="${connY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${connY.toFixed(1)}" stroke="${esc(bpal.muted)}" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+      }
+
+      const rx = v === 'baseline-pills' ? Math.min(14 * s, bw / 2) : 6 * s;
+      parts.push(`<rect x="${bx.toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${esc(col)}"/>`);
+      parts.push(`<text x="${(bx + bw / 2).toFixed(1)}" y="${(yTop - 8 * s).toFixed(1)}" font-size="${Math.max(11, 14.5 * s).toFixed(1)}" font-weight="900" fill="${esc(sg.kind === 'total' ? bpal.fg : col)}" text-anchor="middle" font-family="${tFont}">${esc(sg.display)}</text>`);
+      const lbl = sg.label.length > 10 ? `${sg.label.slice(0, 9)}…` : sg.label;
+      parts.push(`<text x="${(bx + bw / 2).toFixed(1)}" y="${(baseY + 20 * s).toFixed(1)}" font-size="${Math.max(10, 12.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle" font-family="${lFont}">${esc(lbl)}</text>`);
+    });
+  }
+
+  // 2. TREEMAP / BENTO AREA SHARE
+  else if (block.type === 'treemap_grid') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s, str(d.subtitle));
+    parts.push(hd.svg);
+    const bars = asBars(d.bars).slice(0, 5);
+    const remH = Math.max(60, iy + ih - hd.nextY);
+    const gap = Math.max(6, 9 * s);
+    const total = Math.max(1, bars.reduce((a, b) => a + b.pct, 0));
+
+    interface TileRect { x: number; y: number; w: number; h: number; bar: typeof bars[number]; idx: number }
+    const rects: TileRect[] = [];
+    if (v === 'strip-rows') {
+      let cy = hd.nextY;
+      bars.forEach((b, i) => {
+        const th = Math.max(24, (b.pct / total) * (remH - gap * Math.max(0, bars.length - 1)));
+        rects.push({ x: ix, y: cy, w: iw, h: th, bar: b, idx: i });
+        cy += th + gap;
+      });
+    } else if (bars.length >= 2) {
+      const firstShare = Math.max(0.32, Math.min(0.62, bars[0].pct / total));
+      const lw = (iw - gap) * firstShare;
+      rects.push({ x: ix, y: hd.nextY, w: lw, h: remH, bar: bars[0], idx: 0 });
+      const rest = bars.slice(1);
+      const restTotal = Math.max(1, rest.reduce((a, b) => a + b.pct, 0));
+      const rx0 = ix + lw + gap;
+      const rw = Math.max(30, iw - lw - gap);
+      let cy = hd.nextY;
+      rest.forEach((b, j) => {
+        const avail = remH - gap * Math.max(0, rest.length - 1);
+        const rh = Math.max(24, (b.pct / restTotal) * avail);
+        rects.push({ x: rx0, y: cy, w: rw, h: rh, bar: b, idx: j + 1 });
+        cy += rh + gap;
+      });
+    } else if (bars.length === 1) {
+      rects.push({ x: ix, y: hd.nextY, w: iw, h: remH, bar: bars[0], idx: 0 });
+    }
+
+    rects.forEach(({ x, y, w, h, bar, idx }) => {
+      const col = bpal.series[idx % bpal.series.length];
+      const ink = v === 'labeled-blocks' ? bpal.fg : autoInkFor(col);
+      const fill = v === 'labeled-blocks' ? mixColor(col, refBg, bpal.isDarkSurface ? 0.72 : 0.85) : col;
+      parts.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(12 * s).toFixed(1)}" fill="${esc(fill)}"${v === 'labeled-blocks' ? ` stroke="${esc(col)}" stroke-width="2"` : ''}/>`);
+      const dsz = Math.max(14, Math.min(34 * s, h * 0.34, w * 0.24));
+      parts.push(`<text x="${(x + 14 * s).toFixed(1)}" y="${(y + Math.min(h * 0.44, dsz + 14 * s)).toFixed(1)}" font-size="${dsz.toFixed(1)}" font-weight="900" fill="${esc(v === 'labeled-blocks' ? col : ink)}" font-family="${tFont}">${esc(bar.display)}</text>`);
+      if (h > 46 * s) {
+        parts.push(`<text x="${(x + 14 * s).toFixed(1)}" y="${(y + h - 14 * s).toFixed(1)}" font-size="${Math.max(11, Math.min(16 * s, h * 0.22)).toFixed(1)}" font-weight="700" fill="${esc(ink)}" opacity="0.92" font-family="${lFont}">${esc(bar.label.slice(0, 22))}</text>`);
+      }
+    });
+  }
+
+  // 3. PICTOGRAPH / ISOTYPE UNIT GRID
+  else if (block.type === 'pictograph_units') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const ratio = Math.max(1, Math.min(10, Math.round(num(d.filledCount, 7))));
+    const total = Math.max(ratio, Math.min(10, Math.round(num(d.totalCount, 10))));
+    const headline = str(d.headline, `${ratio} out of ${total}`);
+    const caption = str(d.caption, 'Units meeting the benchmark in this sample');
+    const remH = Math.max(60, iy + ih - hd.nextY);
+
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(hd.nextY + Math.min(44 * s, remH * 0.24)).toFixed(1)}" font-size="${Math.max(24, Math.min(44 * s, remH * 0.24)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(headline)}</text>`);
+
+    const rowY = hd.nextY + Math.max(46 * s, remH * 0.34);
+    const rowH = Math.max(42 * s, remH * 0.42);
+    const cols = Math.min(total, 5);
+    const rows = Math.ceil(total / cols);
+    const gapX = 12 * s;
+    const gapY = 12 * s;
+    const cellW = (iw - gapX * (cols - 1)) / cols;
+    const cellH = (rowH - gapY * (rows - 1)) / rows;
+    const iconSz = Math.min(cellW * 0.62, cellH * 0.88, 52 * s);
+
+    for (let i = 0; i < total; i++) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      const cx = ix + c * (cellW + gapX) + cellW / 2;
+      const cy = rowY + r * (cellH + gapY) + cellH / 2;
+      const active = i < ratio;
+      const col = active ? bpal.accent : track;
+      if (v === 'dot-ratio') {
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(iconSz * 0.46).toFixed(1)}" fill="${esc(col)}"/>`);
+      } else if (v === 'bar-units') {
+        parts.push(`<rect x="${(cx - iconSz * 0.42).toFixed(1)}" y="${(cy - iconSz * 0.42).toFixed(1)}" width="${(iconSz * 0.84).toFixed(1)}" height="${(iconSz * 0.84).toFixed(1)}" rx="${(iconSz * 0.2).toFixed(1)}" fill="${esc(col)}"/>`);
+      } else {
+        // Stylized human figure silhouette
+        const hr = iconSz * 0.19;
+        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${(cy - iconSz * 0.26).toFixed(1)}" r="${hr.toFixed(1)}" fill="${esc(col)}"/>`);
+        parts.push(`<rect x="${(cx - iconSz * 0.23).toFixed(1)}" y="${(cy - iconSz * 0.04).toFixed(1)}" width="${(iconSz * 0.46).toFixed(1)}" height="${(iconSz * 0.52).toFixed(1)}" rx="${(iconSz * 0.16).toFixed(1)}" fill="${esc(col)}"/>`);
+      }
+    }
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + ih - 8 * s).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="600" fill="${esc(bpal.muted)}">${esc(caption.slice(0, 62))}</text>`);
+  }
+
+  // 4. SLOPE CHART (THEN -> NOW)
+  else if (block.type === 'slope_chart') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const bars = asBars(d.bars).slice(0, 5);
+    const leftLbl = str(d.leftLabel, '2021');
+    const rightLbl = str(d.rightLabel, '2026');
+    const remH = Math.max(60, iy + ih - hd.nextY);
+    const xL = ix + iw * 0.28;
+    const xR = ix + iw * 0.72;
+    const topP = hd.nextY + 28 * s;
+    const botP = iy + ih - 14 * s;
+    const spanH = Math.max(40, botP - topP);
+
+    parts.push(`<text x="${xL.toFixed(1)}" y="${(hd.nextY + 14 * s).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.muted)}" text-anchor="middle" font-family="${lFont}">${esc(leftLbl)}</text>`);
+    parts.push(`<text x="${xR.toFixed(1)}" y="${(hd.nextY + 14 * s).toFixed(1)}" font-size="${Math.max(12, 15 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" font-family="${lFont}">${esc(rightLbl)}</text>`);
+    parts.push(`<line x1="${xL.toFixed(1)}" y1="${topP.toFixed(1)}" x2="${xL.toFixed(1)}" y2="${botP.toFixed(1)}" stroke="${esc(track)}" stroke-width="2"/>`);
+    parts.push(`<line x1="${xR.toFixed(1)}" y1="${topP.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${botP.toFixed(1)}" stroke="${esc(track)}" stroke-width="2"/>`);
+
+    bars.forEach((b, i) => {
+      const nums = b.display.match(/\d+/g);
+      const fromV = nums ? Math.max(5, Math.min(95, parseInt(nums[0], 10))) : 25 + i * 12;
+      const toV = nums && nums[1] ? Math.max(5, Math.min(95, parseInt(nums[1], 10))) : b.pct;
+      const y1 = botP - (fromV / 100) * spanH;
+      const y2 = botP - (toV / 100) * spanH;
+      const col = bpal.series[i % bpal.series.length];
+      const sw = v === 'bold-highlight' && i === 0 ? 5.5 : 3;
+      const op = v === 'bold-highlight' && i > 0 ? '0.42' : '0.95';
+      parts.push(`<line x1="${xL.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${esc(col)}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round"/>`);
+      parts.push(`<circle cx="${xL.toFixed(1)}" cy="${y1.toFixed(1)}" r="${(5.5 * s).toFixed(1)}" fill="${esc(col)}"/>`);
+      parts.push(`<circle cx="${xR.toFixed(1)}" cy="${y2.toFixed(1)}" r="${(6.5 * s).toFixed(1)}" fill="${esc(col)}"/>`);
+      parts.push(`<text x="${(xL - 10 * s).toFixed(1)}" y="${y1.toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="end" dominant-baseline="middle">${esc(b.label.slice(0, 12))}</text>`);
+      parts.push(`<text x="${(xR + 10 * s).toFixed(1)}" y="${y2.toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" dominant-baseline="middle">${esc(toV + '%')}</text>`);
+    });
+  }
+
+  // 9. GOAL / BENCHMARK PROGRESS BARS
+  else if (block.type === 'progress_bars_card') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const bars = asBars(d.bars).slice(0, 5);
+    const rh = Math.max(28, (iy + ih - hd.nextY) / Math.max(1, bars.length));
+    bars.forEach((b, i) => {
+      const ry = hd.nextY + i * rh;
+      const col = bpal.series[i % bpal.series.length];
+      const bh = v === 'minimal-lines' ? Math.max(5, 7 * s) : Math.max(12, Math.min(22 * s, rh * 0.34));
+      const by = ry + rh * 0.56;
+      parts.push(`<text x="${ix.toFixed(1)}" y="${(ry + rh * 0.32).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" font-family="${lFont}">${esc(b.label)}</text>`);
+      parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(ry + rh * 0.32).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" text-anchor="end" font-family="${tFont}">${esc(b.display)}</text>`);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${by.toFixed(1)}" width="${iw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh / 2).toFixed(1)}" fill="${esc(track)}"/>`);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${by.toFixed(1)}" width="${Math.max(bh, (b.pct / 100) * iw).toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh / 2).toFixed(1)}" fill="${esc(col)}"/>`);
+      if (v === 'target-ticks') {
+        const tx = ix + iw * 0.8;
+        parts.push(`<line x1="${tx.toFixed(1)}" y1="${(by - 5 * s).toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(by + bh + 5 * s).toFixed(1)}" stroke="${esc(bpal.gold)}" stroke-width="3"/>`);
+      }
+    });
+  }
+
+  // 10. BIG RATIO / MULTIPLIER COMPARISON
+  else if (block.type === 'ratio_compare') {
+    const mult = str(d.multiplier, '4.2×');
+    const leftLbl = str(d.leftLabel, 'Baseline');
+    const leftVal = str(d.leftValue, '1.0×');
+    const rightLbl = str(d.rightLabel, 'New Model');
+    const rightVal = str(d.rightValue, '4.2×');
+    const ratio = Math.max(0.18, Math.min(0.65, num(d.smallRatio, 0.32)));
+    const cxL = ix + iw * 0.24;
+    const cxR = ix + iw * 0.72;
+    const cy = iy + ih * 0.52;
+
+    if (v === 'height-bars') {
+      const base = iy + ih - 34 * s;
+      const maxH = ih * 0.68;
+      const bw = Math.min(110 * s, iw * 0.26);
+      parts.push(`<rect x="${(cxL - bw / 2).toFixed(1)}" y="${(base - maxH * ratio).toFixed(1)}" width="${bw.toFixed(1)}" height="${(maxH * ratio).toFixed(1)}" rx="10" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-width="1.5"/>`);
+      parts.push(`<rect x="${(cxR - bw / 2).toFixed(1)}" y="${(base - maxH).toFixed(1)}" width="${bw.toFixed(1)}" height="${maxH.toFixed(1)}" rx="10" fill="${esc(bpal.accent)}"/>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base - maxH * ratio - 10 * s).toFixed(1)}" font-size="${Math.max(15, 22 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base - maxH - 10 * s).toFixed(1)}" font-size="${Math.max(18, 28 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(base + 22 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(base + 22 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
+    } else if (v === 'side-multiplier') {
+      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(iy + ih * 0.42).toFixed(1)}" font-size="${Math.max(38, Math.min(84 * s, ih * 0.48)).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(mult)}</text>`);
+      parts.push(`<text x="${(ix + iw / 2).toFixed(1)}" y="${(iy + ih * 0.78).toFixed(1)}" font-size="${Math.max(13, 18 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle" font-family="${lFont}">${esc(`${rightLbl} vs ${leftLbl}`)}</text>`);
+    } else {
+      const rBig = Math.min(iw * 0.2, ih * 0.34);
+      const rSmall = Math.max(18 * s, rBig * Math.sqrt(ratio));
+      parts.push(`<circle cx="${cxL.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rSmall.toFixed(1)}" fill="${esc(track)}" stroke="${esc(bpal.muted)}" stroke-width="2"/>`);
+      parts.push(`<circle cx="${cxR.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rBig.toFixed(1)}" fill="${esc(bpal.accent)}"/>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(12, rSmall * 0.46).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(leftVal)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(18, rBig * 0.46).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.accent))}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(rightVal)}</text>`);
+      parts.push(`<text x="${cxL.toFixed(1)}" y="${(iy + ih - 10 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="middle">${esc(leftLbl)}</text>`);
+      parts.push(`<text x="${cxR.toFixed(1)}" y="${(iy + ih - 10 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" text-anchor="middle">${esc(rightLbl)}</text>`);
+      parts.push(`<text x="${(ix + iw * 0.47).toFixed(1)}" y="${(iy + 24 * s).toFixed(1)}" font-size="${Math.max(14, 19 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.gold)}" text-anchor="middle" font-family="${lFont}">${esc(mult)} LARGER</text>`);
+    }
   }
 
   return `<defs>${shell.defs}</defs>${shell.svg}<g clip-path="url(#${ctx.clipId})">${parts.join('')}</g>`;

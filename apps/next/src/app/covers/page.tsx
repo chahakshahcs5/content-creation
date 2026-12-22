@@ -39,12 +39,12 @@ import { CoverUploadModal } from '@/components/studio/uploads/CoverUploadModal';
 import { CoverPreviewModal } from '@/components/studio/previews/CoverPreviewModal';
 import { ThemePicker } from '@/components/studio/pickers/ThemePicker';
 import { SIGNATURE_COVER_STYLE_KEYS } from '@/components/studio/pickers/CoverLayoutPicker';
-import { ModernSelect } from '@/components/ModernSelect';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from '@/components/studio/palette/PaletteSwatchEditor';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildStudioUrl } from '@/lib/studio/url';
 import type {
   AspectSpec,
   BrandThemeRecord,

@@ -29,12 +29,12 @@ import { SvgCanvas } from '@/components/studio/SvgCanvas';
 import { AspectRatioPicker } from '@/components/studio/pickers/AspectRatioPicker';
 import { ThemeUploadModal } from '@/components/studio/uploads/ThemeUploadModal';
 import { ThemePreviewModal } from '@/components/studio/previews/ThemePreviewModal';
-import { ModernSelect } from '@/components/ModernSelect';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from '@/components/studio/palette/PaletteSwatchEditor';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildStudioUrl } from '@/lib/studio/url';
 import type { AspectSpec, BrandThemeRecord, KeywordSlug } from '@/types/studio';
 
 const PER_PAGE = 18;

@@ -24,9 +24,9 @@ import {
   publishPost,
 } from '@/lib/api-client';
 import type { DashboardStats, Post } from '@/types';
-import { StatsCard } from '@/components/StatsCard';
-import { PostCard } from '@/components/PostCard';
-import { PostDetailModal } from '@/components/PostDetailModal';
+import { StatsCard } from '@/components/ui/StatsCard';
+import { PostCard } from '@/components/posts/PostCard';
+import { PostDetailModal } from '@/components/posts/PostDetailModal';
 import { COVER_STYLES } from '@/lib/studio/catalog';
 import { BLOCK_REGISTRY } from '@/lib/studio/blocks';
 

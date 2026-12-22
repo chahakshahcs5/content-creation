@@ -2,8 +2,8 @@
 
 import React, { useState, KeyboardEvent, ClipboardEvent } from 'react';
 import { BookOpen, X, Plus, ExternalLink, Link2 } from 'lucide-react';
-import { SourceItem } from '../types';
-import { normalizeSourceItems } from '../lib/normalize-sources';
+import { SourceItem } from '@/types';
+import { normalizeSourceItems } from '@/lib/normalize-sources';
 
 interface Props {
   sources: SourceItem[];

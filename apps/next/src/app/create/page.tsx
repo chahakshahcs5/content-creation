@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FileDropzone } from '../../components/FileDropzone';
-import { HashtagInput } from '../../components/HashtagInput';
-import { SourcesInput } from '../../components/SourcesInput';
+import { FileDropzone } from '@/components/forms/FileDropzone';
+import { HashtagInput } from '@/components/forms/HashtagInput';
+import { SourcesInput } from '@/components/forms/SourcesInput';
 import { createPost } from '../../lib/api-client';
 import type { SourceItem } from '../../types';
 import {

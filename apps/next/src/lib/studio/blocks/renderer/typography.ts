@@ -1,7 +1,7 @@
 import { esc, fontFamilyFor, tspans, wrapLines } from '@/lib/studio/svg/primitives';
 import { autoInkFor, mixColor } from '../looks';
 import type { BlockRenderCtx } from './helpers';
-import { asItems, asStrings, renderSurfaceShell, softTrackColor, str } from './helpers';
+import { asItems, asStrings, renderBlockHeading, renderSurfaceShell, softTrackColor, str } from './helpers';
 
 export function renderTypographyBlock(ctx: BlockRenderCtx): string {
   const { block, tokens, bpal, s } = ctx;
@@ -11,6 +11,9 @@ export function renderTypographyBlock(ctx: BlockRenderCtx): string {
   const lFont = fontFamilyFor('label', tokens);
   const d = block.data || {};
   const parts: string[] = [];
+  const v = block.variant;
+  const refBg = bpal.bg || tokens.palette.canvasBg;
+  const track = softTrackColor(bpal, tokens);
 
   if (block.type === 'headline') {
     const eyebrow = str(d.eyebrow);
@@ -312,6 +315,63 @@ export function renderTypographyBlock(ctx: BlockRenderCtx): string {
       const lines = wrapLines(full, Math.max(22, iw / (fz * 0.53)), 2);
       parts.push(tspans(lines, ix, cy + (lines.length === 1 ? 4 * s : -4 * s), fz * 1.25, fz, bpal.muted, 600, 'start', `font-family="${lFont}"`));
     }
+  }
+
+  // 7. CLEAN EDITORIAL DATA TABLE
+  else if (block.type === 'data_table') {
+    const hd = renderBlockHeading(str(d.heading), ix, iy, iw, tokens, bpal, s);
+    parts.push(hd.svg);
+    const cols = asStrings(d.columns, ['Metric', 'Before', 'Now', 'Shift']).slice(0, 4);
+    const items = asItems(d.items).slice(0, 5);
+    const remH = Math.max(60, iy + ih - hd.nextY);
+    const headH = Math.min(38 * s, remH * 0.24);
+    const rh = Math.max(24, (remH - headH) / Math.max(1, items.length));
+    const cw = iw / Math.max(1, cols.length);
+
+    parts.push(`<rect x="${ix.toFixed(1)}" y="${hd.nextY.toFixed(1)}" width="${iw.toFixed(1)}" height="${headH.toFixed(1)}" rx="6" fill="${esc(bpal.fg)}"/>`);
+    cols.forEach((c, i) => {
+      const tx = i === 0 ? ix + 14 * s : ix + i * cw + cw / 2;
+      parts.push(`<text x="${tx.toFixed(1)}" y="${(hd.nextY + headH / 2).toFixed(1)}" font-size="${Math.max(11, 13.5 * s).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.fg))}" text-anchor="${i === 0 ? 'start' : 'middle'}" dominant-baseline="middle" letter-spacing="0.8" font-family="${lFont}">${esc(c.toUpperCase())}</text>`);
+    });
+
+    items.forEach((it, r) => {
+      const ry = hd.nextY + headH + r * rh;
+      if (v === 'striped-cards' || (v !== 'ledger-ruled' && r % 2 === 0)) {
+        parts.push(`<rect x="${ix.toFixed(1)}" y="${(ry + 2 * s).toFixed(1)}" width="${iw.toFixed(1)}" height="${Math.max(18, rh - 4 * s).toFixed(1)}" rx="6" fill="${esc(track)}" fill-opacity="0.48"/>`);
+      } else {
+        parts.push(`<line x1="${ix.toFixed(1)}" y1="${(ry + rh).toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${(ry + rh).toFixed(1)}" stroke="${esc(bpal.border || tokens.palette.hairline)}" stroke-width="1.2"/>`);
+      }
+      const vals = [it.title, ...it.body.split('|').map((x) => x.trim())];
+      cols.forEach((_, c) => {
+        const val = vals[c] || (c === cols.length - 1 ? it.code : '—');
+        const tx = c === 0 ? ix + 14 * s : ix + c * cw + cw / 2;
+        const isLast = c === cols.length - 1;
+        parts.push(`<text x="${tx.toFixed(1)}" y="${(ry + rh / 2).toFixed(1)}" font-size="${Math.max(11.5, 14.5 * s).toFixed(1)}" font-weight="${c === 0 || isLast ? '800' : '600'}" fill="${esc(isLast ? bpal.accent : bpal.fg)}" text-anchor="${c === 0 ? 'start' : 'middle'}" dominant-baseline="middle" font-family="${c === 0 ? tFont : lFont}">${esc(val.slice(0, 18))}</text>`);
+      });
+    });
+  }
+
+  // 8. FOOTNOTE / LEGEND KEY
+  else if (block.type === 'footnote_key') {
+    const items = asItems(d.items).slice(0, 4);
+    const cw = iw / Math.max(1, items.length);
+    items.forEach((it, i) => {
+      const col = bpal.series[i % bpal.series.length];
+      const bx = ix + i * cw;
+      const cy = iy + ih / 2;
+      if (v === 'pill-key') {
+        const pw = Math.max(40, cw - 10 * s);
+        parts.push(`<rect x="${bx.toFixed(1)}" y="${(cy - 16 * s).toFixed(1)}" width="${pw.toFixed(1)}" height="${(32 * s).toFixed(1)}" rx="16" fill="${esc(mixColor(col, refBg, 0.84))}"/>`);
+        parts.push(`<circle cx="${(bx + 16 * s).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(5.5 * s).toFixed(1)}" fill="${esc(col)}"/>`);
+        parts.push(`<text x="${(bx + 28 * s).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(10.5, 12.5 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.fg)}" dominant-baseline="middle">${esc(it.title.slice(0, 16))}</text>`);
+      } else if (v === 'numbered-notes') {
+        parts.push(`<text x="${bx.toFixed(1)}" y="${(cy - 6 * s).toFixed(1)}" font-size="${Math.max(10.5, 13 * s).toFixed(1)}" font-weight="900" fill="${esc(col)}" font-family="${lFont}">${esc(it.code)} · ${esc(it.title)}</text>`);
+        parts.push(`<text x="${bx.toFixed(1)}" y="${(cy + 12 * s).toFixed(1)}" font-size="${Math.max(9.5, 11.5 * s).toFixed(1)}" fill="${esc(bpal.muted)}">${esc(it.body.slice(0, 22))}</text>`);
+      } else {
+        parts.push(`<rect x="${bx.toFixed(1)}" y="${(cy - 7 * s).toFixed(1)}" width="${(14 * s).toFixed(1)}" height="${(14 * s).toFixed(1)}" rx="4" fill="${esc(col)}"/>`);
+        parts.push(`<text x="${(bx + 20 * s).toFixed(1)}" y="${cy.toFixed(1)}" font-size="${Math.max(11, 13 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.fg)}" dominant-baseline="middle">${esc(it.title.slice(0, 18))}</text>`);
+      }
+    });
   }
 
   return `<defs>${shell.defs}</defs>${shell.svg}<g clip-path="url(#${ctx.clipId})">${parts.join('')}</g>`;

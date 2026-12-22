@@ -17,8 +17,8 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import { fetchStatus } from '../lib/api-client';
-import { SystemStatus } from '../types';
+import { fetchStatus } from '@/lib/api-client';
+import { SystemStatus } from '@/types';
 
 export const Navigation: React.FC = () => {
   const pathname = usePathname();

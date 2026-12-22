@@ -26,9 +26,9 @@ import {
   type PostSort,
 } from '@/lib/api-client';
 import type { Post, PostStatus, PostType } from '@/types';
-import { PostCard } from '@/components/PostCard';
-import { PostDetailModal } from '@/components/PostDetailModal';
-import { ModernSelect } from '@/components/ModernSelect';
+import { PostCard } from '@/components/posts/PostCard';
+import { PostDetailModal } from '@/components/posts/PostDetailModal';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 
 type StatusFilter = 'ALL' | PostStatus;
 type TypeFilter = 'ALL' | PostType;

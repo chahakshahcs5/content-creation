@@ -1,7 +1,7 @@
 import { esc, fontFamilyFor, renderMotifDiagram, tspans, wrapLines } from '@/lib/studio/svg/primitives';
 import { autoInkFor, mixColor } from '../looks';
 import type { BlockRenderCtx } from './helpers';
-import { asItems, asStrings, num, renderBlockHeading, renderSurfaceShell, softTrackColor, str } from './helpers';
+import { asBars, asItems, asStrings, num, renderBlockHeading, renderSurfaceShell, softTrackColor, str } from './helpers';
 
 function renderImageOrPlaceholder(
   url: string,
@@ -38,6 +38,8 @@ export function renderMediaOrSocialBlock(ctx: BlockRenderCtx): string {
   const lFont = fontFamilyFor('label', tokens);
   const d = block.data || {};
   const parts: string[] = [];
+  const v = block.variant;
+  const track = softTrackColor(bpal, tokens);
 
   // ---- IMAGE FRAME ----
   if (block.type === 'image_frame') {
@@ -357,6 +359,53 @@ export function renderMediaOrSocialBlock(ctx: BlockRenderCtx): string {
       parts.push(`<text x="${(bx + 16 * s).toFixed(1)}" y="${(ry + bh * 0.34).toFixed(1)}" font-size="${Math.max(10, 12 * s).toFixed(1)}" font-weight="900" fill="${esc(fg)}" opacity="0.8" letter-spacing="1" font-family="${lFont}">${esc((it.title || it.code).toUpperCase())}</text>`);
       parts.push(tspans(wrapLines(it.body, Math.max(12, (bw - 32 * s) / (15 * s * 0.54)), 2), bx + 16 * s, ry + bh * 0.68, 19 * s, Math.max(12, 15 * s), fg, 700));
     });
+  }
+
+  // 14. SOCIAL POLL / VOTE BARS
+  else if (block.type === 'poll_card') {
+    const q = str(d.question, 'Which lever moves the needle most?');
+    const bars = asBars(d.bars).slice(0, 4);
+    const totalVotes = str(d.votesLabel, '12.4k votes');
+    const qLines = wrapLines(q, Math.max(14, iw / (21 * s * 0.54)), 2);
+    parts.push(tspans(qLines, ix, iy + 24 * s, 26 * s, Math.max(16, 22 * s), bpal.fg, 900, 'start', `font-family="${tFont}"`));
+    const topB = iy + 24 * s + qLines.length * 26 * s + 10 * s;
+    const remH = Math.max(60, iy + ih - topB - 24 * s);
+    const rh = remH / Math.max(1, bars.length);
+    const winIdx = bars.reduce((best, b, i, arr) => (b.pct > arr[best].pct ? i : best), 0);
+
+    bars.forEach((b, i) => {
+      const ry = topB + i * rh;
+      const isWin = i === winIdx;
+      const col = isWin ? bpal.accent : bpal.secondary;
+      const bh = Math.max(28, rh - 10 * s);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${ry.toFixed(1)}" width="${iw.toFixed(1)}" height="${bh.toFixed(1)}" rx="10" fill="${esc(track)}"/>`);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${ry.toFixed(1)}" width="${Math.max(bh, (b.pct / 100) * iw).toFixed(1)}" height="${bh.toFixed(1)}" rx="10" fill="${esc(col)}" fill-opacity="${isWin ? '0.92' : '0.38'}"/>`);
+      const leftInk = b.pct > 38 && isWin ? autoInkFor(col) : bpal.fg;
+      parts.push(`<text x="${(ix + 16 * s).toFixed(1)}" y="${(ry + bh / 2).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="${isWin ? '900' : '700'}" fill="${esc(leftInk)}" dominant-baseline="middle">${isWin ? '✓ ' : ''}${esc(b.label)}</text>`);
+      parts.push(`<text x="${(ix + iw - 14 * s).toFixed(1)}" y="${(ry + bh / 2).toFixed(1)}" font-size="${Math.max(12, 16 * s).toFixed(1)}" font-weight="900" fill="${esc(b.pct > 86 && isWin ? autoInkFor(col) : bpal.fg)}" text-anchor="end" dominant-baseline="middle" font-family="${tFont}">${esc(b.display)}</text>`);
+    });
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + ih - 6 * s).toFixed(1)}" font-size="${Math.max(10.5, 12.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" font-family="${lFont}">${esc(totalVotes.toUpperCase())}</text>`);
+  }
+
+  // 15. PRESS / NEWS CLIPPING CARD
+  else if (block.type === 'headline_card') {
+    const pub = str(d.publication, 'FINANCIAL BRIEF');
+    const date = str(d.date, 'DEC 2026');
+    const headline = str(d.title, 'Open Infrastructure Cuts Unit Costs Across Small Merchants');
+    const excerpt = str(d.body, '“What once required expensive terminals now runs on a printed sticker and any basic phone.”');
+
+    parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" letter-spacing="1.6" font-family="Georgia, serif">${esc(pub.toUpperCase())}</text>`);
+    parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(iy + 20 * s).toFixed(1)}" font-size="${Math.max(10, 12.5 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" text-anchor="end" font-family="${lFont}">${esc(date)}</text>`);
+    parts.push(`<line x1="${ix.toFixed(1)}" y1="${(iy + 32 * s).toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${(iy + 32 * s).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-width="2"/>`);
+
+    const hSz = Math.max(18, Math.min(28 * s, ih * 0.16));
+    const hLines = wrapLines(headline, Math.max(14, iw / (hSz * 0.54)), 3);
+    parts.push(tspans(hLines, ix, iy + 32 * s + hSz * 1.15, hSz * 1.2, hSz, bpal.fg, 900, 'start', 'font-family="Georgia, serif"'));
+    const exY = iy + 32 * s + hSz * 1.15 + hLines.length * hSz * 1.2 + 8 * s;
+    if (v === 'highlighted-quote') {
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${(exY - 16 * s).toFixed(1)}" width="${iw.toFixed(1)}" height="${Math.max(30, iy + ih - exY + 12 * s).toFixed(1)}" rx="6" fill="${esc(bpal.gold)}" fill-opacity="0.24"/>`);
+    }
+    parts.push(tspans(wrapLines(excerpt, Math.max(16, (iw - 12 * s) / (15 * s * 0.54)), 3), ix + (v === 'highlighted-quote' ? 10 * s : 0), exY + 4 * s, 21 * s, Math.max(12, 15.5 * s), bpal.body, 600, 'start', 'font-family="Georgia, serif" font-style="italic"'));
   }
 
   return `<defs>${shell.defs}</defs>${shell.svg}<g clip-path="url(#${ctx.clipId})">${parts.join('')}</g>`;

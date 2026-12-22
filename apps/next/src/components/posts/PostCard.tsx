@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Post } from '../types';
-import { PostStatusChip } from './PostStatusChip';
+import { Post } from '@/types';
+import { PostStatusChip } from '@/components/posts/PostStatusChip';
 import { Instagram, Layers, Calendar, ExternalLink, RefreshCw, Send, Trash2, Loader2, Eye, BookOpen } from 'lucide-react';
 
 interface Props {

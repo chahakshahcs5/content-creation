@@ -1,5 +1,5 @@
 import React from 'react';
-import { PostStatus } from '../types';
+import { PostStatus } from '@/types';
 import { Clock, Loader2, CheckCircle2, AlertCircle, Send, Sparkles } from 'lucide-react';
 
 interface Props {

@@ -11,6 +11,7 @@ export function renderStructureOrFlairBlock(ctx: BlockRenderCtx): string {
   const lFont = fontFamilyFor('label', tokens);
   const d = block.data || {};
   const parts: string[] = [];
+  const v = block.variant;
 
   if (block.type === 'icon_grid') {
     const items = asItems(d.items).slice(0, 6);
@@ -154,6 +155,28 @@ export function renderStructureOrFlairBlock(ctx: BlockRenderCtx): string {
     const label = str(d.label);
     if (label) {
       parts.push(tspans(wrapLines(label, 18, 1), ix + iw / 2, iy + ih / 2, 16 * s, Math.max(10, 12 * s), bpal.fg, 900, 'middle', `font-family="${lFont}"`));
+    }
+  }
+
+  // 16. NUMBERED CHAPTER SECTION BANNER
+  else if (block.type === 'numbered_banner') {
+    const number = str(d.number, '03');
+    const title = str(d.title, 'Deep Dive');
+    const sub = str(d.subtitle, 'Swipe for the numbers →');
+    if (v === 'split-index') {
+      const boxW = Math.min(110 * s, iw * 0.24);
+      parts.push(`<rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${boxW.toFixed(1)}" height="${ih.toFixed(1)}" rx="12" fill="${esc(bpal.accent)}"/>`);
+      parts.push(`<text x="${(ix + boxW / 2).toFixed(1)}" y="${(iy + ih / 2).toFixed(1)}" font-size="${Math.max(26, Math.min(48 * s, ih * 0.56)).toFixed(1)}" font-weight="900" fill="${esc(autoInkFor(bpal.accent))}" text-anchor="middle" dominant-baseline="middle" font-family="${tFont}">${esc(number)}</text>`);
+      parts.push(`<text x="${(ix + boxW + 20 * s).toFixed(1)}" y="${(iy + ih * 0.42).toFixed(1)}" font-size="${Math.max(18, Math.min(28 * s, ih * 0.34)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" dominant-baseline="middle" font-family="${tFont}">${esc(title)}</text>`);
+      parts.push(`<text x="${(ix + boxW + 20 * s).toFixed(1)}" y="${(iy + ih * 0.74).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" font-family="${lFont}">${esc(sub)}</text>`);
+    } else if (v === 'editorial-rule') {
+      parts.push(`<line x1="${ix.toFixed(1)}" y1="${(iy + 6 * s).toFixed(1)}" x2="${(ix + iw).toFixed(1)}" y2="${(iy + 6 * s).toFixed(1)}" stroke="${esc(bpal.fg)}" stroke-width="2.4"/>`);
+      parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + ih * 0.54).toFixed(1)}" font-size="${Math.max(20, Math.min(34 * s, ih * 0.42)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" dominant-baseline="middle" font-family="${tFont}"><tspan fill="${esc(bpal.accent)}">${esc(number)} · </tspan>${esc(title)}</text>`);
+      parts.push(`<text x="${(ix + iw).toFixed(1)}" y="${(iy + ih * 0.54).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="800" fill="${esc(bpal.muted)}" text-anchor="end" dominant-baseline="middle" font-family="${lFont}">${esc(sub)}</text>`);
+    } else {
+      parts.push(`<text x="${ix.toFixed(1)}" y="${(iy + ih * 0.52).toFixed(1)}" font-size="${Math.max(36, Math.min(72 * s, ih * 0.78)).toFixed(1)}" font-weight="900" fill="${esc(bpal.accent)}" fill-opacity="0.28" dominant-baseline="middle" font-family="${tFont}">${esc(number)}</text>`);
+      parts.push(`<text x="${(ix + 58 * s).toFixed(1)}" y="${(iy + ih * 0.44).toFixed(1)}" font-size="${Math.max(20, Math.min(32 * s, ih * 0.36)).toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" dominant-baseline="middle" font-family="${tFont}">${esc(title)}</text>`);
+      parts.push(`<text x="${(ix + 58 * s).toFixed(1)}" y="${(iy + ih * 0.78).toFixed(1)}" font-size="${Math.max(11, 14 * s).toFixed(1)}" font-weight="700" fill="${esc(bpal.muted)}" font-family="${lFont}">${esc(sub)}</text>`);
     }
   }
 

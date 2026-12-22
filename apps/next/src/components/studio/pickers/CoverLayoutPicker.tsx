@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { ModernSelect, type ModernSelectOption } from '@/components/ModernSelect';
+import { ModernSelect, type ModernSelectOption } from '@/components/ui/ModernSelect';
 import {
   COVER_STYLES,
   getKeywordCoverEdition,

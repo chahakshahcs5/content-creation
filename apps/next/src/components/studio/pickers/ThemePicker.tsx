@@ -14,7 +14,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import type { BrandThemeRecord } from '@/types/studio';
-import { ModernSelect } from '../../ModernSelect';
+import { ModernSelect } from '@/components/ui/ModernSelect';
 
 interface ThemePickerProps {
   themes: BrandThemeRecord[];

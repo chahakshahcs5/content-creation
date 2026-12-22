@@ -14,7 +14,7 @@ import {
   PaletteSwatchEditor,
   type PaletteColorOverrides,
 } from '../palette/PaletteSwatchEditor';
-import { buildStudioUrl } from '@/lib/studio/studio-url';
+import { buildStudioUrl } from '@/lib/studio/url';
 import {
   BUILTIN_THEMES,
   KEYWORDS,
