@@ -88,7 +88,7 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
             cy_s += ez * 0.9
             parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{ez:.1f}" font-weight="800" fill="{_e(acc_ink)}" letter-spacing="1.2" font-family="{l_font}">{_e(eye.upper())}</text>')
             cy_s += 22.0 * s
-        hsz = max(48.0, min(88.0 * s, iw * 0.24, ih * 0.165))
+        hsz = max(40.0, min(84.0 * s, ih * 0.165, (iw * 1.48) / max(3.6, len(hval))))
         cy_s += hsz * 0.85
         parts.append(f'<text x="{ix:.1f}" y="{cy_s:.1f}" font-size="{hsz:.1f}" font-weight="900" fill="{_e(bpal["fg"])}" font-family="{t_font}">{_e(hval)}</text>')
         if hlbl:
@@ -294,7 +294,7 @@ def render_chart_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
             chart_rem_h = max(60.0, rem_h - fn_h)
             row_h = chart_rem_h / n
             max_p = max([100.0] + [b["pct"] for b in bars])
-            bar_av = max(60.0, iw - 110.0 * s)
+            bar_av = max(60.0, iw - 154.0 * s)
             for i, b in enumerate(bars):
                 ry = next_y + i * row_h
                 col = bpal["secondary"] if i == 0 else (_mix_hex(bpal["accent"], "#000000", 0.16) if i == n - 1 else bpal["accent"])

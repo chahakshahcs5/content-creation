@@ -463,7 +463,7 @@ export function renderFlowOrTimeBlock(ctx: BlockRenderCtx): string {
         const stepH = availH / bullets.length;
         bullets.slice(0, 4).forEach((b, bi) => {
           const by = startY + bi * stepH;
-          parts.push(`<circle cx="${(qx + 26 * s).toFixed(1)}" cy="${(by + 2 * s).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${m.col}"/>`);
+          parts.push(`<circle cx="${(qx + 26 * s).toFixed(1)}" cy="${(by + bz * 0.12).toFixed(1)}" r="${(5 * s).toFixed(1)}" fill="${m.col}"/>`);
           parts.push(tspans(wrapLines(b, Math.max(12, (cw - 62 * s) / (bz * 0.51)), 3), qx + 42 * s, by + bz * 0.42, bz * 1.3, bz, bpal.fg, 600));
         });
       } else {

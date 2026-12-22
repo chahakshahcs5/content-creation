@@ -174,7 +174,7 @@ def render_flow_block(ctx: Dict[str, Any]) -> Tuple[List[str], str]:
                 step_h = avail_h / min(4, len(raw_b))
                 for bi, bp in enumerate(raw_b[:4]):
                     by_q = sy_q + bi * step_h
-                    parts.append(f'<circle cx="{qx+26*s:.1f}" cy="{by_q+2*s:.1f}" r="{5*s:.1f}" fill="{col}"/>')
+                    parts.append(f'<circle cx="{qx+26*s:.1f}" cy="{by_q+bz*0.12:.1f}" r="{5*s:.1f}" fill="{col}"/>')
                     parts.append(_tspans(_wrap(bp, max(12, int((cw - 62 * s) / (bz * 0.51))), 3), qx + 42 * s, by_q + bz * 0.42, bz * 1.3, bz, bpal["fg"], weight=600))
             else:
                 parts.append(_tspans(_wrap(it["body"], max(12, int((cw - 44 * s) / (bz * 0.5))), 6), qx + 22 * s, sy_q + bz * 0.4, bz * 1.34, bz, bpal["fg"], weight=600))

@@ -146,7 +146,7 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${ez.toFixed(1)}" font-weight="800" fill="${esc(accentInk)}" letter-spacing="1.2" font-family="${lFont}">${esc(eyebrow.toUpperCase())}</text>`);
       cy += 22 * s;
     }
-    const heroSz = Math.max(48, Math.min(88 * s, iw * 0.24, ih * 0.165));
+    const heroSz = Math.max(40, Math.min(84 * s, ih * 0.165, (iw * 1.48) / Math.max(3.6, heroValue.length)));
     cy += heroSz * 0.85;
     parts.push(`<text x="${ix.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${heroSz.toFixed(1)}" font-weight="900" fill="${esc(bpal.fg)}" font-family="${tFont}">${esc(heroValue)}</text>`);
     if (heroLabel) {
@@ -336,7 +336,7 @@ export function renderChartOrKpiBlock(ctx: BlockRenderCtx): string {
       const chartRemH = Math.max(60, remH - fnH);
       const rowH = chartRemH / Math.max(1, bars.length);
       const maxPct = Math.max(100, ...bars.map((b) => b.pct));
-      const barAvailW = iw - 110 * s;
+      const barAvailW = iw - 154 * s;
       bars.forEach((b, i) => {
         const ry = hd.nextY + i * rowH;
         const col = i === 0 ? bpal.secondary : i === bars.length - 1 ? mixColor(bpal.accent, '#000000', 0.16) : bpal.accent;
